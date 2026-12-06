@@ -1,0 +1,9 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.99,
+  "differences": [],
+  "suggested_fix": "",
+  "human_attention": [],
+  "explanation": "## 要素ごとの対応確認\n\n1. **対象空間と宇宙レベル**: 意図した主張は SPEC.md §10 に従い `Type 0` 固定の位相空間 `(X, τ)` を対象としており、Lean 版 `Proj.L0061.Stmt`（`lean/Proj/Statements/L0061.lean` 28行目）も `∀ (X : Type) [TopologicalSpace X]` としており完全に一致する。\n2. **`M₀` 空間の定義**: 意図した定義は「`T₃` 空間（`T₁` かつ正則）であり、各元が clopen（開かつ閉）である `σ`-閉包保存開基 `ℬ = ⋃ n ∈ ℕ, ℬ_n` を持つ空間」。Lean 版 `Proj.Aux.L0061.IsM0`（同18〜20行目）は `T1Space X ∧ RegularSpace X ∧ ∃ ℬ : Set (Set X), IsOpenBase ℬ ∧ IsSigmaClosurePreserving ℬ ∧ ∀ B ∈ ℬ, IsClopen B` であり、`Proj/Defs.lean`（15〜30行目）の `IsClosurePreserving`・`IsSigmaClosurePreserving`・`IsOpenBase` の定義と Mathlib の `IsClopen` を通じて意味が完全に一致する。\n3. **任意の部分集合と部分空間位相**: 意図した主張の「任意の部分集合 `F ⊆ X`（部分空間位相 `τ_F := {U ∩ F : U ∈ τ}` を備える）」に対し、Lean 版（28〜29行目）は `∀ (F : Set X)` と量化し、`Aux.L0061.IsM0 F ∧ IsM1 F ∧ IsM3 F` において `F` を部分型 `↥F` へコアーションし、`instTopologicalSpaceSubtype`（`Subtype.val` による誘導位相）を備えるため同値である。\n4. **結論と量化子順序**: 「`F` も `M₀` 空間であり、特に `Proj.IsM1(F)` および `Proj.IsM3(F)` を満たす」が `Aux.L0061.IsM0 F ∧ IsM1 F ∧ IsM3 F`（`Proj/Defs.lean` 34〜50行目）に対応し、量化子順序 `∀ X → IsM0 X → ∀ F → ...` も一致する。\n5. **端点・退化ケースおよび非空虚性**: `X = Empty`、`F = ∅`、`F = Set.univ`、`F = {x}` のいずれでも両者はともに真となり一致する。また `lean/Proj/Statements/L0061.lean`（32〜39行目）に `Empty` を用いた非空虚性の例も確認できる。"
+}

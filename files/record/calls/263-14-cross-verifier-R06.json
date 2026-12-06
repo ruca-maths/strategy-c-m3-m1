@@ -1,0 +1,79 @@
+{
+  "shared_assumptions": [
+    {
+      "assumption": "SPEC.md §2 の基本定義（T1・正則・T3・CP・σ-CP・Proj.IsM1・Proj.IsM3）、M0 空間の定義、および既定着台帳補題群（L-0002, L-0005, L-0039, L-0042, L-0047..L-0049, L-0055, L-0056, L-0059, L-0061, L-0066, L-0076, L-0080..L-0087）の成立",
+      "drafts": ["P1", "P2", "P3", "P4"],
+      "assessment": "正しい",
+      "reason": "全4草稿が SPEC.md §2 の定義および ledger/ledger.jsonl の公開契約を仮定違反なく使用している。特に P2 と P3 はいずれも [L-0059](2) の仮定を満たす単一 CP 近傍基を構成して Y_{ctbl} の M_0 性（したがって Proj.IsM1 と Proj.IsM3）を ZFC で証明し、[L-0059](3) の条件も明示的に実現している。循環依存や [X-*] 行き止まり参照の根拠使用は見当たらない。"
+    },
+    {
+      "assumption": "ZFC 標準前提（Baire の範疇定理、選択公理 / Classical.choice・従属選択、Cantor の定理、König の補題、[0, 1] の連結性）の使用と unverified_premises の記録方針",
+      "drafts": ["P1", "P2", "P3", "P4"],
+      "assessment": "正しい",
+      "reason": "使用されている前提はすべて SPEC.md §3 A8 で承認された標準 ZFC 公理系の範囲内であり数学的に正当である。ただし verdicts/*.json 間の記録粒度に不揃いがある：P1.json と P4.json が Baire の範疇定理・選択公理・Cantor の定理・König の補題・[0, 1] の連結性を unverified_premises に列挙しているのに対し、P2.json と P3.json は草稿本文（P2.md 30-31 行, P3.md 20, 49 行）で König の補題・選択公理・\\mathbb{N}^{<\\mathbb{N}} の可算性・\\omega_1 の正則性（超限再帰）に言及しているにもかかわらず unverified_premises を [] としているため、c15-auditor にて台帳基準（L-0048, L-0080, L-0085 等と同様の記録）へ揃える必要がある。"
+    },
+    {
+      "assumption": "P2 と P3 の ZFC における Y_{ctbl} の M_0 / Proj.IsM1 証明と、P1/D-L1, P1/D-L2(1)-(2), L-0080..L-0083, X-0028, X-0029 との無矛盾性",
+      "drafts": ["P1", "P2", "P3"],
+      "assessment": "正しい",
+      "reason": "P2（[L-0055] の \\Gamma(K) + E_K と König の補題による有限木 S_W）と P3（\\Gamma(K) を使わない直接的 L_K と境界整礎木 T_{bd}(W) の階数 < \\omega_1 上の整礎再帰）は独立した2手法で同一の結論（Y_{ctbl} は M_0 空間かつ Proj.IsM1 かつ Proj.IsM3）を証明しており完全に両立する。また：(1) [L-0080] とは n(x) \\equiv 0, n^* = 0, t_0 = \\langle\\rangle で整合；(2) [L-0081], [L-0082] (X-0028) とは P2/P3 の E_K / L_z が [L-0082] の1段反例を全レベルへ拡張した構成そのものである点で整合；(3) [L-0083] とは \\sup_W |K_W| = \\infty となる点で整合；(4) P1/D-L1(1) とは W_{k, l}(y) で j_0(t_0) = 0 により d_{t_0^\\frown 0, m_0(t_0)} \\in [y|_{|t_0|+1+l}] \\cap K_W が強制される点で整合；(5) P1/D-L1(2) (X-0029) とは P2/P3 が層別定数上界 M_n も \\omega-重み最小選択も用いずインデックス最小枝 j_0(u) と無界な |K_W| を用いるため矛盾しない；(6) P1/D-L2(1) とは x \\in [t_0^\\frown j^*] で L_{\\{x\\}} がすべての j < j^* の枝 [t_0^\\frown j] と交わるため整合；(7) P1/D-L2(2) の \\neg\\mathrm{Proj.IsM1}(C_p(\\mathbb{P}, \\{0, 1\\})) とも矛盾しない：\\mathcal{F}(\\mathbb{P}) では L_x が有限集合ゆえ対関数 \\pi(n(x), |L_x|) で |L_x| = m^* を固定でき P1/D-L2(1)（m = m^* + 1）と衝突するのに対し、\\mathcal{I}_{ctbl}(\\mathbb{P}) では L_{\\{x\\}} が可算無限コンパクト集合となるため濃度固定が成立せず、さらに C_p(\\mathbb{P}, \\{0, 1\\}) は Proj.IsM3 を主張されていない（なお C_p(\\mathbb{P}, \\mathbb{R}) は [L-0041] で非 M_3 既知）。"
+    },
+    {
+      "assumption": "P1/D-L4 Part 1 と P4/D-L6 の F_{[0, 1]} の性質、および P4 のギャップ B (D-L1..D-L3)・ギャップ A 条件 (D-L4)・ギャップ A 障害 (D-L5) と [L-0082]・[L-0087]・P2/P3 との整合性",
+      "drafts": ["P1", "P4"],
+      "assessment": "正しい",
+      "reason": "P1/D-L4 Part 1 と P4/D-L6 は同一の 4 組 (X, \\mathcal{K}) 上の F_{[0, 1]} について閉性・Proj.IsM3・非 M_0 性を一致して証明し、互いに補完的な性質を追加している。また P4/D-L3 が両側逃避と W_m \\to z を与える点は [L-0082] (X-0028) と矛盾しない（[L-0082] は根 t_0 の固定枝 [t_0^\\frown j] 上の独立自由列を否定するのに対し、P4/D-L3 は縮小円筒列 V_m により点 z へ収束する 1 方向に寄せるため）。さらに P4/D-L3 + [L-0087] は P2/P3（Y_{ctbl} の M_0 性）とも矛盾しない（[L-0087] は \\mathbb{R} 値連続関数で \\varepsilon^* + \\varepsilon^*/(m+1) \\to \\varepsilon^* の連続摂動を用いるのに対し、\\{0, 1\\} 値空間では中間値をとれず、M = \\{z\\} \\cup \\{e_m\\} \\in \\mathcal{I}_{ctbl}(\\mathbb{P}) や K_W が近似を遮断するため）。P4/D-L5（Barrier 1, 2）と P4/D-L4（(A1)-(A3)）も、前者が r < R の単一列（および非凸近傍）反例であるのに対し後者が全点 x \\in [z_0|_k] \\cap Q 上の近傍族または r_j \\ge R を仮定するため完全に無矛盾である。"
+    }
+  ],
+  "contradictions": [],
+  "suspected_ledger_errors": [],
+  "draft_flags": [
+    {
+      "draft": "P1",
+      "flag": "支持",
+      "reason": "個別検証（verdicts/P1.json）で D-L1〜D-L4 すべて「合格」（confidence 0.97）であり、横断比較でも P2〜P4 および台帳（L-0001..L-0088, X-0001..X-0031）と完全に整合する。c15-auditor への軽微修正指示（4点）：(1) §補題と証明 冒頭（18行目）の誤植「\\Sigma^{<\\mathbb{N}} := \\bigcup_{n \\in \\mathbb{N}} \\mathbb{N} 上なら \\mathbb{N}^{<\\mathbb{N}}」を「\\Sigma^{<\\mathbb{N}} := \\bigcup_{n \\in \\mathbb{N}} \\Sigma^n（\\Sigma = \\mathbb{N} なら \\mathbb{N}^{<\\mathbb{N}}、\\Sigma = \\{0, 1\\} なら \\{0, 1\\}^{<\\mathbb{N}}）」に修正；(2) D-L2(1) 主張を「[L-0080] の結論を満たす任意の (n^*, t_0) に対し…」と明記するか、D-L2(2) ステップ 4 で D-L2(1) から直接 (k^*, t_0) を得る順序に統一；(3) D-L2(1) ステップ 1 と D-L2(2) ステップ 3 の「[L-0039](1) より Hausdorff（または T_1）」に、相異なる2点の不一致座標 i の [x|_{i+1}] \\cap [y|_{i+1}] = \\emptyset を1行補記；(4) D-L4 Part 1 主張で \\mathcal{U}_{\\Gamma, \\varepsilon}|_{F_{[0, 1]}} の各元の開性根拠として [L-0055](1)(3)（\\Gamma(K) \\in \\mathcal{K}）を注記。"
+    },
+    {
+      "draft": "P2",
+      "flag": "支持",
+      "reason": "個別検証（verdicts/P2.json）で D-L1〜D-L4 すべて「合格」（confidence 0.99）であり、P3 と独立に Y_{ctbl} の M_0 性・Proj.IsM1・Proj.IsM3 を ZFC で完全証明している。c15-auditor への留意点：unverified_premises として P2.md に記載の König の補題と選択公理（Classical.choice）を台帳方針に沿って記録すること（ただし \\mathbb{N}^{<\\mathbb{N}} 上の有限分岐木に対する König の補題は最小枝選択で ZF でも示せる）。また Y_{ctbl} が M_0 空間と確定したため、Y_{ctbl} は主問題の反例候補として完全な行き止まり（dead_ends.jsonl へ新規記録対象）となった。"
+    },
+    {
+      "draft": "P3",
+      "flag": "支持",
+      "reason": "個別検証（verdicts/P3.json）で D-L1〜D-L4 すべて「合格」（confidence 0.98）であり、P2 と独立に Y_{ctbl} の M_0 性・Proj.IsM1・Proj.IsM3 および [L-0059](3) の成立を ZFC で完全証明している。P2 との比較では、[L-0055]（\\Gamma(K)）と König の補題に依存せず T_{bd}(W) 上の整礎再帰（Lean では順序数なしで WellFounded.fix のみで形式化可能）を用いる点で依存関係が軽い。c15-auditor への留意点：P3.md 20, 49 行目に記載の \\mathbb{N}^{<\\mathbb{N}} の可算性・整礎木上の超限再帰・\\omega_1 の正則性（可算選択）について unverified_premises の記録を他エントリと整合させること、および P2 と主結論が重複するため台帳登録時の整理・形式化優先度（P3 の依存軽量性）を明記すること。"
+    },
+    {
+      "draft": "P4",
+      "flag": "支持",
+      "reason": "個別検証（verdicts/P4.json）では D-L2, D-L3, D-L5 が「合格」、D-L1, D-L4, D-L6 が「軽微な欠陥」（全体 confidence 0.94）であるが、横断比較において P1〜P3 および台帳と矛盾はなく数学的内容はすべて正当である。c15-auditor にて以下の軽微欠陥5点を修正した上で台帳採用することを推奨する：(1) D-L1 ステップ 3 の「完備距離空間 W」を「(Q, d_X|_Q) が完備距離空間ゆえ Baire 空間であり、その空でない開部分集合 W は Q で非痩」に修正；(2) D-L4 主張末尾およびステップ 5 において、固定した \\mathcal{B} の下での結論を「そのような \\sigma-CP 開近傍基 \\mathcal{B} の非存在」と限定し、「任意の \\sigma-CP 開近傍基 \\mathcal{B} に対して (A1)-(A3) のいずれかが成り立つならば \\neg\\mathrm{Proj.IsM1}(Z)」と量化を明確化；(3) D-L4 ステップ 3 の「C は Q で補痩」を「C は [z_0|_k] \\cap Q で補痩であり、したがって [D-L1](a) より Q で非痩」に修正；(4) D-L4 ステップ 4 に「W_m は互いに素な非空開集合で W_m \\to z を満たすため z \\notin \\bigcup_{m \\in \\mathbb{N}} W_m」と1行補記；(5) D-L6 ステップ 4 について、[L-0084] の注記から f_0, \\delta への言及を切り分けて [L-0087]・[D-L4](A3) へ移し、[D-L4](A1)(A2) を R \\in (0, 1/2) へ適用する際 r_j \\ge 1/2 の場合は \\varepsilon^* = R < 1/2 を用いること、および [D-L4](A3) でも R(1 + 1/(m_0+1)) \\le 1/2 を満たす m \\ge m_0 に制限することを明記。"
+    }
+  ],
+  "combination_opportunities": [
+    {
+      "from": "P1/D-L4 Part 1",
+      "to": "P4/D-L6（F_{[0, 1]} の包括的性質統合）",
+      "note": "両者は同一の4組 (X, \\mathcal{K}) に対する F_{[0, 1]} を扱っている。P1/D-L4 Part 1 が弧状連結性と \\mathcal{U}_{\\Gamma, \\varepsilon}|_{F_{[0, 1]}}（0 < \\varepsilon \\le 1/2）の非 CP 性を与える一方、P4/D-L6 が非 \\sigma-離散性・全点非第一可算性・（後3組での）非 F_\\sigma-距離化可能性、ならびに [L-0076](2) および \\mathbf{c}_{1/2} 近傍でのギャップ A/B への帰着を与えており、統合することで F_{[0, 1]} の構造論が完成する。"
+    },
+    {
+      "from": "P2/D-L4・P3/D-L4",
+      "to": "P1/D-L4 Part 2 の F_{\\mathrm{prod}} 手法の \\mathbb{P} 版への拡張と探索範囲の絞り込み",
+      "note": "P2・P3 により Y_{ctbl} = C_{\\mathcal{I}_{ctbl}}(\\mathbb{P}, \\{0, 1\\}) が M_0 空間と確定したため、P1/D-L4 Part 2 の同相分解 \\pi : (0, 1] \\times (Y \\setminus \\{\\mathbf{0}\\}) \\to F_{\\mathrm{prod}} \\setminus \\{\\mathbf{0}\\} をそのまま適用することで、F_{\\mathrm{prod}}(\\mathbb{P}, \\mathcal{I}_{ctbl})（および [L-0044] より F_{\\mathrm{prod}}(\\mathbb{P}, \\mathcal{K}(\\mathbb{P}))）も Proj.IsM1 へ回収される。これにより閉部分空間の反例候補は値域が無限個の正レベルへ集積する F_{[0, 1]} 等に完全に絞られる。"
+    },
+    {
+      "from": "P2/D-L4・P3/D-L4 + [L-0061], [L-0063], [L-0064], [L-0068]",
+      "to": "Y_{ctbl} 派生空間群の反例候補からの一括除外（死路確定）",
+      "note": "Y_{ctbl} が M_0 空間と確定したことで、[L-0068]（高々可算積の M_0 保存）・[L-0061]（任意部分空間への M_0 遺伝）・[L-0063]・[L-0064] の連鎖により、可算 clopen 開基を持つ任意の T_1 空間 M（2^\\omega や S を含む）に対する C_{\\mathcal{I}_{ctbl}}(\\mathbb{P}, M) およびその任意の部分空間はすべて M_0 \\subseteq Proj.IsM1 となり反例にならない。今後の反例探索は \\mathbb{R} 値空間 C_{\\mathcal{K}}(X, \\mathbb{R})・F_{[0, 1]}（または別構成）に集中すべきである。"
+    },
+    {
+      "from": "P4/D-L1..D-L3 + P4/D-L4 + P4/D-L5",
+      "to": "C_{\\mathcal{K}}(X, \\mathbb{R}) におけるギャップ A 突破戦略の再設計",
+      "note": "P4/D-L3 がギャップ B を ZFC で完全解決し、P4/D-L4(A3) が箱型交叉 U_x = B(\\mathbf{0}; \\{x\\}, R) \\cap B(\\mathbf{0}; L'_x, r_j) を全点レベルで排除した一方、P4/D-L5（Barrier 1, 2）は [L-0085]–[L-0087] 単体では一般の非凸近傍（K_r(U_m) = \\emptyset）や r < R を閉じられないことを示した。次ラウンドでは単元集合 \\{x\\} のみでなく [L-0085] が与える一般のコンパクト集合 K \\subseteq [z_0|_k] 全体に対する U_K \\in \\mathcal{C}_j の一様制御（または比 R/r_j を抑えるスケーリング・凸化論法）を標的とする必要がある。"
+    },
+    {
+      "from": "P3/D-L1..D-L4",
+      "to": "Y_{ctbl} の M_0 性・Proj.IsM1 性の Lean 形式化ルート（P2 の軽量代替）",
+      "note": "P2 と P3 は同じ結論を示すが、P3 は [L-0055]（\\Gamma(K)）および König の補題を経由せず、境界木 T_{bd}(W) の整礎性（WellFounded.fix）のみで K_W を構成できるため、c20/c21 の形式化前提（依存補題数）を最小化できる。"
+    }
+  ]
+}

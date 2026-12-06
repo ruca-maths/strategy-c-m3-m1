@@ -1,0 +1,9 @@
+{
+  "status": "proved",
+  "lean_file": "lean/Proj/Lemmas/L0002.lean",
+  "remaining_sorry": 0,
+  "depends_on_unproved": [],
+  "obstacle": "",
+  "iterations_used": 2,
+  "notes": "Completed proof of Proj.L0002 : L0002.Stmt in lean/Proj/Lemmas/L0002.lean following ledger/proofs/L-0002.md. Verified via `lake build Proj.Lemmas.L0002` (exit code 0, no errors or sorry)."
+}

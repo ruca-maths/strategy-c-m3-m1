@@ -1,0 +1,21 @@
+{
+    "report_id":  "FT-0001",
+    "round":  "R01",
+    "lemma_id":  "L-0002",
+    "provisional_id":  "C-R01-02",
+    "decl":  "Proj.L0002",
+    "stmt":  "Proj.L0002.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0002.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0002.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.99,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0002.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   "propext",
+                   "Classical.choice",
+                   "Quot.sound"
+               ],
+    "notes":  "First formal slot in R01: M3 implies T3 (T1Space ∧ RegularSpace) verified via check.ps1 -Mode lemma."
+}

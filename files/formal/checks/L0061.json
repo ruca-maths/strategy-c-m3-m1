@@ -1,0 +1,85 @@
+{
+    "mode":  "lemma",
+    "id":  "L0061",
+    "decl":  "Proj.L0061",
+    "statement":  "Proj.L0061.Stmt",
+    "status":  "verified",
+    "files_with_sorry":  [
+
+                         ],
+    "reasons":  [
+
+                ],
+    "time":  "2026-12-07T02:14:25.3425219+09:00",
+    "versions":  {
+                     "lean_toolchain":  "leanprover/lean4:v4.37.0-rc2",
+                     "mathlib_rev":  "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+                 },
+    "checks":  [
+                   {
+                       "name":  "frozen_hashes",
+                       "result":  "PASS",
+                       "files_checked":  25,
+                       "problems":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "syntax_scan",
+                       "result":  "PASS",
+                       "modules":  [
+                                       "Proj.Lemmas.L0061",
+                                       "Proj.Statements.L0061",
+                                       "Proj.Lemmas.L0006",
+                                       "Proj.Defs",
+                                       "Proj.Statements.L0006"
+                                   ],
+                       "forbidden":  [
+
+                                     ],
+                       "side_effects":  [
+
+                                        ]
+                   },
+                   {
+                       "name":  "lake_build",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  "warning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1938/1940] Ran Proj.Lemmas.L0006:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1939/1940] Replayed Proj.Lemmas.L0061\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1940/1940] Ran Proj.Lemmas.L0061:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1940 jobs)."
+                   },
+                   {
+                       "name":  "statement_match",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "output_tail":  "MARK-d1fa1545feea4bd9a845dcd607ea98ef\n\u0027Proj.L0061\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "name":  "axioms",
+                       "result":  "PASS",
+                       "axioms":  [
+                                      "propext",
+                                      "Classical.choice",
+                                      "Quot.sound"
+                                  ],
+                       "disallowed":  [
+
+                                      ]
+                   },
+                   {
+                       "name":  "kernel_replay",
+                       "result":  "PASS",
+                       "fresh":  false,
+                       "modules":  [
+                                       "Proj.Lemmas.L0061",
+                                       "Proj.Statements.L0061",
+                                       "Proj.Lemmas.L0006",
+                                       "Proj.Defs",
+                                       "Proj.Statements.L0006"
+                                   ],
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  ""
+                   }
+               ]
+}

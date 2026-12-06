@@ -1,0 +1,18 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定（X の条件、K の条件、Z の位相、0 における σ-閉包保存開近傍基の存在）および結論（共通下限半径を持つ N 添字列による閉包保存族の分解の存在）のすべてが補題の主張と完全に一致している。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R05-24",
+      "verdict": "合格",
+      "confidence": 0.99
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3 における「任意の U ∈ B に対しある L ∈ K と ε > 0 が存在して B(0; L, ε) ⊆ U となる」という主張。{B(f; K, ε)} が実際に基本近傍系の公理を満たすことの確認が省略されているが、∅ ∈ K、K の有限和閉性、各 K ∈ K のコンパクト性、および連続関数の最大値原理から直ちに成り立つため、論理的な飛躍はない。",
+  "details": "### 検証詳細（C-R05-24）\n\n1. **主張の照合**\n   - 仮定と目標は補題の主張（statement）と完全に一致しており、余分な仮定の追加や量化子の変更はない。また、X の 0 次元性・可分性・距離空間性や K の単元集合・閉部分集合条件は証明中で直接には使われていないが、主張の論理的正しさには影響しない。\n\n2. **依存と定義の確認**\n   - 外部補題への依存（`depends_on`）および未検証の前提（`unverified_premises`）はなし。\n   - 閉包保存族および $\\sigma$-閉包保存族の定義は `problem/SPEC.md` 第2節（2, 3）と一致しており、空族も許容される。\n\n3. **ステップごとの検査**\n   - **ステップ 1**: 各 $n, m \\in \\mathbb{N}$ に対し $\\mathcal{B}_{n, m} := \\{ U \\in \\mathcal{B}_n : \\exists L \\in \\mathcal{K},\\ B(\\mathbf{0}; L, 2^{-m}) \\subseteq U \\}$ を定義している。well-defined であり問題ない。\n   - **ステップ 2**: $\\mathcal{B}_{n, m} \\subseteq \\mathcal{B}_n$ より、任意の部分族 $\\mathcal{A} \\subseteq \\mathcal{B}_{n, m}$ は $\\mathcal{B}_n$ の部分族でもある。$\\mathcal{B}_n$ は $Z$ において閉包保存であるため、$\\overline{\\bigcup_{A \\in \\mathcal{A}} A} = \\bigcup_{A \\in \\mathcal{A}} \\overline{A}$ が成り立つ（$\\mathcal{A} = \\emptyset$ や $\\mathcal{B}_{n, m} = \\emptyset$ の場合も $\\overline{\\emptyset} = \\emptyset$ より成立）。よって $\\mathcal{B}_{n, m}$ は閉包保存である。\n   - **ステップ 3**: まず $\\{B(f; K, \\varepsilon) : K \\in \\mathcal{K},\\ \\varepsilon > 0\\}$ が基本近傍系の公理を満たすことを確認する。$\\emptyset \\in \\mathcal{K}$ より空でなく、$B(f; K_1 \\cup K_2, \\min(\\varepsilon_1, \\varepsilon_2)) \\subseteq B(f; K_1, \\varepsilon_1) \\cap B(f; K_2, \\varepsilon_2)$（$K_1 \\cup K_2 \\in \\mathcal{K}$）が成り立つ。さらに任意の $g \\in B(f; K, \\varepsilon)$ に対し、$K = \\emptyset$ なら $B(g; \\emptyset, 1) = B(f; \\emptyset, \\varepsilon)$ であり、$K \\neq \\emptyset$ なら $K$ のコンパクト性と $|g - f|$ の連続性により $M := \\max_{x \\in K} |g(x) - f(x)| < \\varepsilon$ が存在するため、$\\delta := \\varepsilon - M > 0$ とおけば $B(g; K, \\delta) \\subseteq B(f; K, \\varepsilon)$ となる。したがって $B(\\mathbf{0}; K, \\varepsilon)$ たちは $\\mathbf{0}$ の開近傍基をなす。$\\mathcal{B}$ は $\\mathbf{0}$ における開近傍基であるから、任意の $U \\in \\mathcal{B}$ は $\\mathbf{0}$ の開近傍であり、ある $L \\in \\mathcal{K}$ と $\\varepsilon > 0$ で $B(\\mathbf{0}; L, \\varepsilon) \\subseteq U$ を満たすものが存在する。実数のアルキメデス性により $2^{-m} \\le \\varepsilon$ なる $m \\in \\mathbb{N}$ をとれば $B(\\mathbf{0}; L, 2^{-m}) \\subseteq B(\\mathbf{0}; L, \\varepsilon) \\subseteq U$ となる。また $U \\in \\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ よりある $n \\in \\mathbb{N}$ で $U \\in \\mathcal{B}_n$ ゆえ $U \\in \\mathcal{B}_{n, m}$。逆包含 $\\mathcal{B}_{n, m} \\subseteq \\mathcal{B}_n \\subseteq \\mathcal{B}$ は自明なので $\\mathcal{B} = \\bigcup_{n, m \\in \\mathbb{N}} \\mathcal{B}_{n, m}$ が従う。\n   - **ステップ 4**: 全単射 $\\varphi : \\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}$（例: Cantor の対関数）を固定し、$j = \\varphi(n, m)$ に対して $\\mathcal{C}_j := \\mathcal{B}_{n, m}$、$r_j := 2^{-m} > 0$ とおけば、$\\mathcal{B} = \\bigcup_{j \\in \\mathbb{N}} \\mathcal{C}_j$ であり、各 $\\mathcal{C}_j$ は閉包保存かつすべての $U \\in \\mathcal{C}_j$ に対して（選択公理により、あるいは存在主張として）ある $L_U \\in \\mathcal{K}$ で $B(\\mathbf{0}; L_U, r_j) \\subseteq U$ を満たす。端点（$X = \\emptyset$、$\\mathcal{B}_n = \\emptyset$、$U = Z$ 等）でもすべて成り立つ。"
+}

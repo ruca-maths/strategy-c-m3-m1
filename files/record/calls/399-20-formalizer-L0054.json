@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0054",
+  "stmt": "Proj.L0054.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0054` (Closure-Preserving Open Neighborhood Basis in First-Countable Spaces)\n\nThis file states `Proj.L0054.Stmt`, corresponding to ledger lemma `L-0054`:\nin any first-countable topological space `(X, τ)` (with `X : Type`, per G0\ndecision)—in particular, in any first-countable `M₃` space—every point `x : X`\nadmits a closure-preserving open neighborhood basis `𝒰 : Set (Set X)`:\n1. every `U ∈ 𝒰` is open (`IsOpen U`) and contains `x` (`x ∈ U`);\n2. for every open set `O` with `x ∈ O`, there exists `U ∈ 𝒰` with `U ⊆ O`;\n3. `𝒰` is closure-preserving (`Proj.IsClosurePreserving 𝒰`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0054`: In any first-countable topological space `X : Type` (in\nparticular, any first-countable `M₃` space), every point `x : X` admits a\nclosure-preserving open neighborhood basis `𝒰 : Set (Set X)`. -/\nabbrev L0054.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], FirstCountableTopology X →\n    ∀ x : X, ∃ 𝒰 : Set (Set X),\n      (∀ U ∈ 𝒰, IsOpen U ∧ x ∈ U) ∧\n      (∀ O : Set X, IsOpen O → x ∈ O → ∃ U ∈ 𝒰, U ⊆ O) ∧\n      IsClosurePreserving 𝒰\n\n/-- Nonvacuity witness: the empty space `Empty` satisfies `FirstCountableTopology`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X), FirstCountableTopology X :=\n  ⟨Empty, inferInstance, ⟨fun x => x.elim⟩⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0054\n\n/-!\n# Proof of Lemma `L-0054` (Closure-Preserving Open Neighborhood Basis in First-Countable Spaces)\n\nFormalizes ledger lemma `L-0054` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0054`: In any first-countable topological space `X : Type` (in\nparticular, any first-countable `M₃` space), every point `x : X` admits a\nclosure-preserving open neighborhood basis `𝒰 : Set (Set X)`. -/\ntheorem L0054 : L0054.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "任意の第一可算位相空間 (X, τ)（とくに任意の第一可算 M₃ 空間）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], FirstCountableTopology X →"
+    },
+    {
+      "informal": "すべての点 x ∈ X は",
+      "lean": "∀ x : X,"
+    },
+    {
+      "informal": "集合族 𝒰_x ⊆ τ が存在し、各要素が開集合かつ x を含む",
+      "lean": "∃ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U ∧ x ∈ U)"
+    },
+    {
+      "informal": "𝒰_x は点 x の開近傍基である（x ∈ O なる任意の開集合 O に対し U ⊆ O なる U ∈ 𝒰_x が存在）",
+      "lean": "(∀ O : Set X, IsOpen O → x ∈ O → ∃ U ∈ 𝒰, U ⊆ O)"
+    },
+    {
+      "informal": "𝒰_x は閉包保存（CP）である",
+      "lean": "IsClosurePreserving 𝒰"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: ∀ (X : Type) [TopologicalSpace X], FirstCountableTopology X → ∀ x : X, ∃ 𝒰 : Set (Set X), ... とし、G0 決定に従い X : Type に固定した"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: [TopologicalSpace X] を型クラス仮定とし、FirstCountableTopology X は明示的な命題仮定として記述した"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（𝒰 : Set (Set X) および Proj.IsClosurePreserving 𝒰 を使用）"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

@@ -1,0 +1,21 @@
+{
+    "report_id":  "FT-0011",
+    "round":  "R06",
+    "lemma_id":  "L-0034",
+    "provisional_id":  "C-R03-03",
+    "decl":  "Proj.L0034",
+    "stmt":  "Proj.L0034.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0034.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0034.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.99,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0034.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   "propext",
+                   "Classical.choice",
+                   "Quot.sound"
+               ],
+    "notes":  "First formal slot in R06 (FT-0011): Heath-Hodel g-function conditions (1), (C), (B) for Proj.IsM3 spaces, verified via check.ps1 -Mode lemma -Id L0034."
+}

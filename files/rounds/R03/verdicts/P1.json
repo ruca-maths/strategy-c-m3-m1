@@ -1,0 +1,31 @@
+{
+  "mode": "draft",
+  "target_match": true,
+  "target_match_note": "rounds/R03/plan.json の P1 修復枠が指定する R02 未採択 9 補題（C-R02-{08,09,13,15,16,17,18,19,20}）と D-L1〜D-L9 が 1 対 1 に対応しており、台帳（L-0002, L-0005, L-0007, L-0012, L-0025, L-0026, L-0029, L-0030）の公開 statement のみに厳密に依存し、除外範囲を逸脱せず循環もない。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "D-L4 のステップ 5（被覆性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "コンパクト集合 $\\varphi'(K)$ の有限部分被覆 $[s_1], \\dots, [s_r]$ から互いに素な $U_1, \\dots, U_m$ を抽出する際、「真に包含されるものを除いて包含極大なものだけを残し」と述べられているが、異なる 2 点 $x \\neq x'$ に対して同じ基本円筒 $[s_x] = [s_{x'}]$（例：$[\\langle\\rangle]$）が選ばれた場合、「真に包含されるもの」を除くだけでは同一の円筒が重複して残り、互いに素（$i \\neq j \\implies U_i \\cap U_j = \\emptyset$）の条件に反するおそれがある。",
+      "counterexample": null,
+      "suggested_fix": "「真に包含されるものを除き、さらに一致して重複する円筒については代表を 1 つだけ残すことで包含極大なものだけを選べば」のように重複除去を 1 語補えば完全に解消し、主張および後続の証明はそのまま保たれる。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "D-L1", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L2", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L3", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L4", "verdict": "軽微な欠陥", "confidence": 0.96 },
+    { "id": "D-L5", "verdict": "合格", "confidence": 0.98 },
+    { "id": "D-L6", "verdict": "合格", "confidence": 0.98 },
+    { "id": "D-L7", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L8", "verdict": "合格", "confidence": 0.97 },
+    { "id": "D-L9", "verdict": "合格", "confidence": 0.98 }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L8 ステップ 1 における非空閉集合 C への連続レトラクション r_C の連続性（特に x ∈ C 上の点における連続性と、x ∉ C 上の点における [x|_{n(x)+1}] 上の定数性）、および D-L8 ステップ 2・3(b) で構成される階段関数 f の全定義域（U_m 内、極限点 1 や z、および外部の一般点）における連続性。",
+  "details": "## 検証サマリー（R03-P1 修復枠）\n\n- **全体判定**：`軽微な欠陥`（9 補題のうち 8 補題 `D-L1, D-L2, D-L3, D-L5, D-L6, D-L7, D-L8, D-L9` は `合格`、`D-L4` のみステップ 5 の有限部分被覆から互いに素な円筒を取り出す箇所に重複除去の明記漏れという極めて軽微な記述不足があるが、直し方は自明で主張は完全に保たれる）。\n- **台帳依存の健全性**：参照されている台帳補題 `[L-0002]`, `[L-0005]`, `[L-0007]`, `[L-0012]`(b), `[L-0025]`(b), `[L-0026]`(a)(b), `[L-0029]`, `[L-0030]`(1) はすべて台帳で「非形式検証済み」であり、それぞれの公開 `statement` のみを使用している。草稿内の依存順は `D-L3 -> {D-L4, D-L6, D-L7}`, `D-L4 -> D-L5 -> {D-L8, D-L9}` であり非循環。\n- **外部定理の不使用確認**：`D-L3`(3) の $K_b$ のコンパクト性は Tychonoff の定理を使用せず点列コンパクト性と可算開基から初等的に証明されており、Baire の範疇定理等も全補題で一切使用されていないため `unverified_premises` は空である。\n\n### 各補題の検証結果\n1. **D-L1（C-R02-08 修復）**：`[L-0007]`, `[L-0025]`(b), `[L-0026]`(a)(b) のみから (a)(b)(c) が厳密に導かれている。$A = \\emptyset$、$F = \\emptyset$、$F_n = \\emptyset$、$J_z = \\emptyset$、$\\mathcal{O}' = \\emptyset$ の端点および閉包保存性の等号成立もすべて検算済み。合格。\n2. **D-L2（C-R02-09 修復）**：`[L-0002]`, `[L-0025]`(b), `[L-0026]`(a) により (1)(2) とも `Proj.IsM1` まで過不足なく証明されている。合格。\n3. **D-L3（C-R02-13 修復）**：clopen 分離の空族処理（定数列 $(\\emptyset)_{n \\in \\mathbb{N}}$）、超距離 $d(x, y)$ と基本開球、Tychonoff なしの点列コンパクト性＋可算開基からのコンパクト性証明を全ステップ検算。合格。\n4. **D-L4（C-R02-15 修復）**：R02 の不等号逆転（$p_j < p'_j < q'_j < q_j$）、終域 $\\mathbb{R}$、端点 $K = \\emptyset$・$F_j = \\emptyset$・$\\mathcal{A} = \\emptyset$、クッション性における $h(z) \\notin J'_{j_0}$、および (3) の 3 場合分けでの連続関数構成（$d(x, B)/(d(x, A)+d(x, B))$ の分母非零性と clopen 貼り合わせ）はすべて修復・検証済み。ただしステップ 5 被覆性で有限被覆から包含極大な円筒を残す際、同一円筒の重複を 1 つ残す旨の明記が抜けている点のみ `軽微な欠陥` とした。\n5. **D-L5（C-R02-16 修復）**：有限木 $T_V$ の構成、$M(V, s)$ の定義、無限枝先による有限性証明（König 型背理法）、$x|_d$ の最大深さにおける $\\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ の不等式 $z(i) < x(d) \\le \\tilde{b}_K(d) \\le \\tilde{b}_K(i)$ をすべて検算済み。合格。\n6. **D-L6（C-R02-17 修復）**：$\\Delta$-システム補題、$L(x) \\neq \\emptyset$ の確認、有限 clopen 円筒和 $U = \\bigcup_{p \\in \\Phi(V)} U_p$ の clopen 性と全点連続な指示関数 $h = \\mathbf{1}_U$ による矛盾導出を検算済み。合格。\n7. **D-L7（C-R02-18 修復）**：$\\mathcal{I}_{\\mathrm{ctbl}}$ のイデアル性と $\\tau_p \\subsetneq \\tau_{\\mathcal{I}_{\\mathrm{ctbl}}} \\subsetneq \\tau_k$、$\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}} \\notin \\mathcal{I}_{\\mathrm{ctbl}}$ を検算済み。合格。\n8. **D-L8（C-R02-19 修復）**：(1) の $r_C$ は $x \\notin C$ で $[x|_{n(x)+1}]$ 上定数、$x \\in C$ で $[x|_m] \\mapsto [x|_m]$ より全点連続であり、不等式 $\\max_A |f| - \\varepsilon_\\alpha + \\eta < \\delta - \\eta$ も成立。(2) の $f$ は $U_m$ 上定数、$\\mathbf{1}$ で $[1^{M+1}]$ により連続、他の点 $x$ では最小不一致座標 $k$ に基づく $[x|_{k+1}]$ 上で定数 $2$ となり全点連続、$\\varphi^n(K_{b_m}) = \\varphi(K_{b_m})$（$n \\ge 1$）も成立。(3)(a) の 2 値遮断と (3)(b) の $f$ の全点連続性（$z$ の近傍および Hausdorff 分離に基づく他点の近傍 $O_x \\setminus \\bigcup_{m=1}^M U_m$ 上の定数性）もすべて検算済み。合格。\n9. **D-L9（C-R02-20 修復）**：$Y = \\bigcap_{x} \\mathrm{ev}_x^{-1}(\\{0, 1\\})$ の閉性と `[L-0005]`・`[D-L5]`(2) からの `Proj.IsM3(Y)`、$N(U; K)$ の clopen 性、$\\{0, 1\\}^{\\mathbb{N}}$ の閉埋め込み、全点非第一可算性、孤立点なし、および clopen 近傍族の閉包保存同値条件（$V \\cap L$ と $(L \\setminus V) \\cup K$ の `[D-L3]`(2) による clopen 分離）をすべて検算済み。合格。"
+}

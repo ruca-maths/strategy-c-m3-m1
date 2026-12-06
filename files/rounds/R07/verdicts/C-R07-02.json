@@ -1,0 +1,31 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定および結論は [C-R07-01] の 4 組 (X, \\mathcal{K}, Q) を参照して自己完結に述べられており、証明が導く結論は補題の主張と完全に一致している。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "ステップ 5（およびステップ 3）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "[C-R07-01](a) の公開主張は「d_X は X の直積位相を誘導する超距離であり、Q は d_X|_Q に関して空でない完備距離空間かつ孤立点を持たない」であり、「基本円筒族が X の開基をなす」および「基本円筒が X で clopen である」ことは直接述べられていない。ステップ 5 で「[C-R07-01](a) より X の基本円筒族が X の開基をなす」と引用する箇所（およびステップ 3 で V や B が X で clopen / 開であるとする箇所）において、基本開球 B_{d_X}(x, 2^{-m}) = [x|_{m+1}] による誘導位相の一致（あるいは離散直積位相の定義より [s] = \\bigcap_{i < |s|} \\pi_i^{-1}(\\{s(i)\\}) が clopen かつ開基をなすこと）の橋渡しが明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 3 またはステップ 5 に「任意の基本円筒 [s] は直積位相の定義（または B_{d_X}(x, 2^{-m}) = [x|_{m+1}] による誘導位相の一致）より X で clopen であり、基本円筒族は X の開基をなす」と明記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R07-02",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.9
+    }
+  ],
+  "unverified_premises": [
+    "Baire の範疇定理（[C-R07-01] を経由）",
+    "選択公理（可算選択 / Classical.choice：[C-R07-01] を経由、およびステップ 2 の痩集合の高々可算和）",
+    "[C-R07-01]（同一ラウンド R07 の補題候補であり、本補題単体の検証時点では未検証の前提）"
+  ],
+  "most_suspicious_step": "ステップ 5：'[C-R07-01](a) より X の基本円筒族が X の開基をなす' という橋渡し（根拠の明記が省略されている点）、および U' \\cap Q \\subseteq V \\cap Q から U^* := U' \\cap V \\subseteq V かつ \\emptyset \\neq U^* \\cap Q \\subseteq F を導く箇所（数学的には正しい）。",
+  "details": "### 検証詳細（C-R07-02）\n\n- **主張と依存の確認**: 目標の主張と仮定は [C-R07-01] の 4 組 $(X, \\mathcal{K}, Q)$ を参照して明確に定式化されており、証明の結論と一致している。ただし [C-R07-01] 自体は同一ラウンドの未検証補題候補であり、また Baire の範疇定理および可算選択公理を経由している。\n- **ステップ 1**: $\\mathcal{S}$ の定義と $W := \\bigcup_{B \\in \\mathcal{S}} (B \\cap Q) \\subseteq V \\cap Q$ は問題ない。$\\mathcal{S} = \\emptyset$ のとき $W = \\emptyset$ となる端点も正しく処理されている。\n- **ステップ 2**: $\\Sigma_X \\in \\{\\mathbb{N}, \\{0, 1\\}\\}$ より $\\Sigma_X^{<\\mathbb{N}}$ は可算、ゆえに $\\mathcal{S}$ は高々可算である。$E \\subseteq V \\cap Q \\subseteq Q$ より各 $B \\in \\mathcal{S}$ に対し $E \\cap (B \\cap Q) = E \\cap B$ が成り立つため、$E \\cap W = \\bigcup_{B \\in \\mathcal{S}} (E \\cap B)$ となる。痩集合の高々可算和（各痩集合の疎集合列への分解に可算選択公理を用いる）として $E \\cap W$ は $Q$ で痩集合である。\n- **ステップ 3**: $F := (V \\cap Q) \\setminus W$ について、各 $B$ および $V$ が $X$ で clopen（開かつ閉）であることから $W$ は $Q$ で開、$V \\cap Q$ は $Q$ で clopen、したがって $F$ は $Q$ で閉集合である（ただし clopen 性の理由である直積位相の定義や $B_{d_X}(x, 2^{-m}) = [x|_{m+1}]$ への言及は省略されている）。\n- **ステップ 4**: もし $\\operatorname{int}_Q(F) = \\emptyset$ ならば、閉集合 $F$ は $\\operatorname{int}_Q(\\overline{F}^Q) = \\operatorname{int}_Q(F) = \\emptyset$ より $Q$ で疎、とくに痩集合である。よって部分集合 $E \\cap F$ も痩集合となり、$V \\cap Q = W \\cup F$ より $E = (E \\cap W) \\cup (E \\cap F)$ が 2 つの痩集合の和として $Q$ で痩集合となり仮定に矛盾する。$\\mathcal{S} = \\emptyset$ の場合は $F = V \\cap Q$ が非空 clopen ゆえ $\\operatorname{int}_Q(F) \\neq \\emptyset$ となり問題ない。\n- **ステップ 5**: $\\operatorname{int}_Q(F) \\neq \\emptyset$ より、部分空間位相の定義から $X$ の基本円筒 $U' = [u']$ であって $\\emptyset \\neq U' \\cap Q \\subseteq \\operatorname{int}_Q(F) \\subseteq F \\subseteq V \\cap Q$ を満たすものが存在する。この箇所では「`[C-R07-01]`(a) より $X$ の基本円筒族が $X$ の開基をなす」と述べられているが、`[C-R07-01]`(a) の文面は $d_X$ が直積位相を誘導することのみを述べており、$B_{d_X}(x, 2^{-m}) = [x|_{m+1}]$ による誘導位相の一致（または直積位相の開基の定義）の明記が欠けているため軽微な欠陥とした。その後の $U^* := U' \\cap V$ の構成については、$\\emptyset \\neq U' \\cap Q \\subseteq V \\cap Q$ より $U' \\cap V \\neq \\emptyset$、基本円筒の比較可能性から $U^*$ は $U'$ または $V$ に一致する基本円筒 $[u^*] \\subseteq V$ であり、さらに $U' \\cap Q \\subseteq V \\cap Q$ より $U^* \\cap Q = (U' \\cap Q) \\cap (V \\cap Q) = U' \\cap Q$ が常に成り立つため $\\emptyset \\neq U^* \\cap Q \\subseteq F$ が正しく従う（$|u'| < |v|$ のケースでも $V \\subseteq U'$ かつ $U^* = V$ となり問題ない）。\n- **ステップ 6**: $B = [s] \\subseteq U^*$ かつ $B \\cap Q \\neq \\emptyset$ に対し、$\\emptyset \\neq B \\cap Q \\subseteq U^* \\cap Q \\subseteq F = (V \\cap Q) \\setminus W$ より $B \\cap Q \\not\\subseteq W$、したがって $B \\notin \\mathcal{S}$。$B \\subseteq U^* \\subseteq V$ かつ $B \\cap Q \\neq \\emptyset$ ゆえ、$\\mathcal{S}$ の定義から $E \\cap B$ は $Q$ で非痩（とくに空集合は痩集合ゆえ $E \\cap B \\neq \\emptyset$）である。論証は完全に正しい。"
+}

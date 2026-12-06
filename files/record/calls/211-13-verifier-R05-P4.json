@@ -1,0 +1,75 @@
+{
+  "mode": "draft",
+  "target_match": true,
+  "target_match_note": "SPEC.md §1 の否定命題 ¬P に向けた部分結果（一般障害定理・閉部分空間の分類・非 F_σ-距離化可能性からの帰結否定）として位置付けられており、完全反例に至っていないことと 2 つのギャップが明示されているため目標との齟齬はない。ただし D-L6 主張末尾括弧内および D-L7 Part 2 で台帳外の未検証識別子 [X-0022] への依存・言及がある点に注意を要する。",
+  "verdict": "重大な欠陥",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "D-L7 Part 2 のステップ 2",
+      "severity": "重大",
+      "kind": "仮定の不足",
+      "description": "Y := C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\{0, 1\\}) が M_0 空間（clopen 集合からなる \\sigma-閉包保存開基を持つ T_3 空間）であることの根拠を、台帳 ledger.jsonl（L-0001〜L-0064）に存在しない非台帳識別子 [X-0022] の引用のみで済ませている。台帳上の [L-0048](2) は Y の Proj.IsM3 性のみを示しており、M_0 性（あるいは Proj.IsM1 性）は草稿内にも台帳内にも証明が存在しない。",
+      "counterexample": null,
+      "suggested_fix": "2^\\omega の clopen 集合全体 CO(2^\\omega) が可算であることから C(2^\\omega, \\{0, 1\\}) の台集合が可算であることを示し、[L-0048](2)（Y が Proj.IsM3 であること）と台帳補題 [L-0021]（可算 M_3 空間は各元が clopen である \\sigma-閉包保存開基を持つ）を組み合わせて Y の M_0 性を自己完結的に証明する。"
+    },
+    {
+      "location": "D-L7 Part 2 のステップ 4",
+      "severity": "重大",
+      "kind": "論理の飛躍",
+      "description": "F_{\\mathrm{prod}} の位相は一様ノルム位相ではなく高々可算コンパクト集合上の \\mathcal{I}_{\\mathrm{ctbl}}-位相であるため、単一の W \\in \\mathcal{W}'_n について単に「下界 p > 0 より極限のノルムは \\ge p > 0 となり \\mathbf{0} へ集積できない」だけでは \\mathbf{0} への非集積は言えない。さらに任意の部分族 \\mathcal{A} \\subseteq \\mathcal{W}'_n の和 \\bigcup_{W \\in \\mathcal{A}} \\pi(I_m \\times W) の閉包に \\mathbf{0} が含まれない（t_0 \\ge p > 0 となる）ことの証明が完全に欠落している。",
+      "counterexample": null,
+      "suggested_fix": "\\mathcal{W}_n の閉包保存性と各 W \\in \\mathcal{W}'_n が \\mathbf{0} を含まない閉集合であることから \\mathbf{0} \\notin \\overline{\\bigcup_{W \\in \\mathcal{A}} W}^Y = \\bigcup_{W \\in \\mathcal{A}} W を導き、\\mathbf{0} の基本近傍 N(\\mathbf{0}; K_{\\mathcal{A}})（K_{\\mathcal{A}} \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)）で \\bigcup_{W \\in \\mathcal{A}} W と交わらないものをとり、B(\\mathbf{0}; K_{\\mathcal{A}}, p) が \\bigcup_{W \\in \\mathcal{A}} \\pi(I_m \\times W) と交わらないことから t_0 \\neq 0（ゆえに t_0 \\ge p > 0）を証明する。"
+    },
+    {
+      "location": "D-L7 Part 2 のステップ 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "V_{k, W} の開性（補集合の閉性）の証明で「\\forall x \\in 2^\\omega での評価と t \\ge 2^{-(k+1)} から t_0 \\ge 2^{-(k+1)} > 0」と述べられているが、\\mathcal{I}_{\\mathrm{ctbl}}-位相では 2^\\omega 全点での同時抑止が近傍にならないため t_0 = 0 の排除が不正確である。",
+      "counterexample": null,
+      "suggested_fix": "\\mathbf{0} \\in W かつ W が Y の開集合であることから N(\\mathbf{0}; K_W) \\subseteq W となる K_W \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega) をとり、B(\\mathbf{0}; K_W, 2^{-(k+1)}) \\cap (F_{\\mathrm{prod}} \\setminus V_{k, W}) = \\emptyset から t_0 = 0 を排除し、0 < t_0 < 2^{-(k+1)} は g_0(x_0) = 1 となる 1 点 x_0 の評価により排除する。"
+    },
+    {
+      "location": "D-L7 Part 1 のステップ 3",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "O_j := \\{x \\in X : f_0(x) < \\varepsilon + \\delta\\} と定めた上で C_j \\subseteq O_j 上で g(x) := \\min(f_0(x), \\varepsilon - \\frac{\\min(\\varepsilon, \\delta)}{2}) と定義しているが、この上界では f_0(x) - g(x) = (f_0(x) - \\varepsilon) + \\frac{\\min(\\varepsilon, \\delta)}{2} < \\delta + \\frac{\\delta}{2} = \\frac{3}{2}\\delta しか得られず、目標の |g(x) - f_0(x)| < \\delta が従わない。また括弧書きの「もし 0^\\omega 付近で f_0 < \\varepsilon なら g(x) = f_0(x) < \\varepsilon でそのまま」は \\varepsilon - \\frac{\\min(\\varepsilon, \\delta)}{2} < f_0(x) < \\varepsilon で成り立たず、さらに草稿執筆時の自己訂正メモ（「厳密に修正しよう：…」）や非台帳参照 [X-0023] が残存している。",
+      "counterexample": null,
+      "suggested_fix": "2^{-(j+1)}\\varepsilon < \\delta / 2 となる j \\in \\mathbb{N} を選び、O_j := \\{x \\in X : f_0(x) < \\varepsilon + \\delta / 2\\} と定義し直せば、C_j \\subseteq O_j 上で |g(x) - f_0(x)| < \\delta / 2 + \\delta / 2 = \\delta が厳密に成り立つ。あわせて自己訂正メモを清書する。"
+    },
+    {
+      "location": "D-L6 の主張末尾の括弧書き",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "補題の数学的主張「Z_2 は F_\\sigma-距離化可能でない」およびその証明（ステップ 1〜8）は [X-0022] に依存せず完結しているが、主張文の末尾に「[X-0022] により C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, 2^\\omega) は M_0 空間かつ \\mu-空間として確認されているため…」と台帳外・未検証の識別子 [X-0022] が確定事実のように埋め込まれている。",
+      "counterexample": null,
+      "suggested_fix": "括弧書きの背景説明を補題の主張（statement）から切り離し、備考欄または注記へ移動した上で、[X-0022] に依拠した未検証部分であることを明示する。"
+    },
+    {
+      "location": "D-L7 Part 1 の主張・Part 2 のステップ 2・前文・D-L5 のステップ 2",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "D-L7 Part 1 の主張で X \\in \\{\\mathbb{P}, 2^\\omega\\} と \\mathcal{K} \\in \\{\\mathcal{K}(\\mathbb{P}), \\mathcal{I}_{\\mathrm{ctbl}}(\\mathbb{P}), \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega), \\mathcal{K}_P\\} の有効な組み合わせ制約および \\mathcal{K}_P における P \\subseteq \\mathbb{P} \\setminus Q_0 の完全コンパクト仮定が省略されている。また D-L7 Part 2 ステップ 2 で M_3 \\implies T_3 の根拠として誤って [L-0006]（M_1 \\implies M_3）が挙げられている（正しくは [L-0002]）。その他、前文（29 行目）では X = \\emptyset 時に \\emptyset \\in \\mathcal{K} となる明記が無く、D-L5 ステップ 2 には N = 1 のとき使われない D_1 = \\emptyset の言及がある。",
+      "counterexample": null,
+      "suggested_fix": "D-L7 Part 1 で (X, \\mathcal{K}) の 4 組と P の仮定を明記し、173 行目の [L-0006] を [L-0002] に修正する。前文では \\emptyset \\in \\mathcal{K} を明示し、D-L5 ステップ 2 の N=1 注記を整える。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "D-L1", "verdict": "合格", "confidence": 0.98 },
+    { "id": "D-L2", "verdict": "合格", "confidence": 0.98 },
+    { "id": "D-L3", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L4", "verdict": "合格", "confidence": 0.99 },
+    { "id": "D-L5", "verdict": "合格", "confidence": 0.97 },
+    { "id": "D-L6", "verdict": "前提つき合格", "confidence": 0.92 },
+    { "id": "D-L7", "verdict": "重大な欠陥", "confidence": 0.9 }
+  ],
+  "unverified_premises": [
+    "Baire の範疇定理（完備距離空間 (C(2^\\omega, 2^\\omega), d_\\infty) に対する適用：D-L6 ステップ 4）",
+    "可算選択公理（D-L2 ステップ 3、D-L5 ステップ 1・2、D-L6 ステップ 5・6）",
+    "Cantor の対角線論法 / Baire の範疇定理（2^\\omega の非可算性：D-L5 ステップ 1、D-L6 ステップ 6）",
+    "[X-0022]（非台帳参照：C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, 2^\\omega) の M_0 性・\\mu-空間性（D-L6 主張括弧内）、および Y = C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\{0, 1\\}) の M_0 性（D-L7 Part 2 ステップ 2））",
+    "[X-0023]（非台帳参照：D-L7 Part 1 ステップ 3 でのテスト関数構成における言及；式自体は草稿内で直接定義されている）"
+  ],
+  "most_suspicious_step": "D-L7 Part 2 のステップ 2（台帳に存在しない [X-0022] を根拠に Y = C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\{0, 1\\}) の M_0 性を前提している点）およびステップ 4（F_{\\mathrm{prod}} での \\mathcal{I}_{\\mathrm{ctbl}}-位相において \\bigcup_{W \\in \\mathcal{A}} \\pi(I_m \\times W) の閉包から \\mathbf{0} を排除する根拠が欠落し、一様ノルム下界 p > 0 に誤って頼っている点）。",
+  "details": "## 全体評価\n草稿 R05-P4 は否定命題 $\\neg P$ に向けた部分結果を扱っており、`D-L1`〜`D-L5` は極めて明晰かつ厳密に証明されている。`D-L6` も数学的証明本体は完全に正しい（ただし Baire の範疇定理を前提とし、主張末尾括弧内に非台帳参照 `[X-0022]` を含む）。一方で `D-L7` には、Part 2 における非台帳識別子 `[X-0022]` への証明依存、$\\mathbf{0}$ 非集積性の論理の飛躍、および Part 1 における $\\delta$ 評価の計算ミスが存在する。\n\n## 補題ごとの検証詳細\n\n### D-L1（合格, confidence: 0.98）\n- **主張と定義の整合性**: $K_r(U) := \\{x \\in X : \\forall g \\in U,\\ |g(x)| \\le r\\}$ に関する 3 主張（(1) $K_r(U) \\in \\mathcal{K}$、(2) $U \\subseteq B(\\mathbf{0}; K, r) \\implies K \\subseteq K_r(U)$、(3) $f \\in \\overline{U}, x \\in K_r(U) \\implies |f(x)| \\le r$）は過不足なく証明されている。\n- **検査詳細**: (1) では $\\mathbf{0} \\in B(\\mathbf{0}; L, \\varepsilon) \\subseteq U$ と $X$ の $0$ 次元 Hausdorff 性から $x \\notin L$ に対し clopen $V$ 上の指示関数 $(r+1)\\mathbf{1}_V \\in U$ を構成し $K_r(U) \\subseteq L$ を示す。閉集合性と $\\mathcal{K}$ の閉部分集合閉性から $K_r(U) \\in \\mathcal{K}$。(2)(3) の三角不等式も正確。前文（29 行目）の定義では $X = \\emptyset$ のとき $\\mathcal{K} = \\emptyset$ を排除していないが、基本近傍系が位相を定義する前提上 $\\emptyset \\in \\mathcal{K}$ となるため実質的支障はない。\n\n### D-L2（合格, confidence: 0.98）\n- **依存確認**: `[D-L1]` および台帳上の `[L-0047]`, `[L-0048]`, `[L-0049]`（いずれも `非形式検証済み`）、および可算選択公理を使用。\n- **検査詳細**: ステップ 1 で 4 空間が収束列閉性 $(*)$ を満たすことが正しく示されている（$\\{z\\} \\cup \\bigcup_n K_n$ のコンパクト性は $z$ の開近傍 $[z|_N] \\subseteq O_0$ と有限個 $K_0, \\dots, K_{N-1}$ の被覆による）。ステップ 2〜5 の対角線論法による背理法も、$K_n := K_{n,n} \\subseteq [z|_n]$ から $K^* \\in \\mathcal{K}$ を作り $U \\subseteq B(\\mathbf{0}; K^*, R) \\subseteq B(\\mathbf{0}; K_n, R)$ として矛盾を導いており完全に正確。\n\n### D-L3（合格, confidence: 0.99）\n- **検査詳細**: $\\mathcal{B}_{n, m} := \\{U \\in \\mathcal{B}_n : \\exists L \\in \\mathcal{K},\\ B(\\mathbf{0}; L, 2^{-m}) \\subseteq U\\}$ は CP 族 $\\mathcal{B}_n$ の部分族として CP であり（`SPEC.md` §2.2）、各 $U \\in \\mathcal{B}$ が $\\mathbf{0}$ の開近傍であることから $\\mathcal{B} = \\bigcup_{n, m} \\mathcal{B}_{n, m}$ となる。$\\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}$ の全単射で $\\mathbb{N}$ 添字列へ再配置する議論に誤りはない。\n\n### D-L4（合格, confidence: 0.99）\n- **検査詳細**: 一般の非球状開近傍列 $\\{U_m\\}$ に対する CP 障害定理。\n  1. 仮定 4 と $W_m$ の開性・互いに素性・$e_k \\in W_k$ から $z \\notin \\bigcup_m W_m$ を導く。\n  2. $f_0$ は互いに素な $W_m$ 上で $\\varepsilon^*(1 + \\frac{1}{m+1})$、補集合上で $\\varepsilon^*$ と定義され well-defined。$W_m$ 上・$x_0 \\neq z$・$z$ での連続性チェックはいずれも隙間なく正しい。\n  3. $e_m \\in W_m \\cap K_{\\varepsilon^*}(U_m)$ と $f_0(e_m) > \\varepsilon^*$ より `[D-L1]`(3) を用いて $f_0 \\notin \\overline{U_m}$。\n  4. 任意の $M \\in \\mathcal{K}, \\delta > 0$ に対し $\\frac{\\varepsilon^*}{N+1} < \\frac{\\delta}{2}$ なる $N$ をとり、clopen 集合 $C = \\bigcup_{k < N} W_k$ の外側で $\\min(f_0, \\varepsilon^* - \\frac{\\min(\\varepsilon^*, \\delta)}{2})$ に切り詰めた連続関数 $g$ は、仮定 3（$C \\cap L_N = \\emptyset$）より $L_N$ 上で $|g| < \\varepsilon^*$ となって $U_N$ に属し、全空間で $|f_0 - g| < \\frac{\\delta}{2} + \\frac{\\delta}{2} = \\delta$ となって $B(f_0; M, \\delta)$ に属する。端点 $N = 0$ でも成立。\n\n### D-L5（合格, confidence: 0.97）\n- **検査詳細**: 空でない開集合 $V \\subseteq 2^\\omega$ と高々可算閉集合割当 $x \\mapsto K_x \\ni x$ に対し、ステップ 1〜4 の逆順選択が正しく機能する。とくに $K_x$ が閉集合である仮定をステップ 4 で「有限和 $F_k$ が閉かつ高々可算（内点を持たない）ゆえ $V \\setminus F_k$ が稠密開集合である」ことに用いて $D_k \\cap (V \\setminus F_k) \\neq \\emptyset$ を保証している点は精密。なお $N=1$ 時の括弧書きの「$D_1 = \\emptyset$」は添字範囲が空である旨の表現上の不自然さがあるものの、論理的な誤りはない。\n\n### D-L6（前提つき合格, confidence: 0.92）\n- **検査詳細**: $Z_2 := C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, 2^\\omega)$ が $F_\\sigma$-距離化可能でないことの証明（ステップ 1〜8）は完全に正確。$\\tau_{\\mathrm{ctbl}} \\subseteq \\tau_\\infty$ の確認（$B_{d_\\infty}(f, 2^{-k}) \\subseteq N(f; K, k)$）、完備距離空間 $(C(2^\\omega, 2^\\omega), d_\\infty)$ への Baire の範疇定理の適用、$(F_n, \\tau_{\\mathrm{ctbl}}|_{F_n})$ の第一可算性から得る可算個の高々可算集合 $K_m$ を避ける点 $x_0 \\in 2^\\omega$ の選択、$[s] \\ni x_0$（$[s] \\cap K_m = \\emptyset$）上での第 $r+1$ 座標反転による矛盾構成のすべてを検算し誤りがないことを確認した。\n- **留意点**: 外部前提として Baire の範疇定理（および $2^\\omega$ の非可算性、可算選択公理）を使用。また主張末尾の括弧書きに非台帳参照 `[X-0022]` による $M_0$ 性・$\\mu$-空間性の記述が混入しており、背景注記へ分離すべきである。\n\n### D-L7（重大な欠陥, confidence: 0.90）\n- **Part 1**: ステップ 1, 2（$F_{[0, 1]}$ の閉性、$[0, 1]$ 埋め込み、`[L-0005]`, `[L-0047]`〜`[L-0049]`, `[L-0061]` による $\\mathrm{Proj.IsM3}$ かつ非 $M_0$）は正しい。ステップ 3 でも $f_0(w_j) = \\varepsilon(1 + 2^{-(j+1)})$ および $\\Gamma(\\{w_j\\}) = \\{w_j, 1^\\frown 0^\\omega, 0^\\omega\\}$ の計算は正しいが、$O_j := \\{f_0 < \\varepsilon + \\delta\\}$ としたため $g$ との差が最大 $\\frac{3}{2}\\delta$ まで達しうる計算ミスがある（$2^{-(j+1)}\\varepsilon < \\delta/2$、$O_j = \\{f_0 < \\varepsilon + \\delta/2\\}$ とすれば修正可能）。\n- **Part 2**:\n  - ステップ 1（$F_{\\mathrm{prod}}$ の閉性、$\\mathrm{Proj.IsM3}$、弧状連結・非 $M_0$）およびステップ 3（$\\mathbf{0}$ 以外での同相 $\\pi$）、ステップ 6 の骨格は正しい。\n  - **重大欠陥 1（ステップ 2）**: $Y = C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\{0, 1\\})$ が $M_0$ 空間であることを、台帳に存在しない `[X-0022]` からの引用のみで済ませている（本来は $C(2^\\omega, \\{0, 1\\})$ の可算性と `[L-0048]`(2), `[L-0021]` から自力で証明可能）。\n  - **重大欠陥 2（ステップ 4）**: 任意の部分族 $\\mathcal{A} \\subseteq \\mathcal{W}'_n$ について $\\overline{\\bigcup_{W \\in \\mathcal{A}} \\pi(I_m \\times W)}^{F_{\\mathrm{prod}}}$ に $\\mathbf{0}$ が入らない理由の証明が欠落している（一様ノルムが $\\ge p > 0$ であるだけでは $\\mathcal{I}_{\\mathrm{ctbl}}$-位相での $\\mathbf{0}$ への集積を排除できず、$\\mathcal{W}_n$ の CP 性から $\\mathbf{0} \\notin \\overline{\\bigcup_{W \\in \\mathcal{A}} W}^Y$ を導く必要がある）。ステップ 5 の $V_{k, W}$ の開性証明でも $\\mathbf{0} \\in N(\\mathbf{0}; K_W) \\subseteq W$ の明示が抜けている。"
+}

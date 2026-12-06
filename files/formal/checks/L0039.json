@@ -1,0 +1,81 @@
+{
+    "mode":  "lemma",
+    "id":  "L0039",
+    "decl":  "Proj.L0039",
+    "statement":  "Proj.L0039.Stmt",
+    "status":  "verified",
+    "files_with_sorry":  [
+
+                         ],
+    "reasons":  [
+
+                ],
+    "time":  "2026-12-06T21:36:59.2087821+09:00",
+    "versions":  {
+                     "lean_toolchain":  "leanprover/lean4:v4.37.0-rc2",
+                     "mathlib_rev":  "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+                 },
+    "checks":  [
+                   {
+                       "name":  "frozen_hashes",
+                       "result":  "PASS",
+                       "files_checked":  22,
+                       "problems":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "syntax_scan",
+                       "result":  "PASS",
+                       "modules":  [
+                                       "Proj.Lemmas.L0039",
+                                       "Proj.Statements.L0039",
+                                       "Proj.Defs"
+                                   ],
+                       "forbidden":  [
+
+                                     ],
+                       "side_effects":  [
+
+                                        ]
+                   },
+                   {
+                       "name":  "lake_build",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  "⚠ [1931/1936] Replayed Proj.Defs\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1932/1936] Ran Proj.Defs:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1933/1936] Replayed Proj.Statements.L0039\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1934/1936] Ran Proj.Statements.L0039:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1935/1936] Replayed Proj.Lemmas.L0039\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1936/1936] Ran Proj.Lemmas.L0039:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1936 jobs)."
+                   },
+                   {
+                       "name":  "statement_match",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "output_tail":  "MARK-9f6fc2dde8bc4212ac011969f91187bd\n\u0027Proj.L0039\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "name":  "axioms",
+                       "result":  "PASS",
+                       "axioms":  [
+                                      "propext",
+                                      "Classical.choice",
+                                      "Quot.sound"
+                                  ],
+                       "disallowed":  [
+
+                                      ]
+                   },
+                   {
+                       "name":  "kernel_replay",
+                       "result":  "PASS",
+                       "fresh":  false,
+                       "modules":  [
+                                       "Proj.Lemmas.L0039",
+                                       "Proj.Statements.L0039",
+                                       "Proj.Defs"
+                                   ],
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  ""
+                   }
+               ]
+}

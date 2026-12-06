@@ -1,0 +1,53 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の 1〜5 と証明の 1〜8 の対象空間・記号・量化は一致している。ただし主張 (4) 括弧内で $B_{[-1/2, 1/2]}(\\mathbf{0}; L'_x, r_j)$ を書くにあたり $L'_x \\in \\mathcal{K}$ が暗黙に仮定されている（実際の証明では $L'_x \\subseteq K_{r_j}^{[-1/2, 1/2]}(U_x)$ のみを用いるため成立には支障ない）。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.88,
+  "issues": [
+    {
+      "location": "証明 6（(3d) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "各 $m \\ge m_0$ に対してのみ $f_0 \\notin \\overline{U_m}^{F_{[-1/2, 1/2]}}$ を示し、続く近似でも $N \\ge m_0$ をとっているにもかかわらず、CP 性の反例となる部分族が $\\{U_m : m \\ge m_0\\}$ であることが明記されていない。実際 $m < m_0$ では $f_0(e_m) = \\varepsilon^*$ となるため、例えば $U_0 = B_{[-1/2, 1/2]}(\\mathbf{0}; \\{e_0\\}, \\varepsilon^*)$（$L_0 = \\{e_0\\}$）のとき $f_0 \\in \\overline{U_0}^{F_{[-1/2, 1/2]}}$ となり、族全体 $\\mathbb{N}$ については $f_0 \\in \\bigcup_{m \\in \\mathbb{N}} \\overline{U_m}$ が起こり得る。",
+      "counterexample": "m_0 = 1, L_0 = {e_0}, U_0 = B_{[-1/2, 1/2]}(0; {e_0}, \\varepsilon^*) の場合、f_0(e_0) = \\varepsilon^* であり任意の近傍内に f_0 - \\min(\\varepsilon^*, \\delta)/2 \\in U_0 が入るため f_0 \\in \\overline{U_0}。",
+      "suggested_fix": "「部分族 $\\{U_m : m \\ge m_0\\}$ に対し $f_0 \\in \\overline{\\bigcup_{m \\ge m_0} U_m}^{F_{[-1/2, 1/2]}} \\setminus \\bigcup_{m \\ge m_0} \\overline{U_m}^{F_{[-1/2, 1/2]}}$ が成り立つため、$\\{U_m : m \\in \\mathbb{N}\\}$ は CP でない」と部分族を明示する。"
+    },
+    {
+      "location": "証明 8（(5) の証明冒頭）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「殻 $S_m = V_m \\setminus V_{m+1}$」における基本円筒の減少列 $\\{V_m\\}$ の取り方が明記されていない。単純に $V_m := [z|_m]$ と置くと、`[C-R07-01]` の 4 組目 $(\\mathbb{P}, \\mathcal{K}_P, P)$ において $P$ が特定座標で分岐しない場合に $S_m \\cap P = \\emptyset$ となり、$e_m, y_m, w_m \\in S_m \\cap Q$ を取れない。",
+      "counterexample": "4 組目で P 内の点 z に対し z|_m を共有する P の元がすべて (z|_{m+1}) にも属するとき、([z|_m] \\setminus [z|_{m+1}]) \\cap P = \\emptyset。",
+      "suggested_fix": "$Q$ が孤立点を持たないこと（`[C-R07-01]`(a)）と $\\bigcap_{k \\in \\mathbb{N}} [z|_k] = \\{z\\}$ を用いて、帰納的に $k_0 < k_1 < \\cdots$ を $([z|_{k_m}] \\setminus [z|_{k_{m+1}}]) \\cap Q \\neq \\emptyset$ となるよう選び $V_m := [z|_{k_m}]$ と定める。このとき $S_m \\cap Q$ は非空開集合（ゆえに無限集合）となり、互いに素な $W_m, Y_m, Z_m \\subseteq S_m$ と $e_m, y_m, w_m$ が取れることを明記する。"
+    },
+    {
+      "location": "証明 8（(5a) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$|f(z)| \\le r < R$、$|f(e_m)| < R$（$m \\in S$）が得られ」とあるが、$e_m \\to z$ と $|f(z)| < R$ から従うのは「十分大きい $m \\in S$（したがって少なくともある $m \\in S$）について $|f(e_m)| < R$」であり、すべての $m \\in S$ について成り立つわけではない（有限個の $m \\in S$ では $|f(e_m)| \\ge R$ であり得る）。また $\\forall k, |f(y_k)| \\le r$ の導出では $m < k$ の有限個を除外する開近傍 $F_{[-1/2, 1/2]} \\setminus \\overline{\\bigcup_{m \\in S, m < k} U_m}$ を取る手順が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「十分大きい $m \\in S$ に対して $|f(e_m)| < R$ が得られ、そのような $m \\in S$ を 1 つ固定すると $g := (1 - \\theta) f$ が $U_m \\cap B_{[-1/2, 1/2]}(f; M', \\eta)$ に属し矛盾する」と改め、有限個 $m < k$ の除外も明記する。"
+    },
+    {
+      "location": "証明 8（(5b) の証明）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "値域 $\\{c, R, -R\\} \\subseteq (-1/2, 1/2)$ の関数 $g_m$ を「4 値関数」と記載しているが、$\\{c, R, -R\\}$ は 3 元集合であり 3 値関数（$Y_m$ 上で $R$、$Z_m$ 上で $-R$、$X \\setminus (Y_m \\cup Z_m)$ 上で $c$）である。また $U_m$ の開集合性（評価写像 $g \\mapsto g(y_m), g(w_m)$ の連続性）は省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「4 値関数」を「3 値関数（$Y_m$ 上で $R$、$Z_m$ 上で $-R$、$X \\setminus (Y_m \\cup Z_m)$ 上で $c$）」に修正する。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "[C-R07-01]（同一ラウンド R07 補題候補：台帳で未検証）",
+    "[C-R07-02]（同一ラウンド R07 補題候補：台帳で未検証）",
+    "[C-R07-03]（同一ラウンド R07 補題候補：台帳で未検証）",
+    "[C-R07-06]（同一ラウンド R07 補題候補：台帳で未検証）",
+    "選択公理（可算選択・従属選択 / Classical.choice：ステップ 4, 7, 8 および [C-R07-01]–[C-R07-03] を経由）",
+    "Baire の範疇定理（[C-R07-01]–[C-R07-03] を経由）",
+    "閉区間 [0, 1] の連結性（[C-R07-06] を経由）"
+  ],
+  "most_suspicious_step": "証明 8 の (5) 冒頭における殻 $S_m = V_m \\setminus V_{m+1}$ の構成（特に 4 組目 $(\\mathbb{P}, \\mathcal{K}_P, P)$ で $S_m \\cap P \\neq \\emptyset$ を保証するための $V_m$ の部分列選択）、および (5a)/(5b) の CP 性背理法における有限個除外と十分大きい $m \\in S$ での $|f(e_m)| < R$ へのスケーリング近似 $g = (1-\\theta)f$。",
+  "details": "## 検証の詳細（C-R07-07）\n\n1. **主張 1（`[L-0076]`(2) 帰結）**: `[C-R07-06]`(1) より `Proj.IsM3(F_{[0,1]})` であり、`[L-0035]` より $\\sigma$-離散閉ネットワークが存在し、`[L-0076]`(2) を直接適用できる。妥当。\n2. **主張 2（並進同型）**: $\\tau(f) = f - \\frac{1}{2}\\mathbf{1}_X$ は定数関数の加算による平行移動であり、基本近傍 $B(f; K, \\varepsilon) \\cap F_{[0,1]}$ と $B(\\tau(f); K, \\varepsilon) \\cap F_{[-1/2, 1/2]}$ を 1 対 1 に対応づける連続全単射かつ開写像ゆえ位相同型である。$\tau(\\mathbf{c}_{1/2}) = \\mathbf{0}$ も成立。妥当。\n3. **主張 3（(3a)–(3c)）**:\n   - (3a): $r \\in (0, 1/2)$ に対し、$X \\setminus L$ 内の各点 $x$ の clopen 近傍 $V \\subseteq X \\setminus L$（`[C-R07-01]`(a) の誘導位相およびコンパクト閉性による）上で $g = \\frac{1}{2}\\mathbf{1}_V \\in U$ とすることで $K_r^{[-1/2, 1/2]}(U) \\subseteq L$ を得ており、4 組の $\\mathcal{K}$ すべてが閉部分集合・一点集合で閉じていることと合わせて (i)–(iii) すべて検算完了。\n   - (3b): 4 組の $\\mathcal{K}$ すべてで収束列閉性 $\\{z\\} \\cup \\bigcup_n K_n \\in \\mathcal{K}$（$K_n \\subseteq [z|_n]$）が成立し、対角線論法で背理法が完結する。妥当。\n   - (3c): $\\mathcal{B}_{n, m}$ による分割で各族は CP かつ共通下限半径 $2^{-m}$ を持ち、$\\mathbb{N} \\times \\mathbb{N}$ との全単射で番号付け直せる（空族も許容される）。妥当。\n4. **主張 3（(3d)）**: 互いに素な非空 clopen 列 $W_m \\to z$ から $z \\notin \\bigcup_{m \\in \\mathbb{N}} W_m$ が従い、$f_0$ の値域 $[\\varepsilon^*, 1/2] \\subseteq [-1/2, 1/2]$、連続性、および $g \\in B_{[-1/2, 1/2]}(\\mathbf{0}; L_N, \\varepsilon^*) \\cap B_{[-1/2, 1/2]}(f_0; M, \\delta) \\subseteq U_N \\cap B_{[-1/2, 1/2]}(f_0; M, \\delta)$ の不等式 $\\frac{\\varepsilon^*}{k+1} + \\frac{\\min(\\varepsilon^*, \\delta)}{2} < \\delta$（$k \\ge N$）はすべて正しい。ただし $f_0 \\notin \\overline{U_m}$ が示されるのは $m \\ge m_0$ のみであるため、反例となる部分族 $\\{U_m : m \\ge m_0\\}$ を明記すべきである（軽微な欠陥）。\n5. **主張 4（ギャップ A 接続条件）**:\n   - (A1'), (A2') は `[C-R07-03]` と (3a)(ii), (3d) の組み合わせで $r_j \\ge 1/2$ の場合も含め完全に矛盾が導かれる。\n   - (A3') 括弧内補足：$C := ([z_0|_k] \\cap Q) \\setminus E$ の非痩性、(3a)(i) による $K_{r_j}^{[-1/2, 1/2]}(U_x)$ の閉性からの可算分割 $E_0$、`[C-R07-02]` による $U^* = [u^*]$ と $M_1 := \\max(|u^*|, M_0)$、$V_0 := [p|_{M_1}]$ の構成により $x \\in E_0 \\cap V_0 \\implies V_0 \\subseteq [x|_{M_0}] \\implies L'_x \\subseteq K_{r_j}^{[-1/2, 1/2]}(U_x) \\subseteq X \\setminus V_0 \\implies x \\in E'$ が厳密に成り立つ。なお主張中の $L'_x$ には暗黙に $L'_x \\in \\mathcal{K}$ が意図されている。\n   - (A3') 本体：$f_0, g$ の構成は $V_0$ が clopen ゆえ連続、値域 $[0, 1/2] \\subseteq [-1/2, 1/2]$、$e_N \\in W_N \\subseteq V_0 \\setminus C$ ゆえ $|g(e_N)| < R$ かつ $g|_{X \\setminus V_0} \\equiv 0$ ゆえ $g \\in U_{e_N} \\cap B_{[-1/2, 1/2]}(f_0; M, \\delta)$ となり部分族 $\\{U_{e_m} : m \\ge m_0\\}$ が CP でない矛盾が正しく導かれる。\n6. **主張 5（Barrier 1 & Barrier 2）**:\n   - 殻 $S_m = V_m \\setminus V_{m+1}$ は 4 組目 $Q = P$ も含めて機能するよう $V_m := [z|_{k_m}]$（$S_m \\cap Q \\neq \\emptyset$）と選ぶ補足が必要（軽微な欠陥）。\n   - (5a): (i)–(iv) はすべて満たされる。CP 性の背理法では、有限個 $m < k$ を除いて $\\forall k, |f(y_k)| \\le r$ を得て $|f(z)| \\le r < R$、そして「十分大きい $m \\in S$」で $|f(e_m)| < R$ を得て $g = (1-\\theta)f \\in U_m \\cap B_{[-1/2, 1/2]}(f; M', \\eta)$ を導く議論が本質的に正しい（全 $m \\in S$ に読める書き方の修正が必要）。\n   - (5b): 3 値関数 $g_m$（値域 $\\{c, R, -R\\}$、$c = \\frac{r+R}{2}$）は全 $x \\in X$ で $|g_m(x)| > r$ かつ $g_m \\in U_m$ を満たし $K_r^{[-1/2, 1/2]}(U_m) = \\emptyset$ を与える（「4 値関数」は誤記）。また $|f(z)| > r$ の背理法における $M = \\{z\\} \\cup \\{y_m, w_m : m \\in S, m \\ge M_1\\} \\in \\mathcal{K}$ と $g(y_m) - g(w_m)$ の上下評価（$> 1.8 R$ と $< 0.4 R$）、続く $|f(z)| \\le r < R$ からの $g = (1-\\theta)f \\in B_{[-1/2, 1/2]}(\\mathbf{0}; \\{e_m\\}, R) \\cap B_{[-1/2, 1/2]}(\\mathbf{0}; \\{z\\}, r) \\subseteq U_m$ の検算はいずれも完全に成立している。"
+}

@@ -1,0 +1,32 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "Hypotheses と Statement の各条件（空間 X=Σ^ℕ、超距離 d_X の直積位相誘導性・完備性、4組の (X, K) を含む無境界閉コンパクト族 K、非痩集合 A_0 ⊆ [s_0]、写像 L_x, ρ_x、および結論の z, ε*, 点列 {e_r}, 互いに素な基本円筒列 {W'_r} と条件 1–3）がすべて目標と完全に一致している。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "ステップ 1",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "X = 2^ω かつ K = I_{ctbl}(2^ω) の場合について「[L-0048]（Cantor の対角線論法）より任意の基本円筒 [s] ⊆ 2^ω は非可算」と述べているが、台帳にある [L-0048] の公開主張には関数空間 C_{I_{ctbl}}(2^ω, ℝ) 等の非可算性は含まれるものの、2^ω や基本円筒 [s] ⊆ 2^ω 自体の非可算性は明示されていない。ただし、並記されている Cantor の対角線論法を [s] ⊆ 2^ω に直接適用すれば直ちに従う。",
+      "counterexample": null,
+      "suggested_fix": "[L-0048] からは I_{ctbl}(2^ω) の定義のみを参照し、任意の基本円筒 [s] ⊆ 2^ω が非可算であることは Cantor の対角線論法（列 {x_n}_{n ∈ ℕ} ⊆ [s] に対し y(i) := s(i) (i < |s|), y(|s|+n) := 1 - x_n(|s|+n) で与えられる y ∈ [s] がいずれの x_n とも異なること）から直接示す。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R07-08",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.92
+    }
+  ],
+  "unverified_premises": [
+    "Baire の範疇定理（完備距離空間 (X, d_X) が Baire 空間であること：ステップ 0）",
+    "選択公理（可算選択・従属選択：ステップ 3–5 における点 e_w の選択、木帰納法、部分列の選択）",
+    "Cantor の対角線論法（任意の基本円筒 [s] ⊆ 2^ω の非可算性：ステップ 1）",
+    "実数の完備性（閉区間縮小法：ステップ 5）"
+  ],
+  "most_suspicious_step": "ステップ 5 における互いに素な基本円筒列 W'_r の構成（2^{-l_r} < (1/4) d_X(e_{m_r}, z) と d_X(e_{m_{r+1}}, z) < (1/2) d_X(e_{m_r}, z) の不等式評価、および y ∈ W'_r ∩ W'_s からの超距離不等式による矛盾導出）と、ステップ 1 の [L-0048] 引用箇所。",
+  "details": "### 検証詳細\n\n1. **目標と仮定の照合**:\n   - Hypotheses と Statement は完全に整合しており、$s_0 = \\langle\\rangle$ や $a_0 = b_0$ の退化ケース、および 4 組の具体例 $(\\mathbb{P}, \\mathcal{K}(\\mathbb{P})), (\\mathbb{P}, \\mathcal{I}_{\\mathrm{ctbl}}(\\mathbb{P})), (2^\\omega, \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)), (\\mathbb{P}, \\mathcal{K}_P)$ が無境界閉コンパクト族の一般条件を満たすことも含めて主張が一致している。\n\n2. **ステップごとの検算**:\n   - **ステップ 0**: $d_X$ の超距離不等式は相異なる 3 点でも 2 点以上が一致する場合でも成立する。開球と基本円筒について、$B_{d_X}(x, 2^{-m}) = [x|_{m+1}]$、$r > 1 \\implies B_{d_X}(x, r) = X = [\\langle\\rangle]$、$2^{-m-1} < r \\le 2^{-m} \\implies [x|_{m+1}] \\subseteq B_{d_X}(x, r) \\subseteq [x|_m]$（実際 $B_{d_X}(x, r) = [x|_{m+1}]$）がすべて正しく検算できた。`[L-0039]`(1) および $2^\\omega$ への制限との一致から誘導位相と直積位相が一致すること（よって Hausdorff であること）、Cauchy 列の座標安定化による完備性、および Baire の範疇定理による非空開集合の非痩性も正しい。\n   - **ステップ 1**: $\\mathbb{P}$ 上の 3 族 $\\mathcal{K}(\\mathbb{P}), \\mathcal{I}_{\\mathrm{ctbl}}(\\mathbb{P}), \\mathcal{K}_P$ が $\\mathcal{K}(\\mathbb{P})$ の部分族であることは `[L-0042]`, `[L-0047]`, `[L-0049]` から確認でき、`[L-0039]`(3) の有界列 $b$ に対し $s^\\frown (b(|s|)+1)^\\frown 0^\\omega \\in [s] \\setminus L$ となるため無境界閉集合であることが従う。$(2^\\omega, \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega))$ では閉性は Hausdorff 性から従うが、$[s] \\subseteq 2^\\omega$ の非可算性の根拠として引用された `[L-0048]` の公開主張には $2^\\omega$ や $[s]$ の非可算性が書かれていないため、ここは `[L-0048]` ではなく並記の Cantor の対角線論法を直接適用すべき点として軽微な欠陥（引用の誤用）とした。\n   - **ステップ 2（非痩核補題）**: $\\Sigma^{<\\mathbb{N}}$ が可算ゆえ $\\bigcup_{s \\in \\mathcal{E}(B)} ([s] \\cap B)$ は痩集合であり、非痩集合 $B$ からこれを除いた $\\tilde{B}$ も非痩（とくに非空）かつ $\\forall e \\in \\tilde{B}, e \\in [s] \\implies [s] \\cap B$ 非痩が正しく従う。\n   - **ステップ 3（1 ステップ回避補題）**: 任意の基本円筒 $[t]$ に相異なる 2 点 $t^\\frown 0^\\omega \\neq t^\\frown 1^\\omega$ が含まれるため単元集合 $\\{e\\}$ は無境界閉集合（痩集合）。背理法の仮定から可算和 $N = \\bigcup_{w \\in \\mathcal{O}'} N_w$ が痩集合となり、$x \\in B \\setminus N$ をとれば各 $y \\in \\tilde{B} \\subseteq [u]$ の切片 $y|_m \\in \\mathcal{O}'$（$m \\ge |u|$）について $[y|_m] \\cap L_x \\neq \\emptyset$、$L_x$ の閉性とステップ 0 の開基の一致から $y \\in L_x$。よって $\\tilde{B} \\subseteq L_x$ となり、$\\tilde{B}$ が非痩で $L_x$ が痩集合であることと文字通り矛盾する。\n   - **ステップ 4（木帰納法と区間縮小法）**: 帰納仮定 $B_m \\subseteq [u_m] \\cap A_0$（非痩）、$I_m = [a_m, b_m]$（長さ $(b_0 - a_0) 2^{-m}$）の保持、$C_m \\subseteq \\bigcup_{c \\in \\Sigma} [u_m^\\frown c]$ の可算和からの非痩枝 $c_m$ の存在、二分区間からの非痩側 $I_{m+1}$ の選択（$a_0 = b_0$ の退化場合も有効）すべて正確。\n   - **ステップ 5（極限と部分列による分離）**: $z \\in \\bigcap_m [u_m] \\subseteq [s_0]$ と $\\varepsilon^* \\in \\bigcap_m I_m \\subseteq [a_0, b_0]$ の一意存在、$k < m \\implies B_m \\subseteq C_k$ より $e_m \\neq e_k$ かつ $W_k \\cap L_{e_m} = \\emptyset$、$e_m = z$ が高々 1 個であることより $m \\ge M_0$ で $d_X(e_m, z) > 0$。$S_{\\le} \\cup S_{\\ge} = \\{m \\ge M_0\\}$ の少なくとも一方 $S_\\infty$ が無限集合であり、$d_X(e_{m_{r+1}}, z) < \\frac{1}{2} d_X(e_{m_r}, z)$ を満たす部分列をとり、$l_r \\ge |w_{m_r}|$ かつ $2^{-l_r} < \\frac{1}{4} d_X(e_{m_r}, z)$ で $W'_r := [e_{m_r}|_{l_r}] \\subseteq W_{m_r} \\subseteq [s_0]$ を定める。$r < s$ で $y \\in W'_r \\cap W'_s$ と仮定すると $d_X(e_{m_r}, y) < \\frac{1}{4} d_X(e_{m_r}, z)$、$d_X(y, e_{m_s}) < \\frac{1}{4} d_X(e_{m_s}, z) < \\frac{1}{8} d_X(e_{m_r}, z)$、$d_X(e_{m_s}, z) < \\frac{1}{2} d_X(e_{m_r}, z)$ から超距離不等式で $d_X(e_{m_r}, z) < \\frac{1}{2} d_X(e_{m_r}, z)$ の矛盾が出て互いに素。開近傍 $O \\supseteq B_{d_X}(z, 2^{-N})$ には $d_X(e_{m_r}, z) < 2^{-N}$ なる十分大きい $r$ で $d_X(y, z) \\le \\max(d_X(y, e_{m_r}), d_X(e_{m_r}, z)) < 2^{-N}$ より $W'_r \\subseteq O$（条件 1）。$k < r \\implies W'_k \\cap L_{e_{m_r}} \\subseteq W_{m_k} \\cap L_{e_{m_r}} = \\emptyset$（条件 2）。$m_r \\in S_\\infty$ および $|\\rho_{e_{m_r}} - \\varepsilon^*| \\le (b_0 - a_0) 2^{-m_r} \\to 0$ より条件 3 も成立する。"
+}

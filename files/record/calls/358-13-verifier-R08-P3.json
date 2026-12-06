@@ -1,0 +1,43 @@
+{
+  "mode": "draft",
+  "target_match": true,
+  "target_match_note": "目標（方向 (a), (b), (c) における新反例探索または一般クラスの除外定理・特徴付け）に対し、草稿は「部分結果」として方向 (a) の同値特徴付け（D-L1）、方向 (b) の同値特徴付けと M_2 ⇒ M_3（D-L2）、および方向 (c) の広範な除外結果（D-L3: 任意距離空間の可算反復接着極限と全 CW 複体の M_3 ∧ M_1 性、D-L4: 有限 Vietoris 超空間 Fin(X) での M_1・M_3 保存、D-L5: 蝶ネクタイ空間のコンパクト超空間 K(B) の非 M_1 かつ非 M_3 性）を ZFC で証明しており、目標の枠組みおよび SPEC.md §1–§3・§5 と完全に整合している。",
+  "verdict": "合格",
+  "confidence": 0.96,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.98
+    },
+    {
+      "id": "D-L2",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L3",
+      "verdict": "合格",
+      "confidence": 0.96
+    },
+    {
+      "id": "D-L4",
+      "verdict": "合格",
+      "confidence": 0.97
+    },
+    {
+      "id": "D-L5",
+      "verdict": "合格",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [
+    "選択公理（Classical.choice / 可算選択公理 / 従属選択：`[D-L1]` 手順 6、`[D-L3]` 手順 6（`[L-0025]`(a) 経由）・手順 9・手順 10、`[D-L4]` 手順 3・手順 5、`[D-L5]` 手順 1・手順 3・手順 5・手順 7）",
+    "Baire の範疇定理（完備距離空間 $[0, 1]$ における第 2 類性：`[D-L5]` 手順 4、および $\\mathbb{R}$ における第 2 類性：`[L-0015]`(d) の台帳記録を経由）",
+    "Heine–Borel の定理（閉区間 $[0, 1]$ のコンパクト性：`[D-L5]` 手順 1）",
+    "Nagata–Smirnov の距離化定理（`[L-0015]`(d) の台帳記録を経由；`[D-L5]` 自体は `[L-0015]`(b) のみを使用）"
+  ],
+  "most_suspicious_step": "D-L3 手順 11b（k > r のケースにおける CP 性の検証：z = j_k(q^{(k)}_M(x_0)) に対し A_k ≠ ∅ と ρ = d_k(x_0, A_k) > 0 を導き、1/(N+1) < ρ/2 なる N 未満の有限和 ⋃_{l < N} E^{(k)}_l の局所有限性から x_0 ∈ cl(E_0) を取り出し、x_0 ∉ A_k より cl(E_0 \\ A_k) に落として z ∈ cl(U^*) を得る箇所）、および D-L5 手順 7–8（L_k = L \\ {p_k} の閉性・A_{x_k} 包含と Baire の範疇定理から導いた M_n^* 族の CP 性・クッション性との矛盾導出）。いずれも検算の結果、境界・退化ケースを含め論理的に成立することを確認した。",
+  "details": "## 全体評価\n草稿 R08-P3（`[D-L1]`–`[D-L5]`）のすべての補題について、主張と目標の照合、台帳依存先の状態確認、1行ごとの計算・位相条件の検算、退化ケース（空集合・単元集合・有限集合・空の接着境界）の確認を行った。引用されている台帳補題（`[L-0002]`, `[L-0003]`, `[L-0004]`, `[L-0006]`, `[L-0012]`, `[L-0015]`, `[L-0022]`, `[L-0025]`, `[L-0027]`, `[L-0029]`, `[L-0037]`, `[L-0053]`, `[L-0100]`, `[L-0101]`, `[L-0107]`）はいずれも `ledger/ledger.jsonl` 上で「非形式検証済み」または「形式検証済み」であり、未公開の内部参照はない。\n\n## 補題ごとの検証結果\n\n### D-L1（合格, confidence 0.98）\n- **(2) ⇒ (1)**：`[L-0027]` の仮定をそのまま満たし即座に従う。\n- **(1) ⇒ (2)**：`[L-0107]`(1) と `[L-0029]` による `Proj.IsM3(Z)` の導出は $Z = \\emptyset$ でも成立し、$\\bigcup_{Q \\in \\mathcal{Q}'} Q = \\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_2$ も正確である。退化ケース（$Z = \\emptyset$、$Z \\neq \\emptyset \\land F = \\emptyset$）では `[L-0022]`(2) により孤立点集合が閉離散部分空間の可算和に分解され、各 $\\mathcal{C}_k$ の離散開性・CP 性および境界保存条件が正確に確かめられている。\n- 一般ケース（$F \\neq \\emptyset$）：`[L-0037]` の $\\kappa : \\tau_F \\to \\tau_Z$ と $\\mathcal{C}_{m, n}$ の構成において、CP 性の検証（$z \\in Z \\setminus F$ は孤立点性、$z \\in F$ は $D := F \\setminus \\overline{W}^F$ に対する $\\kappa(D)$ による分離と `[L-0004]`(1)）、境界保存条件（$C \\cap F = U$ と $D' := F \\setminus \\overline{U}^F$）、および開基性がすべてギャップなく検証されている。\n\n### D-L2（合格, confidence 0.99）\n- (1) `[L-0107]`(1) と `[L-0029]` から $M_2 \\implies M_3$ が $X = \\emptyset$ を含めて成り立つ。\n- (2) (a) ⇒ (b)：$\\mathcal{W}_n := \\{\\overline{B} : B \\in \\mathcal{B}_n\\}$ において $B \\in \\tau \\implies B \\subseteq \\operatorname{int}(\\overline{B}) \\subseteq \\overline{B}$ より正則閉性が従う。なお本文では「任意の部分族 $\\mathcal{B}' \\subseteq \\mathcal{B}_n$ に対し」と書かれているが、任意の部分族 $\\mathcal{W}' \\subseteq \\mathcal{W}_n$ は $\\mathcal{B}' := \\{B \\in \\mathcal{B}_n : \\overline{B} \\in \\mathcal{W}'\\}$ に対応する（選択公理不要）。正則性による準基性の導出も正確である。\n- (2) (b) ⇒ (a)：`[L-0053]`(a) により $\\{\\operatorname{int}(W) : W \\in \\mathcal{W}_n\\}$ が CP 開族となり、準基性から開基を得る。\n- (3) $M_2$ 空間が定義上 $T_3$ であることから (1), (2) より直ちに従う。\n\n### D-L3（合格, confidence 0.96）\n- **手順 1–2（$T_1$ 性・閉埋め込み・$\tau_X$ の誘導位相一致）**：$M_{k+1} \\sqcup X_k / {\\sim_k}$ 上で $\\iota_k$ の単射性と閉埋め込み性、$q^{(k+1)}_M|_{M_{k+1} \\setminus A_{k+1}}$ の開部分空間への同相性、$j_{k+1}$ の well-defined 性（$(0, a) \\sim_k (1, f_k(a))$ での一致）、$\\widehat{X}_r$ の閉性、および `[L-0101]`(1)(2) を用いた開集合の帰納的延長による $j_k : X_k \\to \\widehat{X}_k$ の同相性がすべて厳密に示されている（$A_{k+1} = \\emptyset$ や $M_{k+1} = \\emptyset$ でも破綻しない）。\n- **手順 3–5（`Proj.IsM3(X)`）**：$P^{(1)}_{k+1}, P^{(2)}_{k+1}$ が空集合での距離関数評価を避けるよう適切に場合分けされ、開集合性、$W_{k+1} \\cap A_{k+1} = f_k^{-1}(B_k)$ の整合性（帰納仮定 $\\overline{B_k}^{X_k} \\subseteq j_k^{-1}(U)$ より $f_k^{-1}(B_k) \\subseteq \\widetilde{U}_{k+1} \\cap A_{k+1}$）、単調性（全場合分けで包含保持）、および閉包評価 $\\overline{S_{k+1}}^{\\widehat{X}_{k+1}} \\cap \\widehat{X}_k = \\overline{S_k}^{\\widehat{X}_k}$ と $z \\in (\\widehat{X}_{k+1} \\setminus \\widehat{X}_k) \\setminus U$ での $r/3$-近傍評価がいずれも正確である。\n- **手順 6–11（`Proj.IsM1(X)`）**：`[L-0100]` と `[L-0025]`(a) による局所有限精密化 $\\mathcal{E}^{(k)}_n$、出発族 $\\mathcal{S}_{r, n}$ の CP 性および $\\overline{\\bigcup \\mathcal{S}_{r, n}}^{\\widehat{X}_r} \\cap \\widehat{X}_{r-1} = \\emptyset$、許容拡大塔族 $\\mathcal{O}_{r, m}$ の開基性（直径 $< \\frac{1}{n+1} < \\frac{1}{2}\\min(\\rho_1, \\rho_2)$ の評価は正確）および CP 性が検証された。特に手順 10 の $F_{k+1} \\cap \\widehat{X}_k = F_k$ と手順 11 の $k < r, k = r, k > r$ の場合分け（$A_k = \\emptyset$ の除外と $l < N$ の有限和の局所有限性）に誤りはない。なお `D-L3` の「未検証の前提」欄の注記に `手順 9 で各 x \\in U_k に対する (n(x), E_x)` とあるのは証明本文中の `a \\in A'_k` と `(l(a), E_a)` の軽微な表記揺れであるが、証明内容自体には影響しない。\n- **手順 12（系）**：閉埋め込み列 $Y_0 \\subseteq Y_1 \\subseteq \\dots$ の場合と、有界距離 $\\min(d_{\\mathrm{Eucl}}, 1)$（胞体間距離 $1$）を入れた任意濃度の CW 複体 $K = \\varinjlim K^{(k)}$ の場合のいずれも条件を正確に満たす。\n\n### D-L4（合格, confidence 0.97）\n- 退化ケース $X = \\emptyset$ の処理、Vietoris 基本開集合の交わり公式、閉包公式 $\\overline{\\langle U_1, \\dots, U_r \\rangle} = \\langle \\overline{U_1}, \\dots, \\overline{U_r} \\rangle$、および $\\operatorname{Fin}(X)$ の $T_3$ 性が正確に証明されている。\n- (2) $M_1$ 保存および (3) $M_3$ 保存：有限集合 $F = \\{y_1, \\dots, y_s\\}$（$s = |F|$ で相異なる元）に対する $S(C)$・$S(q)$ の有限分割による $\\mathcal{C}'_{S_0}$・$\\mathcal{Q}'_{S_0}$ の抽出と、2 種類の背理（全 $j$ 不在・全 $i$ 不在）による帰着が極めて明快であり、反例・飛躍はない。\n\n### D-L5（合格, confidence 0.96）\n- 手順 1：$T(x, r) \\cap (\\mathbb{R} \\times \\{0\\}) = (x - r, x + r) \\times \\{0\\}$ より $K_0 = [0, 1] \\times \\{0\\} \\in \\mathcal{K}(B)$ であり、$\\mathcal{K}(B)$ の $T_3$ 性も `D-L4` の議論のコンパクト版（各 $x \\in K$ に $V_x$ をとり有限部分被覆と $y_j \\in K \\cap U_j$ の $V_{y_j}$ を合わせる）として厳密に証明されている。\n- 手順 2–8：背理法冒頭の仮定 I・II それぞれが手順 8 で直接矛盾を導いており、`[L-0015]` の基本近傍 $T(x, r)$（$B$ における開集合性を含む）の幾何学的評価、Baire の範疇定理による稠密集合 $E_{n^*, M} \\cap (c, d)$ の抽出、$|x_j - z| < (d-c)/2^{j+1}$ と $\\eta_j$ の三角不等式評価による $p_j \\in T(x_k, 1/M)$（$j \\neq k$）および $p_j \\in T(z, r)$（$j \\ge J_0$）の検算がすべて一致する。$L_k = L \\setminus \\{p_k\\}$ のコンパクト・非空性および $\\langle B, \\{p_k\\} \\rangle$ の開性にも瑕疵はない。"
+}

@@ -1,0 +1,21 @@
+{
+    "report_id":  "FT-0009",
+    "round":  "R05",
+    "lemma_id":  "L-0021",
+    "provisional_id":  "C-R02-02",
+    "decl":  "Proj.L0021",
+    "stmt":  "Proj.L0021.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0021.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0021.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.99,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0021.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   "propext",
+                   "Classical.choice",
+                   "Quot.sound"
+               ],
+    "notes":  "First formal slot in R05 (FT-0009): countable M3 spaces admit a sigma-closure-preserving clopen open base and are M1 spaces (Subgoal 3), verified via check.ps1 -Mode lemma -Id L0021 -FreshReplay."
+}

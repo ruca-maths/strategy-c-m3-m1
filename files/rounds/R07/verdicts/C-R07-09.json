@@ -1,0 +1,42 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "Hypotheses と Statement の 1・2 は整合しており、仮定の追加・量化子の入替え・定数の変更はない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "証明 1 の第 1 文（および 2 の第 2 文）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$[s_0]$ は空でない開集合ゆえ `[C-R07-08]` より $X$ で非痩」と書かれているが、`[C-R07-08]` の公開主張には「$d_X$ が $X$ の直積位相を誘導する完備超距離である」ことまでは書かれているものの「空でない開集合が非痩である」ことは直接述べられていない。実際には $X$ の完備距離化可能性と Baire の範疇定理を組み合わせて $[s_0]$ の非痩性を導いている。",
+      "counterexample": null,
+      "suggested_fix": "「$[s_0]$ は空でない開集合であり、`[C-R07-08]` より $X$ は完備距離空間であるため、Baire の範疇定理より $[s_0]$ は $X$ で非痩である」と明記する。"
+    },
+    {
+      "location": "証明 1 の全体",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "`[L-0084]` および `[L-0087]` を適用する際、$(X, \\mathcal{K})$ の 4 組が「$X$ が $0$ 次元可分距離空間であり、$\\mathcal{K}$ が $\\emptyset$ と全単元集合を含み有限和・閉部分集合で閉じる」という仮定を満たすことの確認の記述が省略されている（4 組すべてにおいてこの仮定は実際に成立する）。",
+      "counterexample": null,
+      "suggested_fix": "4 組の $(X, \\mathcal{K})$ がいずれも `[L-0084]` と `[L-0087]` の空間・コンパクト族に関する前提条件を満たすことを一行添える。"
+    },
+    {
+      "location": "証明 1 の第 1 文・第 2 文",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "点列の添字に $r \\in \\mathbb{N}$ を用いている一方で、共通下限半径にも同じ文字 $r > 0$ を用いており（直後に添字を $m$ に切り替えてはいるが）記号が衝突している。また $x \\mapsto U_x$ および $U \\mapsto L_U$ の選択には本補題の証明内で一般の選択公理（`Classical.choice`）を直接用いている。",
+      "counterexample": null,
+      "suggested_fix": "最初から点列の添字に $m$ を用い、$U_x$ と $L_U$ の固定に選択公理を用いることを明記する。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "[C-R07-08]（同一ラウンド R07 の未検証補題候補であり、単独検証では証明を検査できていない）",
+    "Baire の範疇定理（`[C-R07-08]` を経由、および本補題の証明 1・2 で $[s_0]$ の非痩性に直接適用）",
+    "選択公理（`Classical.choice` / 従属選択：`[C-R07-08]` を経由、および本補題の証明 1・2 で $x \\mapsto U_x$ と $U \\mapsto L_U$ の選択に直接適用）",
+    "Cantor の対角線論法（`[C-R07-08]` を経由）"
+  ],
+  "most_suspicious_step": "証明 2 における $f_0$ の連続性（特に $z$ および $x_0 \\notin \\{z\\} \\cup \\bigcup_m W'_m$ での連続性）と、$g \\in B(f_0; M, \\delta) \\cap U_{e_N}$ における半径 $R \\le r$ と $\\delta$ の不等式評価。",
+  "details": "### 1. 主張の照合\n- 補題 `C-R07-09` の Hypotheses と Statement（1 および 2）は完全に一致しており、量化子・定数（$r \\ge R > 0$、2 では $R \\in (0, 1/2]$）の食い違いはない。\n\n### 2. 依存補題の検査\n- `[L-0084]`, `[L-0087]`, `[L-0092]` は台帳上で「非形式検証済み」であり、使用可能である。\n- `[C-R07-08]` は「同一ラウンド R07 補題候補」であり、まだ台帳上で検証済みではないため未検証の前提として扱う必要がある。\n\n### 3. パート 1 のステップごとの検証\n- $s_0 \\in \\Sigma^{<\\mathbb{N}}$ より $s_0^\\frown 0^\\omega \\in [s_0]$ なので $[s_0]$ は空でない開集合である。`[C-R07-08]` より $X$ は直積位相を誘導する完備超距離空間であり、Baire の範疇定理より $A_0 := [s_0]$ は $X$ で非痩である。\n- 選択公理により各 $x \\in [s_0]$ に対し $U_x \\in \\mathcal{C}$（$U_x \\subseteq B(\\mathbf{0}; \\{x\\}, R)$）を、各 $U \\in \\mathcal{C}$ に対し $L_U \\in \\mathcal{K}$（$B(\\mathbf{0}; L_U, r) \\subseteq U$）を固定する。定数写像 $\\rho_x \\equiv R$（$a_0 = b_0 = R$）は `[C-R07-08]` の仮定 $a_0 \\le b_0$ を満たす。\n- `[C-R07-08]` により $z \\in [s_0]$、$\\varepsilon^* = R$、$\\{e_m\\}_{m \\in \\mathbb{N}} \\subseteq [s_0] \\setminus \\{z\\}$、互いに素な clopen 基本円筒列 $\\{W'_m\\}_{m \\in \\mathbb{N}}$ を得る。\n- $r \\ge R$ より $B(\\mathbf{0}; L_{U_{e_m}}, R) \\subseteq B(\\mathbf{0}; L_{U_{e_m}}, r) \\subseteq U_{e_m} \\subseteq B(\\mathbf{0}; \\{e_m\\}, R)$ が成り立ち、`[L-0084]`(2) より $e_m \\in K_R(U_{e_m})$ が従う（4 組すべてにおいて $X$ は $0$ 次元可分距離空間であり、$\\mathcal{K}$ は $\\emptyset$ と全単元集合を含み有限和・閉部分集合で閉じている）。\n- ゆえに $\\varepsilon^* = R$、$U_m = U_{e_m}$、$L_m = L_{U_{e_m}}$、$W_m = W'_m$ は `[L-0087]` の条件 1–4 をすべて満たし、`[L-0087]` より $\\{U_{e_m} : m \\in \\mathbb{N}\\} \\subseteq \\mathcal{C}$ は $Z$ で CP でなく、よって $\\mathcal{C}$ も $Z$ で CP でない。\n\n### 4. パート 2 のステップごとの検証\n- `[L-0092]` より $F_{[0,1]}$ は $Z$ の閉部分空間で $\\mathbf{0} \\in F_{[0,1]}$。パート 1 と同様に `[C-R07-08]` を適用し $z, \\{e_m\\}, \\{W'_m\\}$ を得る。\n- $f_0$ の well-definedness：$\\{W'_m\\}$ は互いに素であるため、$f_0$ は一意に定まる。また各 $W'_{m_0}$ は clopen かつ非空の基本円筒であるため、$z \\in W'_{m_0}$ とすると `[C-R07-08]`(1) より十分大きい $m > m_0$ で $W'_m \\subseteq W'_{m_0}$ となり互いに素性に矛盾するため、$z \\notin \\bigcup_{m \\in \\mathbb{N}} W'_m$ も正しい。\n- 値域：$\\frac{1}{m+2} \\in (0, 1/2]$ と $R \\in (0, 1/2]$ より $f_0(X) \\subseteq [R, \\frac{3}{2}R] \\subseteq (0, 3/4] \\subseteq [0, 1]$。\n- 連続性：\n  - $x_0 \\in W'_m$ では開集合 $W'_m$ 上定数ゆえ連続。\n  - $x_0 \\notin \\{z\\} \\cup \\bigcup_m W'_m$ では、距離空間 $(X, d_X)$ の Hausdorff 性より $x_0 \\in U_0$、$z \\in O$ なる互いに素な開集合をとり、$W'_m \\subseteq O$（$m \\ge N$）となる $N$ を選べば、開近傍 $U_0 \\setminus \\bigcup_{m < N} W'_m$ は $\\bigcup_{m \\in \\mathbb{N}} W'_m$ と交わらず、その上で $f_0 \\equiv R$ ゆえ連続。\n  - $x_0 = z$ では、任意の $\\eta > 0$ に $\\frac{R}{N+2} < \\eta$ なる $N$ をとれば、開近傍 $X \\setminus \\bigcup_{m < N} W'_m$ 上で $|f_0(x) - R| \\le \\frac{R}{N+2} < \\eta$ ゆえ連続。\n- $f_0 \\notin \\overline{U_{e_m}}^{F_{[0,1]}}$ の検証：$\\frac{R}{m+2} > 0$、$\\{e_m\\} \\in \\mathcal{K}$ であり、任意の $h \\in B(f_0; \\{e_m\\}, \\frac{R}{m+2}) \\cap F_{[0,1]}$ は $h(e_m) > f_0(e_m) - \\frac{R}{m+2} = R$ を満たす一方、$U_{e_m} \\subseteq B(\\mathbf{0}; \\{e_m\\}, R) \\cap F_{[0,1]}$ の元は値 $< R$ をとるため交わらない。端点を含め正しい。\n- $f_0 \\in \\overline{\\bigcup_{m \\in \\mathbb{N}} U_{e_m}}^{F_{[0,1]}}$ の検証：任意の $M \\in \\mathcal{K}$、$\\delta > 0$ に対し $\\frac{R}{N+2} < \\frac{\\delta}{2}$ なる $N \\in \\mathbb{N}$ をとり、$C := \\bigcup_{k < N} W'_k$（clopen、$N=0$ のとき空集合）、$\\alpha := R - \\frac{\\min(R, \\delta)}{2} \\in [R/2, R)$ として $g|_C := f_0|_C$、$g|_{X \\setminus C} := \\alpha$ とおく。$C$ と $X \\setminus C$ は互いに素な開集合で和が $X$ ゆえ $g \\in C(X, \\mathbb{R})$ かつ値域 $\\subseteq [R/2, 3/4] \\subseteq [0, 1]$ なので $g \\in F_{[0,1]}$。`[C-R07-08]`(2) より $L_{U_{e_N}} \\cap C = \\emptyset$ すなわち $L_{U_{e_N}} \\subseteq X \\setminus C$ であり（$N=0$ でも同様）、$L_{U_{e_N}}$ 上で $0 < g \\equiv \\alpha < R \\le r$ ゆえ $g \\in B(\\mathbf{0}; L_{U_{e_N}}, r) \\cap F_{[0,1]} \\subseteq U_{e_N}$。また $x \\in C$ で $|f_0(x) - g(x)| = 0 < \\delta$、$x \\in X \\setminus C$ で $|f_0(x) - g(x)| \\le \\frac{R}{N+2} + \\frac{\\min(R, \\delta)}{2} < \\frac{\\delta}{2} + \\frac{\\delta}{2} = \\delta$ ゆえ $g \\in B(f_0; M, \\delta)$（$M = \\emptyset$ でも成立）。したがって $\\{U_{e_m} : m \\in \\mathbb{N}\\}$、ひいては $\\mathcal{C}'$ は $F_{[0,1]}$ で CP でない。"
+}

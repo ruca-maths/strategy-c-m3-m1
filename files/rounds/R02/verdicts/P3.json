@@ -1,0 +1,72 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "割り当て目標の第1部（Proj.IsM3(C_k(\\mathbb{P})) の自己完結証明）は D-L1〜D-L4 により完全に達成されているが、第2部（\\mathbf{0} \\in C_k(\\mathbb{P}) に閉包保存な開近傍基が存在しないか、あるいは ¬ Proj.IsM1(C_k(\\mathbb{P})) かの判定・証明、および M_1 空間における各点・閉集合の閉包保存外開基に関する橋渡し補題の成否検証）については、草稿自身が「部分結果」と分類している通り未達成である（D-L5 は逆方向の十分条件のみを証明しており、C_k(\\mathbb{P}) の M_1 性・非 M_1 性の自己完結な決定には至っていない）。",
+  "verdict": "重大な欠陥",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "草稿全体（目標の達成範囲・第2目標）",
+      "severity": "重大",
+      "kind": "主張のすり替え",
+      "description": "割り当て目標の第1部（Proj.IsM3(C_k(\\mathbb{P}))）は D-L1〜D-L4 により完全に証明されているが、第2部である「\\mathbf{0} \\in C_k(\\mathbb{P}) に閉包保存な開近傍基が存在しないか、あるいは ¬ Proj.IsM1(C_k(\\mathbb{P})) かの判定・証明」は未達成であり、背景として未読文献 Q-0004/Q-0005 に言及するにとどまっている。また「M_1 空間において各点または閉集合が閉包保存外開基を持つか」という順方向の橋渡し補題の成否も検証されておらず、D-L5 では逆方向（CP 外開基 \\implies M_1）のみを示している。",
+      "counterexample": null,
+      "suggested_fix": "第2目標（C_k(\\mathbb{P}) の M_1 性の肯定または否定の自己完結証明、および M_1 \\implies CP 外開基の成否検証）を補うか、あるいはこの草稿の成果を第1目標（Proj.IsM3(C_k(\\mathbb{P}))）および構造的補助補題群として切り出して再定義する。"
+    },
+    {
+      "location": "D-L6(1)（155行目）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "A = M \\cap K_\\alpha \\neq \\emptyset の場合、0 < \\eta < \\min(\\epsilon_\\alpha, (\\epsilon_\\alpha + \\delta - \\max_A |f|)/2) と選んでいるが、\\delta 自身が \\min の引数に入っていないため、\\epsilon_\\alpha > \\delta のときに \\eta \\ge \\delta となる値を選び得る。その場合、直後の不等式 |h(x) - f(x)| < \\delta - \\eta は右辺が 0 以下となり不成立となる。",
+      "counterexample": "\\epsilon_\\alpha = 10, \\delta = 1, f \\equiv 0 のとき \\min(10, 11/2) = 5.5 であり \\eta = 3 は条件を満たすが、|h(x) - f(x)| = 0 < 1 - 3 = -2 は偽である。",
+      "suggested_fix": "0 < \\eta < \\min(\\epsilon_\\alpha, \\delta, (\\epsilon_\\alpha + \\delta - \\max_A |f|)/2) と修正すれば \\delta - \\eta > 0 となり、以降の議論がすべて成立する。"
+    },
+    {
+      "location": "D-L5(1)（131行目）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "互いに素な閉集合対 (C, D) に対する分離開集合 H(C, D) の性質 H(C, D) \\cap H(D, C) = \\emptyset を、台帳補題 [L-0013] の主張のみから導くのではなく、証明内部のステップ番号（[L-0013] ステップ 3, 4, 5, 7）および内部定義式 G(C, n) \\setminus \\overline{G(D, n)} に依存して引用している（[L-0013] の台帳記載の主張自体は H(A, B) \\cap H(B, A) = \\emptyset を含まない）。また同箇所で O_x がどの F_\\beta (\\beta \\in I) とも交わらない場合の開近傍（O_x 自身）への言及が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "[L-0007] の条件 (1)-(3) のみから H(C, D) := \\bigcup_{n \\in \\mathbb{N}} (G(C, n) \\setminus \\overline{G(D, n)}) の開性・単調性・H(C, D) \\cap H(D, C) = \\emptyset を 3 行で直接導出するか、あるいは [L-0013] の主張の単調正規作用素 H_0 から H(C, D) := H_0(C, D) \\setminus \\overline{H_0(D, C)} を定義して用いる。"
+    },
+    {
+      "location": "D-L3(2)（73〜84行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) k-ネットワーク性の証明の 80〜83 行目で「可算ネットワークを持つコンパクト T_3 空間は第二可算・距離化可能（積 X \\times X \\setminus \\Delta を可算個の閉矩形で覆えるため）」と Šneider の定理に相当する主張を証明抜きで用いている（実際には点列コンパクト性のみが必要であり、各点が G_\\delta かつコンパクト T_3 ゆえ第一可算であることから 3 行で初等的に従う）。(b) 84 行目に「幅 < \\eta」という誤記（直後に「長さ < 4\\eta」と記載）があり、\\mathcal{F}_i のコンパクト性から \\{h(x_j) : h \\in \\mathcal{F}_i\\} が有界であるため有限個の有理開区間 (p, q) で足りること、および \\mathcal{F}_i \\cap N \\neq \\emptyset となる組合せ N のみを採ることの明記が欠けている。(c) 73 行目に「K_x は h^{-1}((h(x) - \\eta/3, h(x) + \\eta/3)) の内点を成し」という表現の乱れがある。",
+      "counterexample": null,
+      "suggested_fix": "点列コンパクト性は「各点が \\mathcal{F}_{\\mathrm{net}} の補集合の可算交わりとして G_\\delta \\implies コンパクト T_3 より第一可算 \\implies 点列コンパクト」と初等的に証明し、84 行目の誤記「幅 < \\eta」を削除して値域の有界性および \\mathcal{F}_i \\cap N \\neq \\emptyset の制限を明記する。"
+    },
+    {
+      "location": "D-L6(2)（156行目）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "連続関数 f の \\mathbf{1} における連続性の確認で「[1^M] 上で |f(x) - 2| \\le 1/(M+1)」と書かれているが、[1^M] は U_M を含むため上界は 1/M であり、1/(M+1) を得るには [1^{M+1}] をとる必要がある（連続性の結論自体は正しい）。",
+      "counterexample": "x = (1, \\dots, 1, 2, 0, \\dots) \\in [1^M] \\cap U_M に対して |f(x) - 2| = 1/M > 1/(M+1)。",
+      "suggested_fix": "[1^M] を [1^{M+1}] に修正する。"
+    },
+    {
+      "location": "D-L7(1)(2)（169〜170行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(1) で \\{f + B(K, \\epsilon) : K \\in \\mathcal{I}, \\epsilon > 0\\} が位相の基本開近傍系の公理を満たすこと（有限和閉性による交差条件など）の確認が省略されている。また (2) で \\tau_p \\subsetneq \\tau_{\\mathcal{I}_{\\mathrm{ctbl}}} の証明において、K_0 = \\{\\mathbf{1}\\} \\cup \\{e'_m\\} が C_p(\\mathbb{P}) のどの有限集合 F に対する B(F, \\epsilon) にも含まれない点の clopen 分離による具体的構成が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "\\mathcal{I} の有限和閉性による位相の well-defined 性の確認と、任意の有限集合 F に対する x^* \\in K_0 \\setminus F の clopen 分離による 2 \\cdot \\mathbf{1}_C \\in B(F, \\epsilon) \\setminus B(K_0, 1) の構成を明記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "D-L1", "verdict": "合格", "confidence": 0.98},
+    {"id": "D-L2", "verdict": "合格", "confidence": 0.98},
+    {"id": "D-L3", "verdict": "軽微な欠陥", "confidence": 0.90},
+    {"id": "D-L4", "verdict": "合格", "confidence": 0.98},
+    {"id": "D-L5", "verdict": "軽微な欠陥", "confidence": 0.92},
+    {"id": "D-L6", "verdict": "軽微な欠陥", "confidence": 0.92},
+    {"id": "D-L7", "verdict": "軽微な欠陥", "confidence": 0.93}
+  ],
+  "unverified_premises": [
+    "Tychonoff の定理（D-L1(3) の K_b のコンパクト性。ただし距離空間 K_b における対角線論法による点列コンパクト性で初等的に代替可能）",
+    "コンパクト Hausdorff 空間が対角線 G_\\delta（または可算閉ネットワーク）を持てば第二可算・距離化可能であるという事実（Šneider の定理に相当、D-L3(2) の k-ネットワーク証明 80〜83 行目。ただし実際に必要な点列コンパクト性は G_\\delta 点とコンパクト T_3 性から初等的に証明可能）"
+  ],
+  "most_suspicious_step": "D-L6(1) の \\eta の選択（155行目：\\delta が \\min の引数から欠落しており \\epsilon_\\alpha > \\delta のとき \\delta - \\eta \\le 0 となり得る点）、および D-L3(2) の k-ネットワーク証明（80〜84行目の可算ネットワーク付きコンパクト空間の距離化可能性の無証明引用と有理区間族の有界性省略）。",
+  "details": "## 全体評価と目標照合\n\n本草稿 `R02-P3` は、割り当て目標の前半である **$\\mathrm{Proj.IsM3}(C_k(\\mathbb{P}))$ の自己完結証明**（`D-L1`〜`D-L4`）を、Gartside–Reznichenko 型の写像対 $(\\varphi, \\Phi)$ の明示構成と Tietze 拡張定理不要の近傍交差論法によって極めて高い精度で完遂している。一方、割り当て目標の後半である「$\\mathbf{0} \\in C_k(\\mathbb{P})$ に閉包保存な開近傍基が存在しないか、あるいは `¬ Proj.IsM1(C_k(\\mathbb{P}))` かの判定・証明」および「$M_1$ 空間において各点または閉集合が閉包保存外開基を持つかという橋渡し補題の成否」は未達成（部分結果にとどまり、外開基橋渡し補題も逆向き `CP 外開基 \\implies M_1` のみ）であるため、`target_match` は `false` と判定する。\n\n## 各補題の検証結果\n\n- **D-L1（合格, 0.98）**：基本円筒集合の clopen 性・可算開基性・木構造、離散分離論法による clopen 分離定理（交差解消列 $C'_n, D'_n$）、コンパクト集合の特徴付け（$K \\subseteq K_b$）のすべてが厳密に検証され、端点ケース（空集合、空列）も含めて欠陥はない。\n- **D-L2（合格, 0.98）**：累積最大値 $\\hat{x}$ による $\\varphi(K)$ と整列順序 $\\prec$ による帰納的構成 $B_V$ に基づく $\\Phi(V)$ の well-defined 性、非空性・コンパクト性・包含関係、および「$\\forall x \\in V, \\exists y \\in \\Phi(V), y \\le \\hat{x}$」の最小反例指数 $n_0$ による場合分け（$n_0 = 0$ と $n_0 \\ge 1$）を全数検査し、完全に正しいことを確認した。\n- **D-L3（軽微な欠陥, 0.90）**：(1) の $\\tau_k$-開近傍基の同値性・$T_1$・$T_3$ 性、および (3) の弧状連結性・自明でない clopen 集合の非存在は完全に成立する。(2) の $\\mathcal{N}$ の可算ネットワーク性・$\\mathcal{F}_{\\mathrm{net}}$ の可算閉ネットワーク性も正しいが、$k$-ネットワークの証明部分は下書き風の記述が残り、点列コンパクト性の根拠としてコンパクト Hausdorff 空間の対角線 $G_\\delta$ からの距離化可能性を証明抜きで引用している点、および有理開区間の長さの誤記（「幅 $< \\eta$」と「長さ $< 4\\eta$」）と範囲有界性・空でない交差の明記不足がある。\n- **D-L4（合格, 0.98）**：(1) $\\sigma$-クッション対開基 $\\implies \\mathrm{Proj.IsM3}$ は `Defs.lean` の定義と完全に一致している。(2) の $\\mathcal{P}_{\\sigma, m}$ の構成では、開性、包含関係、被覆条件（木構造による互いに素な有限被覆への整理）、クッション条件（`D-L1`(2) の clopen 分離 $F_j \\subseteq V_j \\subseteq W_j \\subseteq [s_j]$ と `D-L2`(3) の $\\varphi(K_j^{(\\alpha)}) \\cap \\Phi(V_j) \\neq \\emptyset$ の結合）のすべてに論理の飛躍がなく、完全に自己完結で美しい証明である。\n- **D-L5（軽微な欠陥, 0.92）**：主張 (1)〜(3) はすべて正しく、collectionwise normality の導出、$\\sigma$-離散および可算閉ネットワークからの $M_1$ への橋渡し、境界保存条件 $\\overline{B}^X \\cap F \\subseteq \\overline{B \\cap F}^F$ による開・稠密部分空間への遺伝の証明は本質的に正しい。ただし (1) で台帳補題 `[L-0013]` の公開主張に明記されていない $H(C, D) \\cap H(D, C) = \\emptyset$ を `[L-0013]` の証明内部ステップ番号で引用している点は、台帳の主張のみ（または `[L-0007]` のみ）から 3 行で補うべき軽微な引用の欠陥である。\n- **D-L6（軽微な欠陥, 0.92）**：(1) の連続レトラクション $r_C$ の構成と連続性は端点の検証を含め厳密であり、(2) の $\\varphi$-反復和族の CP 破綻（$\\varphi(K_{b_m})$ の不動点性と 2 値階段関数列による反例）、(3a) の 2 値関数 $2 \\cdot \\mathbf{1}_W$ 遮断（固定点 $(1,0,0,\\dots)$）、(3b) の逃避列構成（$f$ の全点での連続性の確認を含む）はいずれも正しい。ただし (1) の $\\eta$ の上界に $\\delta$ が抜けており $\\epsilon_\\alpha > \\delta$ の場合に $|h(x)-f(x)| < \\delta - \\eta$ が破綻する点、および (2) の $[1^M]$ と $[1^{M+1}]$ の添字の 1 ずれがある。\n- **D-L7（軽微な欠陥, 0.93）**：コンパクトイデアル上の $(\\varphi', \\Phi')$ 条件から `Proj.IsM3(C_{\\mathcal{I}}(\\mathbb{P}))` を得る議論と、$\\mathcal{I}_{\\mathrm{ctbl}}$ における $\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}}$ の障害および位相の真の包含は正しい。基本近傍系の公理確認と $C_p(\\mathbb{P})$ との分離の具体的記述を 2 行ずつ補えば完璧になる。"
+}

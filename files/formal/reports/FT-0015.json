@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0015",
+  "round": "R08",
+  "lemma_id": "L-0054",
+  "provisional_id": "C-R04-10",
+  "decl": "Proj.L0054",
+  "stmt": "Proj.L0054.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0054.lean",
+  "proof_file": "lean/Proj/Lemmas/L0054.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0054.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "First formal slot in R08 (FT-0015): every point x in a first-countable topological space X : Type admits a closure-preserving open neighborhood basis (constructed from interior of an antitone countable neighborhood basis via Filter.HasBasis.exists_antitone_basis), verified via check.ps1 -Mode lemma -Id L0054 (including kernel replay)."
+}

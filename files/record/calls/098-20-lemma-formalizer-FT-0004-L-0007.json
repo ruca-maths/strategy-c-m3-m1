@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0007",
+  "stmt": "Proj.L0007.Stmt",
+  "stmt_file_path": "c:/strategy-c/m3-m1/lean/Proj/Statements/L0007.lean",
+  "proof_file_path": "c:/strategy-c/m3-m1/lean/Proj/Lemmas/L0007.lean",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0007` (Closed-Set Neighborhood Operator in `M₃` Spaces)\n\nThis file states `Proj.L0007.Stmt`, corresponding to ledger lemma `L-0007`:\nevery M₃ topological space `(X, τ)` (with `X : Type`, per G0 decision) admits\na map `G : Set X → ℕ → Set X` assigning to each closed set `F` and `n : ℕ`\nan open set `G F n` such that:\n1. `G F n` is open and `F ⊆ G F (n + 1) ⊆ G F n` for all `n : ℕ`;\n2. `G F₁ n ⊆ G F₂ n` for closed sets `F₁ ⊆ F₂` and all `n : ℕ`;\n3. `F = ⋂ n, G F n = ⋂ n, closure (G F n)` for every closed set `F`;\n4. for every closed set `F` and `x ∉ F`, there exists `n : ℕ` with\n   `x ∉ closure (⋃ y ∈ F, G {y} n)`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0007`: Every M₃ topological space `X : Type` admits a closed-set\nneighborhood operator `G : Set X → ℕ → Set X` satisfying (1)–(4). -/\nabbrev L0007.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∃ G : Set X → ℕ → Set X,\n      (∀ F : Set X, IsClosed F → ∀ n : ℕ,\n        IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n) ∧\n      (∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ →\n        ∀ n : ℕ, G F₁ n ⊆ G F₂ n) ∧\n      (∀ F : Set X, IsClosed F →\n        F = (⋂ n : ℕ, G F n) ∧\n        F = (⋂ n : ℕ, closure (G F n))) ∧\n      (∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F →\n        ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n))\n\n/-- Nonvacuity witness: the empty space `Empty` satisfies the hypothesis `IsM3`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X), IsM3 X :=\n  ⟨Empty, inferInstance, inferInstance, fun _ _ => ∅,\n    fun U _ => by\n      have hU : U = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n      subst hU\n      exact ⟨fun _ => isOpen_empty, by simp, by simp⟩,\n    fun _ _ _ _ _ _ => Set.Subset.rfl⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0007\nimport Proj.Lemmas.L0003\n\n/-!\n# Proof of Lemma `L-0007` (Closed-Set Neighborhood Operator in `M₃` Spaces)\n\nFormalizes ledger lemma `L-0007` (depends on: `Proj.L0003`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0007`: Every M₃ topological space `X : Type` admits a closed-set\nneighborhood operator `G : Set X → ℕ → Set X` satisfying (1)–(4). -/\ntheorem L0007 : L0007.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "(X, τ) を M₃ 空間とする（G0 決定により X : Type）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → ..."
+    },
+    {
+      "informal": "各閉集合 F ⊆ X と n ∈ ℕ に開集合 G(F, n) ∈ τ を対応させる写像 G が存在する",
+      "lean": "∃ G : Set X → ℕ → Set X, ..."
+    },
+    {
+      "informal": "(1) 各 G(F, n) は開集合であり、F ⊆ G(F, n+1) ⊆ G(F, n)",
+      "lean": "(∀ F : Set X, IsClosed F → ∀ n : ℕ, IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n)"
+    },
+    {
+      "informal": "(2) 閉集合 F₁ ⊆ F₂ に対し、任意の n ∈ ℕ で G(F₁, n) ⊆ G(F₂, n)",
+      "lean": "(∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ → ∀ n : ℕ, G F₁ n ⊆ G F₂ n)"
+    },
+    {
+      "informal": "(3) 任意の閉集合 F に対し F = ⋂_{n ∈ ℕ} G(F, n) = ⋂_{n ∈ ℕ} closure(G(F, n))",
+      "lean": "(∀ F : Set X, IsClosed F → F = (⋂ n : ℕ, G F n) ∧ F = (⋂ n : ℕ, closure (G F n)))"
+    },
+    {
+      "informal": "(4) 任意の閉集合 F ⊆ X と任意の x ∈ X \\ F に対し、ある n ∈ ℕ が存在して x ∉ closure(⋃_{y ∈ F} G({y}, n))（T₁ 性より {y} は閉集合）",
+      "lean": "(∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F → ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n))"
+    }
+  ],
+  "pitfalls": [
+    {"item": "自然数の減算", "result": "該当なし（n + 1 のみ使用）"},
+    {"item": "ゼロ除算", "result": "該当なし"},
+    {"item": "Finset.range の範囲", "result": "該当なし"},
+    {"item": "型強制の位置", "result": "該当なし（Set X と ℕ の直接適用のみ）"},
+    {"item": "量化子の順序", "result": "確認済み: IsM3 X の後ろに ∃ G を配置し、G が (X, τ) に依存する形とした"},
+    {"item": "暗黙の型クラス仮定", "result": "確認済み: [TopologicalSpace X] を明示的に量化し、T₁ 性は IsM3 X の第1成分から与えられる"},
+    {"item": "Set と Finset", "result": "確認済み: ⋃ y ∈ F, G {y} n は Set.iUnion による添字付き和集合"},
+    {"item": "無限大の扱い", "result": "該当なし"},
+    {"item": "極限や漸近の表現", "result": "該当なし"}
+  ],
+  "nonvacuity": "示した（Statements/L0007.lean の example にて Empty : Type が IsM3 を満たすことを構成）",
+  "compile": "ok",
+  "design_notes": "IsM3 の S と同じスタイルで全域関数 G : Set X → ℕ → Set X を量化し、各条件に IsClosed F / IsClosed F₁ → IsClosed F₂ 仮定を付けた。(4) では IsM3 X に含まれる T1Space X から証明側で isClosed_singleton が得られるため、主張自体は G {y} n を直接書いている。Statements/L0007.lean は Proj.Defs のみを import し、Lemmas/L0007.lean は Proj.Statements.L0007 と Proj.Lemmas.L0003 を import した。lake build Proj.Statements.L0007 および lake env lean による両ファイルのコンパイルはコード 0 で成功し、Lemmas/L0007.lean には 14 行目の sorry 警告のみが残る。",
+  "return_reason": null
+}

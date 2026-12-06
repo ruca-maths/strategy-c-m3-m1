@@ -1,0 +1,45 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題候補 C-R04-13 の主張（Z_2 が M_0 空間であり Proj.IsM1(Z_2)・Proj.IsM3(Z_2) を満たすこと、および Z_2 が可算 T_3 空間でありパラコンパクト F_\\sigma-距離化可能空間・特に \\mu-空間であること）および仮定は、SPEC.md §2.1–2.6 の定義および証明の導く結論と完全に一致している。仮定の追加・量化子の変更・定数の緩和はない。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "ステップ 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「任意の $A \\in \\mathrm{CO}(2^\\omega)$ はコンパクト開集合ゆえ」とあるが、$2^\\omega$ 自身がコンパクトであること（したがって閉部分集合 $A$ がコンパクトであること）の根拠が記載されていない（実際 $\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ では clopen 集合は一般にはコンパクトでない）。また `[L-0039]`(1) は $\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ と $\\mathbb{N}^{<\\mathbb{N}}$ に対する主張であり、$2^\\omega$ と $2^{<\\mathbb{N}}$（$2^{<\\omega}$）に適用するには部分空間 $2^\\omega \\subseteq \\mathbb{P}$ への制限（$[s]_{\\mathbb{P}} \\cap 2^\\omega$ の確認）、あるいはステップ 1 の距離 $d$ の開球 $B_d(x, 2^{-n}) = [x|_{n+1}]$ の直接利用を補う必要がある。",
+      "counterexample": null,
+      "suggested_fix": "$2^\\omega = K_{\\mathbf{1}}$（$\\mathbf{1}(i) := 1$）が $\\mathbb{P}$ の閉部分集合であることから `[L-0039]`(3) により $2^\\omega$ のコンパクト性を導き、閉集合 $A \\subseteq 2^\\omega$ のコンパクト性を明記する。また部分空間 $2^\\omega \\subseteq \\mathbb{P}$ への `[L-0039]`(1) の制限（またはステップ 1 の距離 $d$）から $\\{[s] : s \\in 2^{<\\omega}\\}$ が $2^\\omega$ の開基となることを 1 行補う。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\{N(f; K) : K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)\\}$ が $Z_2$ 上の有効な基本開近傍系をなし各 $N(f; K)$ が開集合となること（$N(f; K_1) \\cap N(f; K_2) = N(f; K_1 \\cup K_2)$、$K_1 \\cup K_2 \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$、および $g \\in N(f; K) \\implies N(g; K) = N(f; K)$）の確認が省略されている（有限合併による閉性のみステップ 3 末尾で言及）。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 4 の冒頭で $N(f; K_1) \\cap N(f; K_2) = N(f; K_1 \\cup K_2)$ および $g \\in N(f; K) \\implies N(g; K) = N(f; K)$ を 1 行明記する。"
+    },
+    {
+      "location": "ステップ 10",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「自身への恒等埋め込み（1 因子積）により $\\mu$-空間である」としているが、$\\mu$-空間の定義中の「可算個の…積」を可算無限積 $\\prod_{n \\in \\mathbb{N}} Z_2$ と解釈する場合にも対応させるため、対角埋め込み $f \\mapsto (f, f, \\dots) \\in \\prod_{n \\in \\mathbb{N}} Z_2$ に言及しておくと曖昧さがない。",
+      "counterexample": null,
+      "suggested_fix": "「1 因子積（あるいは対角写像 $f \\mapsto (f, f, \\dots) \\in \\prod_{n \\in \\mathbb{N}} Z_2$ による埋め込み）」と補足する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R04-13",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.92
+    }
+  ],
+  "unverified_premises": [
+    "Morita の定理（Lindelöf 正則空間はパラコンパクトである：ステップ 10）"
+  ],
+  "most_suspicious_step": "ステップ 6（2^ω のコンパクト性の根拠および [L-0039](1) の P = N^N から 2^ω への制限の省略）およびステップ 8（K_B を用いた U_∅ の閉包保存性）",
+  "details": "## 検証詳細（mode: lemma, 対象: C-R04-13）\n\n### 1. 主張の照合と依存関係\n- **主張・定義の一致**：`SPEC.md` §2.1–2.6 と照合し、$T_1$・正則・$T_3$・閉包保存（CP）・$\\sigma$-CP 開基・$M_1$・$M_3$ の定義は完全に一致している。$M_0$ 空間（clopen な $\\sigma$-CP 開基を持つ $T_3$ 空間）は明らかに `Proj.IsM1(Z_2)` を満たし、`[L-0006]`（`非形式検証済み` / `形式検証済み`, `unverified_premises = []`）により `Proj.IsM3(Z_2)` を満たす。\n- **依存台帳補題と未検証前提の推移的確認**：`depends_on` の 3 補題 `L-0006`, `L-0039`, `L-0042` はいずれも `ledger/ledger.jsonl` 上で `非形式検証済み` かつ `unverified_premises: []` である。証明中で引用されている外部定理はステップ 10 の `Morita の定理（Lindelöf 正則空間はパラコンパクト）` のみであり、自己申告欄と一致している。\n\n### 2. ステップごとの検査\n- **ステップ 1–2（$\\Gamma$ の定義・コンパクト性）**：距離 $d$ の超距離性と積位相の誘導、$K = \\emptyset$ の場合（$\\Gamma(\\emptyset) = \\emptyset$）の分岐が正確である。$K \\neq \\emptyset$ に対する点列 $\\{z_k\\} \\subseteq \\Gamma(K)$ の場合分け（$z_k \\in K$ が無限個の場合、同じ $s_k$ が無限回現れる場合、$|s_k| \\to \\infty$ となる場合）および $d(z_{k_j}, w_{k_j}) \\le 2^{-|s_{k_j}|} \\to 0$ の評価に誤りはない（距離空間ゆえコンパクト性と点列コンパクト性が同値）。\n- **ステップ 3（$\\Gamma(\\Gamma(K)) = \\Gamma(K)$ と高々可算保存）**：背理法による $|t| \\le |s|$（$p \\in [t]$ かつ $p = s^\\frown 0^\\omega$ より $[s] \\subseteq [t]$）と $|t| > |s|$（$t = s^\\frown 0^{|t|-|s|}$ より $q = p \\in \\Gamma(K)$）の分岐は端点 $|s|=0, |t|=0$ を含め完全に正しい。$Q_0(\\{0, 1\\})$ の高々可算性と $\\Gamma(K) \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ も正しい。\n- **ステップ 4（$Z_2$ の $T_3$・clopen 性・$T_A$ 同相）**：$C(2^\\omega, \\{0, 1\\}) \\cong \\mathrm{CO}(2^\\omega)$ の同一視、$T_1$ 性、$N(f; K)$ の clopen 性と $T_3$ 性（$K = \\emptyset$ のときは $N(f; \\emptyset) = Z_2$ で自明に成立）、および $T_A(B) = B \\triangle A$ の対合性と $T_A(N(f; K)) = N(T_A(f); K)$ による同相性はいずれも正しい。ただし基本開近傍系の公理（$N(f; K_1) \\cap N(f; K_2) = N(f; K_1 \\cup K_2)$ と $g \\in N(f; K) \\implies N(g; K) = N(f; K)$）の明示的確認は省略されている（軽微）。\n- **ステップ 5（CP 性の点別特徴付け）**：空部分族 $\\mathcal{A}'' = \\emptyset$ および $\\{A \\in \\mathcal{A} : y \\notin \\overline{A}\\} = \\emptyset$ の場合を含めて双方向の同値性が厳密に成り立つ。\n- **ステップ 6（$\\mathrm{CO}(2^\\omega)$ の可算性）**：結論自体は正しいが、$A \\in \\mathrm{CO}(2^\\omega)$ がコンパクトである理由（$2^\\omega$ がコンパクトであること：`[L-0039]`(3) または Tychonoff の定理）が未記載であり、また $\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ に関する `[L-0039]`(1) を $2^\\omega$ へ部分空間制限する説明（またはステップ 1 の距離 $d$ の開球を用いる説明）が抜けている（軽微な欠陥）。\n- **ステップ 7–8（$\\mathcal{U}_\\emptyset$ の CP 性）**：最重要ステップを精査した。$\\mathcal{U}' = \\emptyset$ の自明ケースと $\\mathcal{U}' \\neq \\emptyset$ における $B \\neq \\emptyset$（各 $U \\in \\mathcal{U}_\\emptyset$ は clopen かつ $\\emptyset \\in U$ より $B \\notin \\overline{U} = U \\implies B \\neq \\emptyset$）の導出は正確である。$r \\ge 1$ に対し $K_B = \\{s_1^\\frown 0^\\omega, \\dots, s_r^\\frown 0^\\omega\\}$ は有限集合ゆえ $\\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ に属し、$K_B$ は $U \\in \\mathcal{U}'$ に依らず $B$ のみに依存して構成される。各 $U = N(\\emptyset; \\Gamma(K)) \\in \\mathcal{U}'$ に対し $B \\cap \\Gamma(K) \\neq \\emptyset$ よりある $i$ で $[s_i] \\cap \\Gamma(K) \\neq \\emptyset$、ステップ 3 より $s_i^\\frown 0^\\omega \\in \\Gamma(\\Gamma(K)) = \\Gamma(K)$ かつ $s_i^\\frown 0^\\omega \\in K_B \\subseteq B$ を得る。よって任意の $A \\in N(B; K_B)$ について $s_i^\\frown 0^\\omega \\in A \\cap \\Gamma(K)$ となり $A \\notin U$ が従い、$N(B; K_B) \\cap \\bigcup \\mathcal{U}' = \\emptyset$ すなわち $B \\notin \\overline{\\bigcup \\mathcal{U}'}$ が厳密に示されている。\n- **ステップ 9（(1) の完結）**：同相写像 $T_A$ が $\\emptyset$ を $A$ に写し CP 性と clopen 近傍基性を保つこと、および $\\mathrm{CO}(2^\\omega)$ の可算性から $\\mathcal{B}$ が $\\sigma$-CP な clopen 開基となることが正しく従う。\n- **ステップ 10（(2) の証明）**：可算かつ $T_3$ より Lindelöf 正則、Morita の定理（未検証前提）よりパラコンパクト。$T_1$ 性より各 $\\{f\\}$ は閉じた距離化可能部分空間であり可算和 $Z_2 = \\bigcup_{f \\in Z_2} \\{f\\}$ より $F_\\sigma$-距離化可能。1 因子積による $\\mu$-空間の結論は可算無限積 $\\prod_{n \\in \\mathbb{N}} Z_2$ への対角埋め込みにも直ちに一般化できる。"
+}

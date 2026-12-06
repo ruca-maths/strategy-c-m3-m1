@@ -1,0 +1,40 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.99,
+  "differences": [
+    {
+      "element": "対象空間の宇宙サイズ",
+      "intended": "位相空間 $(X, \\tau)$（SPEC.md §10 の G0 決定により `X : Type` に固定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X]",
+      "direction": "無関係",
+      "lean_ref": "L21"
+    },
+    {
+      "element": "対族の要素型と条件 (i)",
+      "intended": "各 $\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)$ かつ (i) $P_1 \\in \\tau \\land P_1 \\subseteq P_2$",
+      "lean": "P : ℕ → Set (Set X × Set X) かつ ∀ n : ℕ, ∀ p ∈ P n, IsOpen p.1 ∧ p.1 ⊆ p.2",
+      "direction": "無関係",
+      "lean_ref": "L23-L24"
+    },
+    {
+      "element": "条件 (ii) における p.1 ⊆ p.2 の表記",
+      "intended": "x ∈ P_1 ⊆ P_2 ⊆ U",
+      "lean": "x ∈ p.1 ∧ p.2 ⊆ U",
+      "direction": "無関係",
+      "lean_ref": "L25-L26"
+    },
+    {
+      "element": "結論 IsM3 における層化写像 S の定義域",
+      "intended": "S : τ → τ^ω（SPEC.md §2.6）",
+      "lean": "S : Set X → ℕ → Set X に IsOpen U の仮定のもとで IsOpen (S U n) 等を課す（Defs.lean L45-L50）",
+      "direction": "無関係",
+      "lean_ref": "L29"
+    }
+  ],
+  "suggested_fix": "修正不要（意図した主張と形式版は数学的に同値であり、SPEC.md §10 の G0 決定とも整合している）。",
+  "human_attention": [
+    "G0 決定（SPEC.md §10）に従い X : Type（Type 0）に固定されている点（高階宇宙 Type u への一般化は不要であるという前提と整合）。"
+  ],
+  "explanation": "## 判定の根拠\n\n`ledger/proofs/L-0029.md` の意図した主張と、`lean/Proj/Statements/L0029.lean`（および `lean/Proj/Defs.lean`、`problem/SPEC.md`）を要素ごとに照合した結果、両者は数学的に完全に**一致**すると判定した。\n\n### 1. 要素ごとの比較\n\n- **対象・宇宙レベル**: 非形式主張では「$(X, \\tau)$ を $T_1$ 位相空間とする」と述べ、Lean 版（L21–22）は `∀ (X : Type) [TopologicalSpace X], T1Space X → ...` と定式化している。`X : Type`（`Type 0`）への固定は `problem/SPEC.md` §10 の G0 決定（A2）と完全に整合する。また Mathlib の `T1Space X` は単元集合が閉集合であること（SPEC §2.1）と一致する。\n- **対族列の型と条件 (i)**: 非形式主張は各 $\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)$ かつ (i) $P_1 \\in \\tau \\land P_1 \\subseteq P_2$ とする。Lean 版（L23–24）は `P : ℕ → Set (Set X × Set X)` としつつ (i) で `IsOpen p.1 ∧ p.1 ⊆ p.2` を課しており、許容される族の集合として完全に同値である（$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ も一致）。\n- **条件 (ii)**: 非形式主張は「任意の $x \\in X$ と $U \\in \\tau$（$x \\in U$）に対し、ある $n \\in \\mathbb{N}$ と $(P_1, P_2) \\in \\mathcal{P}_n$ で $x \\in P_1 \\subseteq P_2 \\subseteq U$」である。Lean 版（L25–26）は `x ∈ p.1 ∧ p.2 ⊆ U` としており `p.1 ⊆ p.2` が当該行に書かれていないが、条件 (i) によりすべての `p ∈ P n` に対して `p.1 ⊆ p.2` が成り立つため、`(i) ∧ (ii)` の全体として完全に同値である。\n- **条件 (iii)**: 非形式主張の $\\forall n \\in \\mathbb{N},\\ \\forall \\mathcal{P}' \\subseteq \\mathcal{P}_n,\\ \\overline{\\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_1} \\subseteq \\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_2$ は、Lean 版（L27–28）の `∀ n : ℕ, ∀ P' ⊆ P n, closure (⋃ p ∈ P', p.1) ⊆ ⋃ p ∈ P', p.2` と一語一句対応している。\n- **結論 (`IsM3 X`)**: Lean 版（L29）は `Proj.IsM3 X`（`Defs.lean` L43–50）を結論としている。`IsM3` は `T1Space X` と層化写像 `S : Set X → ℕ → Set X` の存在（開集合上での開性・被覆性・閉包和一致性・単調性）を要求する。`S` が `Set X` 全体上の全域関数である点は非開集合上で任意値（例：`∅`）をとりうるため SPEC §2.6 の $\\tau \\to \\tau^\\omega$ と同値であり、`T1Space X` が仮定と結論で重複している点も論理に影響しない。\n\n### 2. 端点・退化ケースの確認\n\n- **空空間 (`X = Empty`)**: 仮定・結論ともに成立する（`L0029.lean` L33–45 の `example` で `P := fun _ => ∅` が仮定を満たす非空虚性証拠も与えられている）。\n- **空部分族 (`P' = ∅`)**: 両者ともに $\\overline{\\emptyset} = \\emptyset \\subseteq \\emptyset$ となり自動的に成り立つ。\n- **一点空間・離散空間・境界集合 (`U = ∅`, `U = Set.univ`)**: すべてにおいて非形式版と Lean 版は同一の真偽を与える。\n\n以上より、逆翻訳の報告とも整合し、確信度 `0.99` で「一致」と判定する。"
+}

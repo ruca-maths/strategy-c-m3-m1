@@ -1,0 +1,37 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は仮定された空間 P = N^N と Y = C_k(P, {0, 1}) 上で主張の (1), (2), (3)（基本近傍の clopen 性・閉部分空間性・IsM3(Y)・T_3 性、Cantor 空間の閉埋め込み・非可算・非 sigma-離散・全点非第一可算・孤立点なし、{N(∅; {x})} の非閉包保存性、および任意の C ⊆ K*(P) に対する閉包保存性の特徴付け）を仮定の追加や改変なしにすべて扱っている。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "ステップ 2（Φ(V) の構成と [x|_d] ⊆ V の場合の z(V, x|_d)）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「V ∩ [s] ≠ ∅ なる各 s に [u] ⊆ V ∩ [s] となる u をとり（|u| ≤ |s| なら t = ⟨⟩、|u| > |s| なら u = s^t）」としているが、[s] ⊆ V の場合にも |u| > |s| となる u を選ぶ余地が文言上残っている。そのため、後の「[x|_d] ⊆ V なら z(V, x|_d) = (x|_d)^0^ω ∈ φ(K)」という推論が現在の定義のままでは成り立たない（例えば [s] ⊆ V, K = {s^0^ω} に対して u = s^1 を選ぶと z(V, s)(|s|) = 1 > 0 = b~_K(|s|) となり φ(K) に入らない）。",
+      "counterexample": "V = P, s = ⟨⟩, K = {0^ω} とし、u = ⟨1⟩ と選ぶと z(V, s) = 1^0^ω ∉ φ(K) = {0^ω} となる。",
+      "suggested_fix": "「[s] ⊆ V ならば u = s（したがって t = ⟨⟩）を選び、そうでない場合のみ [u] ⊆ V ∩ [s] となる u をとる（または長さ |u| が最小の u を選ぶ）」と明記する。"
+    },
+    {
+      "location": "ステップ 2 後半（σ-クッション対開基の構成と被覆性・クッション性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "D = {D_n : n ∈ N} 上で P_n := {(P_1(D_n, K), P_2(D_n, K)) : K ∈ K*(P)} とおく定義が明示されておらず、また被覆性（K を先に固定して f + B(K, ε) ⊆ W をとったあと、より大きいコンパクト集合 φ'(K) 上で f の振れ幅 < ε の円筒被覆をとり互いに素化すること）とクッション性（F_j = U_j ∩ g^{-1}(R \\ (p_j, q_j)) ⊆ V_j ⊆ O_j = U_j ∩ g^{-1}(R \\ [p'_j, q'_j])、J = {j : V_j ≠ ∅} ≠ ∅、L = ⋃_{j∈J} Φ(V_j) ∈ K*(P)、および正定数 ε = min_{j∈J} min_{y∈Φ(V_j)} dist(g(y), [p'_j, q'_j]) > 0 の存在）の論証が概略のキーワードのみに圧縮されている。数学的には補完可能だが、独立検証の観点からは明示を要する。",
+      "counterexample": null,
+      "suggested_fix": "P_n の定義式、φ'(K) 上での有限円筒被覆による被覆性の証明、および F_j, O_j, J, ε の明示的な定義と矛盾の導出を補う。"
+    },
+    {
+      "location": "ステップ 1・2・3（記号 O*(P) と Y ≃ O(P) の詳細）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "O*(P) := O(P) \\ {∅} の定義、超距離 d の明示、および U ↦ 1_U が O(P) → Y の全単射であること（{0, 1} ⊆ R の離散性より f^{-1}({1}) が clopen であること）の短い確認が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "それぞれ 1 行の定義・理由付けを添える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 2 における z(V, s) の選択条件（[s] ⊆ V で t = ⟨⟩ となる保証）および σ-クッション対開基のクッション性の省略部分（g ∉ P_2(D, K) から F_j ⊆ V_j ⊆ O_j と ε > 0 を構成して矛盾を導く部分）。",
+  "details": "## 検証サマリー\n\n目標主張 (1), (2), (3) は数学的にすべて真であり、依存補題 `[L-0002]`, `[L-0005]`, `[L-0029]`, `[L-0030]` からの導出全体も本質的に正しい。ただしステップ 2 に軽微な定義の不備（`[s] ⊆ V` のときの `u` の選び方）および圧縮・省略された箇所があるため、判定は「軽微な欠陥」とした。\n\n### ステップごとの検証\n\n1. **ステップ 1（準備 1）**: 妥当。基本円筒 `[s]` の clopen 性・木構造、枚挙と逐次差による閉集合 `F ⊆ W`（`W` 開）の clopen 分離 `F ⊆ V ⊆ W`、超距離（または離散空間の積）による Hausdorff 性、および射影の有界性と点列コンパクト性（対角線論法）＋可算開基を用いた背理法によるコンパクト性の特徴付け `K ⊆ K_b` はすべて確認できた。\n2. **ステップ 2（$C_k(\\mathbb{P}, \\mathbb{R})$ の `Proj.IsM3` 性）**:\n   - `[L-0030]`(1) より $T_1$ 性および基本近傍 $B(f; K, \\varepsilon)$ の性質が成り立つ。\n   - $\\varphi(K) = K_{\\tilde{b}_K} \\supseteq K$ は累積最大値により単調非減少で $\\mathcal{K}^*(\\mathbb{P})$ に属する。\n   - $\\Phi(V)$ の構成において、$L_d$ の有限性・非空枝から König の補題で得られる極限点 $y \\in \\overline{V} = V$（clopen の閉性）が $V$ の開性に反する議論は正しい。しかし $[s] \\subseteq V$ の場合に $u = s$（$|u| \\le |s|$）を選ぶ指定が抜けているため、文字通りには $z(V, x|_d) = (x|_d)^\\frown 0^\\omega$ が常に成り立たない（軽微な欠陥）。$|u|$ 最小あるいは $[s] \\subseteq V \\implies u = s$ と修正すれば、$[x|_d] \\subseteq V$ では $z(V, x|_d) \\in \\varphi(K)$、$[x|_d] \\not\\subseteq V$ では $x(d) > B_d \\ge M(V, x|_d) \\ge z(V, x|_d)(i)$（$i \\ge d$）と $\\tilde{b}_K$ の単調性より $\\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ が完全に成り立つ。\n   - $\\sigma$-クッション対開基の検証は記述が圧縮されているが、以下のように補完できる：$P_1(D, K)$ は有限個のコンパクト集合 $\\varphi'(K) \\cap U_j$ 上の開集合 $J'_j$ への写像空間なので開集合であり、$K \\subseteq \\varphi'(K)$ と $J'_j \\subseteq J_j$ より $P_1 \\subseteq P_2$。被覆性は $f + B(K, \\varepsilon) \\subseteq W$ なる $K, \\varepsilon$ に対し $\\varphi'(K)$ 上で振れ幅 $< \\varepsilon$ の円筒被覆を互いに素化して得る。クッション性は $g \\in \\overline{\\bigcup_{K \\in \\mathcal{K}'} P_1(D, K)} \\setminus \\bigcup_{K \\in \\mathcal{K}'} P_2(D, K)$（$\\mathcal{K}' \\neq \\emptyset$）と仮定し、$F_j := U_j \\cap g^{-1}(\\mathbb{R} \\setminus (p_j, q_j))$（閉）$\\subseteq O_j := U_j \\cap g^{-1}(\\mathbb{R} \\setminus [p'_j, q'_j])$（開）から clopen 分離 $F_j \\subseteq V_j \\subseteq O_j$、$J := \\{j : V_j \\neq \\emptyset\\} \\neq \\emptyset$、$L := \\bigcup_{j \\in J} \\Phi(V_j) \\in \\mathcal{K}^*(\\mathbb{P})$、および有限集合 $\\Phi(V_j) \\subseteq O_j$ を用いて $\\varepsilon := \\min_{j \\in J} \\min_{y \\in \\Phi(V_j)} \\mathrm{dist}(g(y), [p'_j, q'_j]) > 0$ をとれば、$h \\in P_1(D, K) \\cap (g + B(L, \\varepsilon))$ と $y \\in \\varphi(K) \\cap \\Phi(V_j)$（ただし $K \\cap F_j \\neq \\emptyset$ なる $j$）で $h(y) \\in J'_j$ かつ $|g(y) - h(y)| < \\varepsilon$ が矛盾する。よって `[L-0029]` より `Proj.IsM3(C_k(\\mathbb{P}, \\mathbb{R}))` が従う。\n3. **ステップ 3（(1) の証明）**: 妥当。評価写像の連続性と $\\{0, 1\\}$ の閉性から $Y$ は閉部分空間、`[L-0005]` と `[L-0002]` より `Proj.IsM3(Y)` および $T_3$。$\\varepsilon \\le 1$ と $\\varepsilon > 1$ の場合分けで $\\{N(U; K)\\}$ が開近傍基をなすこと、および補集合の開集合和表示から各 $N(U; K)$ の clopen 性がすべて正しく示されている。\n4. **ステップ 4（(2) の前半）**: 妥当。$\\iota : \\{0, 1\\}^{\\mathbb{N}} \\to Y$ の単射性、連続性、逆写像の連続性（同相埋め込み）、$\\{0, 1\\}^{\\mathbb{N}}$ のコンパクト性と $Y$ の Hausdorff 性による閉部分空間性、第二可算空間の離散部分空間の可算性に基づく非 $\\sigma$-離散性・非可算性がすべて確認できた。\n5. **ステップ 5（(2) の後半）**: 妥当。各 $K_n \\subseteq K_{b^{(n)}}$ に対し $y(n) = b^{(n)}(n) + 1$ とおく対角線構成と $U \\triangle [y|_{m_n}]$ による全点非第一可算性、および同様の対称差による孤立点非存在は完全に正しい。\n6. **ステップ 6（(3) の前半）**: 妥当。各 $N(\\emptyset; \\{x\\})$ が閉集合であること、和が $Y \\setminus \\{\\mathbb{P}\\}$ であること、および $\\mathbb{P} \\setminus [x|_m]$ により $\\mathbb{P}$ が和の閉包に属することから非閉包保存性が示され、部分族として拡大族の非閉包保存性も従う。\n7. **ステップ 7（(3) の後半）**: 妥当。閉集合族の閉包保存性が和集合の閉性すなわち補集合の開性と同値であること、開近傍基 $\\{N(V; L)\\}$ による書き換え、および閉集合 $F = V \\cap L$ と $C = (L \\setminus V) \\cup K$ の clopen 分離による $N(V; L) \\cap N(\\emptyset; K) = \\emptyset \\iff V \\cap L \\cap K \\neq \\emptyset$ の証明は（$\\mathcal{A} = \\emptyset$ の空真ケースも含め）完全に正しい。"
+}

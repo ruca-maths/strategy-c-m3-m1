@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0021",
+  "stmt": "Proj.L0021.Stmt",
+  "stmt_file_path": "lean/Proj/Statements/L0021.lean",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0021` (Countable `M₃` Spaces Are `M₁`)\n\nThis file states `Proj.L0021.Stmt`, corresponding to ledger lemma `L-0021`:\nevery M₃ topological space `(X, τ)` (with `X : Type`, per G0 decision) whose\nunderlying set is countable (`∃ f : X → ℕ, Function.Injective f`) admits a\nσ-closure-preserving open base `⋃ n : ℕ, ℬ n` consisting of clopen sets, and\ntherefore is an M₁ space (`Proj.IsM1 X`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0021`: Every countable M₃ topological space `X : Type` admits a\nσ-closure-preserving open base `⋃ n : ℕ, ℬ n` consisting of clopen sets, and\ntherefore is an M₁ space. -/\nabbrev L0021.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X],\n    IsM3 X →\n    (∃ f : X → ℕ, Function.Injective f) →\n    (∃ ℬ : ℕ → Set (Set X),\n      (∀ n : ℕ, ∀ A ∈ ℬ n, IsClopen A) ∧\n      (∀ n : ℕ, IsClosurePreserving (ℬ n)) ∧\n      IsOpenBase (⋃ n : ℕ, ℬ n)) ∧\n    IsM1 X\n\n/-- Nonvacuity witness: the empty space `Empty` satisfies both the `M₃` and\ncountability hypotheses of `L0021.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X),\n    IsM3 X ∧ (∃ f : X → ℕ, Function.Injective f) :=\n  ⟨Empty, inferInstance,\n    ⟨inferInstance, fun _ _ => ∅,\n      fun U _ => by\n        have hU : U = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n        subst hU\n        exact ⟨fun _ => isOpen_empty, by simp, by simp⟩,\n      fun _ _ _ _ _ _ => Set.Subset.rfl⟩,\n    ⟨Empty.elim, fun x => x.elim⟩⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0021\nimport Proj.Lemmas.L0002\nimport Proj.Lemmas.L0007\nimport Proj.Lemmas.L0013\n\n/-!\n# Proof of Lemma `L-0021` (Countable `M₃` Spaces Are `M₁`)\n\nFormalizes ledger lemma `L-0021` (depends on: `Proj.L0002`, `Proj.L0007`, `Proj.L0013`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0021`: Every countable M₃ topological space `X : Type` admits a\nσ-closure-preserving open base `⋃ n : ℕ, ℬ n` consisting of clopen sets, and\ntherefore is an M₁ space. -/\ntheorem L0021 : L0021.Stmt := by sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "任意の位相空間 (X, τ)（G0 決定により小宇宙）",
+      "lean": "∀ (X : Type) [TopologicalSpace X]"
+    },
+    {
+      "informal": "(X, τ) は M₃ 空間である",
+      "lean": "IsM3 X"
+    },
+    {
+      "informal": "台集合 X が可算（単射 f : X → ℕ が存在）",
+      "lean": "∃ f : X → ℕ, Function.Injective f"
+    },
+    {
+      "informal": "列 {ℬ_n}_{n ∈ ℕ} で ℬ = ⋃_{n ∈ ℕ} ℬ_n をなすものが存在する",
+      "lean": "∃ ℬ : ℕ → Set (Set X), ... (⋃ n : ℕ, ℬ n)"
+    },
+    {
+      "informal": "各 ℬ_n の元は clopen（開かつ閉）集合である",
+      "lean": "∀ n : ℕ, ∀ A ∈ ℬ n, IsClopen A"
+    },
+    {
+      "informal": "各 ℬ_n は閉包保存族である",
+      "lean": "∀ n : ℕ, IsClosurePreserving (ℬ n)"
+    },
+    {
+      "informal": "ℬ = ⋃_{n ∈ ℕ} ℬ_n は (X, τ) の開基である",
+      "lean": "IsOpenBase (⋃ n : ℕ, ℬ n)"
+    },
+    {
+      "informal": "(X, τ) は M₁ 空間である",
+      "lean": "IsM1 X"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: ∀ (X : Type) [TopologicalSpace X], IsM3 X → (∃ f : X → ℕ, Function.Injective f) → ... の順で仮定を配置し、∃ ℬ : ℕ → Set (Set X) を結論に配置"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: [TopologicalSpace X] のみを型クラス仮定とし、IsM3 X は明示的仮定として保持"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: 凍結定義 Proj.IsClosurePreserving と Proj.IsOpenBase に合わせて Set (Set X) を使用"
+    },
+    {
+      "item": "無限大・極限や漸近の表現",
+      "result": "該当なし"
+    },
+    {
+      "item": "宇宙レベル・開基の定義",
+      "result": "対処済み: SPEC §10 (G0) に従い X : Type (Type 0) に固定。開基は lean/Proj/Defs.lean の凍結定義 Proj.IsOpenBase を使用（Proj.IsM1 の定義とも直接整合）"
+    }
+  ],
+  "nonvacuity": "示した（Empty 上の標準位相において IsM3 Empty と ∃ f : Empty → ℕ, Function.Injective f を満たす example を lean/Proj/Statements/L0021.lean 内に構成）",
+  "compile": "ok（lean/ にて lake build Proj.Statements.L0021 が終了コード 0 で完了、L0021.lean 内に sorry・エラー・警告なし）",
+  "return_reason": null
+}

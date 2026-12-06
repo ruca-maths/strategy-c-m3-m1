@@ -1,0 +1,43 @@
+=== lake build Proj.Defs Proj.Problem Proj.DefsTest ===
+EXIT_CODE: 0
+⚠ [3561/3566] Built Proj.Defs (2.5s)
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj/Defs.lean:52:8: '' starts on column 8, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3562/3566] Ran Proj.Defs:irArts
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3563/3566] Built Proj.Problem (2.3s)
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj/Problem.lean:16:8: '' starts on column 8, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3564/3566] Ran Proj.Problem:irArts
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3565/3566] Built Proj.DefsTest (3.4s)
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Discrete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDistance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj/DefsTest.lean:305:8: '' starts on column 8, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3566/3566] Ran Proj.DefsTest:irArts
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Discrete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDistance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3566 jobs).
+
+=== forbidden syntax scan (Defs.lean, Problem.lean) ===
+CLEAN (0 hits)

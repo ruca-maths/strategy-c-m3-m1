@@ -1,0 +1,54 @@
+{
+  "decl": "Proj.L0005.Stmt",
+  "target_file": "lean/Proj/Statements/L0005.lean",
+  "defs_file": "lean/Proj/Defs.lean",
+  "reverse_translation": {
+    "definitions": [
+      {
+        "name": "Proj.IsClosurePreserving",
+        "signature": "{X : Type*} [TopologicalSpace X] (𝒜 : Set (Set X)) : Prop",
+        "expanded_meaning": "任意の宇宙の型 X とその上の位相空間構造のもとで、部分集合族 𝒜 ⊆ 𝒫(X) の任意の部分族 𝒜' ⊆ 𝒜 に対し、和集合 ⋃₀ 𝒜' の閉包が各元 A ∈ 𝒜' の閉包の和集合 ⋃_{A ∈ 𝒜'} closure A に等しいこと。",
+        "notes": "𝒜' は空族・有限族・無限族のすべてを含む（𝒜' = ∅ のときは両辺とも ∅ で自明に成立）。"
+      },
+      {
+        "name": "Proj.IsSigmaClosurePreserving",
+        "signature": "{X : Type*} [TopologicalSpace X] (ℬ : Set (Set X)) : Prop",
+        "expanded_meaning": "自然数 ℕ で添字づけられた部分集合族の列 ℬseq : ℕ → Set (Set X) が存在し、ℬ = ⋃_{n ∈ ℕ} ℬseq(n) かつ各 n ∈ ℕ について IsClosurePreserving (ℬseq n) が成り立つこと。",
+        "notes": "ℬseq n 同士が互いに素である必要はなく、空な族を含んでよい。"
+      },
+      {
+        "name": "Proj.IsOpenBase",
+        "signature": "{X : Type*} [TopologicalSpace X] (ℬ : Set (Set X)) : Prop",
+        "expanded_meaning": "ℬ のすべての元 B が開集合であり、かつ任意の点 x ∈ X と x ∈ U なる任意の開集合 U ⊆ X に対し、x ∈ B ⊆ U を満たす B ∈ ℬ が存在すること。",
+        "notes": "L0005.Stmt では直接使われていない。"
+      },
+      {
+        "name": "Proj.IsM1",
+        "signature": "(X : Type*) [TopologicalSpace X] : Prop",
+        "expanded_meaning": "T1Space X かつ RegularSpace X であり、さらに IsOpenBase ℬ かつ IsSigmaClosurePreserving ℬ を満たす部分集合族 ℬ : Set (Set X) が存在すること。",
+        "notes": "L0005.Stmt では直接使われていない。"
+      },
+      {
+        "name": "Proj.IsM3",
+        "signature": "(X : Type*) [TopologicalSpace X] : Prop",
+        "expanded_meaning": "位相空間 X について：(1) T1Space X が成り立ち、かつ (2) 写像 S : Set X → ℕ → Set X が存在して、(2a) 任意の開集合 U ⊆ X と任意の n ∈ ℕ に対して S U n は開集合であり、U = ⋃_{n ∈ ℕ} S U n かつ U = ⋃_{n ∈ ℕ} closure (S U n) を満たし、(2b) 任意の開集合 U, V ⊆ X について U ⊆ V ならばすべての n ∈ ℕ で S U n ⊆ S V n を満たすこと。",
+        "notes": "X は宇宙多相 Type*。S の第1引数は開集合の型ではなく Set X 全体だが、条件 (2a)(2b) は IsOpen U, IsOpen V の場合のみ課されるため非開集合での値は無制約。また n に関する単調性 S U n ⊆ S U (n+1) は要求されていない。"
+      }
+    ],
+    "literal_statement": "宇宙レベル 0 の型（X : Type）、X 上の任意の位相構造（[TopologicalSpace X]）、および X の任意の部分集合（Y : Set X）に対して、もし X が IsM3 X を満たすならば、Y に型強制された部分型 ↥Y（すなわち {x : X // x ∈ Y}）に X からの部分空間位相を入れた位相空間が IsM3 (↥Y) を満たす。",
+    "lean_specific_effects": {
+      "universe_fixation": "IsM3 自体は (X : Type*) と宇宙多相に定義されているが、L0005.Stmt は ∀ (X : Type) と記述されているため、X は宇宙レベル 0（Type 0）に固定されている。Type 1 以上の位相空間については何も主張していない。",
+      "coercion_and_subspace_topology": "IsM3 の第1引数は型（Type*）を要求するため、Y : Set X に対して IsM3 Y と書くと暗黙に部分型 ↥Y = {x : X // x ∈ Y}（型は Type 0）への型強制が働く。さらに IsM3 には [TopologicalSpace ↥Y] が必要だが引数で明示されていないため、Mathlib の型クラス合成により X からの部分空間位相（誘導位相）が自動的に合成される。したがって IsM3 Y 内の T1Space、IsOpen、closure、Set はすべて部分空間位相に関するものになる。",
+      "quantifier_ranges": "Y : Set X には非空・開・閉などの条件がなく、空集合 ∅ から全体集合 Set.univ まで任意の部分集合にわたる。IsM3 内の S : Set X → ℕ → Set X（および IsM3 ↥Y 内の S_Y : Set ↥Y → ℕ → Set ↥Y）の添字は ℕ（0 を含む自然数全体）である。"
+    },
+    "endpoint_behavior": {
+      "X_eq_Empty": "ファイル内の example で構成されているように IsM3 Empty は成り立つ。このとき Y = ∅ のみがあり、↥Y も空な位相空間となって IsM3 ↥Y が成り立つ。",
+      "Y_eq_empty": "X が任意の IsM3 空間でも、Y = ∅ のとき ↥Y は空な型となり、T1Space ↥∅ は空虚に真、唯一の開集合 ∅ に S _ _ = ∅ を取れば IsM3 ↥∅ は成り立つ。",
+      "Y_eq_univ": "Y = Set.univ のとき、部分空間位相は元の位相空間 X と同相になり、仮定 IsM3 X から従う。",
+      "Y_singleton": "一点集合 Y = {x} のときは一点空間となり、T1Space は真、開集合は ∅ と全体のみで S U _ = U とすれば IsM3 ↥Y が成り立つ。"
+    },
+    "vacuity_and_triviality": "仮定 IsM3 X は空虚ではない（実際 L0005.lean 内の example が Empty に対する IsM3 Empty の証明を与えており、一点空間や離散空間でも S U _ = U と置くことで成り立つ）。結論 IsM3 ↥Y は無条件に自明な命題ではない（T1Space 自体は任意の部分空間に遺伝するが、閉包条件と開集合上の単調性を持つ開集合族 S の存在は部分空間位相の閉包 closure_Y(A) = closure_X(A) ∩ Y に関して構成し直す必要があるため自明ではない）。ただし X : Type による宇宙レベル 0 への制限には注意が必要である。"
+  },
+  "one_sentence_summary": "宇宙レベル 0（Type）の任意の位相空間 X が T₁ であり、開集合を閉包も含めて内部に収まる開集合の可算和で包含単調に近似する写像 S : Set X → ℕ → Set X を持つならば、X の任意の部分集合 Y に部分空間位相を入れた位相空間もまた同じ性質を持つ。",
+  "markdown_report": "## 1. 定義の逆翻訳\n- **名前**: `Proj.IsClosurePreserving {X : Type*} [TopologicalSpace X] (𝒜 : Set (Set X)) : Prop`\n  - **展開した意味**: 任意の宇宙の型 $X$ とその上の位相構造のもとで、$X$ の部分集合族 $\\mathcal{A} \\subseteq \\mathcal{P}(X)$ の任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{A}$ に対し、$\\bigcup_{A \\in \\mathcal{A}'} A$ の閉包が $\\bigcup_{A \\in \\mathcal{A}'} \\overline{A}$ に等しいこと。\n  - **注意点**: $\\mathcal{A}' = \\emptyset$ や無限部分族も対象に含まれる（$\\mathcal{A}' = \\emptyset$ では両辺とも $\\emptyset$）。\n- **名前**: `Proj.IsSigmaClosurePreserving {X : Type*} [TopologicalSpace X] (ℬ : Set (Set X)) : Prop`\n  - **展開した意味**: 列 $\\mathcal{B}_{\\mathrm{seq}} : \\mathbb{N} \\to \\mathcal{P}(\\mathcal{P}(X))$ が存在し、$\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_{\\mathrm{seq}}(n)$ かつすべての $n \\in \\mathbb{N}$ について `IsClosurePreserving` $(\\mathcal{B}_{\\mathrm{seq}}(n))$ が成り立つこと。\n  - **注意点**: 互いに素である必要はなく、空族を含みうる。\n- **名前**: `Proj.IsOpenBase {X : Type*} [TopologicalSpace X] (ℬ : Set (Set X)) : Prop`\n  - **展開した意味**: $\\mathcal{B}$ のすべての元が開集合であり、任意の $x \\in X$ と $x \\in U$ なる任意の開集合 $U \\subseteq X$ に対して $x \\in B \\subseteq U$ なる $B \\in \\mathcal{B}$ が存在すること。\n  - **注意点**: `L0005.Stmt` では使われていない。\n- **名前**: `Proj.IsM1 (X : Type*) [TopologicalSpace X] : Prop`\n  - **展開した意味**: `T1Space X` かつ `RegularSpace X` であり、さらに `IsOpenBase` $\\mathcal{B}$ かつ `IsSigmaClosurePreserving` $\\mathcal{B}$ を満たす $\\mathcal{B} \\subseteq \\mathcal{P}(X)$ が存在すること。\n  - **注意点**: `L0005.Stmt` では使われていない。\n- **名前**: `Proj.IsM3 (X : Type*) [TopologicalSpace X] : Prop`\n  - **展開した意味**: 位相空間 $X$ について、(1) `T1Space X` が成り立ち、かつ (2) 写像 $S : \\mathcal{P}(X) \\to \\mathbb{N} \\to \\mathcal{P}(X)$ が存在して、(2a) 任意の開集合 $U \\subseteq X$ に対し、すべての $n \\in \\mathbb{N}$ で $S(U, n)$ は開集合であり、$U = \\bigcup_{n \\in \\mathbb{N}} S(U, n)$ かつ $U = \\bigcup_{n \\in \\mathbb{N}} \\overline{S(U, n)}$ を満たし、(2b) 任意の開集合 $U, V \\subseteq X$ に対し $U \\subseteq V$ ならばすべての $n \\in \\mathbb{N}$ で $S(U, n) \\subseteq S(V, n)$ を満たすこと。\n  - **注意点**: $X$ は宇宙多相 `Type*`。$S$ は開集合の型ではなく `Set X` 全体上で定義されているが、条件は開集合に対してのみ課される。また $n$ に関する単調性 $S(U, n) \\subseteq S(U, n+1)$ は要求されていない。\n\n## 2. 主張の逆翻訳\n`Proj.L0005.Stmt` は、`abbrev` により次と同値な命題である：\n宇宙レベル 0 に属する任意の型 $X$（`X : Type`）、$X$ 上の任意の位相構造（`[TopologicalSpace X]`）、および $X$ の任意の部分集合 $Y$（`Y : Set X`）に対して、もし $X$ が `IsM3 X` を満たすならば、$Y$ を部分型 `↥Y`（$= \\{x : X \\mid x \\in Y\\}$）へ型強制し、$X$ からの部分空間位相を自動的に与えた位相空間が `IsM3 (↥Y)` を満たす。\n\n（なお、同ファイル内の無名 `example` は、`X = Empty`、唯一の位相、`Y = ∅` に対して `IsM3 Empty` が成り立つことを示している。）\n\n## 3. Lean 特有の振る舞いの影響\n- **宇宙固定**: `IsM3` は `X : Type*` で宇宙多相だが、`L0005.Stmt` では `∀ (X : Type)` として宇宙レベル 0（`Type 0`）に固定されている。したがって `Type 1` 以上の空間には言及していない。\n- **型強制と型クラス合成**: `Y` の型は `Set X`（$= X \\to \\mathrm{Prop}$）だが、`IsM3` の第1引数が `Type*` であるため、`IsM3 Y` において暗黙に `Subtype`（`↥Y : Type`）への型強制が入る。さらに第2引数 `[TopologicalSpace ↥Y]` には、`[TopologicalSpace X]` から Mathlib の標準インスタンス（部分空間位相 / `induced Subtype.val`）が合成される。このため `IsM3 Y` 内の `T1Space`、`IsOpen`、`closure` はすべて部分空間位相に基づく。\n- **量化子の範囲**: `Y : Set X` に非空性・開性・閉性などの仮定はなく、任意の部分集合が対象となる。`S` の添字 `ℕ` は $0$ を含む自然数全体である。\n\n## 4. 端点での意味\n- **$X = \\mathrm{Empty}$ のとき**: `Y = ∅` のみ存在し、ファイル内の `example` の通り `IsM3 Empty` が成立し、`↥∅` も空空間なので `IsM3 (↥∅)` も成立する。\n- **$Y = \\emptyset$ のとき**: 任意の `IsM3` 空間 $X$ に対し、`↥∅` は空な型となる。`T1Space` は空虚に真であり、唯一の開集合 $\\emptyset$ に $S(\\emptyset, n) = \\emptyset$ を割り当てれば `IsM3 (↥∅)` は成立する。\n- **$Y = X$（`Set.univ`）のとき**: 部分空間位相は $X$ と同相であり、仮定 `IsM3 X` から結論が従う。\n- **$Y = \\{x\\}$（一点集合）のとき**: 一点空間は `T1Space` であり、開集合は $\\emptyset$ と全体のみなので $S(U, n) = U$ と取れば `IsM3 (↥{x})` が成立する。\n\n## 5. 空虚さ・自明さについての所見\n- **空虚でないこと**: 仮定 `IsM3 X` は空虚ではない（`Empty` で成立することが同ファイル内の `example` で証明されており、離散空間などでも $S(U, n) = U$ で成立する）。\n- **自明でないこと**: 任意の位相空間で成立する自明な命題ではない。`T1Space` 性は任意の部分空間に遺伝するが、`IsM3 Y` の後半条件は部分空間位相での開集合・閉包（$\\overline{A}^Y = \\overline{A}^X \\cap Y$）に対して包含単調な写像 $S_Y$ の存在を要求するため、一般の部分集合 $Y$（開集合とは限らない）では構成が非自明になる。\n\n## 6. 一文での要約\n宇宙レベル 0（`Type`）の任意の位相空間 $X$ が $T_1$ であり、各開集合 $U$ を閉包ごと $U$ 内に収まる開集合の可算和として開集合の包含関係に単調に表せるならば、$X$ の任意の部分集合 $Y$ に部分空間位相を入れた空間もまた同じ性質を満たす。"
+}

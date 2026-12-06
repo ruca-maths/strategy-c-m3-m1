@@ -1,0 +1,12 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張内の M_3 空間および T_3 空間の定義は SPEC.md §2.1, §2.6（および lean/Proj/Defs.lean）と完全に一致しており、仮定の追加・量化子の変更・定数の緩和はない。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 7〜8（$\\overline{S(W, n)} \\subseteq W = X \\setminus F$ から開集合 $V := X \\setminus \\overline{U}$ を構成し、$F \\subseteq V$ かつ $U \\cap V = \\emptyset$ を導く箇所）。任意の集合に対する $\\overline{U}$ の閉性と $U \\subseteq \\overline{U}$、および補集合の反転規則により完全に正当化される。",
+  "details": "### 主張の照合\n- 目標と証明された主張は一致している。$M_3$ 空間の定義には $T_1$ 性および層化写像 $S$ の存在が含まれ、$T_3$ 空間の定義は $T_1$ 空間かつ正則空間（任意の閉集合 $F \\subseteq X$ と点 $x \\in X \\setminus F$ に対し互いに素な開集合 $U, V$ で $x \\in U, F \\subseteq V$ を満たすものが存在）である。\n\n### 依存・前提の確認\n- `depends_on` および `unverified_premises` は空であり、未検証の外部定理は一切使用していない。\n\n### ステップごとの検証\n1. **ステップ 1–2**: $(X, \\tau)$ が $M_3$ 空間であることから、定義により $(X, \\tau)$ は $T_1$ 空間であり、層化写像 $S$ を持つ。\n2. **ステップ 3–4**: 任意の閉集合 $F \\subseteq X$ と $x \\in X \\setminus F$ をとる。$W := X \\setminus F$ は閉集合の補集合なので $W \\in \\tau$ かつ $x \\in W$ である。\n3. **ステップ 5–6**: 条件 (i) より $W = \\bigcup_{n \\in \\mathbb{N}} S(W, n)$ であるため、ある $n \\in \\mathbb{N}$ について $x \\in S(W, n)$ となる。$U := S(W, n)$ とおくと、$S(W, \\cdot) \\in \\tau^{\\mathbb{N}}$ より $U \\in \\tau$ かつ $x \\in U$ である。\n4. **ステップ 7**: 条件 (i) の第2等式 $W = \\bigcup_{k \\in \\mathbb{N}} \\overline{S(W, k)}$ より、特定の添字 $n$ に対して $\\overline{U} = \\overline{S(W, n)} \\subseteq W = X \\setminus F$ が成り立つ。\n5. **ステップ 8**: $V := X \\setminus \\overline{U}$ とおく。$\\overline{U}$ は閉集合であるため $V \\in \\tau$ である。$\\overline{U} \\subseteq X \\setminus F$ の両辺の補集合をとれば $F \\subseteq X \\setminus \\overline{U} = V$ を得る。また $U \\subseteq \\overline{U}$ であるから $U \\cap V = U \\cap (X \\setminus \\overline{U}) = \\emptyset$ である。よって正則性が示され、ステップ 2 の $T_1$ 性と合わせて $(X, \\tau)$ は $T_3$ 空間である。\n\n### 端点・退化ケースの確認\n- $X = \\emptyset$ または $F = X$: $x \\in X \\setminus F$ を満たす点が存在しないため、正則性の条件は空に成立し、$T_1$ 性も成立する。\n- $F = \\emptyset$: $W = X \\in \\tau$ となり、$U = S(X, n) \\in \\tau$ と $V = X \\setminus \\overline{U} \\in \\tau$ に対し $\\emptyset = F \\subseteq V$ かつ $U \\cap V = \\emptyset$ が問題なく成り立つ。\n- 層化写像の単調性条件 (ii) は証明中で使用されていないが、仮定を強めているわけではなく、主張の論理的正当性に支障はない。"
+}

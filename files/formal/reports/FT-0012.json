@@ -1,0 +1,21 @@
+{
+    "report_id":  "FT-0012",
+    "round":  "R06",
+    "lemma_id":  "L-0037",
+    "provisional_id":  "C-R03-06",
+    "decl":  "Proj.L0037",
+    "stmt":  "Proj.L0037.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0037.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0037.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.98,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0037.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   "propext",
+                   "Classical.choice",
+                   "Quot.sound"
+               ],
+    "notes":  "Second formal slot in R06 (FT-0012): Monotone disjoint open-set extender kappa : tau_F -\u003e tau for closed subsets in Proj.IsM3 spaces, verified via check.ps1 -Mode lemma -Id L0037 -FreshReplay (default non-fresh leanchecker hit Windows virtual memory limit)."
+}

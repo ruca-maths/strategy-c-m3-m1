@@ -1,0 +1,17 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.99,
+  "differences": [],
+  "suggested_fix": "",
+  "human_attention": [],
+  "explanation": "## 判定根拠（`Proj.L0013.Stmt` vs 非形式補題 `L-0013`）\n\n`lean/Proj/Statements/L0013.lean`（23–34行目）、`lean/Proj/Defs.lean`（43–50行目）、および Mathlib の `NormalSpace` 定義（`Mathlib/Topology/Separation/Regular.lean` 512–514行目）を直接確認した結果、形式版と非形式主張は意味論的に完全に**一致**している。\n\n### 要素ごとの照合\n1. **空間の宇宙と位相構造（24行目）**：\n   - 意図：`SPEC.md` §10（G0 決定）により `X : Type`（`Type 0`）上の任意の位相空間 $(X, \\tau)$。\n   - Lean：`∀ (X : Type) [TopologicalSpace X], ...`。\n   - 判定：仕様に厳密準拠して一致。\n2. **仮定（24行目, `Defs.lean` 43–50行目）**：\n   - 意図：$(X, \\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）。\n   - Lean：`IsM3 X`（`T1Space X` および開集合の単調な層化写像 `S : Set X → ℕ → Set X` の存在）。\n   - 判定：一致。\n3. **結論(1) 正規性（25行目）**：\n   - 意図：正規空間である。\n   - Lean：`NormalSpace X`（互いに素な任意の2つの閉集合が `SeparatedNhds` すなわち互いに素な開近傍で分離される）。仮定 `IsM3 X` がすでに `T1Space X` を含むため、$T_1$ を正規の定義に含める流儀（`T4Space X`）と含めない流儀（`NormalSpace X`）はこの仮定下で同値である。\n   - 判定：一致。\n4. **結論(2) 開集合の $F_\\sigma$ 性（26–27行目）**：\n   - 意図：すべての開集合が $F_\\sigma$ 集合（閉集合の可算和）である。\n   - Lean：`∀ U : Set X, IsOpen U → ∃ F : ℕ → Set X, (∀ n : ℕ, IsClosed (F n)) ∧ U = ⋃ n : ℕ, F n`。空集合 $\\emptyset$ は閉集合であるため、空な可算族（和は $\\emptyset$）や有限族も `ℕ` 添字列の定値拡張・パディングにより漏れなく表現でき、可算和と同値である。\n   - 判定：一致。\n5. **結論(3) 単調正規性（28–34行目）**：\n   - 意図：互いに素な閉集合の組 $(A, B)$ に開集合 $H(A, B)$ を割り当てる写像が存在し、(i) $A \\subseteq H(A, B) \\subseteq \\overline{H(A, B)} \\subseteq X \\setminus B$、(ii) $A \\cap B = \\emptyset, A' \\cap B' = \\emptyset, A \\subseteq A', B' \\subseteq B \\implies H(A, B) \\subseteq H(A', B')$ を満たす。\n   - Lean：全域関数 `H : Set X → Set X → Set X` の存在として定式化され、条件 (a)（29–30行目）は `IsClosed A → IsClosed B → Disjoint A B → IsOpen (H A B) ∧ A ⊆ H A B ∧ closure (H A B) ⊆ Bᶜ`、条件 (b)（31–34行目）は両組が閉かつ互いに素で `A ⊆ A'`, `B' ⊆ B` なら `H A B ⊆ H A' B'` を課している。領域外の入力には制約を課さないため部分写像の存在と同値であり、`H A B ⊆ closure (H A B)` は常に成り立つため (a) は (i) と同値である。\n   - 判定：一致。\n\n### 端点・退化ケースの確認\n- **空空間 $X = \\emptyset$**：`IsM3 Empty` は `L0013.lean` 37–43行目で証明済みであり、空空間上では `NormalSpace`、$U=\\emptyset=\\bigcup_n \\emptyset$、$H(A,B)=\\emptyset$ がいずれも成立し、非形式・形式ともに真。\n- **単元空間 $X = \\{x\\}$**：離散空間であり、両者とも真。\n- **$(A, B) = (\\emptyset, X)$ および $(X, \\emptyset)$**：双方とも $H(\\emptyset, X) = \\emptyset$ および $H(X, \\emptyset) = X$ を強制し、整合的である。",
+  "mismatches": [],
+  "edge_cases": [
+    "空空間 X = ∅: IsM3 Empty が成立し、NormalSpace、F_σ 条件（F n = ∅）、単調正規作用素（H A B = ∅）のすべてが非形式・形式ともに真。",
+    "単元空間 X = {x}: 離散空間として M_3 かつ完全正規・単調正規であり、非形式・形式ともに真。",
+    "端点対 (A, B) = (∅, X), (X, ∅): closure (H ∅ X) ⊆ Xᶜ = ∅ より H ∅ X = ∅、X ⊆ H X ∅ より H X ∅ = X が両者で同様に強制される。",
+    "非閉集合や非互いに素な対に対する H の値: 形式版では全域関数 H の定義域外を無制約としており、互いに素な閉集合対上の部分写像の存在と論理的に同値。"
+  ],
+  "recommendation": "一致と判定されたため、このまま L-0013 の主張ファイル lean/Proj/Statements/L0013.lean を凍結して形式証明へ進んでよい。"
+}

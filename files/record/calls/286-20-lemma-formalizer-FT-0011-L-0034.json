@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0034",
+  "stmt": "Proj.L0034.Stmt",
+  "stmt_file_path": "lean/Proj/Statements/L0034.lean",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0034` (g-Function Properties and Heath–Hodel Conditions (B), (C))\n\nThis file states `Proj.L0034.Stmt`, corresponding to ledger lemma `L-0034`:\nfor any M₃ topological space `(X, τ)` (with `X : Type`, per G0 decision) and any\nclosed-set neighborhood operator `G : Set X → ℕ → Set X` satisfying the four\nconditions of `[L-0007]`, setting `g n x := G {x} n` gives:\n1. for all `n : ℕ` and `x : X`, `IsOpen (g n x)` and `x ∈ g (n + 1) x ⊆ g n x`;\n2. (Heath–Hodel Condition (C)) for any `p : X` and sequences `y x : ℕ → X`\n   with `p ∈ g n (y n)` and `y n ∈ g n (x n)` for all `n : ℕ`, the sequence\n   `x` converges to `p` (for every open `W` with `p ∈ W`, there exists `K : ℕ`\n   such that `x n ∈ W` for all `n ≥ K`);\n3. (Corollary: Condition (B)) for any `p : X` and sequence `x : ℕ → X` with\n   `p ∈ g n (x n)` for all `n : ℕ`, the sequence `x` converges to `p`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0034`: In any M₃ topological space `X : Type`, the function\n`g n x := G {x} n` induced by a closed-set neighborhood operator `G` from\n`[L-0007]` satisfies basic open-neighborhood monotonicity (1), Heath–Hodel\nCondition (C) (2), and Condition (B) (3). -/\nabbrev L0034.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X],\n    IsM3 X →\n    ∀ G : Set X → ℕ → Set X,\n      ((∀ F : Set X, IsClosed F → ∀ n : ℕ,\n        IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n) ∧\n      (∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ →\n        ∀ n : ℕ, G F₁ n ⊆ G F₂ n) ∧\n      (∀ F : Set X, IsClosed F →\n        F = (⋂ n : ℕ, G F n) ∧\n        F = (⋂ n : ℕ, closure (G F n))) ∧\n      (∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F →\n        ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n))) →\n      let g : ℕ → X → Set X := fun n x => G {x} n\n      (∀ n : ℕ, ∀ x : X, IsOpen (g n x) ∧ x ∈ g (n + 1) x ∧ g (n + 1) x ⊆ g n x) ∧\n      (∀ p : X, ∀ y x : ℕ → X,\n        (∀ n : ℕ, p ∈ g n (y n) ∧ y n ∈ g n (x n)) →\n        ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W) ∧\n      (∀ p : X, ∀ x : ℕ → X,\n        (∀ n : ℕ, p ∈ g n (x n)) →\n        ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W)\n\n/-- Nonvacuity witness: the empty space `Empty` with `G := fun _ _ => ∅`\nsatisfies both `IsM3` and the four `[L-0007]` operator hypotheses of `L0034.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X),\n    IsM3 X ∧\n    ∃ G : Set X → ℕ → Set X,\n      (∀ F : Set X, IsClosed F → ∀ n : ℕ,\n        IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n) ∧\n      (∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ →\n        ∀ n : ℕ, G F₁ n ⊆ G F₂ n) ∧\n      (∀ F : Set X, IsClosed F →\n        F = (⋂ n : ℕ, G F n) ∧\n        F = (⋂ n : ℕ, closure (G F n))) ∧\n      (∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F →\n        ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n)) :=\n  ⟨Empty, inferInstance,\n    ⟨inferInstance, fun _ _ => ∅,\n      fun U _ => by\n        have hU : U = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n        subst hU\n        exact ⟨fun _ => isOpen_empty, by simp, by simp⟩,\n      fun _ _ _ _ _ _ => Set.Subset.rfl⟩,\n    fun _ _ => ∅,\n    fun F _ n => by\n      have hF : F = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n      subst hF\n      exact ⟨isOpen_empty, Set.Subset.rfl, Set.Subset.rfl⟩,\n    fun _ _ _ _ _ _ => Set.Subset.rfl,\n    fun F _ => by\n      have hF : F = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n      subst hF\n      exact ⟨by simp [Set.iInter_const], by simp [Set.iInter_const]⟩,\n    fun _ _ x => x.elim⟩\n\nend Proj\n",
+  "proof_file": "未作成（要件1に基づき `lean/Proj/Statements/L0034.lean` のみを出力。後続工程の雛形：`import Proj.Statements.L0034\\n\\nnamespace Proj\\n\\ntheorem L0034 : L0034.Stmt := by sorry\\n\\nend Proj`）",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "$(X, \\tau)$ は $M_3$ 空間（`Proj.IsM3`）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →"
+    },
+    {
+      "informal": "`[L-0007]` の閉層化写像 $G$",
+      "lean": "∀ G : Set X → ℕ → Set X, (... 4 conditions from Proj.L0007.Stmt ...) →"
+    },
+    {
+      "informal": "各 $n \\in \\mathbb{N}$ と $x \\in X$ で $g(n, x) := G(\\{x\\}, n)$",
+      "lean": "let g : ℕ → X → Set X := fun n x => G {x} n"
+    },
+    {
+      "informal": "(1) すべての $n \\in \\mathbb{N}$ と $x \\in X$ に対し、$g(n, x) \\in \\tau$ かつ $x \\in g(n+1, x) \\subseteq g(n, x)$",
+      "lean": "(∀ n : ℕ, ∀ x : X, IsOpen (g n x) ∧ x ∈ g (n + 1) x ∧ g (n + 1) x ⊆ g n x)"
+    },
+    {
+      "informal": "(2) 任意の点 $p \\in X$ と点列 $(y_n)_{n \\in \\mathbb{N}}, (x_n)_{n \\in \\mathbb{N}} \\in X^{\\mathbb{N}}$ が、すべての $n \\in \\mathbb{N}$ について $p \\in g(n, y_n)$ かつ $y_n \\in g(n, x_n)$ を満たすならば、任意の $W \\in \\tau$（$p \\in W$）に対し $\\exists K \\in \\mathbb{N},\\ \\forall n \\ge K,\\ x_n \\in W$",
+      "lean": "(∀ p : X, ∀ y x : ℕ → X, (∀ n : ℕ, p ∈ g n (y n) ∧ y n ∈ g n (x n)) → ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W)"
+    },
+    {
+      "informal": "(3) 任意の点 $p \\in X$ と点列 $(x_n)_{n \\in \\mathbb{N}} \\in X^{\\mathbb{N}}$ が、すべての $n \\in \\mathbb{N}$ について $p \\in g(n, x_n)$ を満たすならば、$(x_n)_{n \\in \\mathbb{N}}$ は $p$ に収束する",
+      "lean": "(∀ p : X, ∀ x : ℕ → X, (∀ n : ℕ, p ∈ g n (x n)) → ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の切り捨て減算",
+      "result": "該当なし（`n + 1` と `K ≤ n` のみ使用）"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし（`X : Type` 上の `Set X` および `ℕ → X` のみ使用）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み：`(X : Type) [TopologicalSpace X] → IsM3 X → ∀ G` とし、各条件内も `p`, `y`, `x`, `W`, `K`, `n` の順で自然言語通りに配置"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み：`[TopologicalSpace X]` を明示し、`T1Space X` は `IsM3 X` に含まれる"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み：`Set X` および単元集合 `{x}` を使用"
+    },
+    {
+      "item": "無限大の扱い・極限の表現",
+      "result": "対処済み：収束は主張中の定義展開に従い `∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W` と表現"
+    }
+  ],
+  "nonvacuity": "示した（`Empty` および `fun _ _ => ∅` を用いた `example` で `IsM3` と `[L-0007]` の4条件の充足を検証済み）",
+  "compile": "ok (`lake env lean Proj/Statements/L0034.lean` が終了コード0・出力なしで成功)",
+  "return_reason": null
+}

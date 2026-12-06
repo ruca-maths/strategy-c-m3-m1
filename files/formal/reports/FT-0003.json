@@ -1,0 +1,19 @@
+{
+    "report_id":  "FT-0003",
+    "round":  "R02",
+    "lemma_id":  "L-0006",
+    "provisional_id":  "C-R01-06",
+    "decl":  "Proj.L0006",
+    "stmt":  "Proj.L0006.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0006.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0006.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.98,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0006.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   null
+               ],
+    "notes":  "First formal slot in R02 (FT-0003): M1 implies M3 verified via check.ps1 -Mode lemma."
+}

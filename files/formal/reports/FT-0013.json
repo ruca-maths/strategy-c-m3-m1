@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0013",
+  "round": "R07",
+  "lemma_id": "L-0039",
+  "provisional_id": "C-R03-08",
+  "decl": "Proj.L0039",
+  "stmt": "Proj.L0039.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0039.lean",
+  "proof_file": "lean/Proj/Lemmas/L0039.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0039.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "First formal slot in R07 (FT-0013): clopen cylinder basis, clopen separation, and compactness characterization in ℕ → ℕ with discrete topology on ℕ, verified via check.ps1 -Mode lemma -Id L0039 (including kernel replay)."
+}

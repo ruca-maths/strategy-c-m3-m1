@@ -1,0 +1,18 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "C-R05-03 の主張（(1) σ-CP 開基の単調化、および (2) 閉 CP 族分離と M_0 空間の単調化族への適用）と証明された内容が完全に一致している。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R05-03",
+      "verdict": "合格",
+      "confidence": 0.99
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 2 における有限個の CP 族の和 $\\widetilde{\\mathcal{B}}_n = \\{X\\} \\cup \\bigcup_{m=0}^n \\mathcal{B}_m$ の CP 性の導出（特に空部分族や族間の重複がある場合、および $X = \\emptyset$ の端点）。",
+  "details": "## 検証結果の要約\n\n補題 `C-R05-03` は、外部の補題に依存せず自己完結的に定式化されており、`SPEC.md` の位相空間・閉包保存（CP）・$\\sigma$-CP・開基・$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ の定義と整合している。\n\n### ステップごとの検査\n\n1. **主張 (1)（ステップ 1–2）**:\n   - 各 $n \\in \\mathbb{N}$ に対し $\\widetilde{\\mathcal{B}}_n := \\{X\\} \\cup \\bigcup_{m=0}^n \\mathcal{B}_m$ とおくと、$X$ は常に clopen であり各 $\\mathcal{B}_m$ の元も仮定より clopen であるため、$\\widetilde{\\mathcal{B}}_n$ のすべての元は clopen である。\n   - 定義より $X \\in \\widetilde{\\mathcal{B}}_0$ および $\\widetilde{\\mathcal{B}}_n \\subseteq \\widetilde{\\mathcal{B}}_{n+1}$ は直ちに従う。\n   - $\\mathcal{B} = \\bigcup_{m \\in \\mathbb{N}} \\mathcal{B}_m \\subseteq \\bigcup_{n \\in \\mathbb{N}} \\widetilde{\\mathcal{B}}_n = \\widetilde{\\mathcal{B}} \\subseteq \\tau$ であるため、$\\mathcal{B}$ が開基であることから $\\widetilde{\\mathcal{B}}$ も $X$ の clopen 開基である。\n   - $\\widetilde{\\mathcal{B}}_n$ の CP 性について：$\\{X\\}$ は部分族が $\\emptyset$ と $\\{X\\}$ のみであり、$\\overline{\\emptyset} = \\emptyset$、$\\overline{X} = X$ により CP である。任意の部分族 $\\mathcal{A}' \\subseteq \\widetilde{\\mathcal{B}}_n$ を $\\mathcal{A}' = \\mathcal{A}'_{\\mathrm{top}} \\cup \\bigcup_{m=0}^n \\mathcal{A}'_m$ と分解すると、族同士が互いに素でなくとも和集合に対する等式 $\\bigcup_{B \\in \\mathcal{A}'} B = (\\bigcup_{B \\in \\mathcal{A}'_{\\mathrm{top}}} B) \\cup \\bigcup_{m=0}^n (\\bigcup_{B \\in \\mathcal{A}'_m} B)$ が成り立つ。閉包は有限和を保つため、$\\{X\\}$ と各 $\\mathcal{B}_m$ の CP 性を用いて $\\overline{\\bigcup_{B \\in \\mathcal{A}'} B} = \\bigcup_{B \\in \\mathcal{A}'} \\overline{B}$ が厳密に従う。$\\mathcal{A}' = \\emptyset$ や $\\mathcal{B}_m = \\emptyset$ の場合も破綻しない。\n\n2. **主張 (2)（ステップ 3–4）**:\n   - $\\mathcal{A}$ が閉集合からなる CP 族であるとき、任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{A}$ について各 $A \\in \\mathcal{A}'$ が $\\overline{A} = A$ を満たすため、CP 性より $\\overline{\\bigcup \\mathcal{A}'} = \\bigcup_{A \\in \\mathcal{A}'} \\overline{A} = \\bigcup \\mathcal{A}'$ となり $\\bigcup \\mathcal{A}'$ は閉集合である（$\\mathcal{A}' = \\emptyset$ でも $\\emptyset$ は閉）。$\\mathcal{A} \\subseteq \\mathrm{CO}(Z)$ なら任意個の開集合の和として開でもあり clopen となる。\n   - 任意の $z \\in Z$ に対し $\\mathcal{A}_z := \\{A \\in \\mathcal{A} : z \\notin A\\} \\subseteq \\mathcal{A}$ とおくと、$F_z := \\bigcup \\mathcal{A}_z$ は閉集合（$\\mathcal{A} \\subseteq \\mathrm{CO}(Z)$ なら clopen）であり、構成より $z \\notin F_z$。よって $V(z, \\mathcal{A}) = Z \\setminus F_z$ は $z$ を含む開集合（$\\mathcal{A} \\subseteq \\mathrm{CO}(Z)$ なら clopen）となり、すべての $A \\in \\mathcal{A}_z$ に対して $A \\subseteq F_z = Z \\setminus V(z, \\mathcal{A})$ すなわち $V(z, \\mathcal{A}) \\cap A = \\emptyset$ が成り立つ（$\\mathcal{A}_z = \\emptyset$ なら $V(z, \\mathcal{A}) = Z$ で空虚に真）。\n   - これを (1) で得た $M_0$ 空間 $X$ の各 $\\widetilde{\\mathcal{B}}_n$（CP かつ $\\widetilde{\\mathcal{B}}_n \\subseteq \\mathrm{CO}(X)$）に適用すれば後半の主張を得る。\n\n3. **端点・退化ケースの確認**:\n   - $X = \\emptyset$、$Z = \\emptyset$、$\\mathcal{A} = \\emptyset$、$\\mathcal{B}_n = \\emptyset$ のいずれの場合も全称命題が空虚に真または和集合が $\\emptyset$ として矛盾なく成立する。"
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0042",
+  "stmt": "Proj.L0042.Stmt",
+  "stmt_file": "import Mathlib.Topology.CompactOpen\nimport Mathlib.Topology.Algebra.Ring.Real\nimport Proj.Defs\n\n/-!\n# Statement of `L0042`\n-/\n\nnamespace Proj\n\nnamespace Aux.L0042\n\nset_option linter.concreteInstances false in\n/-- The family of countable compact subsets of `ℕ → ℕ`. -/\ndef I_ctbl [TopologicalSpace ℕ] : Set (Set (ℕ → ℕ)) :=\n  {K : Set (ℕ → ℕ) | IsCompact K ∧ K.Countable}\n\nset_option linter.concreteInstances false in\n/-- Open-ball neighborhood around `f : C((ℕ → ℕ), ℝ)` of radius `ε` on `K`. -/\ndef ballOn [TopologicalSpace ℕ]\n    (f : C((ℕ → ℕ), ℝ)) (K : Set (ℕ → ℕ)) (ε : ℝ) : Set C((ℕ → ℕ), ℝ) :=\n  {g : C((ℕ → ℕ), ℝ) | ∀ x ∈ K, |g x - f x| < ε}\n\nset_option linter.concreteInstances false in\n/-- The topology of pointwise convergence on `C((ℕ → ℕ), ℝ)`,\ninduced by the product topology on `(ℕ → ℕ) → ℝ`. -/\n@[instance_reducible]\ndef tauPointwise [TopologicalSpace ℕ] : TopologicalSpace C((ℕ → ℕ), ℝ) :=\n  TopologicalSpace.induced (fun f : C((ℕ → ℕ), ℝ) => (f : (ℕ → ℕ) → ℝ)) Pi.topologicalSpace\n\n/-- Supremum of the `j`-th coordinate over `K : Set (ℕ → ℕ)`. -/\nnoncomputable def coordSup (K : Set (ℕ → ℕ)) (j : ℕ) : ℕ :=\n  sSup ((fun x : ℕ → ℕ => x j) '' K)\n\n/-- Cumulative maximum of coordinates `0 ≤ j ≤ i` over `K : Set (ℕ → ℕ)`. -/\nnoncomputable def cumMax (K : Set (ℕ → ℕ)) (i : ℕ) : ℕ :=\n  sSup ((fun j : ℕ => coordSup K j) '' Set.Iic i)\n\n/-- Cumulative-maximum box `∏ i, {0, ..., cumMax K i}` associated to `K`. -/\nnoncomputable def cumMaxBox (K : Set (ℕ → ℕ)) : Set (ℕ → ℕ) :=\n  Set.univ.pi (fun i => Set.Iic (cumMax K i))\n\nend Aux.L0042\n\nset_option linter.concreteInstances false in\nopen scoped Topology in\nabbrev L0042.Stmt : Prop :=\n  ∀ [TopologicalSpace ℕ], DiscreteTopology ℕ →\n    (∀ x : ℕ → ℕ, ({x} : Set (ℕ → ℕ)) ∈ Aux.L0042.I_ctbl) ∧\n    (∀ S : Set (Set (ℕ → ℕ)), S.Finite → S ⊆ Aux.L0042.I_ctbl →\n      ⋃₀ S ∈ Aux.L0042.I_ctbl) ∧\n    (∀ K ∈ Aux.L0042.I_ctbl, ∀ F : Set (ℕ → ℕ), IsClosed F →\n      K ∩ F ∈ Aux.L0042.I_ctbl) ∧\n    ((∅ : Set (ℕ → ℕ)) ∈ Aux.L0042.I_ctbl) ∧\n    (∃! τ : TopologicalSpace C((ℕ → ℕ), ℝ),\n      (∀ U : Set C((ℕ → ℕ), ℝ),\n        IsOpen[τ] U ↔\n          ∀ f ∈ U, ∃ K ∈ Aux.L0042.I_ctbl, ∃ ε : ℝ, 0 < ε ∧\n            Aux.L0042.ballOn f K ε ⊆ U) ∧\n      (∀ f : C((ℕ → ℕ), ℝ), ∀ K ∈ Aux.L0042.I_ctbl, ∀ ε : ℝ, 0 < ε →\n        IsOpen[τ] (Aux.L0042.ballOn f K ε)) ∧\n      @T1Space C((ℕ → ℕ), ℝ) τ ∧\n      @RegularSpace C((ℕ → ℕ), ℝ) τ ∧\n      ((∀ U : Set C((ℕ → ℕ), ℝ),\n          IsOpen[Aux.L0042.tauPointwise] U → IsOpen[τ] U) ∧\n        ∃ U : Set C((ℕ → ℕ), ℝ),\n          IsOpen[τ] U ∧ ¬ IsOpen[Aux.L0042.tauPointwise] U) ∧\n      ((∀ U : Set C((ℕ → ℕ), ℝ),\n          IsOpen[τ] U → IsOpen[ContinuousMap.compactOpen] U) ∧\n        ∃ U : Set C((ℕ → ℕ), ℝ),\n          IsOpen[ContinuousMap.compactOpen] U ∧ ¬ IsOpen[τ] U)) ∧\n    (∀ K : Set (ℕ → ℕ), IsCompact K → K.Nonempty →\n      (∀ j : ℕ, Aux.L0042.coordSup K j ∈ (fun x : ℕ → ℕ => x j) '' K ∧\n        ∀ x ∈ K, x j ≤ Aux.L0042.coordSup K j) ∧\n      (∀ i : ℕ, (∃ j ≤ i, Aux.L0042.coordSup K j = Aux.L0042.cumMax K i) ∧\n        ∀ j ≤ i, ∀ x ∈ K, x j ≤ Aux.L0042.cumMax K i) ∧\n      IsCompact (Aux.L0042.cumMaxBox K) ∧ (Aux.L0042.cumMaxBox K).Nonempty) ∧\n    (∃ K ∈ Aux.L0042.I_ctbl, K.Nonempty ∧ Aux.L0042.cumMaxBox K ∉ Aux.L0042.I_ctbl) ∧\n    (let one : ℕ → ℕ := fun _ => 1;\n      ({one} : Set (ℕ → ℕ)) ∈ Aux.L0042.I_ctbl ∧\n      ({one} : Set (ℕ → ℕ)).Nonempty ∧\n      Aux.L0042.cumMaxBox {one} = Set.univ.pi (fun _ : ℕ => ({0, 1} : Set ℕ)) ∧\n      Aux.L0042.cumMaxBox {one} ∉ Aux.L0042.I_ctbl)\n\nexample : ∃ (_ : TopologicalSpace ℕ), DiscreteTopology ℕ :=\n  ⟨⊥, ⟨rfl⟩⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0042\n\n/-!\n# Proof of `L0042`\n-/\n\nnamespace Proj\n\n/-- Placeholder proof for `Proj.L0042`. -/\ntheorem L0042 : L0042.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0042.I_ctbl",
+    "Proj.Aux.L0042.ballOn",
+    "Proj.Aux.L0042.tauPointwise",
+    "Proj.Aux.L0042.coordSup",
+    "Proj.Aux.L0042.cumMax",
+    "Proj.Aux.L0042.cumMaxBox"
+  ],
+  "correspondence": [
+    {
+      "informal": "離散空間 ℕ の可算積位相空間 ℙ = ℕ^ℕ",
+      "lean": "∀ [TopologicalSpace ℕ], DiscreteTopology ℕ → ... 上で ℕ → ℕ に Pi.topologicalSpace を適用"
+    },
+    {
+      "informal": "高々可算なコンパクト部分集合全体 I_ctbl := {K ∈ K(ℙ) : K は高々可算}",
+      "lean": "Aux.L0042.I_ctbl := {K : Set (ℕ → ℕ) | IsCompact K ∧ K.Countable}"
+    },
+    {
+      "informal": "単元集合の包含・有限合併・閉部分集合との交わり・空集合の包含",
+      "lean": "(∀ x, {x} ∈ I_ctbl) ∧ (∀ S, S.Finite → S ⊆ I_ctbl → ⋃₀ S ∈ I_ctbl) ∧ (∀ K ∈ I_ctbl, ∀ F, IsClosed F → K ∩ F ∈ I_ctbl) ∧ (∅ ∈ I_ctbl)"
+    },
+    {
+      "informal": "基本開近傍 B(f; K, ε) := {g ∈ C(ℙ, ℝ) : ∀ x ∈ K, |g(x) - f(x)| < ε}",
+      "lean": "Aux.L0042.ballOn f K ε := {g : C((ℕ → ℕ), ℝ) | ∀ x ∈ K, |g x - f x| < ε}"
+    },
+    {
+      "informal": "基本開近傍系が定める有効な T_3 位相 τ_{I_ctbl}",
+      "lean": "∃! τ : TopologicalSpace C((ℕ → ℕ), ℝ), (∀ U, IsOpen[τ] U ↔ ∀ f ∈ U, ∃ K ∈ I_ctbl, ∃ ε > 0, ballOn f K ε ⊆ U) ∧ (∀ f, ∀ K ∈ I_ctbl, ∀ ε > 0, IsOpen[τ] (ballOn f K ε)) ∧ @T1Space _ τ ∧ @RegularSpace _ τ"
+    },
+    {
+      "informal": "各点収束位相 τ_p とコンパクト開位相 τ_k に対する真の包含関係 τ_p ⊊ τ_{I_ctbl} ⊊ τ_k",
+      "lean": "Aux.L0042.tauPointwise := TopologicalSpace.induced DFunLike.coe Pi.topologicalSpace および ContinuousMap.compactOpen に対する開集合族の真包含関係"
+    },
+    {
+      "informal": "累積最大値箱型写像 φ(K) := ∏_{i ∈ ℕ} {0, ..., max_{0 ≤ j ≤ i} max_{x ∈ K} x(j)} とその well-defined 性",
+      "lean": "Aux.L0042.coordSup, cumMax, cumMaxBox と、任意の非空コンパクト集合 K に対する最大値達成・K(ℙ)\\{∅} への値域の包含"
+    },
+    {
+      "informal": "I_ctbl 内に閉じないこと、とくに {1} ∈ I_ctbl\\{∅} だが φ({1}) = {0, 1}^ℕ ∉ I_ctbl",
+      "lean": "(∃ K ∈ I_ctbl, K.Nonempty ∧ cumMaxBox K ∉ I_ctbl) ∧ (let one := fun _ => 1; {one} ∈ I_ctbl ∧ ({one}).Nonempty ∧ cumMaxBox {one} = Set.univ.pi (fun _ => {0, 1}) ∧ cumMaxBox {one} ∉ I_ctbl)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし（減算は ℝ 上の |g x - f x| のみ）"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "対処済み: 0 ≤ j ≤ i（両端含む）に対し Set.Iic i を使用"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: C((ℕ → ℕ), ℝ) → ((ℕ → ℕ) → ℝ) への関数適用強制を tauPointwise 内で明示"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: ∃! τ の内側で ∀ U, IsOpen[τ] U ↔ ∀ f ∈ U, ∃ K ∈ I_ctbl, ∃ ε > 0, ballOn f K ε ⊆ U の順序を保持"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: ContinuousMap.compactOpen のインスタンスと混同しないよう IsOpen[τ], IsOpen[tauPointwise], IsOpen[ContinuousMap.compactOpen], @T1Space _ τ, @RegularSpace _ τ と明示指定。また ℕ 上の既存インスタンス警告を linter.concreteInstances false で制御し [TopologicalSpace ℕ] を明示量化"
+    },
+    {
+      "item": "位相空間の順序（≤ の向き）",
+      "result": "対処済み: Mathlib の TopologicalSpace の順序は開集合族の包含と逆向きのため、τ_p ⊊ τ ⊊ τ_k を開集合族の真包含関係として直接記述"
+    },
+    {
+      "item": "sSup の全域性（非空・有界でない場合の 0 返却）",
+      "result": "対処済み: coordSup と cumMax が実際に K 上・{0..i} 上で達成される最大値であることを主張に明記"
+    },
+    {
+      "item": "T_3 空間の定義（RegularSpace vs T3Space）",
+      "result": "対処済み: Proj/Defs.lean と MATHLIB_MAP.md に従い @T1Space _ τ ∧ @RegularSpace _ τ を使用"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

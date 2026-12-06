@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0029",
+  "stmt": "Proj.L0029.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0029` (σ-Cushioned Pair-Base Implies `M₃`)\n\nThis file states `Proj.L0029.Stmt`, corresponding to ledger lemma `L-0029`:\nany `T₁` topological space `(X, τ)` (with `X : Type`, per G0 decision) that\nadmits a σ-cushioned pair-base `P : ℕ → Set (Set X × Set X)`—satisfying\n(i) `IsOpen p.1 ∧ p.1 ⊆ p.2` for all `n : ℕ` and `p ∈ P n`,\n(ii) for every `x : X` and open `U` with `x ∈ U`, there exist `n : ℕ` and\n`p ∈ P n` with `x ∈ p.1` and `p.2 ⊆ U`, and\n(iii) for every `n : ℕ` and `P' ⊆ P n`,\n`closure (⋃ p ∈ P', p.1) ⊆ ⋃ p ∈ P', p.2`—is an `M₃` space (`Proj.IsM3 X`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0029`: Any `T₁` topological space `X : Type` admitting a\nσ-cushioned pair-base `P : ℕ → Set (Set X × Set X)` is an `M₃` space. -/\nabbrev L0029.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X],\n    T1Space X →\n    (∃ P : ℕ → Set (Set X × Set X),\n      (∀ n : ℕ, ∀ p ∈ P n, IsOpen p.1 ∧ p.1 ⊆ p.2) ∧\n      (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →\n        ∃ n : ℕ, ∃ p ∈ P n, x ∈ p.1 ∧ p.2 ⊆ U) ∧\n      (∀ n : ℕ, ∀ P' ⊆ P n,\n        closure (⋃ p ∈ P', p.1) ⊆ ⋃ p ∈ P', p.2)) →\n    IsM3 X\n\n/-- Nonvacuity witness: the empty space `Empty` satisfies both `T1Space` and\nthe existence of a σ-cushioned pair-base `P : ℕ → Set (Set Empty × Set Empty)`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X),\n    T1Space X ∧\n    ∃ P : ℕ → Set (Set X × Set X),\n      (∀ n : ℕ, ∀ p ∈ P n, IsOpen p.1 ∧ p.1 ⊆ p.2) ∧\n      (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →\n        ∃ n : ℕ, ∃ p ∈ P n, x ∈ p.1 ∧ p.2 ⊆ U) ∧\n      (∀ n : ℕ, ∀ P' ⊆ P n,\n        closure (⋃ p ∈ P', p.1) ⊆ ⋃ p ∈ P', p.2) :=\n  ⟨Empty, inferInstance, inferInstance,\n    fun _ => ∅,\n    fun _ _ hp => False.elim hp,\n    fun x => x.elim,\n    fun _ _ _ x => x.elim⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0029\n\n/-!\n# Proof of Lemma `L-0029` (σ-Cushioned Pair-Base Implies `M₃`)\n\nFormalizes ledger lemma `L-0029` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0029`: Any `T₁` topological space `X : Type` admitting a\nσ-cushioned pair-base `P : ℕ → Set (Set X × Set X)` is an `M₃` space. -/\ntheorem L0029 : L0029.Stmt := by sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "位相空間 (X, τ)（G0 決定により小宇宙 X : Type）",
+      "lean": "∀ (X : Type) [TopologicalSpace X]"
+    },
+    {
+      "informal": "(X, τ) は T_1 位相空間",
+      "lean": "T1Space X"
+    },
+    {
+      "informal": "対族列 {P_n}_{n ∈ ℕ}（各 P_n ⊆ τ × P(X)）",
+      "lean": "∃ P : ℕ → Set (Set X × Set X)"
+    },
+    {
+      "informal": "(i) すべての n ∈ ℕ と (P_1, P_2) ∈ P_n に対して P_1 ∈ τ かつ P_1 ⊆ P_2",
+      "lean": "∀ n : ℕ, ∀ p ∈ P n, IsOpen p.1 ∧ p.1 ⊆ p.2"
+    },
+    {
+      "informal": "(ii) 任意の x ∈ X と U ∈ τ（x ∈ U）に対し、ある n ∈ ℕ と (P_1, P_2) ∈ P_n が存在して x ∈ P_1 ⊆ P_2 ⊆ U（P_1 ⊆ P_2 は (i) より従う）",
+      "lean": "∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U → ∃ n : ℕ, ∃ p ∈ P n, x ∈ p.1 ∧ p.2 ⊆ U"
+    },
+    {
+      "informal": "(iii) すべての n ∈ ℕ と P' ⊆ P_n に対して closure (⋃_{(P_1, P_2) ∈ P'} P_1) ⊆ ⋃_{(P_1, P_2) ∈ P'} P_2",
+      "lean": "∀ n : ℕ, ∀ P' ⊆ P n, closure (⋃ p ∈ P', p.1) ⊆ ⋃ p ∈ P', p.2"
+    },
+    {
+      "informal": "(X, τ) は M_3 空間（SPEC.md §2.6 / Proj.IsM3）である",
+      "lean": "IsM3 X"
+    }
+  ],
+  "pitfalls": [
+    {"item": "自然数の減算", "result": "該当なし"},
+    {"item": "ゼロ除算", "result": "該当なし"},
+    {"item": "Finset.range の範囲", "result": "該当なし"},
+    {"item": "型強制の位置", "result": "対処済み: P : ℕ → Set (Set X × Set X) とし、P_1 ∈ τ を条件 (i) の IsOpen p.1 として表すことで部分型キャストを回避"},
+    {"item": "量化子の順序", "result": "対処済み: G0 決定に従い X : Type (Type 0) とし、∀ (X : Type) [TopologicalSpace X], T1Space X → (∃ P, ...) → IsM3 X の順に配置"},
+    {"item": "暗黙の型クラス仮定", "result": "対処済み: [TopologicalSpace X] を型クラス引数とし、T1Space X は明示的な前提として配置"},
+    {"item": "Set と Finset", "result": "対処済み: Set (Set X × Set X) 上の添字付き和 ⋃ p ∈ P', ... と closure を使用"},
+    {"item": "無限大の扱い", "result": "該当なし"},
+    {"item": "極限や漸近の表現", "result": "該当なし"}
+  ],
+  "nonvacuity": "示した（lean/Proj/Statements/L0029.lean 内の example で Empty 空間と P := fun _ => ∅ による証拠を構成）",
+  "compile": "ok",
+  "return_reason": null
+}
