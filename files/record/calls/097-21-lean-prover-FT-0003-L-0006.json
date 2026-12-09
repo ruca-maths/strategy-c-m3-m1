@@ -1,0 +1,30 @@
+{
+  "status": "proved",
+  "lemma_id": "L-0006",
+  "decl": "Proj.L0006",
+  "modified_files": [
+    "c:\\strategy-c\\m3-m1\\lean\\Proj\\Lemmas\\L0006.lean"
+  ],
+  "remaining_sorry": 0,
+  "depends_on_unproved": [],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axioms_within_standard_three": true,
+  "command_results": {
+    "build": {
+      "command": "$env:ELAN_HOME='C:\\tools\\elan'; Set-Location 'c:\\strategy-c\\m3-m1\\lean'; C:\\tools\\elan\\bin\\lake.exe build Proj.Lemmas.L0006",
+      "exit_code": 0,
+      "summary": "Build completed successfully (1936 jobs). Built Proj.Lemmas.L0006 (12s) with 0 errors and 0 warnings in Proj/Lemmas/L0006.lean (only pre-existing module-system warnings on Proj\\Defs.lean)."
+    },
+    "axiom_and_type_check": {
+      "command": "$env:ELAN_HOME='C:\\tools\\elan'; Set-Location 'c:\\strategy-c\\m3-m1\\lean'; \"import Proj.Lemmas.L0006`n#print axioms Proj.L006...\" | C:\\tools\\elan\\bin\\lake.exe env lean --stdin",
+      "exit_code": 0,
+      "output": "'Proj.L0006' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "obstacle": null,
+  "notes": "S(U, n) := ⋃₀ {B ∈ ℬseq n | closure B ⊆ U} として構成し、hasBasis_opens_closure と IsClosurePreserving を用いて M₁ → M₃ を証明した。"
+}

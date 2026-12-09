@@ -1,0 +1,561 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R02-01",
+      "source": "R02-P1/D-L1",
+      "statement": "$(X, \\tau)$ を台集合 $X$ が可算（単射 $f : X \\to \\mathbb{N}$ が存在）かつ正規（互いに素な任意の2つの閉集合 $C, D \\subseteq X$ に対し、互いに素な開集合 $U, V \\in \\tau$ で $C \\subseteq U$ かつ $D \\subseteq V$ を満たすものが存在する；特に `[L-0013]` より任意の可算 $M_3$ 空間）な位相空間とする。このとき、互いに素な任意の2つの閉集合 $A, B \\subseteq X$（$A \\cap B = \\emptyset$）に対し、開かつ閉（clopen）な集合 $L \\subseteq X$ が存在して $A \\subseteq L \\subseteq X \\setminus B$ を満たす。",
+      "hypotheses": [
+        "$(X, \\tau)$ は台集合 $X$ が可算（単射 $f : X \\to \\mathbb{N}$ が存在）な位相空間である。",
+        "$(X, \\tau)$ は正規空間（互いに素な任意の2つの閉集合 $C, D \\subseteq X$ を互いに素な開集合で分離可能）である。"
+      ],
+      "depends_on": [],
+      "proof": "1. 単射 $f : X \\to \\mathbb{N}$ を1つ固定する。また正規性より、互いに素な任意の閉集合 $C, D \\subseteq X$ に対して互いに素な開集合 $U, V \\in \\tau$（$C \\subseteq U,\\ D \\subseteq V$）をとれば $\\overline{U} \\subseteq X \\setminus V \\subseteq X \\setminus D$ を満たすため、常に $C \\subseteq U \\subseteq \\overline{U} \\subseteq X \\setminus D$ となる開集合 $U \\in \\tau$ が存在する。\n2. $k \\in \\mathbb{N}$ に関する帰納法により、閉集合 $A_k \\subseteq X$ と開集合 $V_k \\in \\tau$ の組 $(A_k, V_k)$ であってすべての $k \\in \\mathbb{N}$ に対し $A_k \\subseteq A_{k+1} \\subseteq V_{k+1} \\subseteq V_k$ を満たすものを構成する。\n3. 基底段階 $k = 0$：$A_0 := A$、$V_0 := X \\setminus B$ とおく。$A, B$ が互いに素な閉集合ゆえ $A_0$ は閉集合、$V_0$ は開集合、かつ $A_0 \\subseteq V_0$ である。\n4. 帰納段階 $k \\to k+1$：$A_k$ は閉集合、$V_k$ は開集合、$A_k \\subseteq V_k$ とする。\n   (a) $\\{x \\in X : f(x) = k\\} = \\emptyset$ ならば、$A_{k+1} := A_k$、$V_{k+1} := V_k$ とおく。\n   (b) ある $x \\in X$ で $f(x) = k$ となるものが存在すれば（$f$ の単射性より一意であり $x_k$ と書く）、$A_k$ と $X \\setminus V_k$ は互いに素な閉集合ゆえステップ 1 より開集合 $U_k \\in \\tau$ で $A_k \\subseteq U_k \\subseteq \\overline{U_k} \\subseteq V_k$ を満たすものをとる。さらに互いに素な閉集合 $\\overline{U_k}$ と $X \\setminus V_k$ に対し再びステップ 1 より開集合 $W_k \\in \\tau$ で $\\overline{U_k} \\subseteq W_k \\subseteq \\overline{W_k} \\subseteq V_k$ を満たすものをとる。\n   - $x_k \\in \\overline{U_k}$ ならば、$A_{k+1} := \\overline{W_k}$（閉集合）、$V_{k+1} := V_k$（開集合）とおく。このとき $A_k \\subseteq A_{k+1} \\subseteq V_{k+1} = V_k$ かつ $x_k \\in W_k \\subseteq A_{k+1}$ である。\n   - $x_k \\notin \\overline{U_k}$ ならば、$A_{k+1} := A_k$（閉集合）、$V_{k+1} := U_k$（開集合）とおく。このとき $A_k = A_{k+1} \\subseteq U_k = V_{k+1} \\subseteq V_k$ かつ $x_k \\in X \\setminus \\overline{V_{k+1}}$ である。\n5. $L := \\bigcup_{k \\in \\mathbb{N}} A_k$ とおく。任意の $k, m \\in \\mathbb{N}$ に対し $j := \\max(k, m)$ とおくと単調性より $A_k \\subseteq A_j \\subseteq V_j \\subseteq V_m$ ゆえ $L \\subseteq \\bigcap_{m \\in \\mathbb{N}} V_m$ である。また $A = A_0 \\subseteq L \\subseteq V_0 = X \\setminus B$ が成り立つ。\n6. $L$ の clopen 性を示す（$X = \\emptyset$ なら $L = \\emptyset$ で自明）。任意の $x \\in X$ をとり $k := f(x)$ とおくと段階 $k \\to k+1$ の (b)（$x = x_k$）が実行されている：\n   - $x \\in \\overline{U_k}$ ならばステップ 4(b) より開集合 $W_k$ が $x \\in W_k \\subseteq A_{k+1} \\subseteq L$ を満たすため $x \\in \\operatorname{int}(L)$。\n   - $x \\notin \\overline{U_k}$ ならばステップ 4(b) より $x \\in X \\setminus \\overline{V_{k+1}}$ であり、ステップ 5 より $L \\subseteq V_{k+1} \\subseteq \\overline{V_{k+1}}$ ゆえ開集合 $X \\setminus \\overline{V_{k+1}}$ は $x$ を含み $L$ と交わらないため $x \\notin \\overline{L}$（特に $x \\notin L$）。\n7. ステップ 6 より $L \\subseteq \\operatorname{int}(L)$ かつ $\\overline{L} \\subseteq L$ となるため、$L$ は clopen である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Countable",
+          "NormalSpace",
+          "IsClosed",
+          "IsOpen",
+          "IsClopen",
+          "Nat.rec"
+        ],
+        "difficulty": "S",
+        "split": "単一の再帰構成補題としてそのまま形式化可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-02",
+      "source": "R02-P1/D-L3",
+      "statement": "台集合 $X$ が可算（有限または可算無限、すなわち単射 $f : X \\to \\mathbb{N}$ が存在）である任意の $M_3$ 空間 $(X, \\tau)$ は、各元が clopen（開かつ閉）集合である $\\sigma$-閉包保存開基 $\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ を持ち、したがって $M_1$ 空間である。",
+      "hypotheses": [
+        "$(X, \\tau)$ は台集合 $X$ が可算（単射 $f : X \\to \\mathbb{N}$ が存在）な $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0007",
+        "L-0013"
+      ],
+      "proof": "1. 単射 $f : X \\to \\mathbb{N}$ を1つ固定する。`[L-0002]` より $(X, \\tau)$ は $T_3$ 空間（$T_1$ かつ正則）であり、`[L-0013]` より正規空間（分離作用素 $H$ を備える）であり、`[L-0007]` より閉層化写像 $G$ が存在する。\n2. **（clopen 分離の確立）**：任意の互いに素な閉集合 $A, B \\subseteq X$ に対し clopen 集合 $L$ で $A \\subseteq L \\subseteq X \\setminus B$ を満たすものが存在する。実際、$A_0 := A, V_0 := X \\setminus B$ とおき、$k \\to k+1$ では $\\exists x, f(x) = k$ のとき（一意解を $x_k$ と書く）`[L-0013]` により $U_k := H(A_k, X \\setminus V_k)$ および $W_k := H(\\overline{U_k}, X \\setminus V_k)$（よって $A_k \\subseteq U_k \\subseteq \\overline{U_k} \\subseteq W_k \\subseteq \\overline{W_k} \\subseteq V_k$）をとり、$x_k \\in \\overline{U_k}$ なら $(A_{k+1}, V_{k+1}) := (\\overline{W_k}, V_k)$、$x_k \\notin \\overline{U_k}$ なら $(A_{k+1}, V_{k+1}) := (A_k, U_k)$ と定め、$f^{-1}(k) = \\emptyset$ なら $(A_{k+1}, V_{k+1}) := (A_k, V_k)$ とおく。$L := \\bigcup_{k \\in \\mathbb{N}} A_k$ とおけば $A \\subseteq L \\subseteq \\bigcap_m V_m \\subseteq X \\setminus B$ であり、任意の $x \\in X$（$k = f(x)$）について $x \\in \\overline{U_k} \\implies x \\in W_k \\subseteq L$、$x \\notin \\overline{U_k} \\implies x \\in X \\setminus \\overline{V_{k+1}} \\subseteq X \\setminus \\overline{L}$ ゆえ $L$ は clopen である。\n3. **（点依存・一様閉集合分離近傍の固定）**：任意の $z \\in X$ と $y \\in X \\setminus \\{z\\}$ に対し、$T_1$ 性より $\\{y\\}$ は閉集合ゆえ `[L-0007]`(3) より $\\{m \\in \\mathbb{N} : z \\notin \\overline{G(\\{y\\}, m)}\\}$ は非空であり最小元 $m_0(y, z)$ を持つ。$n(y, z) := \\max(f(y), m_0(y, z))$、$M(y, z) := G(\\{y\\}, n(y, z)) \\in \\tau$ とおくと、`[L-0007]`(1) より $y \\in M(y, z)$ かつ $\\overline{M(y, z)} \\subseteq \\overline{G(\\{y\\}, m_0(y, z))} \\not\\ni z$ である。さらに任意の閉集合 $F \\subseteq X \\setminus \\{z\\}$ に対し、`[L-0007]`(4) よりある $N \\in \\mathbb{N}$ で $z \\notin \\overline{\\bigcup_{y \\in F} G(\\{y\\}, N)}$ が成り立つ。$F_1 := \\{y \\in F : f(y) < N\\}$（$f$ の単射性より有限集合）上では有限和の閉包分配より $z \\notin \\overline{\\bigcup_{y \\in F_1} M(y, z)}$、$F_2 := \\{y \\in F : f(y) \\ge N\\}$ 上では $n(y, z) \\ge N$ と `[L-0007]`(1) より $M(y, z) \\subseteq G(\\{y\\}, N)$ ゆえ $z \\notin \\overline{\\bigcup_{y \\in F_2} M(y, z)}$ となり、$z \\notin \\overline{\\bigcup_{y \\in F} M(y, z)}$ が成り立つ。\n4. **（clopen 構成要素の定義）**：ステップ 2 を用いて、各 $n \\in \\mathbb{N}, y \\in X$ に対し $y \\in K(y, n) \\subseteq G(\\{y\\}, n)$ となる clopen 集合 $K(y, n)$ をとり、また $f(z) < f(y)$ を満たす各 $y, z \\in X$ に対し $X \\setminus M(y, z) \\subseteq L(y, z) \\subseteq X \\setminus \\{y\\}$ となる clopen 集合 $L(y, z)$ をとる。そこで\n   $$h^*(n, y) := K(y, n) \\setminus \\bigcup_{z \\in X,\\ f(z) < f(y)} L(y, z)$$\n   とおく。$\\{z \\in X : f(z) < f(y)\\}$ は有限集合ゆえ $h^*(n, y)$ は clopen 集合であり、$y \\notin L(y, z)$ より $y \\in h^*(n, y) \\subseteq G(\\{y\\}, n)$ が成り立つ。\n5. **（点有限性）**：$f(z) < f(y) \\implies z \\in X \\setminus M(y, z) \\subseteq L(y, z) \\implies z \\notin h^*(n, y)$ ゆえ、対偶より $K^*(n, z) := \\{y \\in X : z \\in h^*(n, y)\\} \\subseteq \\{y \\in X : f(y) \\le f(z)\\}$ は有限集合である。\n6. 各 $n \\in \\mathbb{N}$ と $U \\in \\tau$ に対し $C^*_n(U) := X \\setminus \\bigcup_{y \\in X \\setminus U} h^*(n, y)$ とおき、$\\mathcal{B}_n := \\{C^*_n(U) : U \\in \\tau\\}$、$\\mathcal{B} := \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ とおく。各 $h^*(n, y)$ は開集合ゆえ $C^*_n(U)$ は閉集合であり、$y \\in h^*(n, y)$ より $C^*_n(U) \\subseteq U$ である。\n7. **（$C^*_n(U)$ の開性）**：任意の $z \\in C^*_n(U)$ をとる（$C^*_n(U) = \\emptyset$ なら自明）。$F := X \\setminus U$ は $z \\notin F$ なる閉集合である。$F_1 := \\{y \\in F : f(y) \\le f(z)\\}$ は有限集合かつ各 $h^*(n, y)$ は $z$ を含まない閉集合ゆえ $z \\notin \\overline{\\bigcup_{y \\in F_1} h^*(n, y)}$。また $F_2 := \\{y \\in F : f(y) > f(z)\\}$ の各元 $y$ については $h^*(n, y) \\subseteq X \\setminus L(y, z) \\subseteq M(y, z)$ ゆえステップ 3 より $z \\notin \\overline{\\bigcup_{y \\in F} M(y, z)} \\supseteq \\overline{\\bigcup_{y \\in F_2} h^*(n, y)}$。よって $O := X \\setminus \\overline{\\bigcup_{y \\in F} h^*(n, y)}$ は $z \\in O \\subseteq C^*_n(U)$ を満たす開集合であり、$C^*_n(U)$ は clopen である。\n8. **（閉包保存性と開基性）**：任意の部分族 $\\mathcal{A}' = \\{C^*_n(U) : U \\in \\mathcal{U}'\\} \\subseteq \\mathcal{B}_n$ をとる。$\\mathcal{A}' = \\emptyset$ なら自明。$\\mathcal{A}' \\neq \\emptyset$ かつ $z \\notin \\bigcup \\mathcal{A}'$ ならば、各 $U \\in \\mathcal{U}'$ で $y_U \\in (X \\setminus U) \\cap K^*(n, z)$ が存在するため $K^*(n, z)$ は非空有限集合であり、開近傍 $V := \\bigcap_{y \\in K^*(n, z)} h^*(n, y) \\ni z$ は $\\bigcup \\mathcal{A}'$ と交わらない。各 $A \\in \\mathcal{A}'$ は閉集合ゆえ $\\overline{\\bigcup \\mathcal{A}'} = \\bigcup \\mathcal{A}' = \\bigcup_{A \\in \\mathcal{A}'} \\overline{A}$ が成り立ち $\\mathcal{B}_n$ は閉包保存である。最後に任意の $x \\in U \\in \\tau$ に対し、`[L-0007]`(4) よりある $n \\in \\mathbb{N}$ で $x \\notin \\overline{\\bigcup_{y \\in X \\setminus U} G(\\{y\\}, n)}$ となり、$h^*(n, y) \\subseteq G(\\{y\\}, n)$ より $x \\in C^*_n(U) \\subseteq U$ を得る。よって $\\mathcal{B}$ は clopen 集合からなる $\\sigma$-閉包保存開基であり、$T_3$ 性と合わせて $(X, \\tau)$ は $M_1$ 空間である。",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0010",
+        "relation": "より強い",
+        "proposal": "L-0010（可算 M_3 空間は M_2 空間である）を完全に強化・完結する結果（clopen 集合からなる σ-閉包保存開基の存在および M_1 性）として統合・置換する"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Countable",
+          "IsClopen",
+          "Finset",
+          "Set.Finite.closure_biUnion",
+          "IsClosed.closure_eq"
+        ],
+        "difficulty": "L",
+        "split": "ステップ2（clopen分離 C-R02-01）、ステップ3（一様近傍 M(y,z)）、ステップ4-8（clopen σ-CP開基と M_1 性）の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-03",
+      "source": "R02-P1/D-L4, R02-P2/D-L6",
+      "statement": "任意の $M_3$ 空間 $(X, \\tau)$ について次が成り立つ：(1) $X$ が閉離散部分集合の可算和（$X = \\bigcup_{k \\in \\mathbb{N}} F_k$、各 $F_k$ は閉集合かつ離散部分空間；同値に各 $\\{\\{y\\} : y \\in F_k\\}$ が離散閉集合族）であることと、離散部分空間の可算和（$X = \\bigcup_{k \\in \\mathbb{N}} D_k$、各 $D_k$ は離散部分空間、すなわち $\\sigma$-離散）であることは同値である；(2) 孤立点全体の集合 $I := \\{x \\in X : \\{x\\} \\in \\tau\\}$ は $\\sigma$-閉離散集合である；(3) すべての点 $x \\in X$ が閉包保存な開近傍基 $\\mathcal{U}_x \\subseteq \\tau$ を持ち（特に $(X, \\tau)$ が第一可算であり）、かつ $X$（あるいは非孤立点集合 $X \\setminus I$）が $\\sigma$-離散であるならば、$(X, \\tau)$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0003",
+        "L-0013"
+      ],
+      "proof": "1. **(1) の証明**：閉離散部分空間は離散部分空間ゆえ（$\\implies$）は自明。逆に $X = \\bigcup_{k \\in \\mathbb{N}} D_k$（各 $D_k$ は離散部分空間）とする。各 $k \\in \\mathbb{N}$ と各 $x \\in D_k$ に対し開集合 $U_x \\in \\tau$ で $U_x \\cap D_k = \\{x\\}$ を満たすものをとり、$U := \\bigcup_{x \\in D_k} U_x \\in \\tau$ とおく。$T_1$ 性より各 $U_x \\setminus \\{x\\}$ は開集合ゆえ $U \\setminus D_k = \\bigcup_{x \\in D_k} (U_x \\setminus \\{x\\}) \\in \\tau$ である。`[L-0013]` より開集合 $U$ は $F_\\sigma$ 集合ゆえ閉集合列 $\\{E_{k, m}\\}_{m \\in \\mathbb{N}}$ により $U = \\bigcup_{m \\in \\mathbb{N}} E_{k, m}$ と表せる。各 $m \\in \\mathbb{N}$ で $F_{k, m} := D_k \\cap E_{k, m} = E_{k, m} \\cap (X \\setminus (U \\setminus D_k))$ は閉集合の交わりとして $X$ で閉であり、$D_k$ の部分集合として離散であり、$D_k = \\bigcup_{m \\in \\mathbb{N}} F_{k, m}$ を満たす。さらに $F_{k, m}$ が閉かつ離散であることより、任意の $z \\in X$ について $z \\in F_{k, m}$ なら $U_z$ が高々 $z$ の1点、$z \\notin F_{k, m}$ なら $X \\setminus F_{k, m}$ が0個の点としか交わらないため $\\{\\{y\\} : y \\in F_{k, m}\\}$ は離散閉集合族である。$\\mathbb{N} \\times \\mathbb{N}$ を $\\mathbb{N}$ で添字付け直して (1) を得る。\n2. **(2) の証明**：$I = \\bigcup_{x \\in I} \\{x\\}$ は開集合である。`[L-0003]` の層化写像 $S'$ より $I = \\bigcup_{n \\in \\mathbb{N}} \\overline{S'(I, n)}$ であり、$K_n := \\overline{S'(I, n)} \\subseteq I$ は閉集合である。任意の $z \\in X$ に対し、$z \\in K_n$ なら開近傍 $\\{z\\} \\in \\tau$ が $K_n$ の他の点と交わらず、$z \\notin K_n$ なら開近傍 $X \\setminus K_n$ が $K_n$ と交わらないため、$\\{\\{y\\} : y \\in K_n\\}$ は離散閉族であり、$I$ は $\\sigma$-閉離散である。\n3. **(3) の証明**：第一可算空間では各点 $x$ の可算開近傍基 $\\{V_m(x)\\}_{m \\in \\mathbb{N}}$ から $U_m(x) := \\bigcap_{j=0}^m V_j(x)$ を作ると減少列（$U_{m+1}(x) \\subseteq U_m(x)$）をなす開近傍基となり、任意の非空部分族の和は最小添字の元と一致し空部分族も自明ゆえ閉包保存開近傍基を与える。よってすべての点 $x \\in X$ が閉包保存開近傍基 $\\mathcal{U}_x$ を持つと仮定してよい。\n4. $X \\setminus I$（あるいは $X$ 全体）が $\\sigma$-離散ゆえ (1)(2) より $X = \\bigcup_{n \\in \\mathbb{N}} Y_n$ であって各 $n \\in \\mathbb{N}$ に対し $\\{\\{y\\} : y \\in Y_n\\}$ が離散閉族となる分解が存在する。\n5. 各 $n \\in \\mathbb{N}$ に対し離散開拡大 $\\{W_{n, y} : y \\in Y_n\\}$（$y \\in W_{n, y} \\in \\tau$）を次で構成する（$Y_n = \\emptyset$ なら空族）：離散性より各 $B \\subseteq Y_n$ に対し $K_B := \\bigcup_{y \\in B} \\{y\\} = B$ は閉集合である（$z \\notin B$ に対し離散性の開近傍 $O_z$ は高々1点 $y_0 \\in B$ しか含まず $O_z \\setminus \\{y_0\\}$ が $B$ を避ける開近傍となる）。`[L-0013]` の単調正規作用素 $H$ を用い、互いに素な閉集合 $C, D$ に対し $H'(C, D) := H(C, D) \\setminus \\overline{H(D, C)} \\in \\tau$ とおくと、`[L-0013]`(i)(ii) より $C \\subseteq H'(C, D) \\subseteq \\overline{H'(C, D)} \\subseteq X \\setminus D$、単調性（$C \\subseteq C', D' \\subseteq D \\implies H'(C, D) \\subseteq H'(C', D')$）、および $H'(C, D) \\cap H'(D, C) = \\emptyset$ が成り立つ。よって $V_y := H'(\\{y\\}, Y_n \\setminus \\{y\\})$ は互いに素な開集合（$y \\in V_y$）であり、$V := \\bigcup_{y \\in Y_n} V_y$ に対し $G := H(Y_n, X \\setminus V)$ を `[L-0013]`(i) でとれば $Y_n \\subseteq G \\subseteq \\overline{G} \\subseteq V$ となる。そこで $W_{n, y} := V_y \\cap G \\in \\tau$ とおけば、$y \\in W_{n, y}$ であり、任意の $z \\in V$ では唯一の $y_0$ で $z \\in V_{y_0}$ が他の $W_{n, y}$ と交わらず、$z \\notin V$ では $X \\setminus \\overline{G}$ がすべての $W_{n, y}$ と交わらないため $\\{W_{n, y} : y \\in Y_n\\}$ は離散開集合族である。\n6. 各 $n \\in \\mathbb{N}, y \\in Y_n$ で $\\mathcal{C}_{n, y} := \\{U \\in \\mathcal{U}_y : U \\subseteq W_{n, y}\\}$、$\\mathcal{B}_n := \\bigcup_{y \\in Y_n} \\mathcal{C}_{n, y}$、$\\mathcal{B} := \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ とおく。任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{B}_n$ と $z \\in \\overline{\\bigcup \\mathcal{A}'}$ に対し、$\\{W_{n, y}\\}$ の離散性より $z$ の開近傍 $Q_z$ は高々1つの $y^* \\in Y_n$ の $W_{n, y^*}$ としか交わらず、他の $y \\neq y^*$ の $\\mathcal{C}_{n, y}$ の元は $Q_z$ と交わらないため $z \\in \\overline{\\bigcup (\\mathcal{A}' \\cap \\mathcal{C}_{n, y^*})}$ となり、$\\mathcal{U}_{y^*}$ の閉包保存性よりある $B \\in \\mathcal{A}'$ で $z \\in \\overline{B}$。よって各 $\\mathcal{B}_n$ は閉包保存である。\n7. 任意の $x \\in U \\in \\tau$ に対しある $n$ で $x \\in Y_n$ であり、$\\mathcal{U}_x$ が開近傍基ゆえある $B \\in \\mathcal{U}_x$ で $x \\in B \\subseteq U \\cap W_{n, x}$ となり $B \\in \\mathcal{B}_n \\subseteq \\mathcal{B}$。`[L-0002]` より $(X, \\tau)$ は $T_3$ ゆえ $M_1$ 空間である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "DiscreteTopology",
+          "IsClosed",
+          "Fsigma",
+          "T3Space"
+        ],
+        "difficulty": "M",
+        "split": "(1) σ-離散同値性、(2) 孤立点集合の σ-閉離散性、(3) σ-閉離散 + CP開近傍基 ⇒ M_1 の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-04",
+      "source": "R02-P2/D-L1",
+      "statement": "$M_3$ 空間 $(X, \\tau)$ の任意の開被覆 $\\mathcal{W} \\subseteq \\tau$（$\\bigcup \\mathcal{W} = X$）に対し、閉集合族の列 $\\{\\mathcal{F}_n\\}_{n \\in \\mathbb{N}}$ が存在して、次をすべて満たす：(1) 各 $n \\in \\mathbb{N}$ について $\\mathcal{F}_n$ は離散な閉集合族（各元が閉集合であり、任意の $z \\in X$ に対し、高々1個の $F \\in \\mathcal{F}_n$ としか交わらない開近傍 $O_z \\in \\tau$ が存在する）、(2) $\\bigcup_{n \\in \\mathbb{N}} \\bigcup \\mathcal{F}_n = X$、(3) すべての $n \\in \\mathbb{N}$ とすべての $F \\in \\mathcal{F}_n$ に対し、ある $W \\in \\mathcal{W}$ が存在して $F \\subseteq W$ が成り立つ。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）であり、$\\mathcal{W} \\subseteq \\tau$ は $\\bigcup \\mathcal{W} = X$ を満たす開被覆である。"
+      ],
+      "depends_on": [
+        "L-0003"
+      ],
+      "proof": "1. $X = \\emptyset$ のときはすべての $n \\in \\mathbb{N}$ で $\\mathcal{F}_n := \\emptyset$ とおけば (1)(2)(3) は空に成り立つ。以下 $X \\neq \\emptyset$ とする。\n2. $\\mathcal{W}' := \\mathcal{W} \\setminus \\{\\emptyset\\}$ とおくと $\\bigcup \\mathcal{W}' = X \\neq \\emptyset$ より $\\mathcal{W}' \\neq \\emptyset$。ZFC の整列可能定理（選択公理）により、ある順序数 $\\kappa \\ge 1$ で $\\mathcal{W}' = \\{W_\\alpha : \\alpha < \\kappa\\}$（$\\alpha \\neq \\beta \\implies W_\\alpha \\neq W_\\beta$）と整列順序付けできる。\n3. `[L-0003]` の単調増大層化写像 $S'$ をとる。すなわち任意の $U \\in \\tau$ と $n \\in \\mathbb{N}$ に対し $S'(U, n) \\in \\tau$、$U = \\bigcup_{n \\in \\mathbb{N}} S'(U, n) = \\bigcup_{n \\in \\mathbb{N}} \\overline{S'(U, n)}$（特に $\\overline{S'(U, n)} \\subseteq U$）、および単調性 $U \\subseteq V \\implies S'(U, n) \\subseteq S'(V, n)$ が成り立つ。したがって任意の開集合族 $\\mathcal{U}' \\subseteq \\tau$ に対し $V := \\bigcup \\mathcal{U}' \\in \\tau$ とおくと各 $U \\in \\mathcal{U}'$ で $S'(U, n) \\subseteq S'(V, n)$ となるため、$\\overline{\\bigcup_{U \\in \\mathcal{U}'} S'(U, n)} \\subseteq \\overline{S'(V, n)} \\subseteq V = \\bigcup \\mathcal{U}'$ が成り立つ。\n4. 各 $\\alpha < \\kappa$ と $n \\in \\mathbb{N}$ に対し、$F_{\\alpha, n} := \\overline{S'(W_\\alpha, n)} \\setminus \\bigcup_{\\beta < \\alpha} W_\\beta$ とおき、$\\mathcal{F}_n := \\{F_{\\alpha, n} : \\alpha < \\kappa,\\ F_{\\alpha, n} \\neq \\emptyset\\}$ とおく。\n5. **（閉性と精密化 (3)）**：各 $F_{\\alpha, n}$ は閉集合 $\\overline{S'(W_\\alpha, n)}$ と閉集合 $X \\setminus \\bigcup_{\\beta < \\alpha} W_\\beta$ の交わりとして閉集合であり、$F_{\\alpha, n} \\subseteq \\overline{S'(W_\\alpha, n)} \\subseteq W_\\alpha \\in \\mathcal{W}$ ゆえ (3) が成り立つ。\n6. **（互いに素性と添字の一意性）**：$\\alpha < \\alpha' < \\kappa$ ならば $F_{\\alpha, n} \\subseteq W_\\alpha$ かつ $F_{\\alpha', n} \\subseteq X \\setminus W_\\alpha$ ゆえ $F_{\\alpha, n} \\cap F_{\\alpha', n} = \\emptyset$。よって非空集合 $F \\in \\mathcal{F}_n$ を与える $\\alpha$ は一意である。\n7. **（被覆性 (2)）**：任意の $x \\in X$ に対し $\\alpha_0 := \\min \\{\\alpha < \\kappa : x \\in W_\\alpha\\}$ をとると、すべての $\\beta < \\alpha_0$ で $x \\notin W_\\beta$ であり、$x \\in W_{\\alpha_0} = \\bigcup_{n \\in \\mathbb{N}} S'(W_{\\alpha_0}, n)$ よりある $n \\in \\mathbb{N}$ で $x \\in S'(W_{\\alpha_0}, n) \\subseteq \\overline{S'(W_{\\alpha_0}, n)}$。よって $x \\in F_{\\alpha_0, n} \\in \\mathcal{F}_n$ となり (2) が成り立つ。\n8. **（離散性 (1)）**：任意の $n \\in \\mathbb{N}$ と $z \\in X$ をとり $\\gamma_0 := \\min \\{\\gamma < \\kappa : z \\in W_\\gamma\\}$ とおく。$C := \\overline{\\bigcup_{\\beta < \\gamma_0} S'(W_\\beta, n)}$ とおくとステップ 3 より $C \\subseteq \\bigcup_{\\beta < \\gamma_0} W_\\beta$ ゆえ $z \\notin C$。よって $O_z := W_{\\gamma_0} \\setminus C$ は $z$ を含む開集合である。任意の $F_{\\alpha, n} \\in \\mathcal{F}_n$ について、$\\alpha > \\gamma_0$ なら $F_{\\alpha, n} \\subseteq X \\setminus W_{\\gamma_0}$ より $O_z \\cap F_{\\alpha, n} = \\emptyset$、$\\alpha < \\gamma_0$ なら $F_{\\alpha, n} \\subseteq \\overline{S'(W_\\alpha, n)} \\subseteq C$ より $O_z \\cap F_{\\alpha, n} = \\emptyset$。ゆえに $O_z$ は高々 $F_{\\gamma_0, n}$ の1個としか交わらず (1) が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "WellOrderingRel",
+          "Ordinal",
+          "IsClosed",
+          "Classical.choice"
+        ],
+        "difficulty": "M",
+        "split": "順序数整列化部分と離散性検証部分に整理して形式化可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-05",
+      "source": "R02-P2/D-L2, R02-P3/D-L5",
+      "statement": "任意の $M_3$ 空間 $(X, \\tau)$ は集団正規（collectionwise normal）である。すなわち、添字付けられた任意の離散閉集合族 $\\{F_\\alpha : \\alpha \\in A\\}$（各 $F_\\alpha$ は閉集合であり、任意の $z \\in X$ に対し $\\{\\alpha \\in A : O_z \\cap F_\\alpha \\neq \\emptyset\\}$ の濃度が $\\le 1$ となる開近傍 $O_z \\in \\tau$ が存在する）と、各 $\\alpha \\in A$ で $F_\\alpha \\subseteq W_\\alpha$ を満たす開集合族 $\\{W_\\alpha : \\alpha \\in A\\}$ が与えられたとき、添字付けられた離散開集合族 $\\{U_\\alpha : \\alpha \\in A\\}$（各 $U_\\alpha \\in \\tau$ であり、任意の $z \\in X$ に対し $\\{\\alpha \\in A : O'_z \\cap U_\\alpha \\neq \\emptyset\\}$ の濃度が $\\le 1$ となる開近傍 $O'_z \\in \\tau$ が存在する）であって、すべての $\\alpha \\in A$ で $F_\\alpha \\subseteq U_\\alpha \\subseteq W_\\alpha$ を満たすものが存在する。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である。",
+        "$\\{F_\\alpha : \\alpha \\in A\\}$ は離散閉集合族であり、各 $\\alpha \\in A$ で $F_\\alpha \\subseteq W_\\alpha \\in \\tau$ である。"
+      ],
+      "depends_on": [
+        "L-0013"
+      ],
+      "proof": "1. $A = \\emptyset$ ならば空族で成立する。以下 $A \\neq \\emptyset$ とする。\n2. **（部分族の和の閉性）**：任意の $B \\subseteq A$ に対し $K_B := \\bigcup_{\\alpha \\in B} F_\\alpha$ は閉集合である。実際、$z \\in X \\setminus K_B$ をとると離散性より開近傍 $O_z \\ni z$ は高々1個の $\\alpha_0 \\in A$ でしか $O_z \\cap F_{\\alpha_0} \\neq \\emptyset$ とならない。もしそのような $\\alpha_0 \\in B$ が存在すれば $z \\notin F_{\\alpha_0}$ ゆえ $O_z \\setminus F_{\\alpha_0}$ が $K_B$ と交わらない $z$ の開近傍であり、存在しなければ $O_z$ 自身が $K_B$ と交わらない。\n3. 異なる $\\alpha \\neq \\beta$ に対し $F_\\alpha \\cap F_\\beta = \\emptyset$ である（交点 $z$ があれば $z$ のどの開近傍も両者と交わり離散性に反する）。よって各 $\\alpha \\in A$ で $K_{A \\setminus \\{\\alpha\\}}$ は $F_\\alpha$ と互いに素な閉集合である。\n4. **（対称互いに素な単調正規作用素 $H'$ の構成）**：`[L-0013]` が与える作用素 $H$ から、互いに素な閉集合の組 $(C, D)$ に対し $H'(C, D) := H(C, D) \\setminus \\overline{H(D, C)}$ と定義する。`[L-0013]`(i) より $\\overline{H(D, C)} \\subseteq X \\setminus C$ ゆえ $C \\subseteq H'(C, D) \\in \\tau$ かつ $\\overline{H'(C, D)} \\subseteq \\overline{H(C, D)} \\subseteq X \\setminus D$ である。`[L-0013]`(ii)（単調性）より $C \\subseteq C'$ かつ $D' \\subseteq D$ ならば $H(C, D) \\subseteq H(C', D')$ かつ $H(D', C') \\subseteq H(D, C)$ ゆえ $H'(C, D) \\subseteq H'(C', D')$ が成り立つ。さらに $H'(C, D) \\subseteq \\overline{H(C, D)}$ と $H'(D, C) = H(D, C) \\setminus \\overline{H(C, D)}$ より $H'(C, D) \\cap H'(D, C) = \\emptyset$ である。\n5. 各 $\\alpha \\in A$ に対し $V_\\alpha := W_\\alpha \\cap H'(F_\\alpha, K_{A \\setminus \\{\\alpha\\}}) \\in \\tau$ とおく。ステップ 4 より $F_\\alpha \\subseteq V_\\alpha \\subseteq W_\\alpha$ である。また異なる $\\alpha \\neq \\beta$ に対し $F_\\beta \\subseteq K_{A \\setminus \\{\\alpha\\}}$ かつ $F_\\alpha \\subseteq K_{A \\setminus \\{\\beta\\}}$ ゆえ $H'(F_\\beta, K_{A \\setminus \\{\\beta\\}}) \\subseteq H'(K_{A \\setminus \\{\\alpha\\}}, F_\\alpha)$ となり、ステップ 4 の対称互いに素性より $V_\\alpha \\cap V_\\beta = \\emptyset$ である。\n6. **（離散開族への縮小）**：ステップ 2 より $E := K_A = \\bigcup_{\\alpha \\in A} F_\\alpha$ は閉集合、$V := \\bigcup_{\\alpha \\in A} V_\\alpha$ は $E$ を含む開集合である。`[L-0013]`(i) を $(E, X \\setminus V)$ に適用して $G := H(E, X \\setminus V) \\in \\tau$ とおくと $E \\subseteq G \\subseteq \\overline{G} \\subseteq V$ を満たす。そこで各 $\\alpha \\in A$ に対し $U_\\alpha := V_\\alpha \\cap G \\in \\tau$ とおけば $F_\\alpha \\subseteq U_\\alpha \\subseteq W_\\alpha$ である。\n7. **（離散性の検証）**：任意の $z \\in X$ をとる。$z \\in V$ ならばある一意な $\\alpha_0 \\in A$ で $z \\in V_{\\alpha_0}$ となり、ステップ 5 より $V_{\\alpha_0}$ は $\\alpha \\neq \\alpha_0$ なるどの $U_\\alpha \\subseteq V_\\alpha$ とも交わらない。$z \\notin V$ ならば $\\overline{G} \\subseteq V$ より $z \\notin \\overline{G}$ ゆえ、開近傍 $X \\setminus \\overline{G}$ はどの $U_\\alpha \\subseteq G$ とも交わらない。よって $\\{U_\\alpha : \\alpha \\in A\\}$ は離散開集合族である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "IsClosed",
+          "IsOpen",
+          "NormalSpace",
+          "Set.PairwiseDisjoint"
+        ],
+        "difficulty": "M",
+        "split": "単調正規作用素 H' の構成補題と離散閉族の離散開拡大の2補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-06",
+      "source": "R02-P2/D-L3",
+      "statement": "任意の $M_3$ 空間 $(X, \\tau)$ について次が成り立つ：(a)（パラコンパクト性）任意の開被覆 $\\mathcal{W} \\subseteq \\tau$（$\\bigcup \\mathcal{W} = X$）は、局所有限な開精密化 $\\mathcal{O} \\subseteq \\tau$（$\\bigcup \\mathcal{O} = X$、各 $O \\in \\mathcal{O}$ に対しある $W \\in \\mathcal{W}$ で $O \\subseteq W$、かつ任意の $z \\in X$ に対し有限個の $O \\in \\mathcal{O}$ としか交わらない開近傍 $Q_z \\in \\tau$ が存在）を持つ；(b)（局所有限開拡大）添字付けられた局所有限な部分集合族 $\\{D_\\alpha : \\alpha \\in A\\}$（任意の $z \\in X$ に対し $\\{\\alpha \\in A : P_z \\cap D_\\alpha \\neq \\emptyset\\}$ が有限となる開近傍 $P_z \\in \\tau$ が存在）に対し、局所有限な開集合族 $\\{W_\\alpha : \\alpha \\in A\\}$ であってすべての $\\alpha \\in A$ で $D_\\alpha \\subseteq W_\\alpha$ を満たすものが存在する。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である。"
+      ],
+      "depends_on": [
+        "L-0003",
+        "L-0013"
+      ],
+      "proof": "1. **(a) の証明**：$X = \\emptyset$ なら $\\mathcal{O} := \\emptyset$ で成り立つ。以下 $X \\neq \\emptyset$ とする。$\\mathcal{W}' := \\mathcal{W} \\setminus \\{\\emptyset\\} = \\{W_\\alpha : \\alpha < \\kappa\\}$ と整列順序付け、`[L-0003]` の単調増大層化写像 $S'$ により $F_{\\alpha, n} := \\overline{S'(W_\\alpha, n)} \\setminus \\bigcup_{\\beta < \\alpha} W_\\beta$、$\\mathcal{F}_n := \\{F_{\\alpha, n} : \\alpha < \\kappa,\\ F_{\\alpha, n} \\neq \\emptyset\\}$ とおく。任意の $\\mathcal{U}' \\subseteq \\tau$ で $V = \\bigcup \\mathcal{U}'$ に単調性を適用して $\\overline{\\bigcup_{U \\in \\mathcal{U}'} S'(U, n)} \\subseteq \\bigcup \\mathcal{U}'$ が成り立つため、$\\alpha_0 = \\min\\{\\alpha : x \\in W_\\alpha\\}$ により $\\bigcup_n \\bigcup \\mathcal{F}_n = X$ かつ各 $\\mathcal{F}_n$ は $F \\subseteq W_{n, F} \\in \\mathcal{W}$ を満たす離散閉集合族となる（$z \\in X$ で $\\gamma_0 = \\min\\{\\gamma : z \\in W_\\gamma\\}$ とおくと $W_{\\gamma_0} \\setminus \\overline{\\bigcup_{\\beta < \\gamma_0} S'(W_\\beta, n)}$ が高々1元 $F_{\\gamma_0, n}$ しか含まない開近傍）。\n2. 各 $n \\in \\mathbb{N}$ ごとに離散閉族 $\\mathcal{F}_n$ の各元 $F$ を $W_{n, F}$ 内で離散開拡大する：任意の部分族の和 $K_B = \\bigcup_{F \\in B} F$ は離散性より閉集合であり、互いに異なる元は互いに素である。`[L-0013]` の $H$ から $H'(C, D) := H(C, D) \\setminus \\overline{H(D, C)}$ を定め（`[L-0013]`(i)(ii) より $C \\subseteq H'(C, D) \\in \\tau$、単調性、$H'(C, D) \\cap H'(D, C) = \\emptyset$ が従う）、$V_{n, F} := W_{n, F} \\cap H'(F, \\bigcup_{F' \\in \\mathcal{F}_n \\setminus \\{F\\}} F')$ とおくと互いに素な開集合（$F \\subseteq V_{n, F} \\subseteq W_{n, F}$）となる。$E_n := \\bigcup \\mathcal{F}_n$（閉）と $V_n^* := \\bigcup_{F \\in \\mathcal{F}_n} V_{n, F}$（開）に対し $G^*_n := H(E_n, X \\setminus V_n^*)$ とおけば $E_n \\subseteq G^*_n \\subseteq \\overline{G^*_n} \\subseteq V_n^*$ となり、$U_{n, F} := V_{n, F} \\cap G^*_n$ は $F \\subseteq U_{n, F} \\subseteq W_{n, F}$ を満たす離散開集合族をなす。\n3. 各 $n \\in \\mathbb{N}$ に対し $G_n := \\bigcup_{F \\in \\mathcal{F}_n} U_{n, F} \\in \\tau$ とおくと $\\bigcup_{n \\in \\mathbb{N}} G_n = X$ である。さらに $V_n := G_n \\setminus \\bigcup_{k < n} \\overline{S'(G_k, n)} \\in \\tau$ とおく。任意の $x \\in X$ に対し $n_0 := \\min\\{n \\in \\mathbb{N} : x \\in G_n\\}$ とおくと $k < n_0 \\implies x \\notin G_k \\supseteq \\overline{S'(G_k, n_0)}$ ゆえ $x \\in V_{n_0}$、よって $\\bigcup_{n \\in \\mathbb{N}} V_n = X$。また任意の $z \\in X$ に対しある $k, m \\in \\mathbb{N}$ で $z \\in S'(G_k, m) \\in \\tau$ となり、$N := \\max(k+1, m)$ とおけば任意の $n \\ge N$ で $S'$ の単調増大性より $S'(G_k, m) \\subseteq S'(G_k, n) \\subseteq \\overline{S'(G_k, n)}$ ゆえ $S'(G_k, m) \\cap V_n = \\emptyset$（すなわち $\\{V_n\\}$ は局所有限）。\n4. $\\mathcal{O} := \\{V_n \\cap U_{n, F} : n \\in \\mathbb{N},\\ F \\in \\mathcal{F}_n,\\ V_n \\cap U_{n, F} \\neq \\emptyset\\}$ とおくと $\\bigcup \\mathcal{O} = \\bigcup_n V_n = X$ かつ各元は $W_{n, F} \\in \\mathcal{W}$ に含まれる。任意の $z \\in X$ に対しステップ 3 の $S_z := S'(G_k, m)$ と各 $n < N$ での $\\{U_{n, F}\\}$ の離散開近傍 $Q_{z, n}$ をとり $Q_z := S_z \\cap \\bigcap_{n < N} Q_{z, n}$ とおけば $Q_z$ は高々 $N$ 個の $\\mathcal{O}$ の元としか交わらず、$\\mathcal{O}$ は局所有限な開精密化である。\n5. **(b) の証明**：$X = \\emptyset$ または $A = \\emptyset$ なら自明（$W_\\alpha := \\emptyset$）。以下非空とする。各 $z \\in X$ に対し $I(P_z) := \\{\\alpha \\in A : P_z \\cap D_\\alpha \\neq \\emptyset\\}$ が有限となる開近傍 $P_z$ をとり、開被覆 $\\{P_z : z \\in X\\}$ に (a) を適用して局所有限な開精密化 $\\mathcal{O}$ を得る。各 $O \\in \\mathcal{O}$ はある $P_{z_O}$ に含まれるため $\\{\\alpha \\in A : O \\cap D_\\alpha \\neq \\emptyset\\}$ は有限集合である。\n6. 各 $\\alpha \\in A$ に対し $W_\\alpha := \\bigcup \\{O \\in \\mathcal{O} : O \\cap D_\\alpha \\neq \\emptyset\\} \\in \\tau$ とおくと、$\\bigcup \\mathcal{O} = X$ より $D_\\alpha \\subseteq W_\\alpha$ である。さらに任意の $z \\in X$ に対し $\\mathcal{O}_z := \\{O \\in \\mathcal{O} : Q_z \\cap O \\neq \\emptyset\\}$ が有限となる開近傍 $Q_z$ をとると、$\\{\\alpha \\in A : Q_z \\cap W_\\alpha \\neq \\emptyset\\} \\subseteq \\bigcup_{O \\in \\mathcal{O}_z} \\{\\alpha \\in A : O \\cap D_\\alpha \\neq \\emptyset\\}$ は有限集合の有限和として有限である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "LocallyFinite",
+          "ParacompactSpace",
+          "IsOpen",
+          "Set.Finite"
+        ],
+        "difficulty": "L",
+        "split": "C-R02-04（σ-離散閉精密化）、C-R02-05（離散開拡大）、ステップ3-4（パラコンパクト性）、ステップ5-6（局所有限開拡大）の4補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-07",
+      "source": "R02-P2/D-L4",
+      "statement": "閉包保存性の3つの保存則が成り立つ：(a)（局所有限貼合せ）位相空間 $(X, \\tau)$ において、添字付けられた局所有限な部分集合族 $\\{W_\\alpha : \\alpha \\in A\\}$（任意の $z \\in X$ に対し $\\{\\alpha \\in A : Q_z \\cap W_\\alpha \\neq \\emptyset\\}$ が有限となる開近傍 $Q_z \\in \\tau$ が存在）と、各 $\\alpha \\in A$ に対する閉包保存族 $\\mathcal{C}_\\alpha \\subseteq \\mathcal{P}(X)$ で $\\forall C \\in \\mathcal{C}_\\alpha,\\ C \\subseteq W_\\alpha$ を満たすものが与えられたとき、$\\mathcal{C} := \\bigcup_{\\alpha \\in A} \\mathcal{C}_\\alpha$ も閉包保存族である；(b)（$G(F, n)$ による境界制御階層貼合せ）$M_3$ 空間 $(X, \\tau)$ の閉集合 $F \\subseteq X$ と `[L-0007]` の閉層化 $G$ に対し、各 $n \\in \\mathbb{N}$ で $\\mathcal{C}_n \\subseteq \\{U \\in \\tau : U \\subseteq G(F, n)\\}$ が閉包保存族ならば、$\\mathcal{O} := \\{\\bigcup_{n \\in \\mathbb{N}} C_n \\mid (\\forall n \\in \\mathbb{N},\\ C_n \\in \\mathcal{C}_n) \\land F \\subseteq \\bigcup_{n \\in \\mathbb{N}} C_n\\}$ は閉包保存な開集合族である；(c)（直積の閉包保存性）2つの位相空間 $(X, \\tau_X), (Y, \\tau_Y)$ において $\\mathcal{A} \\subseteq \\mathcal{P}(X), \\mathcal{B} \\subseteq \\mathcal{P}(Y)$ がそれぞれ閉包保存族ならば、$\\mathcal{A} \\times_{\\mathrm{prod}} \\mathcal{B} := \\{A \\times B : A \\in \\mathcal{A},\\ B \\in \\mathcal{B}\\}$ は直積空間 $X \\times Y$ の閉包保存族である。",
+      "hypotheses": [
+        "一般位相空間（(b) のみ $M_3$ 空間 $(X, \\tau)$ および閉集合 $F \\subseteq X$ を仮定する）。"
+      ],
+      "depends_on": [
+        "L-0007"
+      ],
+      "proof": "1. **(a) の証明**：任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{C}$ に対し $z \\in \\overline{\\bigcup \\mathcal{A}'}$ とする（$\\mathcal{A}' \\neq \\emptyset$）。局所有限性より $z$ の開近傍 $Q_z$ が存在して $J := \\{\\alpha \\in A : Q_z \\cap W_\\alpha \\neq \\emptyset\\}$ は有限である。$\\mathcal{A}'_{\\mathrm{loc}} := \\bigcup_{\\alpha \\in J} (\\mathcal{A}' \\cap \\mathcal{C}_\\alpha)$ とおくと $Q_z \\cap \\bigcup (\\mathcal{A}' \\setminus \\mathcal{A}'_{\\mathrm{loc}}) = \\emptyset$ ゆえ $z \\in \\overline{\\bigcup \\mathcal{A}'_{\\mathrm{loc}}} = \\bigcup_{\\alpha \\in J} \\overline{\\bigcup (\\mathcal{A}' \\cap \\mathcal{C}_\\alpha)}$（$J$ が有限ゆえ閉包分配）。ある $\\alpha \\in J$ で $z \\in \\overline{\\bigcup (\\mathcal{A}' \\cap \\mathcal{C}_\\alpha)}$ となり、$\\mathcal{C}_\\alpha$ の閉包保存性よりある $C \\in \\mathcal{A}'$ で $z \\in \\overline{C}$。\n2. **(b) の証明**：$\\mathcal{O}$ の各元は開集合の和ゆえ開集合である。任意の部分族 $\\mathcal{O}' \\subseteq \\mathcal{O}$ と $z \\in \\overline{\\bigcup \\mathcal{O}'}$ をとり（$\\mathcal{O}' = \\emptyset$ なら自明）、各 $O \\in \\mathcal{O}'$ を $O = \\bigcup_{n \\in \\mathbb{N}} C_{O, n}$（$C_{O, n} \\in \\mathcal{C}_n$）と表す。もし $z \\in F$ なら任意の $O \\in \\mathcal{O}'$ に対し $z \\in F \\subseteq O \\subseteq \\overline{O}$。もし $z \\notin F$ なら `[L-0007]`(3) よりある $m \\in \\mathbb{N}$ で $z \\notin \\overline{G(F, m)}$ となる。任意の $n \\ge m$ と $O \\in \\mathcal{O}'$ で `[L-0007]`(1) より $C_{O, n} \\subseteq G(F, n) \\subseteq G(F, m)$ ゆえ $z \\notin \\overline{\\bigcup_{O \\in \\mathcal{O}'} \\bigcup_{n \\ge m} C_{O, n}}$（よって $m \\ge 1$）。有限和への閉包分配よりある $n < m$ で $z \\in \\overline{\\bigcup_{O \\in \\mathcal{O}'} C_{O, n}}$ となり、$\\mathcal{C}_n$ の閉包保存性よりある $O \\in \\mathcal{O}'$ で $z \\in \\overline{C_{O, n}} \\subseteq \\overline{O}$。\n3. **(c) の証明**：任意の部分族 $\\mathcal{P}' \\subseteq \\mathcal{A} \\times_{\\mathrm{prod}} \\mathcal{B}$ と $(z_1, z_2) \\in \\overline{\\bigcup \\mathcal{P}'}$ をとる。$\\mathcal{P}'_0 := \\{P \\in \\mathcal{P}' : \\exists A \\in \\mathcal{A},\\ \\exists B \\in \\mathcal{B},\\ P = A \\times B \\land z_1 \\notin \\overline{A}\\}$、$\\mathcal{A}_0 := \\{A \\in \\mathcal{A} : \\exists B \\in \\mathcal{B},\\ A \\times B \\in \\mathcal{P}'_0 \\land z_1 \\notin \\overline{A}\\}$ とおく。$\\mathcal{A}$ の閉包保存性より $\\overline{\\bigcup \\mathcal{A}_0} = \\bigcup_{A \\in \\mathcal{A}_0} \\overline{A} \\not\\ni z_1$ ゆえ $z_1$ の開近傍 $O_1$ が $\\bigcup \\mathcal{A}_0$ と交わらず、$(O_1 \\times Y) \\cap \\bigcup \\mathcal{P}'_0 = \\emptyset$。よって任意の $z_2$ の開近傍 $O_2$ は $\\bigcup \\{B \\in \\mathcal{B} : \\exists A \\in \\mathcal{A},\\ z_1 \\in \\overline{A} \\land A \\times B \\in \\mathcal{P}' \\setminus \\mathcal{P}'_0\\}$ と交わるため $z_2$ はこの和の閉包に属し、$\\mathcal{B}$ の閉包保存性よりある $A_0 \\in \\mathcal{A}, B_0 \\in \\mathcal{B}$ で $A_0 \\times B_0 \\in \\mathcal{P}'$、$z_1 \\in \\overline{A_0}$、かつ $z_2 \\in \\overline{B_0}$ となる。直積位相より $(z_1, z_2) \\in \\overline{A_0} \\times \\overline{B_0} = \\overline{A_0 \\times B_0}$。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "LocallyFinite",
+          "closure_prod_eq",
+          "Set.Finite.closure_biUnion",
+          "nhds_prod_eq"
+        ],
+        "difficulty": "M",
+        "split": "(a) 局所有限貼合せ、(b) G(F,n) 階層貼合せ、(c) 直積閉包保存性の3独立補題に分割可能（(a)(c) は M_3 不要）"
+      }
+    },
+    {
+      "provisional_id": "C-R02-08",
+      "source": "R02-P2/D-L5",
+      "statement": "部分集合 $S \\subseteq X$ に対し、$S$ の **閉包保存な外開基（outer base）** とは、閉包保存な開集合族 $\\mathcal{O}_S \\subseteq \\tau$ であって、(i) $\\forall O \\in \\mathcal{O}_S,\\ S \\subseteq O$、(ii) $\\forall W \\in \\tau,\\ S \\subseteq W \\implies \\exists O \\in \\mathcal{O}_S,\\ S \\subseteq O \\subseteq W$ を満たすものをいう。$M_3$ 空間 $(X, \\tau)$ において次が成り立つ：(a) 閉集合 $F \\subseteq X$ が可算和 $F = \\bigcup_{n \\in \\mathbb{N}} F_n$ と表され、各 $F_n$ が閉包保存外開基 $\\mathcal{O}_{F_n}$ を持つならば、$F$ も閉包保存外開基を持つ；(b) 添字付けられた局所有限閉集合族 $\\{D_\\alpha : \\alpha \\in A\\}$ の各 $D_\\alpha$ が閉包保存外開基を持つならば、閉集合 $D := \\bigcup_{\\alpha \\in A} D_\\alpha$ も閉包保存外開基を持つ；(c) すべての点 $x \\in X$ が閉包保存開近傍基 $\\mathcal{U}_x$ を持つならば、すべての $\\sigma$-閉離散閉集合（とくにすべての可算閉集合）$F \\subseteq X$ は閉包保存外開基を持つ。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である。"
+      ],
+      "depends_on": [
+        "L-0003",
+        "L-0007",
+        "L-0013"
+      ],
+      "proof": "1. **(a) の証明**：`[L-0007]` の閉層化写像 $G$ に対し、各 $n \\in \\mathbb{N}$ で $\\mathcal{C}_n := \\{O \\in \\mathcal{O}_{F_n} : O \\subseteq G(F, n)\\}$ とおくと閉包保存開族であり、$\\mathcal{O}_F := \\{\\bigcup_{n \\in \\mathbb{N}} C_n : (\\forall n,\\ C_n \\in \\mathcal{C}_n) \\land F \\subseteq \\bigcup_{n \\in \\mathbb{N}} C_n\\}$ とおく。まず $\\mathcal{O}_F$ が閉包保存開族であることを確認する：任意の部分族 $\\mathcal{O}' \\subseteq \\mathcal{O}_F$ と $z \\in \\overline{\\bigcup \\mathcal{O}'}$ に対し（$O = \\bigcup_n C_{O, n}$ と表す）、$z \\in F$ なら任意の $O \\in \\mathcal{O}'$ で $z \\in F \\subseteq O \\subseteq \\overline{O}$；$z \\notin F$ なら `[L-0007]`(3) よりある $m \\ge 1$ で $z \\notin \\overline{G(F, m)}$ であり、$n \\ge m$ で $C_{O, n} \\subseteq G(F, m)$ ゆえある $n < m$ で $z \\in \\overline{\\bigcup_{O \\in \\mathcal{O}'} C_{O, n}}$ となり、$\\mathcal{C}_n$ の閉包保存性よりある $O \\in \\mathcal{O}'$ で $z \\in \\overline{C_{O, n}} \\subseteq \\overline{O}$。次に任意の $F \\subseteq W \\in \\tau$ に対し各 $n$ で $F_n \\subseteq W \\cap G(F, n) \\in \\tau$ ゆえ $F_n \\subseteq C_n \\subseteq W \\cap G(F, n)$ なる $C_n \\in \\mathcal{C}_n$ を選べば $F \\subseteq \\bigcup_n C_n \\subseteq W$ かつ $\\bigcup_n C_n \\in \\mathcal{O}_F$ となる。\n2. **(b) の証明**：局所有限閉族の和 $D$ は閉集合である（$z \\notin D$ に対し局所有限性の開近傍が有限個の $D_{\\alpha_1}, \\dots, D_{\\alpha_k}$ としか交わらず、それらを除いた開近傍が $D$ と交わらない）。$A = \\emptyset$ なら $\\mathcal{O}_\\emptyset := \\{\\emptyset\\}$ で自明。$A \\neq \\emptyset$ のとき、まず $\\{D_\\alpha : \\alpha \\in A\\}$ の局所有限開拡大 $\\{W_\\alpha : \\alpha \\in A\\}$（$D_\\alpha \\subseteq W_\\alpha \\in \\tau$）を構成する：各 $z \\in X$ の開近傍 $P_z$（有限個の $D_\\alpha$ としか交わらない）による開被覆 $\\mathcal{W} = \\{P_z : z \\in X\\}$ を整列順序付け $\\mathcal{W} \\setminus \\{\\emptyset\\} = \\{W_\\beta : \\beta < \\kappa\\}$ し、`[L-0003]` の $S'$ により $\\sigma$-離散閉精密化 $\\mathcal{F}_n = \\{\\overline{S'(W_\\beta, n)} \\setminus \\bigcup_{\\gamma < \\beta} W_\\gamma \\neq \\emptyset\\}$ を得、各 $\\mathcal{F}_n$ を `[L-0013]` の $H'(C, D) := H(C, D) \\setminus \\overline{H(D, C)}$ と $G^*_n := H(\\bigcup \\mathcal{F}_n, X \\setminus \\bigcup V_{n, F})$ により対応する $W_\\beta$ 内の離散開族 $\\{U_{n, F}\\}$ に拡大する。$G_n := \\bigcup_F U_{n, F}$ から局所有限開被覆 $\\{V_n \\cap U_{n, F}\\}$（$V_n = G_n \\setminus \\bigcup_{k < n} \\overline{S'(G_k, n)}$）を得て $\\mathcal{O}$ を作れば、$W_\\alpha := \\bigcup \\{O \\in \\mathcal{O} : O \\cap D_\\alpha \\neq \\emptyset\\}$ が $D_\\alpha \\subseteq W_\\alpha$ を満たす局所有限開集合族となる。\n3. 各 $\\alpha \\in A$ で $\\mathcal{C}_\\alpha := \\{O \\in \\mathcal{O}_{D_\\alpha} : O \\subseteq W_\\alpha\\}$ とおき $\\mathcal{O}_D := \\{\\bigcup_{\\alpha \\in A} O_\\alpha : \\forall \\alpha \\in A,\\ O_\\alpha \\in \\mathcal{C}_\\alpha\\}$ とおく。任意の $D \\subseteq W \\in \\tau$ に対し各 $\\alpha$ で $D_\\alpha \\subseteq O_\\alpha \\subseteq W \\cap W_\\alpha$（$O_\\alpha \\in \\mathcal{C}_\\alpha$）を選べば $D \\subseteq \\bigcup_{\\alpha \\in A} O_\\alpha \\subseteq W$ である。また任意の部分族 $\\{O^{(\\gamma)} : \\gamma \\in \\Gamma\\} \\subseteq \\mathcal{O}_D$（$\\Gamma \\neq \\emptyset$）と $z \\in \\overline{\\bigcup_{\\gamma \\in \\Gamma} O^{(\\gamma)}}$ に対し、$\\{W_\\alpha\\}$ の局所有限性より $z$ の開近傍 $Q_z$ は有限個の $J = \\{\\alpha \\in A : Q_z \\cap W_\\alpha \\neq \\emptyset\\}$ の成分としか交わらず、有限和への閉包分配と $\\mathcal{C}_\\alpha$ の閉包保存性よりある $\\gamma \\in \\Gamma$ で $z \\in \\overline{O^{(\\gamma)}}$。よって $\\mathcal{O}_D$ は $D$ の閉包保存外開基である。\n4. **(c) の証明**：$F = \\bigcup_{n \\in \\mathbb{N}} D_n$（各 $\\{\\{y\\} : y \\in D_n\\}$ が離散閉族）とする。離散閉族は局所有限閉族であり各 $\\{y\\}$ が閉包保存外開基 $\\mathcal{U}_y$ を持つため、(b) より各 $D_n$ は閉包保存外開基を持ち、(a) より $F$ も閉包保存外開基を持つ（可算閉集合は各点を単元閉集合 $T_1$ で並べて $\\sigma$-閉離散である）。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "LocallyFinite",
+          "IsClosed",
+          "IsOpen",
+          "Set.Countable"
+        ],
+        "difficulty": "L",
+        "split": "(a) は C-R02-07(b) の直後の系、(b) は C-R02-06(b) の直後の系、(c) は系として分割すると極めて見通しが良い"
+      }
+    },
+    {
+      "provisional_id": "C-R02-09",
+      "source": "R02-P2/D-L7, R02-P3/D-L5",
+      "statement": "閉ネットワークと外開基からの $M_1$ 橋渡し定理：(1) $T_3$ 空間 $(X, \\tau)$ が可算な閉ネットワーク $\\mathcal{F} = \\{F_n : n \\in \\mathbb{N}\\}$（各 $F_n$ は閉集合であり、任意の $x \\in U \\in \\tau$ に対しある $n \\in \\mathbb{N}$ で $x \\in F_n \\subseteq U$）を持ち、かつすべての $F_n$ が閉包保存な外開基 $\\mathcal{O}_{F_n}$ を持つならば、$(X, \\tau)$ は $M_1$ 空間である；(2) $M_3$ 空間 $(X, \\tau)$ が $\\sigma$-局所有限（特に $\\sigma$-離散）な閉ネットワーク $\\mathcal{N} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{N}_n$（各 $\\mathcal{N}_n$ は局所有限な閉集合族であり、任意の $x \\in U \\in \\tau$ に対しある $n \\in \\mathbb{N}$ と $D \\in \\mathcal{N}_n$ で $x \\in D \\subseteq U$）を持ち、かつすべての $D \\in \\mathcal{N}$ が閉包保存な外開基 $\\mathcal{O}_D$ を持つならば、$(X, \\tau)$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "(1) では $(X, \\tau)$ は $T_3$ 空間であり、可算閉ネットワーク $\\mathcal{F}$ の各元が閉包保存外開基を持つ。",
+        "(2) では $(X, \\tau)$ は $M_3$ 空間であり、$\\sigma$-局所有限閉ネットワーク $\\mathcal{N}$ の各元が閉包保存外開基を持つ。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0003",
+        "L-0013"
+      ],
+      "proof": "1. **(1) の証明**：各 $n \\in \\mathbb{N}$ に対し $\\mathcal{B}_n := \\mathcal{O}_{F_n}$、$\\mathcal{B} := \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ とおく。各 $\\mathcal{B}_n$ は閉包保存な開集合族であり、任意の $x \\in U \\in \\tau$ に対し閉ネットワーク性よりある $n \\in \\mathbb{N}$ で $x \\in F_n \\subseteq U$、さらに $\\mathcal{O}_{F_n}$ の外開基性よりある $B \\in \\mathcal{O}_{F_n} = \\mathcal{B}_n$ で $x \\in F_n \\subseteq B \\subseteq U$ となる。$T_3$ 性と合わせて $(X, \\tau)$ は $M_1$ 空間である。\n2. **(2) の証明**：`[L-0002]` より $(X, \\tau)$ は $T_3$ 空間である。各 $n \\in \\mathbb{N}$ に対し、局所有限閉集合族 $\\mathcal{N}_n$ の局所有限開拡大 $\\{W_{n, D} : D \\in \\mathcal{N}_n\\}$（$D \\subseteq W_{n, D} \\in \\tau$）を構成する（$X = \\emptyset$ または $\\mathcal{N}_n = \\emptyset$ なら自明）：各 $z \\in X$ で有限個の $D \\in \\mathcal{N}_n$ としか交わらない開近傍 $P_z$ をとり、開被覆 $\\mathcal{W} = \\{P_z : z \\in X\\}$ に `[L-0003]` の $S'$ による $\\sigma$-離散閉精密化（$F_{\\alpha, k} = \\overline{S'(W_\\alpha, k)} \\setminus \\bigcup_{\\beta < \\alpha} W_\\beta$）、`[L-0013]` の $H'(C, D) = H(C, D) \\setminus \\overline{H(D, C)}$ による離散開拡大 $\\{U_{k, F}\\}$、および $V_k = G_k \\setminus \\bigcup_{j < k} \\overline{S'(G_j, k)}$ による局所有限開精密化 $\\mathcal{O}$ を適用し、$W_{n, D} := \\bigcup \\{O \\in \\mathcal{O} : O \\cap D \\neq \\emptyset\\}$ とおけば局所有限開族となる。\n3. 各 $n \\in \\mathbb{N}$ と $D \\in \\mathcal{N}_n$ に対し $\\mathcal{C}_{n, D} := \\{O \\in \\mathcal{O}_D : O \\subseteq W_{n, D}\\}$ とおき、$\\mathcal{B}_n := \\bigcup_{D \\in \\mathcal{N}_n} \\mathcal{C}_{n, D}$、$\\mathcal{B} := \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ とおく。\n4. 任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{B}_n$ と $z \\in \\overline{\\bigcup \\mathcal{A}'}$ に対し、$\\{W_{n, D} : D \\in \\mathcal{N}_n\\}$ の局所有限性より $z$ の開近傍 $Q_z$ は有限個 $J = \\{D \\in \\mathcal{N}_n : Q_z \\cap W_{n, D} \\neq \\emptyset\\}$ の成分としか交わらず、有限和への閉包分配よりある $D^* \\in J$ で $z \\in \\overline{\\bigcup (\\mathcal{A}' \\cap \\mathcal{C}_{n, D^*})}$ となり、$\\mathcal{O}_{D^*}$ の閉包保存性からある $B \\in \\mathcal{A}'$ で $z \\in \\overline{B}$。よって各 $\\mathcal{B}_n$ は閉包保存である。\n5. 任意の $x \\in U \\in \\tau$ に対しネットワーク性よりある $n \\in \\mathbb{N}$ と $D \\in \\mathcal{N}_n$ で $x \\in D \\subseteq U$ となり、$\\mathcal{O}_D$ の外開基性より $D \\subseteq O \\subseteq U \\cap W_{n, D}$ なる $O \\in \\mathcal{O}_D$ が存在する。このとき $O \\in \\mathcal{C}_{n, D} \\subseteq \\mathcal{B}_n \\subseteq \\mathcal{B}$ かつ $x \\in O \\subseteq U$。よって $(X, \\tau)$ は $M_1$ 空間である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "LocallyFinite",
+          "IsClosed",
+          "T3Space"
+        ],
+        "difficulty": "M",
+        "split": "(1) 可算閉網版（極めて容易・S）と (2) σ-局所有限閉網版（C-R02-06(b), C-R02-07(a) に依存）に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-10",
+      "source": "R02-P3/D-L5",
+      "statement": "$(X, \\tau)$ を $M_1$ 空間、$\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ をその $\\sigma$-閉包保存開基とし、$F \\subseteq X$ を任意の部分集合（部分空間位相 $\\tau_F$ を備える）とする。もしすべての $B \\in \\mathcal{B}$ が境界保存条件 $\\overline{B}^X \\cap F \\subseteq \\overline{B \\cap F}^F$ を満たすならば、部分空間 $(F, \\tau_F)$ も $M_1$ 空間である。特に、$M_1$ 空間の任意の開部分空間および任意の稠密部分空間は $M_1$ 空間である。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_1$ 空間（SPEC.md §2.4 / Proj.IsM1）であり、$\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ はその $\\sigma$-閉包保存開基である。",
+        "$F \\subseteq X$ は部分空間位相 $\\tau_F$ を備え、すべての $B \\in \\mathcal{B}$ について $\\overline{B}^X \\cap F \\subseteq \\overline{B \\cap F}^F$ が成り立つ。"
+      ],
+      "depends_on": [],
+      "proof": "1. $(X, \\tau)$ は $M_1$ 空間ゆえ $T_3$ 空間（$T_1$ かつ正則）であり、$T_1$ 性および正則性は任意の部分空間に遺伝するため $(F, \\tau_F)$ は $T_3$ 空間である（実際、$F$ 内の閉集合 $C \\subseteq F$ と $x \\in F \\setminus C$ に対し $C = \\overline{C}^X \\cap F$ より $x \\notin \\overline{C}^X$ ゆえ $X$ の正則性で得た互いに素な開集合と $F$ の交わりが $F$ 内で分離する）。\n2. 各 $n \\in \\mathbb{N}$ に対し $\\mathcal{B}_n|_F := \\{B \\cap F : B \\in \\mathcal{B}_n\\}$ とおく（各元は $\\tau_F$-開集合）。任意の部分族 $\\mathcal{A}' \\subseteq \\mathcal{B}_n|_F$ に対し $\\mathcal{A} := \\{B \\in \\mathcal{B}_n : B \\cap F \\in \\mathcal{A}'\\} \\subseteq \\mathcal{B}_n$ とおくと、部分空間閉包公式 $\\overline{S}^F = \\overline{S}^X \\cap F$（$S \\subseteq F$）、$\\mathcal{B}_n$ の閉包保存性、および仮定より\n   $$\\overline{\\bigcup_{B \\in \\mathcal{A}} (B \\cap F)}^F = \\overline{\\left(\\bigcup_{B \\in \\mathcal{A}} B\\right) \\cap F}^X \\cap F \\subseteq \\overline{\\bigcup_{B \\in \\mathcal{A}} B}^X \\cap F = \\left(\\bigcup_{B \\in \\mathcal{A}} \\overline{B}^X\\right) \\cap F = \\bigcup_{B \\in \\mathcal{A}} (\\overline{B}^X \\cap F) \\subseteq \\bigcup_{B \\in \\mathcal{A}} \\overline{B \\cap F}^F$$ \n   が成り立ち、逆包含は自明ゆえ $\\mathcal{B}_n|_F$ は $F$ 上で閉包保存である。\n3. 任意の $x \\in F$ と $\\tau_F$-開集合 $W \\cap F$（$W \\in \\tau$, $x \\in W$）に対し $\\mathcal{B}$ の開基性より $x \\in B \\subseteq W$ なる $B \\in \\mathcal{B}_n$ が存在するため $x \\in B \\cap F \\subseteq W \\cap F$ となり、$\\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n|_F$ は $(F, \\tau_F)$ の $\\sigma$-閉包保存開基である。よって $(F, \\tau_F)$ は $M_1$ 空間である。\n4. 特に、(a) $F \\in \\tau$（開部分空間）のとき、$x \\in \\overline{B}^X \\cap F$ かつ $x \\in W \\cap F$（$W \\in \\tau$）なら $W \\cap F \\in \\tau$ ゆえ $(W \\cap F) \\cap (B \\cap F) = (W \\cap F) \\cap B \\neq \\emptyset$ となり $x \\in \\overline{B \\cap F}^F$；(b) $\\overline{F}^X = X$（稠密部分空間）のとき、$x \\in \\overline{B}^X \\cap F$ かつ $x \\in W \\cap F$（$W \\in \\tau$）なら $W \\cap B$ は空でない $\\tau$-開集合ゆえ $F$ の稠密性より $(W \\cap B) \\cap F \\neq \\emptyset$ となり $x \\in \\overline{B \\cap F}^F$。よって開部分空間・稠密部分空間は $M_1$ である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "IsOpen",
+          "Dense",
+          "Subtype.topologicalSpace",
+          "closure_subtype"
+        ],
+        "difficulty": "S",
+        "split": "単一の短い補題としてそのまま形式化可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-11",
+      "source": "R02-P2/D-L8",
+      "statement": "$M_3$ 空間 $(X, \\tau)$ と `[L-0003]` の単調増大層化写像 $S'$ に対し、各 $x \\in X$ と $n \\in \\mathbb{N}$ について $B_n(x) := \\bigcap \\{\\overline{S'(U, n)} : U \\in \\tau,\\ x \\in S'(U, n)\\}$ とおく（$x \\notin S'(X, n)$ となる $n$ では空な交わりとして $B_n(x) := X$）。このとき、(1) 各 $B_n(x)$ は $x$ を含む閉集合であり、(2) 任意の $x \\in U \\in \\tau$ に対しある $n \\in \\mathbb{N}$ が存在して $x \\in B_n(x) \\subseteq U$ が成り立つ（すなわち $\\bigcup_{n \\in \\mathbb{N}} \\{B_n(x) : x \\in X\\}$ は $(X, \\tau)$ の閉ネットワークをなす）。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）であり、$S'$ は `[L-0003]` の単調増大層化写像である。"
+      ],
+      "depends_on": [
+        "L-0003"
+      ],
+      "proof": "1. 任意の $x \\in X$ と $n \\in \\mathbb{N}$ に対し、$B_n(x)$ は閉集合 $\\overline{S'(U, n)}$ たちの共通部分（該当する $U$ がないときは全空間 $X$）であるため閉集合である。また各因子 $U$ について $x \\in S'(U, n) \\subseteq \\overline{S'(U, n)}$ が成り立つため $x \\in B_n(x)$ である。\n2. 任意の $x \\in U \\in \\tau$ をとる。`[L-0003]` より $U = \\bigcup_{n \\in \\mathbb{N}} S'(U, n)$ であるから、ある $n \\in \\mathbb{N}$ が存在して $x \\in S'(U, n)$ となる。この $n$ に対し $\\overline{S'(U, n)}$ は $B_n(x)$ の定義の共通部分に現れる一因子であり、さらに `[L-0003]` より $\\overline{S'(U, n)} \\subseteq U$ ゆえ $x \\in B_n(x) \\subseteq \\overline{S'(U, n)} \\subseteq U$ が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Set.sInter",
+          "isClosed_sInter",
+          "closure"
+        ],
+        "difficulty": "S",
+        "split": "単一の短い補題としてそのまま形式化可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-12",
+      "source": "R02-P4/D-L1, R02-P3/D-L4",
+      "statement": "$(X, \\tau)$ を $T_1$ 位相空間とする。$(X, \\tau)$ が $\\sigma$-クッション対開基（$\\sigma$-cushioned pair-base）、すなわち列 $\\{\\mathcal{P}_n\\}_{n \\in \\mathbb{N}}$（各 $\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)$）であって次の3条件を満たすものを持つならば、$(X, \\tau)$ は $M_3$ 空間（SPEC.md §2.6 / Proj.IsM3）である：(i) すべての $n \\in \\mathbb{N}$ と $(P_1, P_2) \\in \\mathcal{P}_n$ に対して $P_1 \\in \\tau$ かつ $P_1 \\subseteq P_2$；(ii) 任意の $x \\in X$ と任意の $U \\in \\tau$（$x \\in U$）に対して、ある $n \\in \\mathbb{N}$ と $(P_1, P_2) \\in \\mathcal{P}_n$ が存在して $x \\in P_1 \\subseteq P_2 \\subseteq U$；(iii) すべての $n \\in \\mathbb{N}$ と任意の部分族 $\\mathcal{P}' \\subseteq \\mathcal{P}_n$ に対して、$\\overline{\\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_1} \\subseteq \\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_2$。",
+      "hypotheses": [
+        "$(X, \\tau)$ は $T_1$ 位相空間であり、条件 (i)(ii)(iii) を満たす対族列 $\\{\\mathcal{P}_n\\}_{n \\in \\mathbb{N}}$（各 $\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)$）を持つ。"
+      ],
+      "depends_on": [],
+      "proof": "1. 層化写像 $S : \\mathcal{P}(X) \\to \\mathbb{N} \\to \\mathcal{P}(X)$ を、各 $U \\subseteq X$ と $n \\in \\mathbb{N}$ に対して $S(U, n) := \\bigcup \\{P_1 : (P_1, P_2) \\in \\mathcal{P}_n,\\ P_2 \\subseteq U\\}$ と定義する。\n2. **（開性）**：条件 (i) より各 $P_1 \\in \\tau$ ゆえ、任意和として $S(U, n) \\in \\tau$ である（該当対がない場合も空和 $\\emptyset \\in \\tau$）。\n3. **（包含と被覆）**：任意の $U \\in \\tau$ と $n \\in \\mathbb{N}$ に対し、$P_2 \\subseteq U$ かつ (i) より $P_1 \\subseteq P_2$ ゆえ $S(U, n) \\subseteq U$、よって $\\bigcup_{n \\in \\mathbb{N}} S(U, n) \\subseteq U$。逆に任意の $x \\in U$ に対し、(ii) よりある $n \\in \\mathbb{N}$ と $(P_1, P_2) \\in \\mathcal{P}_n$ で $x \\in P_1 \\subseteq P_2 \\subseteq U$ となるため $x \\in S(U, n)$。ゆえに $U = \\bigcup_{n \\in \\mathbb{N}} S(U, n)$。\n4. **（閉包包含）**：任意の $U \\in \\tau$ と $n \\in \\mathbb{N}$ に対し $\\mathcal{P}' := \\{(P_1, P_2) \\in \\mathcal{P}_n : P_2 \\subseteq U\\} \\subseteq \\mathcal{P}_n$ とおくと、条件 (iii) より $\\overline{S(U, n)} = \\overline{\\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_1} \\subseteq \\bigcup_{(P_1, P_2) \\in \\mathcal{P}'} P_2 \\subseteq U$。これと $S(U, n) \\subseteq \\overline{S(U, n)}$ より $U = \\bigcup_{n \\in \\mathbb{N}} \\overline{S(U, n)}$。\n5. **（単調性）**：任意の $U, V \\in \\tau$（$U \\subseteq V$）と $n \\in \\mathbb{N}$ に対し、$P_2 \\subseteq U \\implies P_2 \\subseteq V$ ゆえ $S(U, n) \\subseteq S(V, n)$ である。$T_1$ 性より $(X, \\tau)$ は $M_3$ 空間である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "IsOpen",
+          "closure_mono",
+          "Set.sUnion"
+        ],
+        "difficulty": "S",
+        "split": "単一の短い補題としてそのまま形式化可能（L-0012(b) の逆向き）"
+      }
+    },
+    {
+      "provisional_id": "C-R02-13",
+      "source": "R02-P3/D-L1",
+      "statement": "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ を離散位相を持つ $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ の可算積空間とし、各有限列 $s \\in \\mathbb{N}^{<\\mathbb{N}}$（長さ $|s| \\in \\mathbb{N}$）に対し基本円筒集合を $[s] := \\{x \\in \\mathbb{P} : \\forall i < |s|,\\ x(i) = s(i)\\}$ とおく（空列 $\\emptyset$ に対し $[\\emptyset] = \\mathbb{P}$）。このとき以下が成り立つ：(1) 各 $[s]$ は $\\mathbb{P}$ の clopen（開かつ閉）集合であり、$\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は $\\mathbb{P}$ の可算開基をなす。また任意の $s, t \\in \\mathbb{N}^{<\\mathbb{N}}$ に対し $[s] \\cap [t] \\neq \\emptyset$ ならば $[s] \\subseteq [t]$ または $[t] \\subseteq [s]$ が成り立つ；(2)（clopen 分離定理）$\\mathbb{P}$ の任意の閉集合 $F$ と開集合 $W$ が $F \\subseteq W$ を満たすならば、clopen 集合 $V \\subseteq \\mathbb{P}$ が存在して $F \\subseteq V \\subseteq W$ が成り立つ；(3) 部分集合 $K \\subseteq \\mathbb{P}$ がコンパクトであることと、$K$ が閉集合かつある $b \\in \\mathbb{N}^{\\mathbb{N}}$ が存在して $K \\subseteq K_b := \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, b(i)\\}$ となることは同値である。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散位相を備えた $\\mathbb{N}$ の可算直積空間である。"
+      ],
+      "depends_on": [],
+      "proof": "1. **(1) の証明**：積位相の定義より $[s] = \\bigcap_{i < |s|} \\pi_i^{-1}(\\{s(i)\\})$（$\\pi_i : \\mathbb{P} \\to \\mathbb{N}$ は第 $i$ 射影）。$\\mathbb{N}$ は離散ゆえ $\\{s(i)\\}$ は clopen であり有限交わり $[s]$ も clopen。積位相の生成基の元 $\\bigcap_{k=1}^r \\pi_{i_k}^{-1}(\\{v_k\\})$ 上の各点 $x$ は $m = 1 + \\max_k i_k$ に対して $x \\in [x|_m] \\subseteq \\bigcap_{k=1}^r \\pi_{i_k}^{-1}(\\{v_k\\})$ を満たすため可算集合 $\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は可算開基である。$x \\in [s] \\cap [t]$ なら $|s| \\le |t| \\implies [t] \\subseteq [s]$、$|t| \\le |s| \\implies [s] \\subseteq [t]$。\n2. **(2) の証明**：$F \\subseteq W$（$F$ 閉、$W$ 開）とする。$\\mathcal{C}_W := \\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}},\\ [s] \\subseteq W\\}$ と $\\mathcal{D}_F := \\{[t] : t \\in \\mathbb{N}^{<\\mathbb{N}},\\ [t] \\subseteq \\mathbb{P} \\setminus F\\}$ は高々可算ゆえ（空なら $\\emptyset$ のみの列として）$\\{C_n\\}_{n \\in \\mathbb{N}}, \\{D_n\\}_{n \\in \\mathbb{N}}$ と並べると、(1) より $W = \\bigcup_n C_n$、$\\mathbb{P} \\setminus F = \\bigcup_n D_n$ である。各 $n \\in \\mathbb{N}$ で $C'_n := C_n \\setminus \\bigcup_{k < n} D_k$、$D'_n := D_n \\setminus \\bigcup_{k \\le n} C_k$ とおくと各 $C'_n, D'_n$ は clopen ゆえ $V := \\bigcup_n C'_n$、$V' := \\bigcup_n D'_n$ は開集合である。$m < n \\implies C'_n \\cap D'_m \\subseteq C'_n \\cap D_m = \\emptyset$、$n \\le m \\implies C'_n \\cap D'_m \\subseteq C_n \\cap D'_m = \\emptyset$ より $V \\cap V' = \\emptyset$。任意の $x \\in \\mathbb{P} = W \\cup (\\mathbb{P} \\setminus F)$ は列 $C_0, D_0, C_1, D_1, \\dots$ で最初に属する集合が $C_n$ なら $x \\in C'_n \\subseteq V$、$D_n$ なら $x \\in D'_n \\subseteq V'$ ゆえ $V \\sqcup V' = \\mathbb{P}$ となり $V$ は clopen である。さらに $x \\in F$ ならどの $D_k$ にも属さず $x \\in V$、$x \\notin W$ ならどの $C_k$ にも属さず $x \\in V'$ ゆえ $F \\subseteq V \\subseteq W$。\n3. **(3) の証明**：まず $d(x, y) := 2^{-\\min\\{i \\in \\mathbb{N} : x(i) \\neq y(i)\\}}$（$x \\neq y$）、$d(x, x) := 0$ とおくと超距離不等式 $d(x, z) \\le \\max(d(x, y), d(y, z))$ を満たす距離であり、$B_d(x, 2^{-n}) = [x|_{n+1}]$ ゆえ $\\mathbb{P}$ の積位相を誘導する（特に Hausdorff 空間）。\n   ($\\implies$)：$K \\subseteq \\mathbb{P}$ がコンパクトなら Hausdorff 性より $K$ は閉集合であり、各射影 $\\pi_i$ は連続ゆえ $\\pi_i(K) \\subseteq \\mathbb{N}$ は離散空間のコンパクト集合すなわち有限集合である。$b(i) := \\max(\\pi_i(K) \\cup \\{0\\}) \\in \\mathbb{N}$ とおけば $K \\subseteq K_b$。\n   ($\\Longleftarrow$)：対角線論法により $K_b$ が点列コンパクトであることを示す。任意の列 $\\{x_m\\}_{m \\in \\mathbb{N}}$ in $K_b$ に対し、帰納的に無限部分集合列 $\\mathbb{N} \\supseteq I_0 \\supseteq I_1 \\supseteq \\dots$ と値 $a_k \\in \\{0, \\dots, b(k)\\}$ を $\\forall m \\in I_k,\\ x_m(k) = a_k$ となるよう選べる（各座標の値域 $\\{0, \\dots, b(k)\\}$ が有限ゆえ鳩ノ巣原理で無限部分列が取れる）。$m_0 < m_1 < \\dots$ を $m_k \\in I_k$ となるよう選べば $a := (a_k)_{k \\in \\mathbb{N}} \\in K_b$ であり、$j \\ge k \\implies m_j \\in I_0 \\cap \\dots \\cap I_k \\implies d(x_{m_j}, a) \\le 2^{-(k+1)}$ ゆえ $x_{m_k} \\to a$。次に任意の開被覆 $\\mathcal{U}$ of $K_b$ に対し、各 $U \\in \\mathcal{U}$ をその内部の可算開基元 $[s]$ で置き換えて可算部分族 $\\{B_j\\}_{j \\in \\mathbb{N}} \\subseteq \\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$（各 $B_j$ はある $U_j \\in \\mathcal{U}$ に含まれ $K_b \\subseteq \\bigcup_j B_j$）を得る。仮に有限部分被覆が存在しなければ各 $m \\in \\mathbb{N}$ で $y_m \\in K_b \\setminus \\bigcup_{j=0}^m B_j$ をとれ、上の点列コンパクト性よりある部分列が $a \\in K_b$ に収束する。ある $j_0$ で $a \\in B_{j_0}$ であり $B_{j_0}$ は開集合ゆえ十分大きい $m \\ge j_0$ で $y_m \\in B_{j_0}$ となり矛盾する。よって $K_b$ はコンパクトであり、その閉部分集合 $K$ もコンパクトである。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Pi.topologicalSpace",
+          "IsClopen",
+          "IsCompact",
+          "TopologicalSpace.SecondCountableTopology",
+          "IsSeqCompact"
+        ],
+        "difficulty": "M",
+        "split": "(1) 基本円筒、(2) clopen 分離、(3) K_b の初等コンパクト性特徴付けの3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-14",
+      "source": "R02-P3/D-L3",
+      "statement": "$C_k(\\mathbb{P})$ を連続関数 $f : \\mathbb{P} \\to \\mathbb{R}$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$）全体の集合 $C(\\mathbb{P})$ にコンパクト開位相 $\\tau_k$（準基 $\\{W(K, U) : K \\subseteq \\mathbb{P}\\text{ コンパクト},\\ U \\subseteq \\mathbb{R}\\text{ 開}\\}$、ただし $W(K, U) = \\{f \\in C(\\mathbb{P}) : f(K) \\subseteq U\\}$）を入れた空間とし、$B(K, \\epsilon) := \\{g \\in C(\\mathbb{P}) : \\forall x \\in K,\\ |g(x)| < \\epsilon\\}$ とおく。このとき：(1) 任意の $f \\in C(\\mathbb{P})$ に対し $\\{f + B(K, \\epsilon) : K \\in \\mathcal{K}^*(\\mathbb{P}),\\ \\epsilon > 0\\}$（$\\mathcal{K}^*(\\mathbb{P})$ は $\\mathbb{P}$ の非空コンパクト集合全体）は $f$ における $\\tau_k$-開近傍基をなし、$C_k(\\mathbb{P})$ は $T_1$ かつ正則（$T_3$）空間である；(2) 各 $s \\in \\mathbb{N}^{<\\mathbb{N}}$ と $p, q \\in \\mathbb{Q}$（$p < q$）に対する $N(s, p, q) := \\{f \\in C(\\mathbb{P}) : f([s]) \\subseteq (p, q)\\}$ の有限交わり全体 $\\mathcal{N}$ は可算集合であり、$C_k(\\mathbb{P})$ の $k$-ネットワーク（任意のコンパクト $\\mathcal{F} \\subseteq C_k(\\mathbb{P})$ と開集合 $W \\supseteq \\mathcal{F}$ に対し有限個の $N_1, \\dots, N_m \\in \\mathcal{N}$ で $\\mathcal{F} \\subseteq \\bigcup_{j=1}^m N_j \\subseteq W$）、特にネットワークをなし、また $\\mathcal{F}_{\\mathrm{net}} := \\{\\overline{N} : N \\in \\mathcal{N}\\}$ は可算閉ネットワークをなす；(3) $C_k(\\mathbb{P})$ は弧状連結であり、自明でない（$\\emptyset$ と全体以外の）clopen 集合を持たない。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算直積位相を備え、$C_k(\\mathbb{P})$ は $C(\\mathbb{P}, \\mathbb{R})$ にコンパクト開位相 $\\tau_k$ を入れた空間である。"
+      ],
+      "depends_on": [],
+      "proof": "1. まず $\\mathbb{P}$ の基本円筒 $[s] = \\{x \\in \\mathbb{P} : \\forall i < |s|,\\ x(i) = s(i)\\}$（$s \\in \\mathbb{N}^{<\\mathbb{N}}$）は積位相の定義より clopen であり、$\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は可算開基をなす（また交わる2つの円筒は一方が他方を含む）。\n2. **(1) の証明**：$h \\in f + B(K, \\epsilon)$（$K \\in \\mathcal{K}^*(\\mathbb{P})$）に対し $M_0 := \\max_{x \\in K} |h(x) - f(x)| < \\epsilon$、$\\eta := \\epsilon - M_0 > 0$ とおく。開被覆 $\\{h^{-1}((h(x) - \\eta/4, h(x) + \\eta/4)) : x \\in K\\}$ から有限部分被覆 $x_1, \\dots, x_m \\in K$ をとり、閉集合 $K_{x_j} := K \\cap h^{-1}([h(x_j) - \\eta/4, h(x_j) + \\eta/4])$ とおくと $K_{x_j}$ はコンパクトかつ $K = \\bigcup_{j=1}^m K_{x_j}$ である。よって $V_h := \\bigcap_{j=1}^m W(K_{x_j}, (h(x_j) - 3\\eta/4, h(x_j) + 3\\eta/4)) \\in \\tau_k$ は $h \\in V_h \\subseteq f + B(K, \\epsilon)$ を満たすため $f + B(K, \\epsilon) \\in \\tau_k$。逆に準基の有限交わり $W = \\bigcap_{j=1}^m W(K_j, U_j) \\ni f$ に対し（$K_j = \\emptyset$ や $U_j = \\mathbb{R}$ の因子は除き、空なら $K = \\{0^\\infty\\}, \\epsilon = 1$）、$\\epsilon_j := \\min_{x \\in K_j} \\operatorname{dist}(f(x), \\mathbb{R} \\setminus U_j) > 0$、$K := \\bigcup_j K_j \\in \\mathcal{K}^*(\\mathbb{P})$、$\\epsilon := \\min_j \\epsilon_j > 0$ とおけば $f + B(K, \\epsilon) \\subseteq W$。相異なる $f, g$ には $f(x_0) \\neq g(x_0)$ より $T_1$、かつ $\\overline{f + B(K, \\epsilon/2)} \\subseteq \\{h : \\forall x \\in K, |h(x) - f(x)| \\le \\epsilon/2\\} \\subseteq f + B(K, \\epsilon)$ より $T_3$ である。\n3. **(2) の証明**：$\\mathcal{N}$ の可算性は $\\mathbb{N}^{<\\mathbb{N}} \\times \\mathbb{Q}^2$ の有限部分集合全体が可算であることから従う。まずネットワーク性を示す：任意の $f \\in W \\in \\tau_k$ に対し (1) より $f + B(K, \\epsilon) \\subseteq W$ をとる。各 $x \\in K$ で $[s_x] \\ni x$ を $f([s_x]) \\subseteq (f(x) - \\epsilon/4, f(x) + \\epsilon/4)$ となるようにとり、有理数 $p_x, q_x \\in \\mathbb{Q}$ を $f(x) - \\epsilon/2 < p_x < f(x) - \\epsilon/4 < f(x) + \\epsilon/4 < q_x < f(x) + \\epsilon/2$ となるように選ぶ。$K$ の有限被覆 $[s_1], \\dots, [s_r]$ をとれば $f \\in \\bigcap_{j=1}^r N(s_j, p_j, q_j) \\subseteq f + B(K, \\epsilon) \\subseteq W$ である。さらに $T_3$ 性より任意の $f \\in W \\in \\tau_k$ に対し $f \\in V \\subseteq \\overline{V} \\subseteq W$ なる開 $V$ と $f \\in N \\subseteq V$ なる $N \\in \\mathcal{N}$ をとれば $f \\in \\overline{N} \\subseteq W$ ゆえ $\\mathcal{F}_{\\mathrm{net}}$ は可算閉ネットワークである。\n4. 次に $k$-ネットワーク性を示す。$\\mathcal{F} \\subseteq C_k(\\mathbb{P})$ をコンパクト、$W \\in \\tau_k$ を $\\mathcal{F} \\subseteq W$ とする（$\\mathcal{F} = \\emptyset$ なら自明）。各 $f \\in \\mathcal{F}$ で $f + B(K_f, \\epsilon_f) \\subseteq W$ をとり、有限被覆 $\\mathcal{F} \\subseteq \\bigcup_{i=1}^m (f_i + B(K_{f_i}, \\epsilon_{f_i}/2))$ を得て、コンパクト集合 $\\mathcal{F}_i := \\mathcal{F} \\cap \\overline{f_i + B(K_{f_i}, \\epsilon_{f_i}/2)} \\subseteq f_i + B(K_{f_i}, \\epsilon_{f_i}) \\subseteq W$（特に $\\forall h \\in \\mathcal{F}_i, \\forall x \\in K_{f_i}, |h(x) - f_i(x)| \\le \\epsilon_{f_i}/2$）とおく。各 $\\mathcal{F}_i$ が点列コンパクトであることを初等的に示す：任意の $h \\in \\mathcal{F}_i$ と $g \\in \\mathcal{F}_i \\setminus \\{h\\}$ に対し $T_3$ 性より互いに素な開集合 $U \\ni h, V \\ni g$ がとれ、ステップ 3 のネットワーク性より $g \\in N \\subseteq V$ なる $N \\in \\mathcal{N}$ が存在するため $h \\in U \\subseteq C_k(\\mathbb{P}) \\setminus \\overline{N}$ かつ $g \\notin C_k(\\mathbb{P}) \\setminus \\overline{N}$。$\\mathcal{N}$ の可算性より $\\{h\\} = \\mathcal{F}_i \\cap \\bigcap \\{C_k(\\mathbb{P}) \\setminus \\overline{N} : N \\in \\mathcal{N},\\ h \\notin \\overline{N}\\}$ は $\\mathcal{F}_i$ 内の $G_\\delta$ 点である。$\\mathcal{F}_i$ のコンパクト $T_3$ 性より、各 $G_\\delta$ 点 $h = \\bigcap_{k \\in \\mathbb{N}} O_k$（$O_k$ 開）に対し $\\overline{W_{k+1}}^{\\mathcal{F}_i} \\subseteq W_k \\cap O_{k+1}$ を満たす開近傍列 $\\{W_k\\}$ をとれば有限交叉性より $\\{W_k\\}$ は $h$ の可算開近傍基となる（第一可算）。よって $\\mathcal{F}_i$ 内の任意の列は集積点 $h^*$ を持ち（さもなければ各点の近傍で有限回しか現れず有限被覆で矛盾）、減少開近傍基から収束部分列が選べて $\\mathcal{F}_i$ は点列コンパクトである。\n5. さて $\\eta := \\epsilon_{f_i}/8 > 0$ とおく。各 $x \\in K_{f_i}$ に対し、ある $n \\in \\mathbb{N}$ で $\\forall h \\in \\mathcal{F}_i, \\forall y \\in [x|_n], |h(y) - h(x)| < \\eta$ が成り立つ（背理法：すべての $n$ で $h_n \\in \\mathcal{F}_i$ と $y_n \\in [x|_n]$ が $|h_n(y_n) - h_n(x)| \\ge \\eta$ ならば $\\mathcal{F}_i$ の点列コンパクト性より収束部分列 $h_{n_k} \\to h^* \\in \\mathcal{F}_i$ をとり、$h^*$ の連続性よりある $m$ で $[x|_m]$ 上 $|h^*(y) - h^*(x)| < \\eta/4$。一方 $M := \\{x\\} \\cup \\{y_{n_k} : k \\in \\mathbb{N}\\}$ は $y_{n_k} \\to x$ ゆえコンパクト集合であり、$h_{n_k} \\to h^*$ より十分大きい $k$ で $y_{n_k} \\in [x|_m]$ かつ $h_{n_k} \\in h^* + B(M, \\eta/4)$ となり $|h_{n_k}(y_{n_k}) - h_{n_k}(x)| < 3\\eta/4 < \\eta$ で矛盾）。\n6. $K_{f_i}$ のコンパクト性より有限個 $[s_1], \\dots, [s_r]$（中心点 $x_1, \\dots, x_r \\in K_{f_i}$、各 $h \\in \\mathcal{F}_i$ と $y \\in [s_j]$ で $|h(y) - h(x_j)| < \\eta$）で $K_{f_i}$ を覆う。各 $j$ で評価写像 $h \\mapsto h(x_j)$ は連続ゆえコンパクト集合 $\\mathcal{F}_i$ 上の像は有界閉区間 $[-R, R]$（共通の $R > 0$）に含まれる。$[-R, R]$ の $\\eta/2$-稠密な有限有理点集合 $c_1, \\dots, c_L \\in \\mathbb{Q}$ に対し有理開区間族 $\\mathcal{J} := \\{(p_t, q_t)\\}_{t=1}^L$（$c_t - \\frac{7}{4}\\eta < p_t < c_t - \\frac{3}{2}\\eta$ かつ $c_t + \\frac{3}{2}\\eta < q_t < c_t + \\frac{7}{4}\\eta$）をとると、各区間の長さは $q_t - p_t < \\frac{7}{2}\\eta < \\frac{1}{2}\\epsilon_{f_i}$ であり、任意の $h \\in \\mathcal{F}_i$ と $j$ に対し $h(x_j)$ が属する $(c_t - \\eta/2, c_t + \\eta/2)$ の $(p_t, q_t)$ 上に $h([s_j]) \\subseteq (p_t, q_t)$ が収まる。そこで $\\vec{J} = (J_1, \\dots, J_r) \\in \\mathcal{J}^r$（各 $J_j = (p^{(j)}, q^{(j)})$）のうち $N_{\\vec{J}} := \\bigcap_{j=1}^r N(s_j, p^{(j)}, q^{(j)}) \\in \\mathcal{N}$ が $\\mathcal{F}_i \\cap N_{\\vec{J}} \\neq \\emptyset$ を満たす有限個を集めれば、$\\mathcal{F}_i \\subseteq \\bigcup N_{\\vec{J}}$ であり、各 $g \\in N_{\\vec{J}}$ と $h \\in \\mathcal{F}_i \\cap N_{\\vec{J}}$ に対し任意の $x \\in K_{f_i}$ で $|g(x) - f_i(x)| \\le |g(x) - h(x)| + |h(x) - f_i(x)| < \\frac{7}{16}\\epsilon_{f_i} + \\frac{1}{2}\\epsilon_{f_i} < \\epsilon_{f_i}$ ゆえ $N_{\\vec{J}} \\subseteq f_i + B(K_{f_i}, \\epsilon_{f_i}) \\subseteq W$。すべての $i = 1, \\dots, m$ についてまとめれば $k$-ネットワーク性が成立する。\n7. **(3) の証明**：任意の $f, g \\in C(\\mathbb{P})$ に対し $\\gamma(t) := (1-t)f + tg$（$t \\in [0, 1]$）は、任意のコンパクト $K$ 上の最大値 $M_K = \\max_{x \\in K} |f(x) - g(x)|$ に対し $|t - t_0| < \\epsilon / (M_K + 1) \\implies \\gamma(t) \\in \\gamma(t_0) + B(K, \\epsilon)$ ゆえ連続。よって $C_k(\\mathbb{P})$ は弧状連結（連結）であり自明でない clopen 集合を持たない。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap.compactOpen",
+          "T3Space",
+          "PathConnectedSpace",
+          "IsSeqCompact"
+        ],
+        "difficulty": "L",
+        "split": "(1) 位相・T_3性、(2) 可算ネットワーク・可算閉ネットワーク・k-ネットワーク性、(3) 弧状連結性の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-15",
+      "source": "R02-P4/D-L2, R02-P3/D-L7",
+      "statement": "$\\mathbb{P} := \\mathbb{N}^{\\mathbb{N}}$ に通常の積位相（超距離 $d(x, y) := 2^{-\\min\\{i : x(i) \\neq y(i)\\}}$（$x \\neq y$）、$d(x, x) := 0$ が誘導する位相）を入れ、$\\mathcal{K}(\\mathbb{P})$ を $\\mathbb{P}$ のコンパクト部分集合全体、$\\mathcal{O}^*(\\mathbb{P})$ を $\\mathbb{P}$ の非空 clopen 部分集合全体とする。$\\mathcal{K} \\subseteq \\mathcal{K}(\\mathbb{P})$ を、(a) すべての単元集合 $\\{x\\}$（$x \\in \\mathbb{P}$）を含み、(b) 有限合併（$K_1, K_2 \\in \\mathcal{K} \\implies K_1 \\cup K_2 \\in \\mathcal{K}$）および (c) 閉部分集合の取得（$K \\in \\mathcal{K},\\ F \\subseteq \\mathbb{P}\\text{ 閉} \\implies K \\cap F \\in \\mathcal{K}$）で閉じた族とし、$\\mathcal{K}^* := \\mathcal{K} \\setminus \\{\\emptyset\\}$ とおく。$C(\\mathbb{P})$ を連続関数 $f : \\mathbb{P} \\to \\mathbb{R}$ 全体の集合とし、各 $f \\in C(\\mathbb{P})$、$K \\in \\mathcal{K}$、$\\varepsilon > 0$ に対し $B(f; K, \\varepsilon) := \\{g \\in C(\\mathbb{P}) : \\forall x \\in K,\\ |g(x) - f(x)| < \\varepsilon\\}$ を基本開近傍として生成される位相空間を $C_{\\mathcal{K}}(\\mathbb{P})$ と表す。このとき次がすべて成り立つ：(1) $C_{\\mathcal{K}}(\\mathbb{P})$ は有効な $T_3$ 位相空間であり、定数関数全体 $\\mathbb{R}$ を閉部分空間として含むため非可算かつ非 $\\sigma$-離散であり、さらに定数 $0$ 関数 $\\mathbf{0}$ において非第一可算である；(2) 写像対 $\\varphi : \\mathcal{K}^* \\to \\mathcal{K}^*$、$\\Phi : \\mathcal{O}^*(\\mathbb{P}) \\to \\mathcal{K}^*$ が存在して (i) $\\forall V \\in \\mathcal{O}^*(\\mathbb{P}),\\ \\Phi(V) \\subseteq V$ かつ (ii) $\\forall V \\in \\mathcal{O}^*(\\mathbb{P}),\\ \\forall K \\in \\mathcal{K}^*,\\ V \\cap K \\neq \\emptyset \\implies \\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ を満たすならば、$C_{\\mathcal{K}}(\\mathbb{P})$ は $M_3$ 空間（Proj.IsM3）である；(3) 逆に $C_{\\mathcal{K}}(\\mathbb{P})$ が $M_3$ 空間ならば、可算分割 $\\mathcal{K}^* = \\bigcup_{n \\in \\mathbb{N},\\ m \\in \\mathbb{N}_{\\ge 1}} \\mathcal{K}_{n, m}$ と写像対 $\\varphi_{n, m} : \\mathcal{K}_{n, m} \\to \\mathcal{K}^*$、$\\Phi_{n, m} : \\mathcal{O}^*(\\mathbb{P}) \\to \\mathcal{K}$ が存在して、すべての $(n, m)$ に対し (i) $\\forall V \\in \\mathcal{O}^*(\\mathbb{P}),\\ \\Phi_{n, m}(V) \\subseteq V$ かつ (ii) $\\forall V \\in \\mathcal{O}^*(\\mathbb{P}),\\ \\forall K \\in \\mathcal{K}_{n, m},\\ V \\cap K \\neq \\emptyset \\implies \\varphi_{n, m}(K) \\cap \\Phi_{n, m}(V) \\neq \\emptyset$ を満たす。",
+      "hypotheses": [
+        "$\\mathcal{K} \\subseteq \\mathcal{K}(\\mathbb{P})$ は単元集合の包含・有限和閉性・閉部分集合との交差閉性を満たすコンパクトイデアルである。"
+      ],
+      "depends_on": [
+        "L-0012"
+      ],
+      "proof": "1. **(1) の証明（位相公理・$T_3$ 性・非可算性・非 $\\sigma$-離散性・非第一可算性）**：$\\mathcal{K}$ の有限和閉性より $B(f; K_1, \\varepsilon_1) \\cap B(f; K_2, \\varepsilon_2) \\supseteq B(f; K_1 \\cup K_2, \\min(\\varepsilon_1, \\varepsilon_2))$ であり、$g \\in B(f; K, \\varepsilon)$ かつ $K \\neq \\emptyset$ ならコンパクト集合上の連続関数の最大値より $\\eta := \\varepsilon - \\max_{x \\in K} |g(x) - f(x)| > 0$ に対して $B(g; K, \\eta) \\subseteq B(f; K, \\varepsilon)$（$K = \\emptyset$ なら全空間）ゆえ有効な基本近傍系である。すべての $\\{x\\} \\in \\mathcal{K}$ より $T_1$（Hausdorff）であり、$\\overline{B(f; K, \\varepsilon/2)} \\subseteq \\{g : \\forall x \\in K, |g(x) - f(x)| \\le \\varepsilon/2\\} \\subseteq B(f; K, \\varepsilon)$ より正則（$T_3$）である。\n2. 定数関数全体 $R_0 := \\{\\mathbf{c} : c \\in \\mathbb{R}\\} = \\bigcap_{x, y \\in \\mathbb{P}} \\{f : f(x) = f(y)\\}$ は点評価連続性より閉集合であり $B(\\mathbf{c}; K, \\varepsilon) \\cap R_0 = \\{\\mathbf{c'} : |c' - c| < \\varepsilon\\}$ ゆえ Euclid 位相の $\\mathbb{R}$ と同相である。$\\mathbb{R}$ は第二可算空間ゆえその任意の離散部分空間は高々可算であり、非可算な $\\mathbb{R}$ は $\\sigma$-離散でないため、それを含む $C_{\\mathcal{K}}(\\mathbb{P})$ も非可算かつ非 $\\sigma$-離散である。\n3. 任意のコンパクト集合列 $\\{K_n\\}_{n \\in \\mathbb{N}} \\subseteq \\mathcal{K}(\\mathbb{P})$ に対し、各座標射影 $\\pi_n(K_n) \\subseteq \\mathbb{N}$ はコンパクトゆえ有限であり $b_n := \\max(\\pi_n(K_n) \\cup \\{0\\})$ とおけば点 $y(n) := b_n + 1$ はすべての $n$ で $y \\notin K_n$ を満たす。もし $\\mathbf{0}$ に可算近傍基 $\\{W_n\\}_{n \\in \\mathbb{N}}$ があれば $B(\\mathbf{0}; K_n, \\varepsilon_n) \\subseteq W_n$ とでき、上の $y \\notin \\bigcup_n K_n$ に対し各 $n$ で $[y|_{m_n}] \\cap K_n = \\emptyset$ となる $[y|_{m_n}]$ 上の指示関数 $f_n := \\mathbf{1}_{[y|_{m_n}]} \\in B(\\mathbf{0}; K_n, \\varepsilon_n) \\subseteq W_n$ は $f_n(y) = 1$ より $B(\\mathbf{0}; \\{y\\}, 1/2)$ に入らず矛盾。よって $\\mathbf{0}$ で非第一可算である。\n4. **（0次元分離補題）**：$\\mathbb{P}$ の任意の閉集合 $F$ と開集合 $O$（$F \\subseteq O$）に対し、各 $x \\in \\mathbb{P}$ で $[x|_n] \\subseteq O$ または $[x|_n] \\subseteq \\mathbb{P} \\setminus F$ となる最小長 $m(x) \\in \\mathbb{N}$ をとると $M := \\{x|_{m(x)} : x \\in \\mathbb{P}\\}$ は互いに素な基本円筒分割を与え、$M_1 := \\{s \\in M : [s] \\subseteq O\\}$ とおけば $V := \\bigcup_{s \\in M_1} [s]$ は clopen かつ $F \\subseteq V \\subseteq O$ を満たす。\n5. **(2) の証明（$(\\varphi, \\Phi) \\implies M_3$）**：$\\varphi'(K) := K \\cup \\varphi(K) \\in \\mathcal{K}^*$ とおくと $K \\subseteq \\varphi'(K)$ かつ $V \\cap K \\neq \\emptyset \\implies \\varphi'(K) \\cap \\Phi(V) \\neq \\emptyset$。可算集合 $\\mathcal{U} := \\{[s] : s \\in \\mathbb{N}^{<\\omega}\\}$ と $\\mathcal{I} := \\{(p, q) \\in \\mathbb{Q}^2 : p < q\\}$ を用い、$m \\ge 1$、互いに素な $U_1, \\dots, U_m \\in \\mathcal{U}$、および $p'_j < p_j < q_j < q'_j$ を満たす $J'_j = (p_j, q_j), J_j = (p'_j, q'_j) \\in \\mathcal{I}$ からなる有限列 $D = ((U_1, J'_1, J_1), \\dots, (U_m, J'_m, J_m))$ 全体 $\\mathcal{D}$（可算）を考える。各 $D \\in \\mathcal{D}$ と $K \\in \\mathcal{K}^*$（$\\varphi'(K) \\subseteq \\bigcup_{j=1}^m U_j$）に対し $P_1(D, K) := \\{h \\in C(\\mathbb{P}) : \\forall j,\\ h(\\varphi'(K) \\cap U_j) \\subseteq J'_j\\}$、$P_2(D, K) := \\{h \\in C(\\mathbb{P}) : \\forall j,\\ h(K \\cap U_j) \\subseteq J_j\\}$ とおき $\\mathcal{P}_D := \\{(P_1(D, K), P_2(D, K))\\}$ とおく。仮定 (c) より $\\varphi'(K) \\cap U_j \\in \\mathcal{K}$ ゆえ $P_1(D, K)$ は開集合、$K \\subseteq \\varphi'(K)$ と $J'_j \\subseteq J_j$ より $P_1(D, K) \\subseteq P_2(D, K)$。任意の $f \\in B(f; K, \\varepsilon)$（$K \\in \\mathcal{K}^*$）に対しコンパクト性・木構造より $\\varphi'(K)$ を互いに素な $[s_1], \\dots, [s_m]$ で覆い $q'_j - p'_j < \\varepsilon$ なる $D \\in \\mathcal{D}$ をとれば $f \\in P_1(D, K) \\subseteq P_2(D, K) \\subseteq B(f; K, \\varepsilon)$（被覆性）。さらに任意の $\\mathcal{A}$ と $g \\notin \\bigcup_{K \\in \\mathcal{A}} P_2(D, K)$ に対し $\\eta := \\min_j \\min(p_j - p'_j, q'_j - q_j) > 0$、$F_j := U_j \\cap g^{-1}(\\mathbb{R} \\setminus J_j) \\subseteq O_j := U_j \\cap g^{-1}(\\{y : \\operatorname{dist}(y, \\overline{J'_j}) > \\eta/2\\})$ をステップ 4 で clopen $V_j$ に分離し $L := \\bigcup \\{\\Phi(V_j) : V_j \\neq \\emptyset\\} \\in \\mathcal{K}$ とおくと、任意の $h \\in B(g; L, \\eta/2)$ と $K \\in \\mathcal{A}$ に対し $g \\notin P_2(D, K)$ よりある $j_0$ で $V_{j_0} \\cap K \\neq \\emptyset$、よって $\\varphi'(K) \\cap \\Phi(V_{j_0}) \\neq \\emptyset$ の点 $z$ で $|h(z) - g(z)| < \\eta/2 < \\operatorname{dist}(g(z), \\overline{J'_{j_0}})$ ゆえ $h \\notin P_1(D, K)$ となる（クッション性）。最後に可算族 $\\{\\mathcal{P}_D\\}_{D \\in \\mathcal{D}}$ から $S(U, D) := \\bigcup \\{P_1 : (P_1, P_2) \\in \\mathcal{P}_D,\\ P_2 \\subseteq U\\}$ を定義すれば、`[\\mathcal{P}_D]` の開性・包含・被覆性・クッション性・単調性および $T_1$ 性より `Proj.IsM3(C_{\\mathcal{K}}(\\mathbb{P}))` が従う。\n6. **(3) の証明（$M_3 \\implies \\sigma$-層化 $(\\varphi_{n, m}, \\Phi_{n, m})$）**：`[L-0012]`(b) より $\\sigma$-クッション対開基 $\\{\\mathcal{P}_n\\}_{n \\in \\mathbb{N}}$ が存在する。各 $K \\in \\mathcal{K}^*$ で $\\mathbf{0} \\in B(\\mathbf{0}; K, 1)$ より $\\mathbf{0} \\in B(\\mathbf{0}; L(K), 1/m) \\subseteq P_1(K) \\subseteq P_2(K) \\subseteq B(\\mathbf{0}; K, 1)$（$(P_1(K), P_2(K)) \\in \\mathcal{P}_n,\\ L(K) \\in \\mathcal{K}^*,\\ m \\ge 1$）を選び $\\mathcal{K}^* = \\bigcup_{n, m} \\mathcal{K}_{n, m}$、$\\varphi_{n, m}(K) := L(K)$ を定める。固定した $(n, m)$ と $V \\in \\mathcal{O}^*(\\mathbb{P})$ に対し $\\mathcal{A} := \\{K \\in \\mathcal{K}_{n, m} : V \\cap K \\neq \\emptyset\\}$ が空なら $\\Phi_{n, m}(V) := \\emptyset$、非空なら $\\mathbf{1}_V \\notin \\bigcup_{K \\in \\mathcal{A}} P_2(K)$ よりクッション性から $\\mathbf{1}_V \\notin \\overline{\\bigcup_{K \\in \\mathcal{A}} P_1(K)}$ ゆえある $\\widetilde{\\Phi}(V) \\in \\mathcal{K}$ と $\\delta > 0$ で $B(\\mathbf{1}_V; \\widetilde{\\Phi}(V), \\delta) \\cap \\bigcup_{K \\in \\mathcal{A}} B(\\mathbf{0}; L(K), 1/m) = \\emptyset$ となる。仮定 (c) より $\\Phi_{n, m}(V) := \\widetilde{\\Phi}(V) \\cap V \\in \\mathcal{K}$。もしある $K \\in \\mathcal{A}$ で $L(K) \\cap \\Phi_{n, m}(V) = \\emptyset$ ならば、互いに素な閉集合 $A = \\Phi_{n, m}(V)$ と $B = L(K) \\cap V$ 上で $V$ 内 Urysohn 関数 $h$（$A = \\emptyset$ なら $\\mathbf{0}$、$B = \\emptyset$ なら $\\mathbf{1}_V$、双方非空なら $V$ 上 $\\frac{d(x, B)}{d(x, A) + d(x, B)}$、$V^c$ 上 $0$）を作れば $h \\in B(\\mathbf{1}_V; \\widetilde{\\Phi}(V), \\delta) \\cap B(\\mathbf{0}; L(K), 1/m)$ となり矛盾する。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace.generateFrom",
+          "T3Space",
+          "ContinuousMap",
+          "MetricSpace"
+        ],
+        "difficulty": "L",
+        "split": "(1) 基本位相・非σ-離散・非第一可算、(2) (φ,Φ)⇒M_3、(3) M_3⇒σ-層化(φ_{n,m}, Φ_{n,m}) の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-16",
+      "source": "R02-P4/D-L3, R02-P3/D-L1, R02-P3/D-L4",
+      "statement": "コンパクト開位相空間 $C_k(\\mathbb{P})$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$、$\\mathcal{K} = \\mathcal{K}(\\mathbb{P})$）に対し、$\\mathcal{K}^*(\\mathbb{P})$ を非空コンパクト集合全体、$\\mathcal{O}^*(\\mathbb{P})$ を非空 clopen 集合全体とするとき、累積最大値列 $\\tilde{b}_K(i) := \\max_{0 \\le j \\le i} \\max_{x \\in K} x(j)$ による $\\varphi(K) := \\{y \\in \\mathbb{P} : \\forall i \\in \\mathbb{N},\\ y(i) \\le \\tilde{b}_K(i)\\} \\in \\mathcal{K}^*(\\mathbb{P})$ と、有限分岐木 $T_V$ から構成される **非空有限集合値** 写像 $\\Phi : \\mathcal{O}^*(\\mathbb{P}) \\to \\mathcal{K}^*(\\mathbb{P})$（$\\Phi(V) \\subseteq V$）が存在して $\\forall V \\in \\mathcal{O}^*(\\mathbb{P}),\\ \\forall K \\in \\mathcal{K}^*(\\mathbb{P}),\\ V \\cap K \\neq \\emptyset \\implies \\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ を満たす。したがって $C_k(\\mathbb{P})$ は非可算・非 $\\sigma$-離散・非第一可算な $M_3$ 空間（Proj.IsM3）である。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算積空間であり、$C_k(\\mathbb{P})$ はコンパクト開位相を備える。"
+      ],
+      "depends_on": [],
+      "proof": "1. **（箱型集合 $T_b$ の初等コンパクト性）**：超距離 $d(x, y) = 2^{-\\min\\{i : x(i) \\neq y(i)\\}}$（$x \\neq y$）のもとで任意の $b \\in \\mathbb{N}^{\\mathbb{N}}$ に対し $T_b := \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, b(i)\\}$ は対角線論法により点列コンパクトであり、$\\mathbb{P}$ が可算開基 $\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ を持つことから開被覆の可算簡約＋背理法によりコンパクトである。各 $K \\in \\mathcal{K}^*(\\mathbb{P})$ で各射影 $\\pi_j(K)$ は有限ゆえ $b_K(j) := \\max_{x \\in K} x(j) \\in \\mathbb{N}$、$\\tilde{b}_K(i) := \\max_{0 \\le j \\le i} b_K(j)$ が定まり $\\varphi(K) := T_{\\tilde{b}_K} \\in \\mathcal{K}^*(\\mathbb{P})$（$K \\subseteq \\varphi(K)$）を得る。\n2. **（有限木による有限集合値 $\\Phi(V)$ の構成）**：任意の $V \\in \\mathcal{O}^*(\\mathbb{P})$ を固定する。$V \\cap [s] \\neq \\emptyset$ なる各 $s \\in \\mathbb{N}^{<\\mathbb{N}}$ に対し、$[s^\\frown t] \\subseteq V$ なる $t$ をとって $z(V, s) := (s^\\frown t)^\\frown 0^\\omega \\in V \\cap [s]$、$M(V, s) := \\sup_{i \\ge |s|} z(V, s)(i) \\in \\mathbb{N}$ を固定する（$[s] \\subseteq V$ なら $t = \\emptyset$, $M(V, s) = 0$）。深さ $d \\in \\mathbb{N}$ ごとに有限集合 $L_d \\subseteq \\mathbb{N}^d$ を $L_0 := \\{\\emptyset\\}$、$B_d := \\max(\\{0\\} \\cup \\{M(V, s) : s \\in L_d,\\ [s] \\not\\subseteq V\\})$、$L_{d+1} := \\{s^\\frown k : s \\in L_d,\\ [s] \\not\\subseteq V,\\ 0 \\le k \\le B_d,\\ V \\cap [s^\\frown k] \\neq \\emptyset\\}$ で定める。\n3. **（有限性と交差性質）**：もし全 $d$ で $L_d \\neq \\emptyset$ なら各 $L_d$ が有限ゆえ König の補題（無限子孫を持つ枝の選択）により極限点 $y = \\bigcup_d s_d \\in \\mathbb{P}$ が全 $d$ で $V \\cap [y|_d] \\neq \\emptyset$ かつ $[y|_d] \\not\\subseteq V$ を満たし、$V$ が clopen であることに反する。よってある $D$ で $L_D = \\emptyset$ となり木 $T_V := \\bigcup_{d < D} L_d$ は有限である。$\\Phi(V) := \\{z(V, s) : s \\in T_V\\} \\subseteq V$ は非空有限集合ゆえ $\\Phi(V) \\in \\mathcal{K}^*(\\mathbb{P})$。任意の $K \\in \\mathcal{K}^*(\\mathbb{P})$ と $x \\in V \\cap K$ に対し $x|_d \\in L_d$ なる最大深さ $d$ をとり $z := z(V, x|_d) \\in \\Phi(V)$ とおく：$[x|_d] \\subseteq V$ なら $i < d$ で $z(i) = x(i) \\le \\tilde{b}_K(i)$、$i \\ge d$ で $z(i) = 0 \\le \\tilde{b}_K(i)$；$[x|_d] \\not\\subseteq V$ なら $x|_{d+1} \\notin L_{d+1}$ より $x(d) > B_d \\ge M(V, x|_d)$ ゆえ $i \\ge d$ で $z(i) \\le M(V, x|_d) < x(d) \\le \\tilde{b}_K(i)$。ゆえに $z \\in \\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ である。\n4. **（$\\sigma$-クッション対開基の構成と $M_3$ 性・非可算性等）**：コンパクト開位相の基本開近傍 $f + B(K, \\varepsilon)$（$T_3$ 性、定数関数 $\\mathbb{R}$ による非可算・非 $\\sigma$-離散性、および $y(n) = b_n + 1$ による $\\mathbf{0}$ での非第一可算性）は標準通りに成立する。また任意の閉 $F \\subseteq O$ 開 in $\\mathbb{P}$ は最小境界 $M = \\{x|_{m(x)}\\}$ により clopen $V$ で $F \\subseteq V \\subseteq O$ と分離できる。$\\mathcal{U} = \\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ と $\\mathcal{I} = \\{(p, q) \\in \\mathbb{Q}^2 : p < q\\}$ から互いに素な $U_1, \\dots, U_m \\in \\mathcal{U}$ と $p'_j < p_j < q_j < q'_j$ を指定する有限列 $D$ の可算集合 $\\mathcal{D}$ をとり、$P_1(D, K) := \\{h : \\forall j,\\ h(\\varphi(K) \\cap U_j) \\subseteq J'_j\\}$、$P_2(D, K) := \\{h : \\forall j,\\ h(K \\cap U_j) \\subseteq J_j\\}$ により $\\mathcal{P}_D$ を構成すれば（$K \\subseteq \\varphi(K)$ かつ $V \\cap K \\neq \\emptyset \\implies \\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$）、被覆性とクッション性が成り立ち（$g \\notin \\bigcup P_2$ に対し $F_j = U_j \\cap g^{-1}(\\mathbb{R} \\setminus J_j)$ を clopen $V_j$ に分離して $L = \\bigcup \\Phi(V_j)$ の上で $B(g; L, \\eta/2)$ をとる）、$S(U, D) := \\bigcup \\{P_1 : (P_1, P_2) \\in \\mathcal{P}_D,\\ P_2 \\subseteq U\\}$ が $T_1$ 空間 $C_k(\\mathbb{P})$ の層化写像を与えるため `Proj.IsM3(C_k(\\mathbb{P}))` が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap.compactOpen",
+          "Finset",
+          "König's lemma on finite-branching trees",
+          "IsCompact"
+        ],
+        "difficulty": "L",
+        "split": "T_b の点列コンパクト性、有限木 Φ(V) の構成、C-R02-15(2) への適用による IsM3 導出の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-17",
+      "source": "R02-P4/D-L3",
+      "statement": "各点収束位相空間 $C_p(\\mathbb{P}) = C_{\\mathcal{K}_{\\mathrm{fin}}}(\\mathbb{P})$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$、$\\mathcal{K}_{\\mathrm{fin}}(\\mathbb{P})$ は $\\mathbb{P}$ の有限部分集合全体）は $M_3$ 空間（Proj.IsM3）ではない。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算積空間であり、$C_p(\\mathbb{P})$ は各点収束位相（有限集合 $K$ 上の基本近傍 $B(f; K, \\varepsilon)$ で生成される位相）を備える。"
+      ],
+      "depends_on": [
+        "L-0012"
+      ],
+      "proof": "1. **（有限 $\\Delta$-システム補題）**：非可算添字集合 $I$ とサイズ $k \\in \\mathbb{N}$ の有限集合族 $\\{F_\\alpha : \\alpha \\in I\\}$ に対し、非可算部分集合 $J \\subseteq I$ と有限集合 $R$ が存在して相異なる $\\alpha, \\beta \\in J$ で $F_\\alpha \\cap F_\\beta = R$ となる（$k$ の帰納法：$k=0$ は自明；$k \\ge 1$ ではある $a$ を含む $\\alpha$ が非可算なら $F_\\alpha \\setminus \\{a\\}$ へ帰納法を適用し、どの $a$ も高々可算個にしか属さないなら $\\omega_1$ に沿った超限帰納法で互いに素な $F_{\\alpha_\\xi}$ を選ぶ）。\n2. 背理法により $C_p(\\mathbb{P})$ が `Proj.IsM3` を満たすと仮定し、`[L-0012]`(b) より $\\sigma$-クッション対開基 $\\{\\mathcal{P}_n\\}_{n \\in \\mathbb{N}}$ を得る。各 $x \\in \\mathbb{P}$ の単元集合 $\\{x\\}$ に対し $\\mathbf{0} \\in B(\\mathbf{0}; \\{x\\}, 1)$ ゆえある $(n(x), m(x)) \\in \\mathbb{N} \\times \\mathbb{N}_{\\ge 1}$、$(P_1(x), P_2(x)) \\in \\mathcal{P}_{n(x)}$、および有限集合 $L(x) \\in \\mathcal{K}_{\\mathrm{fin}}^*(\\mathbb{P})$ が存在して $\\mathbf{0} \\in B(\\mathbf{0}; L(x), 1/m(x)) \\subseteq P_1(x) \\subseteq P_2(x) \\subseteq B(\\mathbf{0}; \\{x\\}, 1)$ となる。\n3. $|\\mathbb{P}| = 2^{\\aleph_0}$ は非可算、$(n, m, k) \\in \\mathbb{N} \\times \\mathbb{N}_{\\ge 1} \\times \\mathbb{N}$ は可算ゆえ、鳩ノ巣原理よりある $(n_0, m_0, k_0)$ に対し $E := \\{x \\in \\mathbb{P} : n(x) = n_0 \\land m(x) = m_0 \\land |L(x)| = k_0\\}$ は非可算である。ステップ 1 より非可算部分集合 $E' \\subseteq E$ と有限集合 $R$ が存在して相異なる $x, x' \\in E'$ で $L(x) \\cap L(x') = R$ が成り立つ。\n4. $R$ は有限ゆえ $\\mathbb{P} \\setminus R$ は開集合であり可算基本円筒集合 $\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}},\\ [s] \\cap R = \\emptyset\\}$ の和に等しい。$E' \\setminus R$ は非可算ゆえある $s_0 \\in \\mathbb{N}^{<\\mathbb{N}}$ で $V := [s_0] \\subseteq \\mathbb{P} \\setminus R$ かつ $V \\cap E'$ が非可算となるものが存在する。\\mathcal{A} := V \\cap E'$ とおくと任意の $x \\in \\mathcal{A}$ で $\\mathbf{1}_V(x) = 1$ より $\\mathbf{1}_V \\notin P_2(x)$ であり、クッション性より $\\mathbf{1}_V \\notin \\overline{\\bigcup_{x \\in \\mathcal{A}} P_1(x)}$。よってある有限集合 $\\widetilde{\\Phi}(V) \\in \\mathcal{K}_{\\mathrm{fin}}(\\mathbb{P})$ と $\\delta > 0$ で $B(\\mathbf{1}_V; \\widetilde{\\Phi}(V), \\delta) \\cap \\bigcup_{x \\in \\mathcal{A}} B(\\mathbf{0}; L(x), 1/m_0) = \\emptyset$ となる。$\\Phi(V) := \\widetilde{\\Phi}(V) \\cap V$ は有限集合であり、もしある $x \\in \\mathcal{A}$ で $L(x) \\cap \\Phi(V) = \\emptyset$ なら $h := \\mathbf{1}_{\\Phi(V)}$（$\\Phi(V)$ 上で $1$、その他で $0$、$\\Phi(V)$ は有限ゆえ $\\mathbb{P}$ で閉かつ $V \\setminus \\Phi(V)$ 内の点では $\\Phi(V)$ を避ける円筒上で $0$ となるため連続）が $h \\in B(\\mathbf{1}_V; \\widetilde{\\Phi}(V), \\delta) \\cap B(\\mathbf{0}; L(x), 1/m_0)$ となり矛盾する。ゆえにすべての $x \\in \\mathcal{A}$ で $(L(x) \\setminus R) \\cap \\Phi(V) \\neq \\emptyset$（$V \\cap R = \\emptyset$ より）。しかし相異なる $x, x' \\in \\mathcal{A}$ で $L(x) \\setminus R$ と $L(x') \\setminus R$ は互いに素ゆえ、非可算個の互いに素な集合が有限集合 $\\Phi(V)$ と交わることになり矛盾である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Ordinal",
+          "Finset",
+          "Cardinal",
+          "Pi.topologicalSpace"
+        ],
+        "difficulty": "M",
+        "split": "有限 Δ-システム補題と C-R02-15(3) からの矛盾導出の2補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-18",
+      "source": "R02-P3/D-L7",
+      "statement": "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ 上の高々可算なコンパクト部分集合全体 $\\mathcal{I}_{\\mathrm{ctbl}} := \\{K \\in \\mathcal{K}(\\mathbb{P}) : K\\text{ は高々可算}\\}$ に対し次が成り立つ：(1) $\\mathcal{I}_{\\mathrm{ctbl}}$ はすべての単元集合を含み有限和および閉部分集合との交わりで閉じているため、基本開近傍系 $\\{f + B(K, \\varepsilon) : K \\in \\mathcal{I}_{\\mathrm{ctbl}},\\ \\varepsilon > 0\\}$ は $C(\\mathbb{P})$ 上の有効な $T_3$ 位相を定め、さらに真の中間位相 $C_p(\\mathbb{P}) \\subsetneq C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P}) \\subsetneq C_k(\\mathbb{P})$ を与える；(2) $\\mathbb{P}$ 上の累積最大値箱型写像 $\\varphi(K) := \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, \\max_{x \\in K} \\max_{j \\le i} x(j)\\}$（$K \\neq \\emptyset$）は $\\mathcal{I}_{\\mathrm{ctbl}}$ 内に閉じない（特に $\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}} \\notin \\mathcal{I}_{\\mathrm{ctbl}}$）。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算直積空間である。"
+      ],
+      "depends_on": [],
+      "proof": "1. **(1) の証明（コンパクトイデアル性と位相公理）**：すべての単元集合 $\\{x\\}$ は有限ゆえ $\\mathcal{I}_{\\mathrm{ctbl}}$ に属し、2つの可算コンパクト集合の和は可算かつコンパクト、可算コンパクト集合と閉集合の交わりも可算かつコンパクトゆえ $\\mathcal{I}_{\\mathrm{ctbl}}$ はコンパクトイデアルである。よって $B(f; K_1, \\varepsilon_1) \\cap B(f; K_2, \\varepsilon_2) \\supseteq B(f; K_1 \\cup K_2, \\min(\\varepsilon_1, \\varepsilon_2))$ および $g \\in B(f; K, \\varepsilon)$ での $\\eta = \\varepsilon - \\max_K |g - f|$ により有効な位相の開近傍基をなし、$T_1$・$T_3$ 性（$\\overline{B(f; K, \\varepsilon/2)} \\subseteq B(f; K, \\varepsilon)$）が成り立つ。\n2. **（真の包含関係）**：$\\mathcal{K}_{\\mathrm{fin}}(\\mathbb{P}) \\subseteq \\mathcal{I}_{\\mathrm{ctbl}} \\subseteq \\mathcal{K}(\\mathbb{P})$ より $\\tau_p \\subseteq \\tau_{\\mathcal{I}_{\\mathrm{ctbl}}} \\subseteq \\tau_k$。\n   - $\\tau_p \\subsetneq \\tau_{\\mathcal{I}_{\\mathrm{ctbl}}}$：$\\mathbf{1} := (1, 1, \\dots)$ および $e'_m(i) := 1 + \\delta_{i, m}$（$m \\in \\mathbb{N}$）とおくと $e'_m \\to \\mathbf{1}$ ゆえ $K_0 := \\{\\mathbf{1}\\} \\cup \\{e'_m : m \\in \\mathbb{N}\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}$。任意の有限集合 $F \\subseteq \\mathbb{P}$ と $\\varepsilon > 0$ に対し、$e'_m \\notin F$ なる $m$ をとり、$F$ が閉集合ゆえ $e'_m \\in C := [e'_m|_N] \\subseteq \\mathbb{P} \\setminus F$ なる clopen 円筒 $C$ を選べば、$2 \\cdot \\mathbf{1}_C \\in B(\\mathbf{0}; F, \\varepsilon) \\setminus B(\\mathbf{0}; K_0, 1)$ となり $B(\\mathbf{0}; K_0, 1) \\notin \\tau_p$。\n   - $\\tau_{\\mathcal{I}_{\\mathrm{ctbl}}} \\subsetneq \\tau_k$：$C := \\{0, 1\\}^{\\mathbb{N}} \\in \\mathcal{K}(\\mathbb{P})$（非可算）をとる。任意の $K \\in \\mathcal{I}_{\\mathrm{ctbl}}$ と $\\varepsilon > 0$ に対し、$K$ は高々可算ゆえ $x^* \\in \\{0, 1\\}^{\\mathbb{N}} \\setminus K$ が存在し、$K$ は閉集合ゆえある $N$ で $[x^*|_N] \\cap K = \\emptyset$。よって $2 \\cdot \\mathbf{1}_{[x^*|_N]} \\in B(\\mathbf{0}; K, \\varepsilon) \\setminus B(\\mathbf{0}; \\{0, 1\\}^{\\mathbb{N}}, 1)$ となり $B(\\mathbf{0}; \\{0, 1\\}^{\\mathbb{N}}, 1) \\notin \\tau_{\\mathcal{I}_{\\mathrm{ctbl}}}$。\n3. **(2) の証明**：$K = \\{\\mathbf{1}\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}$ に対しすべての $i \\in \\mathbb{N}$ で $\\max_{j \\le i} \\mathbf{1}(j) = 1$ ゆえ $\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}}$ となり連続体濃度 $2^{\\aleph_0}$（非可算）であるため $\\mathcal{I}_{\\mathrm{ctbl}}$ に属さない。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Countable",
+          "IsCompact",
+          "Uncountable"
+        ],
+        "difficulty": "S",
+        "split": "単一の補題としてそのまま形式化可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-19",
+      "source": "R02-P3/D-L6",
+      "statement": "$C_k(\\mathbb{P})$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$、$B(K, \\epsilon) := \\{g \\in C(\\mathbb{P}) : \\forall x \\in K,\\ |g(x)| < \\epsilon\\}$）において次が成り立つ：(1)（連続レトラクション閉包条件）任意の添字集合 $I \\neq \\emptyset$、族 $\\{B(K_\\alpha, \\epsilon_\\alpha)\\}_{\\alpha \\in I}$（$K_\\alpha \\in \\mathcal{K}^*(\\mathbb{P}),\\ \\epsilon_\\alpha > 0$）および $f \\in C(\\mathbb{P})$ に対し、$f \\in \\overline{\\bigcup_{\\alpha \\in I} B(K_\\alpha, \\epsilon_\\alpha)} \\iff \\forall M \\in \\mathcal{K}^*(\\mathbb{P}),\\ \\forall \\delta > 0,\\ \\exists \\alpha \\in I,\\ \\forall x \\in M \\cap K_\\alpha,\\ |f(x)| < \\epsilon_\\alpha + \\delta$；(2)（$\\varphi$-反復和族の開近傍基性と非閉包保存性）$\\varphi(K) := \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, \\max_{j \\le i} \\max_{x \\in K} x(j)\\}$ を反復して $U(K, \\epsilon) := \\bigcup_{n=0}^\\infty B(\\varphi^n(K), (2 - 2^{-n})\\epsilon)$ とおくと $\\{U(K, \\epsilon) : K \\in \\mathcal{K}^*(\\mathbb{P}),\\ \\epsilon > 0\\}$ は $\\mathbf{0} \\in C_k(\\mathbb{P})$ の開近傍基をなすが、固定 $\\epsilon = 1$ の部分族 $\\{U(K_{b_m}, 1) : m \\ge 1\\}$（$b_m(i) = 1 + \\delta_{i, m}$、$K_b = \\prod_i \\{0, \\dots, b(i)\\}$）は閉包保存ではない；(3)（2値遮断と逃避列条件）(a) $W := \\{x \\in \\mathbb{P} : x(0) \\ge 1\\}$ に対し $2 \\cdot \\mathbf{1}_W$ による $\\mathcal{U}_{\\mathrm{box}} = \\{B(K_b, 1)\\}$ の非閉包保存性反証は不可能（$K_b \\cap W \\neq \\emptyset$ なるすべての $b$ が固定点 $(1, 0, 0, \\dots) \\in K_b \\cap W$ を含むため）；(b) 一方、$\\mathbf{0}$ の単一コンパクト開球族 $\\mathcal{U} = \\{B(K_\\alpha, \\epsilon_\\alpha) : \\alpha \\in I\\}$ に、共通半径 $\\epsilon_{\\alpha_m} = \\epsilon^* > 0$、収束点 $e_m \\in K_{\\alpha_m}$（$e_m \\to z$）、および互いに素な clopen 列 $U_m \\ni e_m$ であって $U_m \\cap K_{\\alpha_k} = \\emptyset$（$k \\neq m$）かつ $z$ の各近傍に有限個を除き含まれるものを許す部分列が存在すれば、$\\mathcal{U}$ は閉包保存でない。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算直積であり、$C_k(\\mathbb{P})$ はコンパクト開位相を備える。"
+      ],
+      "depends_on": [],
+      "proof": "1. **(1) の証明**：各 $f + B(M, \\delta)$ は $C_k(\\mathbb{P})$ で開集合ゆえ（$h \\in f + B(M, \\delta)$ に対し $\\eta = \\delta - \\max_M |h - f| > 0$ で $M$ を $K_j = M \\cap h^{-1}([h(x_j)-\\eta/4, h(x_j)+\\eta/4])$ に有限被覆して $\\bigcap_j W(K_j, (h(x_j)-3\\eta/4, h(x_j)+3\\eta/4)) \\subseteq f + B(M, \\delta)$）、（$\\implies$）は $g \\in B(K_\\alpha, \\epsilon_\\alpha) \\cap (f + B(M, \\delta))$ に対する三角不等式から直ちに従う。（$\\Longleftarrow$）：任意の非空閉集合 $C \\subseteq \\mathbb{P}$ に対し連続レトラクション $r_C : \\mathbb{P} \\to C$ を次で構成する：$x \\in C$ なら $r_C(x) := x$、$x \\notin C$ なら $n(x) := \\max\\{n \\in \\mathbb{N} : [x|_n] \\cap C \\neq \\emptyset\\}$ をとり $[x|_{n(x)}] \\cap C$ の辞書式最小元を $r_C(x)$ とおく（$C$ の閉性より各座標の最小値が $C$ 内に極限を持ち一意に定まり、$x \\notin C$ 上では局所定数、$x \\in C$ では $[x|_m]$ を保つため連続）。$M \\in \\mathcal{K}^*(\\mathbb{P})$ と $\\delta > 0$ に対し仮定の $\\alpha \\in I$ をとり $A := M \\cap K_\\alpha$ とおく。$A = \\emptyset$ なら互いに素な閉集合 $M, K_\\alpha$ を clopen 集合 $V$（$M \\subseteq V,\\ V \\cap K_\\alpha = \\emptyset$）で分離し（$M$ 内の各点に $K_\\alpha$ を避ける基本円筒 $[s_j]$ を有限個選んで和をとれば直ちに clopen $V$ を得る）、$g := f \\cdot \\mathbf{1}_V$ とおけばよい。$A \\neq \\emptyset$ なら $\\max_A |f| < \\epsilon_\\alpha + \\delta$ ゆえ $0 < \\eta < \\min(\\epsilon_\\alpha, \\delta, \\frac{\\epsilon_\\alpha + \\delta - \\max_A |f|}{2})$ をとり、$K_\\alpha$ 上でクランプ関数 $h(x) := \\max(-(\\epsilon_\\alpha - \\eta), \\min(\\epsilon_\\alpha - \\eta, f(x)))$ を定めると $A$ 上で $|h(x) - f(x)| < \\delta - \\eta$ である。$d_0 : A \\to \\mathbb{R},\\ d_0(x) := h(x) - f(x)$ に対し $d := d_0 \\circ r_A \\in C(\\mathbb{P})$ は全 $\\mathbb{P}$ で $|d| < \\delta - \\eta$ かつ $A$ 上 $h = f + d$ ゆえ、接着補題と $r_{K_\\alpha \\cup M}$ の合成により $g \\in B(K_\\alpha, \\epsilon_\\alpha) \\cap (f + B(M, \\delta))$ が得られる。\n2. **(2) の証明**：各 $K \\in \\mathcal{K}^*(\\mathbb{P})$ で $K \\subseteq \\varphi^n(K)$ かつ $1 \\le 2 - 2^{-n} < 2$ ゆえ $B(K, \\epsilon) \\subseteq U(K, \\epsilon) \\subseteq B(K, 2\\epsilon)$ であり開近傍基をなす（また箱型集合 $K_{b_m}, \\varphi(K_{b_m})$ は点列コンパクト性よりコンパクト）。$b_m(i) = 1 + \\delta_{i, m}$（$m \\ge 1$）、$e'_m = b_m$、$U_m = \\{x \\in \\mathbb{P} : x(0) = \\dots = x(m-1) = 1,\\ x(m) = 2\\}$ とおき、$x \\in U_m$ で $f(x) = 2 + 1/m$、その他で $f(x) = 2$ と定めると、$\\mathbf{1} = (1, 1, \\dots)$ の基本近傍 $[1^{M+1}]$ 上では $U_1, \\dots, U_M$ と交わらず $|f(x) - 2| \\le \\frac{1}{M+1}$ ゆえ連続である。各 $m \\ge 1$ で $e'_m \\in K_{b_m} \\subseteq \\varphi^n(K_{b_m})$ かつ $f(e'_m) = 2 + 1/m > 2$ より $f \\notin \\overline{U(K_{b_m}, 1)}$。他方 $\\varphi^n(K_{b_m}) = \\varphi(K_{b_m}) = \\{0, 1\\}^m \\times \\{0, 1, 2\\}^{\\mathbb{N}}$（不動点）は $U_1, \\dots, U_{m-1}$ と交わらないため、任意の $L \\in \\mathcal{K}^*(\\mathbb{P})$ と $\\delta > 0$ に対し $\\eta := \\min(\\delta/2, 1/2)$、$1/(M+1) < \\eta/2$、$2^{-n} < \\eta/2$ をとれば $g := f - \\eta$ が $\\varphi^n(K_{b_{M+1}})$ 上で $|g| < 2 - 2^{-n}$ を満たし $g \\in B(\\varphi^n(K_{b_{M+1}}), 2 - 2^{-n}) \\cap (f + B(L, \\delta))$ となる。よって $f \\in \\overline{\\bigcup_{m \\ge 1} U(K_{b_m}, 1)} \\setminus \\bigcup_{m \\ge 1} \\overline{U(K_{b_m}, 1)}$。\n3. **(3) の証明**：(a) $K_b \\cap W \\neq \\emptyset$ ならば $b(0) \\ge 1$ ゆえ $p_0 = (1, 0, 0, \\dots) \\in K_b \\cap W$ となり $2 \\cdot \\mathbf{1}_W + B(\\{p_0\\}, 1/2)$ がすべての $B(K_b, 1)$（$K_b \\cap W \\neq \\emptyset$）と交わらず、$K_b \\cap W = \\emptyset$ のものは $2 \\cdot \\mathbf{1}_W \\in B(K_b, 1)$ で単一閉包に入る。(b) $f(x) := \\epsilon^* + 1/m$（$x \\in U_m$）、$\\epsilon^*$（その他）と定めると連続であり $f(e_m) > \\epsilon^*$ より $f \\notin \\overline{B(K_{\\alpha_m}, \\epsilon^*)}$ だが、任意の $(L, \\epsilon)$ に対し $\\delta = \\min(\\epsilon/2, \\epsilon^*/2)$ と十分大きい $k$（$1/k < \\delta/2$）で $g = f - \\delta \\in B(K_{\\alpha_k}, \\epsilon^*) \\cap (f + B(L, \\epsilon))$ となるため非閉包保存である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap.compactOpen",
+          "Retract",
+          "IsCompact"
+        ],
+        "difficulty": "L",
+        "split": "(1) 連続レトラクション閉包条件、(2) φ-反復和族の破綻、(3) 2値遮断・逃避列条件の3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-20",
+      "source": "R02-P4/D-L4",
+      "statement": "$C_k(\\mathbb{P})$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$）の閉部分空間 $Y := \\{f \\in C_k(\\mathbb{P}) : f(\\mathbb{P}) \\subseteq \\{0, 1\\}\\}$（指示関数により $\\mathbb{P}$ の clopen 部分集合全体 $\\mathcal{O}(\\mathbb{P})$ と同一視でき、基本開集合は各 $U \\in \\mathcal{O}(\\mathbb{P})$ と $K \\in \\mathcal{K}(\\mathbb{P})$ に対し $N(U; K) := \\{V \\in \\mathcal{O}(\\mathbb{P}) : V \\cap K = U \\cap K\\}$）について次が成り立つ：(1) $Y$ は $C_k(\\mathbb{P})$ の閉部分空間であり、`Proj.IsM3(Y)` および $T_3$ 性を満たす（各基本近傍 $N(U; K)$ は clopen である）；(2) $Y$ は非可算・非 $\\sigma$-離散（実際 Cantor 空間 $\\{0, 1\\}^{\\mathbb{N}}$ を閉部分空間として含む）であり、任意の点で非第一可算、かつ孤立点を1つも持たない（dense-in-itself）；(3) $\\mathbf{0} = \\emptyset \\in Y$ の標準近傍族 $\\{N(\\emptyset; \\{x\\}) : x \\in \\mathbb{P}\\}$（したがって標準近傍基 $\\{N(\\emptyset; K) : K \\in \\mathcal{K}(\\mathbb{P})\\}$）は $Y$ において閉包保存でない。さらに、$\\{N(\\emptyset; K) : K \\in \\mathcal{C}\\}$（$\\mathcal{C} \\subseteq \\mathcal{K}^*(\\mathbb{P})$）が閉包保存であることは、次の条件と同値である：$\\forall V \\in \\mathcal{O}(\\mathbb{P}),\\ \\forall \\mathcal{A} \\subseteq \\mathcal{C},\\ (\\forall K \\in \\mathcal{A},\\ V \\cap K \\neq \\emptyset) \\implies (\\exists L \\in \\mathcal{K}(\\mathbb{P}),\\ \\forall K \\in \\mathcal{A},\\ V \\cap L \\cap K \\neq \\emptyset)$。",
+      "hypotheses": [
+        "$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算積空間であり、$Y = C_k(\\mathbb{P}, \\{0, 1\\})$ は $C_k(\\mathbb{P})$ の部分空間位相を備える。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005"
+      ],
+      "proof": "1. **（$C_k(\\mathbb{P})$ の $M_3$ 性の確立）**：まず $C_k(\\mathbb{P})$ が $M_3$ 空間であることを確認する（$\tau_k$ は基本開近傍 $f + B(K, \\varepsilon)$ で生成され $T_1$・Hausdorff であり、任意の箱型集合 $T_b = \\prod_i \\{0, \\dots, b(i)\\}$ は対角線論法＋可算開基によりコンパクトである）。累積最大値 $\\tilde{b}_K(i) = \\max_{j \\le i} \\max_{x \\in K} x(j)$ による $\\varphi(K) = T_{\\tilde{b}_K}$ と、各 $V \\in \\mathcal{O}^*(\\mathbb{P})$ の有限分岐木 $T_V$（König の補題による有限打切り）から構成される非空有限集合 $\\Phi(V) = \\{z(V, s) : s \\in T_V\\} \\subseteq V$ により $V \\cap K \\neq \\emptyset \\implies \\varphi(K) \\cap \\Phi(V) \\neq \\emptyset$ が成り立つ。さらに $\\mathbb{P}$ 上の閉 $F \\subseteq O$ 開の clopen 分離（最小境界分割 $\\{x|_{m(x)}\\}$）と互いに素な基本円筒の有限列 $D$ に対する $\\mathcal{P}_D = \\{(P_1(D, K), P_2(D, K))\\}$ を作れば $\\sigma$-クッション対開基が得られ、`Proj.IsM3(C_k(\\mathbb{P}))` が従う。\n2. **(1) の証明**：各 $x \\in \\mathbb{P}$ での評価写像 $\\mathrm{ev}_x : C_k(\\mathbb{P}) \\to \\mathbb{R}$ は連続ゆえ $Y = \\bigcap_{x \\in \\mathbb{P}} \\mathrm{ev}_x^{-1}(\\{0, 1\\})$ は $C_k(\\mathbb{P})$ の閉部分空間である。`[L-0005]`（部分空間遺伝性）より `Proj.IsM3(Y)`、さらに `[L-0002]` より $Y$ は $T_3$ である。また $N(U; K) = (\\mathbf{1}_U + B(K, 1/2)) \\cap Y$ は $Y$ で開、その補集合は $\\bigcup_{x \\in K} \\{V \\in Y : \\mathbf{1}_V(x) \\neq \\mathbf{1}_U(x)\\}$ として開集合ゆえ各 $N(U; K)$ は clopen である。\n3. **(2) の証明**：写像 $\\iota : \\{0, 1\\}^{\\mathbb{N}} \\to Y$ を $\\iota(\\alpha) := \\bigcup \\{[n] : \\alpha(n) = 1\\}$ と定めると（補集合も開ゆえ $\\iota(\\alpha) \\in \\mathcal{O}(\\mathbb{P})$）、$n^\\frown 0^\\omega \\in \\iota(\\alpha) \\iff \\alpha(n) = 1$ より単射である。任意の $K \\in \\mathcal{K}(\\mathbb{P})$ に対し $\\{x(0) : x \\in K\\}$ は有限集合ゆえある $M \\in \\mathbb{N}$ 未満（$\\forall x \\in K, x(0) < M$）となり $\\beta|_M = \\alpha|_M \\implies \\iota(\\beta) \\cap K = \\iota(\\alpha) \\cap K$ で連続、逆に $K_n = \\{n^\\frown 0^\\omega\\}$ により像上の逆も連続。$\\{0, 1\\}^{\\mathbb{N}}$ はコンパクトで $Y$ は Hausdorff ゆえ $\\iota(\\{0, 1\\}^{\\mathbb{N}})$ は $Y$ の閉部分空間であり、第二可算かつ非可算ゆえ非 $\\sigma$-離散（よって $Y$ も非可算・非 $\\sigma$-離散）。任意の可算列 $\\{N(U; K_n)\\}$ に対し $y \\notin \\bigcup_n K_n$ をとれば $[y|_{m_n}] \\cap K_n = \\emptyset$ に対し $U \\triangle [y|_{m_n}] \\in N(U; K_n) \\setminus N(U; \\{y\\})$ となり全点で非第一可算。同様に任意の $U, K$ で $x \\in \\mathbb{P} \\setminus K$ をとれば $U \\triangle [x|_m] \\in N(U; K) \\setminus \\{U\\}$ より孤立点はない。\n4. **(3) の証明**：各 $N(\\emptyset; \\{x\\})$ は clopen（閉）ゆえ $\\bigcup_{x \\in \\mathbb{P}} \\overline{N(\\emptyset; \\{x\\})} = Y \\setminus \\{\\mathbb{P}\\}$ だが、$\\mathbb{P} = \\mathbf{1}_{\\mathbb{P}}$ の任意の基本近傍 $N(\\mathbb{P}; L)$ は $x \\in \\mathbb{P} \\setminus L$ と $[x|_m] \\cap L = \\emptyset$ に対する $\\mathbb{P} \\setminus [x|_m] \\in N(\\mathbb{P}; L) \\cap N(\\emptyset; \\{x\\})$ を含むため $\\mathbb{P} \\in \\overline{\\bigcup_{x \\in \\mathbb{P}} N(\\emptyset; \\{x\\})}$ となり閉包保存でない。さらに各 $N(\\emptyset; K)$ が閉ゆえ $\\{N(\\emptyset; K) : K \\in \\mathcal{C}\\}$ の閉包保存性は「$\\forall V, \\forall \\mathcal{A} \\subseteq \\mathcal{C}, (\\forall K \\in \\mathcal{A}, V \\cap K \\neq \\emptyset) \\implies (\\exists L \\in \\mathcal{K}(\\mathbb{P}), \\forall K \\in \\mathcal{A}, N(V; L) \\cap N(\\emptyset; K) = \\emptyset)$」と同値。ここで $N(V; L) \\cap N(\\emptyset; K) = \\emptyset \\iff V \\cap L \\cap K \\neq \\emptyset$（左向き：$(V \\cap L) \\cap K = \\emptyset$ なら有限個の基本円筒で $V \\cap L$ を覆って $((L \\setminus V) \\cup K)$ を避ける clopen $W \\in N(V; L) \\cap N(\\emptyset; K)$ が作れる）ゆえ主張の同値性が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap",
+          "IsClopen",
+          "Homeomorph",
+          "Subtype.topologicalSpace"
+        ],
+        "difficulty": "L",
+        "split": "(1) Y の閉部分空間・IsM3・clopen 基、(2) Cantor 埋込み・非第一可算・孤立点なし、(3) 非 CP 性と同値特徴付けの3補題に分割可能"
+      }
+    },
+    {
+      "provisional_id": "C-R02-21",
+      "source": "R02-P4/D-L5",
+      "statement": "非可算な1点特異点モデル $X_1, X_2, X_3, X_4$ について以下が成り立つ：(1) $X_1 = \\{p_0\\} \\cup ([0, 1] \\times (0, 1])$（$[0, 1] \\times (0, 1]$ は Euclid 開部分空間、$p_0$ の基本近傍は連続関数 $f : [0, 1] \\to (0, 1]$ に対する $U(f) = \\{p_0\\} \\cup \\{(x, t) : t < f(x)\\}$）は第一可算かつコンパクト距離化可能空間に崩壊する；(2) $X_2 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$、$\\mathbb{P} \\times (0, 1]$ は積位相開部分空間、$p_0$ の基本近傍は連続関数 $f : \\mathbb{P} \\to (0, 1]$ に対する $U(f) = \\{p_0\\} \\cup \\{(x, t) : t < f(x)\\}$）について、(a) $X_2$ は有効な $T_3$・非可算・非 $\\sigma$-離散・$p_0$ で非第一可算であり、`Proj.IsM3(X_2)` を満たすが、離散値連続階段関数近傍族 $\\mathcal{B}_0 := \\{U(g) : g \\in C(\\mathbb{P}, \\{1/(m+1) : m \\in \\mathbb{N}\\})\\}$ は $p_0$ の開近傍基をなすものの閉包保存でない、(b) $X_2$ は距離空間 $\\mathbb{P} \\times [0, 1]$ から閉集合 $\\mathbb{P} \\times \\{0\\}$ を1点に潰す閉連続全射の像（Lašnev 空間）であり、`[文献: Slaughter 1973]` の下で $M_1$ 空間となる；(3) $X_3 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$p_0$ の基本近傍は $K \\in \\mathcal{K}(\\mathbb{P}),\\ \\varepsilon \\in (0, 1]$ に対する $W(K, \\varepsilon) := \\{p_0\\} \\cup ((\\mathbb{P} \\times (0, 1]) \\setminus (K \\times [\\varepsilon, 1]))$）は有効な $T_1$ 空間であるが、すべての $W(K, \\varepsilon)$ について $\\overline{W(K, \\varepsilon)} = X_3$ となるため非正則であり、したがって `[L-0002]` より `Proj.IsM3(X_3)` は成り立たない；(4) $X_4 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$p_0$ の基本近傍を $K \\in \\mathcal{K}(\\mathbb{P})$ の開近傍 $U \\supseteq K$ と $\\varepsilon \\in (0, 1]$ に対する $W(K, U, \\varepsilon) := \\{p_0\\} \\cup ((\\mathbb{P} \\setminus U) \\times (0, 1]) \\cup (U \\times (0, \\varepsilon))$ としたもの）は、$U = \\mathbb{P}$ が許容されるため第一可算・距離化可能空間に崩壊する（他方「$\\overline{U}$ がコンパクト」を課すと $\\mathbb{P}$ の非局所コンパクト性より $U = \\emptyset$ のみとなり $W(\\emptyset, \\emptyset, \\varepsilon) = X_4$ に退化して $T_1$ 性が破れ、$K \\neq \\emptyset$ には近傍が存在せず破綻する）。",
+      "hypotheses": [
+        "$[0, 1]$ および $(0, 1]$ は通常の Euclid 位相、$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ は離散空間 $\\mathbb{N}$ の可算積位相を備える。"
+      ],
+      "depends_on": [
+        "L-0002"
+      ],
+      "proof": "1. **(1) の証明**：任意の連続 $f : [0, 1] \\to (0, 1]$ はコンパクト区間 $[0, 1]$ 上で最小値 $m_f > 0$ を達成するため $1/(n+1) < m_f$ に対し $U(\\mathbf{1/(n+1)}) \\subseteq U(f)$ となり $p_0$ は可算近傍基を持つ（$[0, 1] \\times (0, 1]$ は第二可算、商写像 $[0, 1]^2 \\to X_1$ によりコンパクト Hausdorff かつ第二可算＝距離化可能）。\n2. **(2)(a) の証明**：$X_2$ は $\\mathbb{P} \\times (0, 1]$ を開部分空間として含み、任意の $c \\in (0, 1]$ で $\\mathbb{P} \\times \\{c\\}$ は閉かつ $\\mathbb{P}$ と同相（非可算・第二可算ゆえ非 $\\sigma$-離散）である。$p_0$ の非第一可算性は可算列 $\\{U(f_n)\\}$ に対し互いに素な $[n]$ 上で定数 $g(x) := \\min(f_n(x_n)/2, 1)$（$x_n \\in [n]$）とおけば $U(f_n) \\not\\subseteq U(g)$ より従う。$T_1$ 性：$p_0$ は $U(\\mathbf{t/2})$ で $(x, t)$ と分離でき、$\\mathbb{P} \\times (0, 1]$ 内の2点は積距離で分離できる。\n3. **（$X_2$ の直接 $M_3$ 証明）**：$\\mathbb{P} \\times (0, 1]$ 上の距離を $d((x, t), (y, s)) := \\max(d_{\\mathbb{P}}(x, y), |t - s|)$ とおき（$d_{\\mathbb{P}}(x, y) = 2^{-\\min\\{i : x(i) \\neq y(i)\\}}$）、各 $U \\in \\tau_{X_2}$ に対し $U^c := (\\mathbb{P} \\times (0, 1]) \\setminus U$ とおく（$U^c = \\emptyset$ のときは $d(\\cdot, U^c) := +\\infty$ と約束する）。$p_0 \\in U$ のとき $r_U(x) := \\min(1, \\sup\\{r \\in (0, 1] : B_{\\mathbb{P}}(x, r) \\times (0, r) \\subseteq U\\})$ とおくと、$p_0 \\in U$ より $U(f) \\subseteq U$ なる連続 $f > 0$ が存在するため各 $x$ で $r_U(x) > 0$ であり、さらに $r_U$ は 1-Lipschitz 連続である（実際 $\\rho := d_{\\mathbb{P}}(x, y) < r_U(x)$ なら任意の $0 < r' < r_U(x) - \\rho$ で $B_{\\mathbb{P}}(y, r') \\times (0, r') \\subseteq B_{\\mathbb{P}}(x, r' + \\rho) \\times (0, r' + \\rho) \\subseteq U$ ゆえ $r_U(y) \\ge r_U(x) - \\rho$）。また $(x, t) \\notin U \\implies r_U(x) \\le t$ が成り立つ。そこで\n   - $p_0 \\notin U$ なら $S(U, n) := \\{(x, t) \\in \\mathbb{P} \\times (0, 1] : t > \\frac{1}{n+1} \\land d((x, t), U^c) > \\frac{1}{n+1}\\}$、\n   - $p_0 \\in U$ なら $S(U, n) := \\{p_0\\} \\cup \\{(x, t) \\in \\mathbb{P} \\times (0, 1] : t < \\frac{n+1}{n+2} r_U(x) \\lor d((x, t), U^c) > \\frac{1}{n+1}\\}$\n   と定義する。各 $S(U, n)$ は開集合（$p_0 \\in U$ では $U(\\frac{n+1}{n+2} r_U)$ と開集合の和）、単調性（$p_0 \\notin U, p_0 \\in V, U \\subseteq V$ の場合も $V^c \\subseteq U^c$ より $d((x, t), V^c) \\ge d((x, t), U^c) > \\frac{1}{n+1}$ ゆえ $S(U, n) \\subseteq S(V, n)$）、被覆性（各 $(x, t) \\in U$ は $d((x, t), U^c) > 0$ より大なる $n$ で $S(U, n)$ に入る）、および閉包包含（$p_0 \\notin U$ なら $U(\\mathbf{1/(n+1)}) \\cap S(U, n) = \\emptyset$ より $p_0 \\notin \\overline{S(U, n)}$ かつ $d(\\cdot, U^c) \\ge \\frac{1}{n+1}$ より $\\overline{S(U, n)} \\subseteq U$；$p_0 \\in U$ なら $(y, s) \\in \\overline{S(U, n)} \\cap (\\mathbb{P} \\times (0, 1])$ で $s \\le \\frac{n+1}{n+2} r_U(y) < r_U(y)$ または $d((y, s), U^c) \\ge \\frac{1}{n+1} > 0$ のいずれかが成り立ち $(y, s) \\in U$）を満たすため `Proj.IsM3(X_2)`（`[L-0002]` より $T_3$ も）が成り立つ。\n4. **（$\\mathcal{B}_0$ の開近傍基性と非閉包保存性）**：任意の連続 $f : \\mathbb{P} \\to (0, 1]$ に対し、各 $x \\in \\mathbb{P}$ で連続性より $\\{k \\in \\mathbb{N} : \\exists m \\in \\mathbb{N},\\ f([x|_k]) \\subseteq (1/(m+1), 1]\\}$ は非空ゆえ最小元 $k_x$ をとり、$M := \\{x|_{k_x} : x \\in \\mathbb{P}\\}$ とおけば $k_x$ の最小性より $M$ は互いに素な clopen 分割 $\\mathbb{P} = \\bigsqcup_{s \\in M} [s]$ を与える。各 $s \\in M$ で $f([s]) \\subseteq (1/(m_s + 1), 1]$ となる $m_s$ を選んで $g|_{[s]} \\equiv 1/(m_s + 1)$ と定めれば $g \\in C(\\mathbb{P}, \\{1/(m+1)\\})$ かつ $U(g) \\subseteq U(f)$ ゆえ $\\mathcal{B}_0$ は $p_0$ の開近傍基である。いま $x_0 := 0^\\omega$、$x_k := 0^k {}^\\frown 1 {}^\\frown 0^\\omega$（$k \\ge 1$）、および $[0^k {}^\\frown 1]$ 上で $1$・その他で $1/(k+2)$ をとる連続関数 $g_k$ をとると、$[0^{k+1}] \\times (1/3, 2/3)$ 上で $g_k \\equiv 1/(k+2) \\le 1/3$ ゆえ $(x_0, 1/2) \\notin \\overline{U(g_k)}$（全 $k \\ge 1$）だが、$(x_0, 1/2)$ の任意の近傍は十分大きい $k$ で $(x_k, 1/2) \\in U(g_k)$ を含むため $(x_0, 1/2) \\in \\overline{\\bigcup_{k \\ge 1} U(g_k)}$ となり閉包保存でない。\n5. **(2)(b) の証明**：$\\pi : \\mathbb{P} \\times [0, 1] \\to X_2$（$\\mathbb{P} \\times \\{0\\} \\mapsto p_0$, $(x, t) \\mapsto (x, t)$）について、ステップ 4 と同様の極小反鎖分割 $[s]$ 上で定数階段関数 $g$ を作ることで、$\\mathbb{P} \\times \\{0\\}$ の開近傍 $W$ に $U(g) \\subseteq \\pi(W)$ が対応し（連続性・商位相一致）、かつ $\\mathbb{P} \\times \\{0\\}$ と素な閉集合 $F$ に対し $U(g) \\cap \\pi(F) = \\emptyset$ が作れるため $\\pi$ は閉連続全射である。よって `[文献: Slaughter 1973]` より $X_2$ は $M_1$ 空間である。\n6. **(3) の証明**：$W(K_1, \\varepsilon_1) \\cap W(K_2, \\varepsilon_2) \\supseteq W(K_1 \\cup K_2, \\min(\\varepsilon_1, \\varepsilon_2))$ かつ $K \\times [\\varepsilon, 1]$ は Hausdorff 空間 $\\mathbb{P}$ のコンパクト集合 $K$（閉集合）と閉区間 $[\\varepsilon, 1]$ の積ゆえ $\\mathbb{P} \\times (0, 1]$ で閉集合であるから $W(K, \\varepsilon) \\setminus \\{p_0\\}$ は開集合であり（$t=1$ では $(t-\\delta, t+\\delta) \\cap (0, 1]$ をとる）、$X_3$ は有効な $T_1$ 位相空間である。しかし任意の $K \\in \\mathcal{K}(\\mathbb{P})$ に対し各非空基本円筒 $[s]$ は非コンパクト（$[s]$ 内に閉離散列 $\\{s^\\frown n^\\frown 0^\\omega : n \\in \\mathbb{N}\\}$ を含む）ゆえ $[s] \\setminus K \\neq \\emptyset$、すなわち $\\mathbb{P} \\setminus K$ は $\\mathbb{P}$ で稠密である。よって任意の $(x, t) \\in \\mathbb{P} \\times (0, 1]$ の任意の開近傍 $U \\times ((t-\\delta, t+\\delta) \\cap (0, 1])$ はある $x' \\in U \\setminus K$ により $(x', t) \\in W(K, \\varepsilon)$ を含み $\\overline{W(K, \\varepsilon)} = X_3$。ゆえに非正則であり、`[L-0002]` より非 $M_3$ である。\n7. **(4) の証明**：$U = \\mathbb{P}$ が許されるときは $\\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1/(n+1)))$ が $p_0$ の可算近傍基となり、錐距離 $\\rho(p_0, (x, t)) := t$、$\\rho((x, t), (y, s)) := |t - s| + \\min(t, s) \\min(1, d_{\\mathbb{P}}(x, y))$（$d' = \\min(1, d_{\\mathbb{P}}) \\le 1$ ゆえ三角不等式が成立し同一位相を誘導）により距離化可能空間に崩壊する。他方「$\\overline{U}$ がコンパクト」を課すと、$\\mathbb{P}$ の非空開集合はすべて非コンパクトな $[s]$ を含むため $U = \\emptyset$ に限られ、$W(\\emptyset, \\emptyset, \\varepsilon) = X_4$ となり $T_1$ 性が破れ（あるいは $K \\neq \\emptyset$ で $U \\supseteq K$ を課せば近傍が存在せず破綻する）。",
+      "unverified_premises": [
+        "Slaughter 1973（Lašnev 空間（距離空間の閉連続像）は M_1 空間である：X_2 が M_1 であることの帰結のみ）"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "MetricSpace",
+          "Quotient",
+          "IsClosedMap",
+          "LipschitzWith"
+        ],
+        "difficulty": "L",
+        "split": "(1) X_1、(2) X_2（(2)(a) の直接 IsM3 と B_0 非CP は Slaughter 不要で形式化可能）、(3) X_3、(4) X_4 の4補題に分割可能"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "各点収束位相空間 $C_p(\\mathbb{P})$（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$）は $M_3$ 空間（Proj.IsM3）である。",
+      "counterexample": "関数空間 $C_p(\\mathbb{P}) = C_{\\mathcal{K}_{\\mathrm{fin}}}(\\mathbb{P})$ 自身。",
+      "how_verified": "R02-P4/D-L2(3) の $\\sigma$-層化 $(\\varphi_{n, m}, \\Phi_{n, m})$ 必要条件（`[L-0012]`(b) に基づく）と有限 $\\Delta$-システム補題を単元集合族 $\\{\\{x\\} : x \\in \\mathbb{P}\\}$ に適用し、非可算 $\\Delta$-システム $E'$ の核 $R$ を避ける基本円筒 $V = [s_0] \\subseteq \\mathbb{P} \\setminus R$ 上で有限集合 $\\Phi_{n_0, m_0}(V)$ が非可算個の互いに素な有限集合 $L(x) \\setminus R$ と交わる矛盾を導いて非 $M_3$ 性を証明し、`verdicts/P4.json` で確認された。",
+      "source": "R02-P4/D-L3"
+    },
+    {
+      "statement": "$C_k(\\mathbb{P})$ において累積最大値箱型写像 $\\varphi$ を反復した近傍基 $\\{U(K, \\epsilon) : K \\in \\mathcal{K}^*(\\mathbb{P}),\\ \\epsilon > 0\\}$（ここで $U(K, \\epsilon) := \\bigcup_{n=0}^{\\infty} B(\\varphi^n(K), (2 - 2^{-n})\\epsilon)$）の部分族 $\\{U(K_{b_m}, 1) : m \\ge 1\\}$（$b_m(i) = 1 + \\delta_{i, m}$）は閉包保存である。",
+      "counterexample": "$U_m = \\{x \\in \\mathbb{P} : x(0) = \\dots = x(m-1) = 1,\\ x(m) = 2\\}$ 上で $2 + 1/m$、その他で $2$ をとる連続関数 $f \\in C(\\mathbb{P})$ に対し、$f \\in \\overline{\\bigcup_{m \\ge 1} U(K_{b_m}, 1)} \\setminus \\bigcup_{m \\ge 1} \\overline{U(K_{b_m}, 1)}$。",
+      "how_verified": "R02-P3/D-L6(2) にて、$\\varphi^n(K_{b_m}) = \\varphi(K_{b_m}) = \\{0, 1\\}^m \\times \\{0, 1, 2\\}^{\\mathbb{N}}$ の不動点性と連続レトラクション閉包条件から構成・証明され、`verdicts/P3.json`（$[1^{M+1}]$ 修正確認済み）および `verdicts/cross.json` で正当性が確認された。",
+      "source": "R02-P3/D-L6"
+    },
+    {
+      "statement": "非空 clopen 集合 $W = \\{x \\in \\mathbb{P} : x(0) \\ge 1\\}$ 上の 2 値指示関数 $2 \\cdot \\mathbf{1}_W$ によって、$C_k(\\mathbb{P})$ の箱型近傍族 $\\mathcal{U}_{\\mathrm{box}} = \\{B(K_b, 1) : b \\in \\mathbb{N}^{\\mathbb{N}}\\}$ の非閉包保存性を反証できる。",
+      "counterexample": "反証不可能（$K_b \\cap W \\neq \\emptyset$ を満たす任意の $b$ は $b(0) \\ge 1$ ゆえ固定点 $p_0 = (1, 0, 0, \\dots) \\in K_b \\cap W$ を共有し、開近傍 $2 \\cdot \\mathbf{1}_W + B(\\{p_0\\}, 1/2)$ が $K_b \\cap W \\neq \\emptyset$ なるすべての $B(K_b, 1)$ と交わらず、$K_b \\cap W = \\emptyset$ の族は $2 \\cdot \\mathbf{1}_W \\in B(K_b, 1)$ となるため）。",
+      "how_verified": "R02-P3/D-L6(3a) にて証明され、`verdicts/P3.json` および `verdicts/cross.json` で確認された。",
+      "source": "R02-P3/D-L6"
+    },
+    {
+      "statement": "可算コンパクトイデアル $\\mathcal{I}_{\\mathrm{ctbl}} = \\{K \\in \\mathcal{K}(\\mathbb{P}) : K\\text{ は高々可算}\\}$ が定める中間位相空間 $C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P})$ において、累積最大値箱型写像 $\\varphi(K) = \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, \\max_{j \\le i} \\max_{x \\in K} x(j)\\}$ は $\\mathcal{I}_{\\mathrm{ctbl}}$ 内に閉じる。",
+      "counterexample": "単元集合 $K = \\{\\mathbf{1}\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}$（$\\mathbf{1}(i) = 1$）に対して $\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}}$ は非可算（濃度 $2^{\\aleph_0}$）であり $\\mathcal{I}_{\\mathrm{ctbl}}$ に属さない。",
+      "how_verified": "R02-P3/D-L7(2) で計算・証明され、`verdicts/P3.json` および `verdicts/cross.json` で正当性が確認された。",
+      "source": "R02-P3/D-L7"
+    },
+    {
+      "statement": "$C_k(\\mathbb{P})$ の閉部分空間 $Y = C_k(\\mathbb{P}, \\{0, 1\\}) \\cong \\mathcal{O}(\\mathbb{P})$ において、$\\mathbf{0} = \\emptyset$ における単元標準近傍族 $\\{N(\\emptyset; \\{x\\}) : x \\in \\mathbb{P}\\}$（および標準基本近傍基 $\\{N(\\emptyset; K) : K \\in \\mathcal{K}(\\mathbb{P})\\}$）は閉包保存である。",
+      "counterexample": "各 $N(\\emptyset; \\{x\\})$ は clopen（閉）ゆえ $\\bigcup_{x \\in \\mathbb{P}} \\overline{N(\\emptyset; \\{x\\})} = Y \\setminus \\{\\mathbb{P}\\}$ である一方、$\\mathbb{P} = \\mathbf{1}_{\\mathbb{P}} \\in Y$ の任意の基本近傍 $N(\\mathbb{P}; L)$（$L \\in \\mathcal{K}(\\mathbb{P})$）は $\\mathbb{P} \\setminus [x|_m] \\in N(\\mathbb{P}; L) \\cap N(\\emptyset; \\{x\\})$（$x \\in \\mathbb{P} \\setminus L$）を含むため $\\mathbb{P} \\in \\overline{\\bigcup_{x \\in \\mathbb{P}} N(\\emptyset; \\{x\\})}$。",
+      "how_verified": "R02-P4/D-L4(3) で構成・証明され、`verdicts/P4.json` で確認された。",
+      "source": "R02-P4/D-L4"
+    },
+    {
+      "statement": "1点特異点空間 $X_2 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$p_0$ の基本近傍は連続関数 $f : \\mathbb{P} \\to (0, 1]$ による $U(f) = \\{p_0\\} \\cup \\{(x, t) : t < f(x)\\}$）において、離散値連続階段関数からなる $p_0$ の開近傍基 $\\mathcal{B}_0 = \\{U(g) : g \\in C(\\mathbb{P}, \\{1/(m+1) : m \\in \\mathbb{N}\\})\\}$ は閉包保存である。",
+      "counterexample": "$x_0 = 0^\\omega$, $x_k = 0^k {}^\\frown 1 {}^\\frown 0^\\omega$（$k \\ge 1$）とし、$[0^k {}^\\frown 1]$ 上で $1$、その他で $1/(k+2)$ をとる連続階段関数 $g_k$ をとると、$(x_0, 1/2) \\in \\overline{\\bigcup_{k \\ge 1} U(g_k)} \\setminus \\bigcup_{k \\ge 1} \\overline{U(g_k)}$。",
+      "how_verified": "R02-P4/D-L5(2)(a)（ステップ 3）で構成・証明され、`verdicts/P4.json` で確認された。",
+      "source": "R02-P4/D-L5"
+    },
+    {
+      "statement": "1点特異点空間 $X_3 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$p_0$ の基本近傍は $K \\in \\mathcal{K}(\\mathbb{P}),\\ \\varepsilon \\in (0, 1]$ に対する $W(K, \\varepsilon) = \\{p_0\\} \\cup ((\\mathbb{P} \\times (0, 1]) \\setminus (K \\times [\\varepsilon, 1]))$）は正則空間（あるいは $M_3$ 空間）である。",
+      "counterexample": "$X_3$ 自身（任意の $K \\in \\mathcal{K}(\\mathbb{P})$ に対し $\\mathbb{P} \\setminus K$ が $\\mathbb{P}$ で稠密ゆえ $\\overline{W(K, \\varepsilon)} = X_3$ となり非正則、よって `[L-0002]` より非 $M_3$）。",
+      "how_verified": "R02-P4/D-L5(3) で証明され、`verdicts/P4.json` で確認された。",
+      "source": "R02-P4/D-L5"
+    },
+    {
+      "statement": "1点特異点空間 $X_4 = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1])$（$p_0$ の基本近傍 $W(K, U, \\varepsilon) = \\{p_0\\} \\cup ((\\mathbb{P} \\setminus U) \\times (0, 1]) \\cup (U \\times (0, \\varepsilon))$、$K \\in \\mathcal{K}(\\mathbb{P}), K \\subseteq U$）は、$U$ に制約を課さない場合または「$\\overline{U}$ がコンパクト」を課す場合のいずれでも、非第一可算な $M_3 \\land \\neg M_1$ 反例候補になる（同様に $[0, 1] \\times (0, 1]$ 上の1点拡張 $X_1$ も非第一可算になる）。",
+      "counterexample": "$X_1$ および $U = \\mathbb{P}$ を許す $X_4$ は $p_0$ で可算近傍基を持ち第一可算・距離化可能空間に崩壊する；他方「$\\overline{U}$ がコンパクト」を課すと $\\mathbb{P}$ の非局所コンパクト性より $U = \\emptyset$ のみとなり $W(\\emptyset, \\emptyset, \\varepsilon) = X_4$ に退化して $T_1$ 性が破れる（$K \\neq \\emptyset$ では近傍が存在せず位相基が破綻する）。",
+      "how_verified": "R02-P4/D-L5(1)(4) で証明され、`verdicts/P4.json` の指摘通りステップ 6 との整合性を修正した形で確認された。",
+      "source": "R02-P4/D-L5"
+    }
+  ]
+}

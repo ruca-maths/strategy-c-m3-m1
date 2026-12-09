@@ -1,0 +1,30 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定（(X, \\tau) が任意の M_2 空間であること）および主張の 1（T_3 位相、\\iota による疎閉埋め込み、補空間の孤立点性）、2（M_1 空間性および [L-0006] による M_3 空間性）のすべてが目標と完全に一致している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "ステップ 8",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「全開近傍 U \\ni z につき W(U, 0) \\cap \\widetilde{Q}_{E, m} \\neq \\emptyset から U \\cap Q_E \\neq \\emptyset」において、E \\in \\mathcal{B}' についての存在量化子（「ある E \\in \\mathcal{B}' が存在して」）が省略されている。またステップ 5 で定義された \\widetilde{Q}_m に対し、Q = Q_E の場合を \\widetilde{Q}_{E, m} と略記している。なお、写像 Q \\mapsto \\widetilde{Q}_m は Q = \\{y \\in X : (y, m) \\in \\widetilde{Q}_m\\} により単射であるため、実は代表元 Q_E の構成に選択公理は不要である。",
+      "counterexample": null,
+      "suggested_fix": "「全開近傍 U \\ni z につき W(U, 0) \\cap \\bigcup_{E \\in \\mathcal{B}'} E \\neq \\emptyset より、ある E \\in \\mathcal{B}' が存在して W(U, 0) \\cap \\widetilde{(Q_E)}_m \\neq \\emptyset、したがって U \\cap Q_E \\neq \\emptyset」と明記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R07-22",
+      "verdict": "前提つき合格",
+      "confidence": 0.92
+    }
+  ],
+  "unverified_premises": [
+    "[C-R07-21]（同一ラウンド R07 補題候補：本プロンプトでは主張のみ与えられており証明が未検証）",
+    "選択公理（Classical.choice：ステップ 8 における任意部分族 \\mathcal{B}' \\subseteq \\mathcal{B}_{n, m} の各元 E に対する代表元 Q_E \\in \\mathcal{Q}_n の選択）"
+  ],
+  "most_suspicious_step": "ステップ 8（\\mathcal{B}_{n, m} の閉包保存性：U に対する存在量化子 \\exists E \\in \\mathcal{B}' の省略、および \\mathcal{Q}_n の CP 性の適用箇所）",
+  "details": "## 検証の詳細\n\n### 1. 主張の照合\n- 仮定 $(X, \\tau)$ が $M_2$ 空間であることに対し、結論 1（$\\tau_Z$ が $T_3$ 位相であり、$\\iota : X \\to F = X \\times \\{\\infty\\}$ が位相同型で $F$ が疎閉部分集合、$Z \\setminus F = X \\times \\mathbb{N}$ の全点が孤立点）と結論 2（$(Z, \\tau_Z)$ が $M_1$ 空間かつ `[L-0006]` より $M_3$ 空間）のすべてが過不足なく証明されている。\n\n### 2. 依存の確認\n- `[L-0006]`：台帳状態は「非形式検証済み / 形式検証済み」。ステップ 9 での適用において、$(Z, \\tau_Z)$ が $M_1$ 空間であるという仮定はステップ 3, 5〜9 で示されている。\n- `[C-R07-21]`：同一ラウンド R07 の補題候補であり、本ファイルには主張のみが記載されている（未検証）。ステップ 5 で $(X, \\tau)$ に適用する際、$X$ が $M_2$ 空間である仮定を満たしている。\n\n### 3. ステップごとの検査と端点チェック\n- **ステップ 1（退化ケース $X = \\emptyset$）**：$Z = \\emptyset, \\tau_Z = \\{\\emptyset\\}$ となり全主張が空に成立する（正しい）。\n- **ステップ 2（位相の検証）**：$W(U_1, m_1) \\cap W(U_2, m_2) = W(U_1 \\cap U_2, \\max(m_1, m_2))$ を検算し成立。$q = (y, k) \\in W(U, m)$ なら $\\{(y, k)\\} \\subseteq W(U, m)$、$q = (x', \\infty) \\in W(U, m)$ なら $x' \\in U$ より $W(U, m) \\in \\mathcal{N}(q)$。よって $\\tau_Z$ は有効な位相であり、各 $\\{(y, k)\\}$ と $W(U, m)$ は開集合（$U = \\emptyset$ の場合も $W(\\emptyset, m) = \\emptyset \\in \\tau_Z$ で成立）、$\\mathcal{N}(p)$ は開近傍基をなす。\n- **ステップ 3（$T_1$ 性・$T_3$ 性）**：異なる 2 点の分離を 3 パターン（$(y, k)$ 対他点、$(x_1, \\infty)$ 対 $(y, k)$、$(x_1, \\infty)$ 対 $(x_2, \\infty)$）すべて検算し $T_1$ 性を確認。正則性については、孤立点 $(y, k)$ は $T_1$ 性より clopen ゆえ $\\overline{\\{(y, k)\\}}^Z = \\{(y, k)\\} \\subseteq O$。また $(x, \\infty) \\in W(U, m) \\subseteq O$ に対し $X$ の正則性から $x \\in V \\subseteq \\overline{V}^X \\subseteq U$ なる $V \\in \\tau$ をとると、$Z \\setminus W(U, m)$ の点 $(y, k)$ は $\\{(y, k)\\}$ により、$(z, \\infty)$（$z \\notin U \\implies z \\in X \\setminus \\overline{V}^X$）は $W(X \\setminus \\overline{V}^X, 0)$ により $W(V, m)$ から分離され（$W(X \\setminus \\overline{V}^X, 0) \\cap W(V, m) = W(\\emptyset, m) = \\emptyset$）、$\\overline{W(V, m)}^Z \\subseteq W(U, m) \\subseteq O$ が成立する。\n- **ステップ 4（疎閉埋め込み・孤立点性）**：$Z \\setminus F = X \\times \\mathbb{N} = \\bigcup \\{(y, k)\\} \\in \\tau_Z$ より $F$ は閉かつ各 $(y, k)$ は孤立点。任意の $W(U, m)$ が $(x, m) \\notin F$ を含むため $\\operatorname{int}_Z(F) = \\emptyset$。さらに $\\iota$ は全単射であり、$W(U, m) \\cap F = \\iota(U)$ および $\\{(y, k)\\} \\cap F = \\emptyset$ より連続かつ開写像（$\\iota(U) = W(U, 0) \\cap F$）ゆえ位相同型である。\n- **ステップ 5〜6（$\\mathcal{B}_{\\mathrm{iso}, k}$ の CP 性）**：各 $\\mathcal{B}_{\\mathrm{iso}, k}$ に対し、$(y', k')$ の開近傍 $\\{(y', k')\\}$ および $(x, \\infty)$ の開近傍 $W(X, k+1)$ は高々 1 個の元としか交わらないため離散開族（とくに局所有限）であり、CP 族となる。\n- **ステップ 7（$\\widetilde{Q}_m$ の開性と閉包）**：$\\operatorname{int}_X(Q) \\subseteq Q$ より $\\widetilde{Q}_m = W(\\operatorname{int}_X(Q), m) \\cup \\bigcup_{k \\ge m} \\bigcup_{y \\in Q \\setminus \\operatorname{int}_X(Q)} \\{(y, k)\\}$ が厳密に成り立ち、開集合の和として開（$\\operatorname{int}_X(Q) = \\emptyset$ の場合も成立）。また $Z \\setminus C(Q, m) = W(X \\setminus Q, m) \\cup \\bigcup_{k < m} (X \\times \\{k\\})$ を成分ごとに検算して一致を確認（$m = 0, Q = \\emptyset, Q = X$ の端点でも成立）。$Q$ は閉集合ゆえ $X \\setminus Q \\in \\tau$ であり $C(Q, m)$ は閉。逆向きの包含も $(z, \\max(m, m')) \\in W(U, m') \\cap \\widetilde{Q}_m$ より正しく $\\overline{\\widetilde{Q}_m}^Z = C(Q, m)$。\n- **ステップ 8（$\\mathcal{B}_{n, m}$ の CP 性）**：$\\mathcal{B}' \\subseteq \\mathcal{B}_{n, m}$ に対し、$(y, k) \\in \\overline{\\bigcup \\mathcal{B}'}^Z$ は孤立点ゆえ $\\bigcup \\mathcal{B}'$ に属する。$(z, \\infty) \\in \\overline{\\bigcup \\mathcal{B}'}^Z$ に対しては、任意の開近傍 $U \\ni z$ で $W(U, 0)$ が $\\bigcup \\mathcal{B}'$ と交わるためある $E \\in \\mathcal{B}'$ で $W(U, 0) \\cap \\widetilde{(Q_E)}_m \\neq \\emptyset$、ゆえに $U \\cap Q_E \\neq \\emptyset$ となり $z \\in \\overline{\\bigcup_{E \\in \\mathcal{B}'} Q_E}^X$。`[C-R07-21]`(1) より $\\mathcal{Q}_n$ は閉集合の CP 族なのである $E \\in \\mathcal{B}'$ で $z \\in Q_E$、すなわち $(z, \\infty) \\in C(Q_E, m) = \\overline{E}^Z$。存在量化子 $\\exists E \\in \\mathcal{B}'$ の省略という軽微な表現簡略化があるが論理は正しい。\n- **ステップ 9（開基性と結論）**：$x \\in \\operatorname{int}_X(Q) \\subseteq Q \\subseteq U$ なる $Q \\in \\mathcal{Q}_n$ をとれば $(x, \\infty) \\in \\widetilde{Q}_m \\subseteq W(U, m) \\subseteq O$。可算添字の直和により $\\sigma$-CP 開基となり、`Proj.IsM1(Z)` および `[L-0006]` より `Proj.IsM3(Z)` が従う。\n\n### 4. 判定理由\n証明自体の各ステップは端点ケースを含めすべて妥当であるが、同一ラウンドの未検証補題 `[C-R07-21]` および宣言済みの選択公理（`Classical.choice`）を前提としているため、判定は「前提つき合格」とする。"
+}

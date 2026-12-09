@@ -1,0 +1,23 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題候補 C-R04-04 の主張（(1) C_{I_ctbl}(P, R) の M_3 性・T_3 性・非可算性・非 σ-離散性・全点非第一可算性、および (2) 連続レトラクション ρ が誘導する閉レトラクト埋め込み e, r による C_{I_ctbl}(2^ω, R) の同様の諸性質、さらに {0, 1} 値版 C_{I_ctbl}(X, {0, 1}) の位相一致・M_3 性・閉レトラクト埋め込み）は、仮定（P = N^N と 2^ω = {0, 1}^N の位相設定）および証明のステップ 1〜11 で示された結論と完全に一致している。仮定の追加や量化子・定数のすり替えはない。",
+  "verdict": "合格",
+  "confidence": 0.97,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R04-04",
+      "verdict": "合格",
+      "confidence": 0.97
+    }
+  ],
+  "unverified_premises": [
+    "距離空間の点列閉性と閉性の一致、およびコンパクト距離空間の点列コンパクト性（ステップ 1, 3）",
+    "König の補題（有限分枝無限木における無限枝の存在：ステップ 5）",
+    "Cantor の対角線論法（{0, 1}^\\mathbb{N} の非可算性：ステップ 10）",
+    "選択公理（可算選択 / Classical.choice：ステップ 3, 4, 10）"
+  ],
+  "most_suspicious_step": "ステップ 6（φ_0 と Φ_0 の交差性質における最大 d < D の選択と [s] ⊈ V での A_d(x) 条件の確認）およびステップ 3（φ_0(K) のコンパクト性における c_K(i) の単調性と点列閉性の 2 ケース分岐）",
+  "details": "### 検証総括\n補題候補 `C-R04-04` の証明（ステップ 1〜11）を `problem/SPEC.md` および `ledger/ledger.jsonl` の公開主張と照合し、各ステップおよび境界ケースを精査した。\n\n### 1. 依存補題と未検証前提の照合\n- 証明で引用されている台帳補題は `[L-0002]`, `[L-0005]`, `[L-0039]`, `[L-0040]`, `[L-0042]` のみであり、すべて `depends_on` に列挙されている。\n- `ledger/ledger.jsonl` 上でこれら 5 補題の `status` はいずれも `非形式検証済み` であり、各々の `unverified_premises`（および `[L-0040]` の依存先 `L-0012`, `L-0029` の `unverified_premises`）はいずれも空 `[]` である。\n- 証明中で用いられている標準的基礎定理・公理（距離空間の点列閉性・点列コンパクト性、ステップ 5 の König の補題、Cantor の対角線論法、選択公理）を `unverified_premises` に漏れなく計上した。\n\n### 2. ステップごとの検査結果\n- **ステップ 1**: 超距離 $d_{\\mathbb{P}}$ が積位相を誘導すること（$d_{\\mathbb{P}}(x, y) < 2^{-m} \\iff y \\in [x|_{m+1}]$ と `[L-0039]`(1)）、および $A_d(x)$ の有限性（$x(d) \\le d$ なら空、$x(d) > d$ なら長さ $k \\in \\{0, \\dots, x(d)-d-1\\}$ の列数から元数 $\\le \\sum_{k=0}^{x(d)-d-1} x(d)^k$、特に $0^0$ 回避も成立）を確認。\n- **ステップ 2〜3**: $K \\in \\mathcal{K}^*(\\mathbb{P})$ に対し $K \\neq \\emptyset$ より $c_K(i) := \\max_{0 \\le j \\le i} \\max_{x \\in K} x(j)$ が定まり、$i$ に関する単調非減少性から $d \\le i < d + |w|$ で $w(i-d) < x(d) \\le c_K(i)$ が従うため $\\varphi_0(K) \\subseteq K_{c_K}$ が成立する。点列閉性も $\\{d_{k_r}\\}$ の非有界・有界の2分岐で穴なく検証でき、特に有界ケースでは $x_{k_r}|_{d_0+1} = x^*|_{d_0+1}$ から $A_{d_0}(x_{k_r}) = A_{d_0}(x^*)$ が一致することを用いる点が正確である。`[L-0039]`(3) より $\\varphi_0(K) \\in \\mathcal{K}^*(\\mathbb{P})$。\n- **ステップ 4〜5**: 任意の $V \\in \\mathcal{O}^*(\\mathbb{P})$（非空 clopen）に対し、帰納的にすべての $s \\in L_d$ で $|s| = d$ かつ $V \\cap [s] \\neq \\emptyset$ が保たれる（$d=0$ では $V \\neq \\emptyset$ より $V \\cap [\\langle\\rangle] \\neq \\emptyset$）。$[s] \\not\\subseteq V$ のときの $u = s^\\frown t$（$|t| \\ge 1$）の存在も `[L-0039]`(1) により保証される。背理法と König の補題による有限性（ある $D \\ge 1$ で $L_D = \\emptyset$）および $V = \\mathbb{P}$ 等の境界ケースでも $T_V, \\Phi_0(V) \\in \\mathcal{I}_{\\mathrm{ctbl}}^*$ が破綻しないことを確認した。\n- **ステップ 6**: $x \\in V \\cap K$ に対し $x|_0 = \\langle\\rangle \\in L_0$ かつ $x|_D \\notin L_D$ より最大の $d < D$ がとれ、$d = D-1$ のときも $L_{d+1} = L_D = \\emptyset$ より $x|_{d+1} \\notin L_{d+1}$ が成立する。$[s] \\not\\subseteq V$ なら $x \\in V \\cap [x|_{d+1}]$ ゆえ $x(d) > B_d \\ge M^*(V, s)$ となり $u(V, s) = s^\\frown t$ が $A_d(x)$ の条件を満たす。\n- **ステップ 7〜8**: `[L-0042]`(1) と `[L-0040]`(1)(2) の仮定・条件がすべて満たされ、並進 $g \\mapsto g - f$ の同相性により全点非第一可算性も直ちに従う。\n- **ステップ 9〜10**: $\\rho(x)(i) = \\min(x(i), 1)$ の連続性と $\\rho|_{2^\\omega} = \\mathrm{id}$、基本開近傍の逆像関係による $e, r$ の連続性、$T_3 \\implies T_2$ と対角線 $\\Delta$ の閉性による $\\operatorname{im}(e)$ の閉性が正確である。`[L-0005]` と `[L-0002]` より $C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\mathbb{R})$ の `Proj.IsM3`・$T_3$ 性が得られ、$\\mathbf{1}_{[y|_{m_n}] \\cap 2^\\omega}$ による $\\mathbf{0}$ での非第一可算性の証明も $[y|_{m_n}]$ の clopen 性（`[L-0039]`(1)）と $K_n$ の閉性（`[L-0039]`(3)）から完全に成り立つ。\n- **ステップ 11**: 単点評価 $\\mathrm{ev}_x$ の連続性より $C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P}, \\{0, 1\\})$ は閉部分空間であり、`[L-0005]` より `Proj.IsM3` を満たす。$|g(x) - f(x)| \\in \\{0, 1\\}$ の離散性により $B(f; K, \\varepsilon) \\cap C(X, \\{0, 1\\})$ は $\\varepsilon > 1$ で $N(f; \\emptyset)$（$K=\\emptyset$ でも一致）、$0 < \\varepsilon \\le 1$ で $N(f; K)$ となり、さらに離散 $\\{0, 1\\}$ への $\\mathcal{I}_{\\mathrm{ctbl}}$-開位相の準開基元 $W(K, U)$ との相互開性も $K \\cap f^{-1}(\\{i\\}) \\in \\mathcal{I}_{\\mathrm{ctbl}}(X)$ により正確に一致する。したがって制限写像 $e_0, r_0$ による閉レトラクト埋め込みも成立する。"
+}

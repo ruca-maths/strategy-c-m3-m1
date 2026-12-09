@@ -1,0 +1,11 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [],
+  "suggested_fix": "",
+  "recommended_candidate": null,
+  "equivalence_lemmas": [],
+  "human_attention": [],
+  "explanation": "意図した主張（`L-0107`）と Lean の主張（`Proj.L0107.Stmt` in `lean/Proj/Statements/L0107.lean`）を要素ごとに比較し、完全に一致すると判定しました。\n\n### 1. 補助定義の一致\n- **準基（`Aux.L0107.IsSemiBase`, L23-24）**: `∀ z : Z, ∀ U : Set Z, IsOpen U → z ∈ U → ∃ Q ∈ 𝒬, z ∈ interior Q ∧ Q ⊆ U`。`interior Q ⊆ Q` は任意の集合について成り立つため、$z \\in \\operatorname{int}_Z(Q) \\subseteq Q \\subseteq U$ と同値であり、`Q` に開・閉の制約を課さない点も `SPEC.md` §2.5 と一致しています。\n- **$M_2$ 空間（`Aux.L0107.IsM2`, L29-31）**: `T1Space Z ∧ RegularSpace Z ∧ ∃ ℬ : Set (Set Z), IsSemiBase ℬ ∧ IsSigmaClosurePreserving ℬ`。`Proj.Defs`（`lean/Proj/Defs.lean` L15-22, L34-36）の `IsM1` と同じ `T1Space ∧ RegularSpace`（$T_3$）および `IsSigmaClosurePreserving`（$\\mathbb{N}$ 添字列の和で各項が `IsClosurePreserving`、空族可）を用いており、定義が完全に整合しています。\n\n### 2. 主張本体（`Proj.L0107.Stmt`, L41-46）の一致\n- **宇宙レベルと量化子**: G0 決定（`SPEC.md` §10）に従い、`Z : Type` および `X : Type`（いずれも `Type 0`）に固定されています。\n- **結論 1（L43-44）**: `∃ 𝒬 : Set (Set Z), Aux.L0107.IsSemiBase 𝒬 ∧ IsSigmaClosurePreserving 𝒬 ∧ ∀ Q ∈ 𝒬, IsClosed Q`。$\\mathcal{Q} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{Q}_n$ について、全要素が閉集合であることと各 $\\mathcal{Q}_n$ が閉集合からなる族であることは同値であり、$z \\in \\operatorname{int}_Z(Q) \\subseteq Q \\subseteq U$ を満たす $Q \\in \\mathcal{Q}$ の存在は「ある $n \\in \\mathbb{N}$ と $Q \\in \\mathcal{Q}_n$ が存在して〜」と同値です。\n- **結論 2（L45）**: `∀ Y : Set Z, Aux.L0107.IsM2 Y`。Lean の型強制により部分型 `↥Y : Type` 上に部分空間位相 `instTopologicalSpaceSubtype`（$\\tau_Y = \\{U \\cap Y : U \\in \\tau_Z\\}$）が誘導され、$(Y, \\tau_Y)$ が $M_2$ 空間であることを表しています。\n- **結論 3（L46）**: `∀ (X : Type) [TopologicalSpace X], IsM1 X → ∀ Y : Set X, Aux.L0107.IsM2 Y`。任意の $M_1$ 空間（`Proj.IsM1`, $X : \\mathrm{Type}$）の任意の部分空間が $M_2$ 空間であるという後半の主張を正確に表しています。\n\n### 3. 端点・退化ケース\n- 空空間 `Empty`（`L0107.lean` L50-62 の非自明性例でも確認済み）、空部分集合 `Y = ∅`、全集合 `Y = Set.univ`、一点空間のいずれにおいても、両者の真偽は完全に一致します。"
+}

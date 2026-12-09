@@ -1,0 +1,21 @@
+{
+    "report_id":  "FT-0006",
+    "round":  "R03",
+    "lemma_id":  "L-0004",
+    "provisional_id":  "C-R01-04",
+    "decl":  "Proj.L0004",
+    "stmt":  "Proj.L0004.Stmt",
+    "stmt_file":  "lean/Proj/Statements/L0004.lean",
+    "proof_file":  "lean/Proj/Lemmas/L0004.lean",
+    "fidelity_verdict":  "一致",
+    "fidelity_confidence":  0.99,
+    "check_status":  "verified",
+    "check_file":  "formal/checks/L0004.json",
+    "formal_status":  "形式検証済み",
+    "axioms":  [
+                   "propext",
+                   "Classical.choice",
+                   "Quot.sound"
+               ],
+    "notes":  "Second formal slot in R03 (FT-0006): subspace closure formula and maximal open extension Wtilde, verified via check.ps1 -Mode lemma."
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の仮定（$2^\\omega$ の直積位相、$V \\subseteq 2^\\omega$ が非空開集合、各 $x \\in V$ に対し $x \\in K_x$ なる高々可算な閉集合 $K_x \\subseteq 2^\\omega$）および結論（任意の $N \\ge 1$ に対する互いに相異なる $e_1, \\dots, e_N \\in V$ で $i \\neq j \\implies e_i \\notin K_{e_j}$ を満たすものの存在）が過不足なく証明されている。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R06-03",
+      "verdict": "合格",
+      "confidence": 0.98
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 2 およびステップ 4 における $N=1, 2$ の境界条件と添字範囲（特に $k = 1, \\dots, N-2$ や $F_k$ の定義域）の整合性（検査の結果、空範囲を含め正確に整合していることを確認）。",
+  "details": "### ブラインド補題検証報告（C-R06-03）\n\n1. **主張の照合**:\n   - 仮定：$2^\\omega = \\{0, 1\\}^{\\mathbb{N}}$（離散空間 $\\{0, 1\\}$ の可算直積位相）、$V \\subseteq 2^\\omega$ は非空開集合、各 $x \\in V$ に対し $x \\in K_x$ を満たす高々可算な閉集合 $K_x \\subseteq 2^\\omega$。\n   - 結論：任意の $N \\ge 1$ に対し、相異なる $e_1, \\dots, e_N \\in V$ が存在して $\\forall i, j \\in \\{1, \\dots, N\\},\\ i \\neq j \\implies e_i \\notin K_{e_j}$。\n   - 証明は外部文脈に依存せず、上記仮定のみから結論を導いており、量化子や条件のすり替えはない。\n\n2. **前提・基盤の確認**:\n   - `depends_on` は空であり、他補題への依存はない。\n   - 証明で用いられているのは ZFC の標準原理（選択公理・可算選択公理、および Cantor の定理による $2^\\omega$ の非可算性）のみであり、`problem/SPEC.md` で採用された基盤公理（ZFC / `propext`, `Classical.choice`, `Quot.sound`）の範囲内である。\n\n3. **各ステップの検証**:\n   - **ステップ 1**: 基本円筒集合族 $\\{[t] : t \\in \\{0, 1\\}^{<\\mathbb{N}}\\}$ は有限列全体の可算性より可算であり、直積位相の開基をなす。$V$ の任意の非空開部分集合 $B$ は $2^\\omega$ でも非空開ゆえある $[t] \\subseteq B$ を含み、全単射 $y \\mapsto t^\\frown y$（逆写像 $z \\mapsto (m \\mapsto z(|t|+m))$）と Cantor の定理より $B$ は非可算である（特に $B = V$ とすれば $V$ 自体も非可算）。高々可算集合 $A \\subseteq V$ に対し $\\bigcup_{a \\in A} K_a$ は高々可算（$A = \\emptyset$ なら $\\emptyset$）ゆえ $B \\cap (V \\setminus \\bigcup_{a \\in A} K_a) \\neq \\emptyset$ となり、$V \\setminus \\bigcup_{a \\in A} K_a$ は $V$ で稠密である。論理の飛躍なし。\n   - **ステップ 2**: $\\mathcal{B}_V$ は $V$ の非空基本開集合からなる可算開基である。$N = 1$ では $A := \\emptyset$ としてステップ 3 に渡り整合的。$N \\ge 2$ では、$D_1 \\subseteq V$ が高々可算かつ $V$ で稠密（任意の非空開集合 $W \\subseteq V$ が $\\mathcal{B}_V$ の元 $U$ を含み $d_{1,U} \\in W \\cap D_1$）であり、$k = 1, \\dots, N-2$ の帰納ステップでも $\\bigcup_{r=1}^k D_r$ の高々可算性とステップ 1 より各 $U \\in \\mathcal{B}_V$ から $d_{k+1, U} \\in U \\setminus \\bigcup_{a \\in D_1 \\cup \\dots \\cup D_k} K_a$ が選べ、$D_{k+1} \\subseteq V$ は高々可算かつ $V$ で稠密となる（$N=2$ では空範囲で $D_1$ のみが構成され、ステップ 3 の $A = D_1$ と一致）。\n   - **ステップ 3**: $A = \\bigcup_{k=1}^{N-1} D_k$（$N = 1$ なら $\\emptyset$）は高々可算ゆえ、ステップ 1（$B = V$）より $e_N \\in V \\setminus \\bigcup_{a \\in A} K_a$ が選べる。\n   - **ステップ 4**: $N = 1$ なら空ステップ。$N \\ge 2$ では $k = N-1, \\dots, 1$ に対し既に選ばれた $e_{k+1}, \\dots, e_N \\in V$ について $F_k = \\bigcup_{l=k+1}^N K_{e_l}$ は閉かつ高々可算な集合の有限和として $2^\\omega$ で閉かつ高々可算。よって $V \\setminus F_k$ は $V$ で開かつ（ステップ 1 より $V$ が非可算ゆえ）非空であり、$D_k$ の稠密性から $e_k \\in D_k \\setminus F_k$ がとれる。\n   - **ステップ 5**: $i < j$ のとき $1 \\le i \\le N-1$ かつ $K_{e_j} \\subseteq F_i$ より $e_i \\notin K_{e_j}$。$i > j$ のとき $i < N$ なら $e_i \\in D_i \\subseteq V \\setminus \\bigcup_{a \\in D_1 \\cup \\dots \\cup D_{i-1}} K_a$ かつ $e_j \\in D_j$（$j \\le i-1$）より $e_i \\notin K_{e_j}$、$i = N$ なら $e_N \\in V \\setminus \\bigcup_{a \\in A} K_a$ かつ $e_j \\in D_j \\subseteq A$ より $e_N \\notin K_{e_j}$。また $e_j \\in K_{e_j}$ より $e_i \\neq e_j$ も直ちに従う。\n\n4. **結論**: 端点（$N = 1, 2$、$A = \\emptyset$）を含めて欠陥は見当たらず、証明は完全に正しいと判定する。"
+}

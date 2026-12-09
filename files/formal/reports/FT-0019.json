@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0019",
+  "round": "R10",
+  "lemma_id": "L-0023",
+  "provisional_id": "C-R02-04",
+  "decl": "Proj.L0023",
+  "stmt": "Proj.L0023.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0023.lean",
+  "proof_file": "lean/Proj/Lemmas/L0023.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.99,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0023.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj.L0003 と WellOrderingRel（Mathlib.SetTheory.Cardinal.Order）により証明完了。check-ws.ps1 -Mode lemma で verified（2098 jobs、frozen_hashes/syntax_scan/lake_build/statement_match/axioms/kernel_replay すべて PASS）。"
+}

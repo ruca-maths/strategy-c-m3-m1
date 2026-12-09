@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0004",
+  "stmt": "Proj.L0004.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0004` (Subspace Closure Formula and Canonical Maximal Open Extension)\n\nThis file states `Proj.L0004.Stmt`, corresponding to ledger lemma `L-0004`:\nfor every topological space `(X, τ)` (with `X : Type`, per G0 decision) and\nevery subset `Y : Set X` equipped with the subspace topology on `↥Y`:\n1. for every `A ⊆ Y`, the closure of `A` in `↥Y` (embedded into `X` via `Subtype.val`)\n   equals `closure A ∩ Y`;\n2. defining `W̃ := (closure (Y \\ W))ᶜ` for `W : Set X`:\n   (a) for every `W ⊆ Y`, `W̃` is open in `X`;\n   (b) for every `W₁ ⊆ W₂ ⊆ Y`, `W̃₁ ⊆ W̃₂`;\n   (c) for every `W ⊆ Y` that is open in `↥Y`, `W̃ ∩ Y = W`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0004`: Subspace closure formula `closure_Y A = closure_X A ∩ Y` and\nproperties of the canonical maximal open extension `W̃ := X \\ closure (Y \\ W)` for\nany topological space `X : Type` and subset `Y : Set X`. -/\nabbrev L0004.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X] (Y : Set X),\n    (∀ A : Set X, A ⊆ Y →\n      Subtype.val '' closure ((Subtype.val ⁻¹' A) : Set Y) = closure A ∩ Y) ∧\n    (let Wtilde : Set X → Set X := fun W => (closure (Y \\ W))ᶜ\n     (∀ W : Set X, W ⊆ Y → IsOpen (Wtilde W)) ∧\n     (∀ W₁ W₂ : Set X, W₁ ⊆ W₂ → W₂ ⊆ Y → Wtilde W₁ ⊆ Wtilde W₂) ∧\n     (∀ W : Set X, W ⊆ Y → IsOpen ((Subtype.val ⁻¹' W) : Set Y) → Wtilde W ∩ Y = W))\n\n/-- Nonvacuity witness: there exist a topological space `X : Type` and a subset\n`Y : Set X` (e.g., `Bool` with `{true}`). -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Set X), True :=\n  ⟨Bool, inferInstance, {true}, trivial⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0004\n\n/-!\n# Proof of Lemma `L-0004` (Subspace Closure Formula and Canonical Maximal Open Extension)\n\nFormalizes ledger lemma `L-0004` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0004`: Subspace closure formula `closure_Y A = closure_X A ∩ Y` and\nproperties of the canonical maximal open extension `W̃ := X \\ closure (Y \\ W)` for\nany topological space `X : Type` and subset `Y : Set X`. -/\ntheorem L0004 : L0004.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "位相空間 $(X, \\tau)$（G0 決定に従い宇宙は `Type`）",
+      "lean": "∀ (X : Type) [TopologicalSpace X]"
+    },
+    {
+      "informal": "任意の部分集合 $Y \\subseteq X$（部分空間位相 $\\tau_Y := \\{U \\cap Y : U \\in \\tau\\}$ を備える）",
+      "lean": "(Y : Set X) および部分型 ↥Y 上の自動導出インスタンス instTopologicalSpaceSubtype（TopologicalSpace.induced Subtype.val ‹TopologicalSpace X›）"
+    },
+    {
+      "informal": "(1) 任意の部分集合 $A \\subseteq Y$ に対し、$\\overline{A}^Y = \\overline{A}^X \\cap Y$",
+      "lean": "∀ A : Set X, A ⊆ Y → Subtype.val '' closure ((Subtype.val ⁻¹' A) : Set Y) = closure A ∩ Y"
+    },
+    {
+      "informal": "(2) $\\widetilde{W} := X \\setminus \\overline{Y \\setminus W}^X$",
+      "lean": "let Wtilde : Set X → Set X := fun W => (closure (Y \\ W))ᶜ"
+    },
+    {
+      "informal": "(2)(a) 任意の $W \\subseteq Y$ に対し $\\widetilde{W} \\in \\tau$",
+      "lean": "∀ W : Set X, W ⊆ Y → IsOpen (Wtilde W)"
+    },
+    {
+      "informal": "(2)(b) $W_1 \\subseteq W_2 \\subseteq Y \\implies \\widetilde{W_1} \\subseteq \\widetilde{W_2}$",
+      "lean": "∀ W₁ W₂ : Set X, W₁ ⊆ W₂ → W₂ ⊆ Y → Wtilde W₁ ⊆ Wtilde W₂"
+    },
+    {
+      "informal": "(2)(c) 任意の $W \\subseteq Y$ に対し $W \\in \\tau_Y \\implies \\widetilde{W} \\cap Y = W$",
+      "lean": "∀ W : Set X, W ⊆ Y → IsOpen ((Subtype.val ⁻¹' W) : Set Y) → Wtilde W ∩ Y = W"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の切り捨て減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: Y : Set X から部分型 ↥Y への型強制が曖昧にならないよう、((Subtype.val ⁻¹' A) : Set Y) および ((Subtype.val ⁻¹' W) : Set Y) と型注釈を明示し、閉包を Subtype.val '' ... で Set X に戻して比較している"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: ∀ (X : Type) [TopologicalSpace X] (Y : Set X) のもとで、(1) ∀ A ⊆ Y と (2) let Wtilde 以下の (a)(b)(c) の順に自然な主張どおり配置した"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: [TopologicalSpace X] のみを仮定し、部分空間 ↥Y の位相は instTopologicalSpaceSubtype により一意に誘導される"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（すべて Set X / Set Y を使用）"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した（example : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Set X), True := ⟨Bool, inferInstance, {true}, trivial⟩）",
+  "compile": "ok",
+  "return_reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "status": "proved",
+  "lean_file": "lean/Proj/Lemmas/L0003.lean",
+  "remaining_sorry": 0,
+  "depends_on_unproved": [],
+  "obstacle": "",
+  "iterations_used": 2,
+  "notes": "Completed proof of Proj.L0003 : L0003.Stmt in lean/Proj/Lemmas/L0003.lean defining S' U n := ⋃ k ∈ Finset.range (n + 1), S U k. Verified with lake build Proj.Lemmas.L0003 (exit code 0, 0 sorry, no frozen files modified)."
+}

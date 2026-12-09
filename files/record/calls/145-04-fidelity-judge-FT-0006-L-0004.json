@@ -1,0 +1,18 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.99,
+  "differences": [],
+  "mismatches": [],
+  "edge_cases": [
+    "X = \\emptyset: 唯一の Y = \\emptyset, A = \\emptyset, W = \\emptyset に対して、(1) 両辺とも \\emptyset、(2a) \\widetilde{\\emptyset} = \\emptyset \\in \\tau、(2b) 自明、(2c) \\emptyset \\cap \\emptyset = \\emptyset となり、非形式版と Lean 版（univ = \\emptyset）でともに真で一致。",
+    "Y = \\emptyset: A = W = \\emptyset のみが対象となり、(1) 両辺とも \\emptyset、(2a) \\widetilde{\\emptyset} = X \\in \\tau（Lean 版でも (closure \\emptyset)^c = univ で IsOpen univ）、(2b) 自明、(2c) X \\cap \\emptyset = \\emptyset となり一致。",
+    "Y = X (Set.univ): Subtype.val は同相写像となり、(1) Subtype.val '' closure (Subtype.val ⁻¹' A) = closure A = closure A \\cap univ、(2) Wtilde W = interior W となり、開性・単調性・開集合での一致すべてが一致。",
+    "W = \\emptyset: \\widetilde{\\emptyset} = X \\setminus \\overline{Y}^X = (closure Y)^c は開集合であり、Y \\subseteq \\overline{Y}^X より \\widetilde{\\emptyset} \\cap Y = \\emptyset となって非形式・Lean 双方で一致。",
+    "W = Y: Y \\setminus Y = \\emptyset より \\widetilde{Y} = X \\setminus \\overline{\\emptyset}^X = X = univ は開集合であり、X \\cap Y = Y となって双方で一致。"
+  ],
+  "suggested_fix": "",
+  "recommendation": "一致と判定。lean/Proj/Statements/L0004.lean の Proj.L0004.Stmt はそのまま使用可能。",
+  "human_attention": [],
+  "explanation": "lean/Proj/Statements/L0004.lean の Proj.L0004.Stmt（22-29行目）を直接精査し、非形式主張 L-0004 および逆翻訳結果と要素ごとに照合した。\n\n1. **空間の宇宙と構造**: `∀ (X : Type) [TopologicalSpace X] (Y : Set X)` は、凍結仕様 problem/SPEC.md §10 の G0 決定（`X : Type` すなわち `Type 0` への固定）に厳密に準拠している。\n2. **部分空間位相の表現**: Lean の `Set Y`（すなわち `Set ↥Y`）上には `Subtype.val` による誘導位相 `TopologicalSpace.induced Subtype.val ‹TopologicalSpace X›` が一意に推論され、部分空間位相 $\\tau_Y = \\{U \\cap Y : U \\in \\tau\\}$ と正確に一致する。\n3. **結論 (1) 閉包公式**: `∀ A : Set X, A ⊆ Y → Subtype.val '' closure ((Subtype.val ⁻¹' A) : Set Y) = closure A ∩ Y` は、$A \\subseteq Y$ を $Y$ に引き戻した集合の $\\tau_Y$-閉包を再び $X$ の部分集合として見たものが $\\overline{A}^X \\cap Y$ に等しいことを述べており、非形式版の $\\overline{A}^Y = \\overline{A}^X \\cap Y$ と同値である（`Subtype.val` が単射であり、かつ右辺が $Y$ に含まれるため、部分集合としての同一視に曖昧さはない）。\n4. **結論 (2) $\\widetilde{W}$ の定義と性質**: `let Wtilde : Set X → Set X := fun W => (closure (Y \\ W))ᶜ` は $\\widetilde{W} := X \\setminus \\overline{Y \\setminus W}^X$ そのものである。\n   - **(2a)**: `∀ W : Set X, W ⊆ Y → IsOpen (Wtilde W)` は $W \\subseteq Y \\implies \\widetilde{W} \\in \\tau$ と一致。\n   - **(2b)**: `∀ W₁ W₂ : Set X, W₁ ⊆ W₂ → W₂ ⊆ Y → Wtilde W₁ ⊆ Wtilde W₂` は $W_1 \\subseteq W_2 \\subseteq Y \\implies \\widetilde{W_1} \\subseteq \\widetilde{W_2}$ と一致。\n   - **(2c)**: `∀ W : Set X, W ⊆ Y → IsOpen ((Subtype.val ⁻¹' W) : Set Y) → Wtilde W ∩ Y = W` は、仮定 `W ⊆ Y` があるため `IsOpen (Subtype.val ⁻¹' W)` が $W \\in \\tau_Y$ と完全に同値となり（$W \\subseteq Y$ が無ければ $W \\cap Y \\in \\tau_Y$ に緩む危険があるが、明示的に課されている）、結論 `Wtilde W ∩ Y = W` も一致する。\n5. **端点チェック**: $X = \\emptyset$、$Y = \\emptyset$、$Y = X$、$W = \\emptyset$、$W = Y$ のすべての退化・端点ケースにおいて、非形式版と Lean 版の真偽および意味は完全に一致する。"
+}

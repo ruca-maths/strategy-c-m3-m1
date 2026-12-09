@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0039",
+  "stmt": "Proj.L0039.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of `L0039`\n-/\n\nnamespace Proj\n\nnamespace Aux.L0039\n\ndef cylinder (s : List ℕ) : Set (ℕ → ℕ) :=\n  {x | ∀ (i : ℕ) (hi : i < s.length), x i = s[i]}\n\ndef restrict (x : ℕ → ℕ) (m : ℕ) : List ℕ :=\n  List.ofFn (fun i : Fin m => x i)\n\nend Aux.L0039\n\nabbrev L0039.Stmt : Prop :=\n  ∀ [TopologicalSpace ℕ], DiscreteTopology ℕ →\n    (∀ s : List ℕ, IsClopen (Aux.L0039.cylinder s)) ∧\n    (IsOpenBase (Set.range Aux.L0039.cylinder) ∧\n      (Set.range Aux.L0039.cylinder).Countable) ∧\n    (∀ s t : List ℕ,\n      (Aux.L0039.cylinder s ∩ Aux.L0039.cylinder t).Nonempty →\n        (s.length ≤ t.length → Aux.L0039.cylinder t ⊆ Aux.L0039.cylinder s) ∧\n        (t.length ≤ s.length → Aux.L0039.cylinder s ⊆ Aux.L0039.cylinder t)) ∧\n    (∀ F W : Set (ℕ → ℕ), IsClosed F → IsOpen W → F ⊆ W →\n      ∃ V : Set (ℕ → ℕ), IsClopen V ∧ F ⊆ V ∧ V ⊆ W) ∧\n    (∀ K : Set (ℕ → ℕ),\n      IsCompact K ↔\n        IsClosed K ∧ ∃ b : ℕ → ℕ, K ⊆ Set.univ.pi (fun i => Set.Iic (b i)))\n\nexample : ∃ (_ : TopologicalSpace ℕ), DiscreteTopology ℕ :=\n  ⟨⊥, ⟨rfl⟩⟩\n\nend Proj",
+  "proof_file": "import Proj.Statements.L0039\n\n/-!\n# Proof of Lemma `L-0039`\n\nFormalizes ledger lemma `L-0039`.\n-/\n\nnamespace Proj\n\ntheorem L0039 : L0039.Stmt := by\n  sorry\n\nend Proj",
+  "aux_defs": [
+    "Proj.Aux.L0039.cylinder",
+    "Proj.Aux.L0039.restrict"
+  ],
+  "correspondence": [
+    {
+      "informal": "離散位相を持つ ℕ の可算直積空間 P = ℕ^ℕ",
+      "lean": "∀ [TopologicalSpace ℕ], DiscreteTopology ℕ → ... 上の ℕ → ℕ（Pi.topologicalSpace）"
+    },
+    {
+      "informal": "有限列集合 ℕ^{<ℕ}（長さ |s|、空列 ⟨⟩）",
+      "lean": "List ℕ（長さ s.length、空列 []）"
+    },
+    {
+      "informal": "基本円筒集合 [s] := {x ∈ P : ∀ i < |s|, x(i) = s(i)}",
+      "lean": "Aux.L0039.cylinder s := {x | ∀ (i : ℕ) (hi : i < s.length), x i = s[i]}"
+    },
+    {
+      "informal": "制限 x|_m := (x(0), ..., x(m-1)) ∈ ℕ^m（x|_0 := ⟨⟩）",
+      "lean": "Aux.L0039.restrict x m := List.ofFn (fun i : Fin m => x i)"
+    },
+    {
+      "informal": "(1) 各 [s] は P の clopen 集合であり、{[s] : s ∈ ℕ^{<ℕ}} は P の可算開基をなす",
+      "lean": "(∀ s : List ℕ, IsClopen (Aux.L0039.cylinder s)) ∧ (IsOpenBase (Set.range Aux.L0039.cylinder) ∧ (Set.range Aux.L0039.cylinder).Countable)"
+    },
+    {
+      "informal": "(1) [s] ∩ [t] ≠ ∅ ならば |s| ≤ |t| → [t] ⊆ [s] かつ |t| ≤ |s| → [s] ⊆ [t]",
+      "lean": "∀ s t : List ℕ, (Aux.L0039.cylinder s ∩ Aux.L0039.cylinder t).Nonempty → (s.length ≤ t.length → Aux.L0039.cylinder t ⊆ Aux.L0039.cylinder s) ∧ (t.length ≤ s.length → Aux.L0039.cylinder s ⊆ Aux.L0039.cylinder t)"
+    },
+    {
+      "informal": "(2) 閉集合 F と開集合 W が F ⊆ W を満たせば clopen 集合 V で F ⊆ V ⊆ W となるものが存在",
+      "lean": "∀ F W : Set (ℕ → ℕ), IsClosed F → IsOpen W → F ⊆ W → ∃ V : Set (ℕ → ℕ), IsClopen V ∧ F ⊆ V ∧ V ⊆ W"
+    },
+    {
+      "informal": "(3) K ⊆ P がコンパクト ⇔ K が閉かつ ∃ b ∈ ℕ^ℕ, K ⊆ ∏_{i ∈ ℕ} {0, ..., b(i)}",
+      "lean": "∀ K : Set (ℕ → ℕ), IsCompact K ↔ IsClosed K ∧ ∃ b : ℕ → ℕ, K ⊆ Set.univ.pi (fun i => Set.Iic (b i))"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の切り捨て減算",
+      "result": "該当なし（添字範囲は i < s.length および Fin m を用い、m - 1 のような自然数減算を回避）"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "対処済み（i < s.length、Fin m、および閉区間 Set.Iic (b i) = {0, ..., b(i)} を使用）"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み（x i = s[i] は ℕ 同士の等式であり、List.ofFn の引数 Fin m のみ (i : ℕ) へ強制される）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み（自然言語の順序に従い各連言項を配置）"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み（[TopologicalSpace ℕ] と DiscreteTopology ℕ を仮定として明示し、ℕ → ℕ 上の位相を Pi.topologicalSpace として一意に確定）"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み（すべての集合族と部分集合を Set として統一）"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

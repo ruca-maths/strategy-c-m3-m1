@@ -1,0 +1,11 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [],
+  "suggested_fix": "",
+  "recommended_candidate": null,
+  "equivalence_lemmas": [],
+  "human_attention": [],
+  "explanation": "意図した主張と `Proj.L0039.Stmt`（`lean/Proj/Statements/L0039.lean` 19–32行目）は数学的に同じ意味である。\n\n### 要素ごとの比較\n1. **空間と基本設定**：\n   - 意図した主張では $\\mathbb{P} := \\mathbb{N}^{\\mathbb{N}}$ を離散位相を持つ $\\mathbb{N}$ の可算直積空間とし、有限列集合 $\\mathbb{N}^{<\\mathbb{N}}$（空列 $\\langle\\rangle$）と基本円筒集合 $[s]$、および制限 $x|_m$ を定義している。\n   - Lean 版では `∀ [TopologicalSpace ℕ], DiscreteTopology ℕ →`（20行目）により $\\mathbb{N}$ 上の任意の離散位相を仮定し（34–35行目の `example` で非空虚性も確認されている）、`ℕ → ℕ` には Mathlib の型クラス推論でその直積位相（`Pi.topologicalSpace`）が入る。`List ℕ` が $\\mathbb{N}^{<\\mathbb{N}}$ に、`Aux.L0039.cylinder s`（11–12行目）が $[s]$ に対応し、`s = []` のとき `cylinder [] = Set.univ` となる点も $[\\langle\\rangle] = \\mathbb{P}$ と一致する。また `Aux.L0039.restrict`（14–15行目）が $x|_m$ に対応するが、意図した主張・Lean 版ともに結論側では使用されていない点まで共通している。\n2. **主張 (1)**：\n   - 各 $[s]$ が clopen であること：`∀ s : List ℕ, IsClopen (Aux.L0039.cylinder s)`（21行目）と一致。\n   - $\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ が $\\mathbb{P}$ の可算開基をなすこと：`IsOpenBase (Set.range Aux.L0039.cylinder) ∧ (Set.range Aux.L0039.cylinder).Countable`（22–23行目）と一致（`Proj.IsOpenBase` は `lean/Proj/Defs.lean` 28–30行目で標準的な開基の定義になっており、位相空間論における可算開基＝高々可算な開基と `Set.Countable` も整合する）。\n   - $[s] \\cap [t] \\neq \\emptyset$ のときの包含関係：24–27行目の記述と完全に一致。\n3. **主張 (2)（clopen 分離定理）**：\n   - 閉集合 $F$ と開集合 $W$ が $F \\subseteq W$ を満たすとき clopen 集合 $V$ で $F \\subseteq V \\subseteq W$ となるものが存在すること：28–29行目と完全に一致。\n4. **主張 (3)（コンパクト性特徴付け）**：\n   - $K \\subseteq \\mathbb{P}$ がコンパクト $\\iff$ $K$ が閉かつ $\\exists b \\in \\mathbb{N}^{\\mathbb{N}},\\ K \\subseteq \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, b(i)\\}$：30–32行目の `IsCompact K ↔ IsClosed K ∧ ∃ b : ℕ → ℕ, K ⊆ Set.univ.pi (fun i => Set.Iic (b i))` と一致（`b i : ℕ` に対し `Set.Iic (b i)` は `{n : ℕ | n ≤ b i} = {0, ..., b(i)}` に等しい）。\n\n### 端点・退化ケース\n- `s = []`、`s.length = t.length`、`F = ∅`、`W = Set.univ`、`K = ∅` のいずれでも両者は同じ真偽を与える。"
+}

@@ -1,0 +1,21 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "(1), (2), (3) のすべての主張が証明および依存補題の主張と過不足なく一致している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R07-20",
+      "verdict": "前提つき合格",
+      "confidence": 0.9
+    }
+  ],
+  "unverified_premises": [
+    "[C-R07-19]（同一ラウンド R07 の未検証補題候補であり、台帳上の非形式検証済み・形式検証済み状態ではない）",
+    "選択公理（Classical.choice：[C-R07-19] を経由）"
+  ],
+  "most_suspicious_step": "証明 3（場合 3a）で「\\forall n \\ge m,\\ \\overline{U_n} \\subseteq \\overline{W} \\not\\ni x となるため、x \\in \\overline{\\bigcup_{n \\in S, n < m} U_n}」と結論する箇所。各個の閉包が x を含まないだけでは一般の無限和の閉包から x が外れるとは言えないが、実際には \\bigcup_{n \\in S, n \\ge m} U_n \\subseteq U_m \\subseteq W より \\overline{\\bigcup_{n \\in S, n \\ge m} U_n} \\subseteq \\overline{W} \\not\\ni x が成り立つため数学的に正当である。",
+  "details": "## 検証サマリー\n\n`C-R07-20` の主張と証明を、与えられたファイル内の情報（台帳公開主張および `[C-R07-19]` の主張）に基づいてステップごとに検証した。`[C-R07-19]` 自体は同一ラウンド R07 の未検証補題候補であるため「前提つき合格」と判定する。\n\n### 1. 主張の照合と依存関係\n- 台帳補題 `[L-0002]`（非形式検証済み・形式検証済み）、`[L-0013]`（形式検証済み）、`[L-0035]`・`[L-0054]`・`[L-0075]`・`[L-0076]`（いずれも非形式検証済み）はすべて使用可能な状態にあり、引用時の仮定も完全に満たされている。\n- `[C-R07-19]` は同一ラウンド R07 の補題候補であり、本ファイルにはその証明が含まれていないため未検証の前提（および経由する選択公理 `Classical.choice`）として記録した。\n\n### 2. 各パートの検査\n- **(1) の検査**: $T_1$ 性より $\\{p\\}$ は閉集合。各 $U \\in \\mathcal{U}(p)$ が開集合ゆえ $U \\subseteq \\operatorname{int}(\\overline{U}) \\subseteq \\overline{U}$ から $\\overline{U} = \\overline{\\operatorname{int}(\\overline{U})}$（正則閉）かつ $p \\in \\operatorname{int}(\\overline{U})$ が従う。$\mathcal{U}(p)$ の CP 性から任意の部分族 $\\mathcal{U}' \\subseteq \\mathcal{U}(p)$ で $\\overline{\\bigcup_{U \\in \\mathcal{U}'} \\overline{U}} = \\overline{\\bigcup_{U \\in \\mathcal{U}'} U} = \\bigcup_{U \\in \\mathcal{U}'} \\overline{U}$（空族も $\\overline{\\emptyset} = \\emptyset$ で成立）。正則性により任意の開近傍 $O \\ni p$ に対し $p \\in V \\subseteq \\overline{V} \\subseteq O$ なる $V \\in \\tau$ と $U \\subseteq V$ なる $U \\in \\mathcal{U}(p)$ をとれば $\\overline{U} \\subseteq O$ となり、$\\mathcal{B}_p$ は $\\{p\\}$ の $1$-CP 閉近傍基である。`[C-R07-19]` の $1$-CP 版により推移的開近傍割当 $W$ の存在およびその対偶が直ちに従う。\n- **(2) の検査**: $\\mathcal{B}_n := \\{\\overline{O} : O \\in \\mathcal{O}_n\\}$ が閉集合の CP 族で $M \\subseteq \\operatorname{int}(\\overline{O})$ を満たすことは (1) と同様。$M \\subseteq W \\in \\tau$ に対して端点 $M = \\emptyset$（$W_1 = \\emptyset$）および $W = X$（$W_1 = X$）を分けて処理し、それ以外では正規性により $M \\subseteq W_1 \\subseteq \\overline{W_1} \\subseteq W$ なる $W_1 \\in \\tau$ を得て $O \\subseteq W_1$ なる $O \\in \\mathcal{O}_n$ から $\\overline{O} \\subseteq W$ を得ており、論理に穴はない。後半は `[L-0002]`, `[L-0013]` により $M_3$ 空間が正規 $T_1$ 空間であることから (a) $\\implies$ (b)、全点 CP 開近傍基下で `[L-0075]` により (b) $\\implies$ (a)、`[C-R07-19]` により (b) $\\iff$ (c) が成り立つ。\n- **(3) の検査**: `[L-0076]`(2) により場合 3a・3b に分かれる。\n  - **場合 3a**: $p$ が可算開近傍基 $\\{V_k\\}_{k \\in \\mathbb{N}}$ を持つと仮定して $U_n := \\bigcap_{k \\le n} V_k$ をとると単調減少な $p$ の開近傍基になる。非空 $S \\subseteq \\mathbb{N}$ と $x \\in \\overline{\\bigcup_{n \\in S} U_n}$ に対し、$x = p$ なら $p \\in U_{n_0} \\subseteq \\overline{U_{n_0}}$（$n_0 \\in S$）、$x \\neq p$ なら `[L-0002]` の $T_3$ 性（$T_1$ かつ正則）から $p \\in W \\subseteq \\overline{W} \\subseteq X \\setminus \\{x\\}$ なる $W \\in \\tau$ と $U_m \\subseteq W$ なる $m$ をとれる。このとき $\\bigcup_{n \\in S, n \\ge m} U_n \\subseteq U_m \\subseteq W$ より $\\overline{\\bigcup_{n \\in S, n \\ge m} U_n} \\subseteq \\overline{W} \\not\\ni x$ であるから、有限和の閉包の分配性より $x \\in \\overline{\\bigcup_{n \\in S, n < m} U_n} = \\bigcup_{n \\in S, n < m} \\overline{U_n} \\subseteq \\bigcup_{n \\in S} \\overline{U_n}$ が得られる（空族 $S = \\emptyset$ も自明）。よって $p$ は CP 開近傍基を持ち矛盾するため $p$ で第一可算でない（全体が第一可算でないことは `[L-0054]` からも従う）。さらに (1) の対偶より (i) が成り立つ。\n  - **場合 3b**: `[L-0035]` の任意の $\\sigma$-離散閉ネットワーク $\\mathcal{N}$ のある元 $N \\in \\mathcal{N}$ について疎閉境界 $M := \\operatorname{Bd}(N) = N \\setminus \\operatorname{int}(N)$（$N$ は閉なので $M$ も閉）が $\\sigma$-CP 閉近傍基を持たない。もし $M = \\emptyset$ なら $\\mathcal{B}_0 = \\{\\emptyset\\}, \\mathcal{B}_n = \\emptyset$（$n \\ge 1$）は定義上 $M = \\emptyset$ の $1$-CP 閉近傍基をなすため $M \\neq \\emptyset$ であり、`[C-R07-19]` の対偶により (ii) が従う。"
+}

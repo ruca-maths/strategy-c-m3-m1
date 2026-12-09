@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0020",
+  "round": "R10",
+  "lemma_id": "L-0086",
+  "provisional_id": "C-R05-24",
+  "decl": "Proj.L0086",
+  "stmt": "Proj.L0086.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0086.lean",
+  "proof_file": "lean/Proj/Lemmas/L0086.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0086.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj.Statements.L0084 の Aux.L0084.* を再利用して定式化し、Nat.pair / Nat.unpair と exists_nat_one_div_lt により 1 反復で証明完了。check-ws.ps1 -Mode lemma で verified（2922 jobs、frozen_hashes/syntax_scan/lake_build/statement_match/axioms/kernel_replay すべて PASS）。"
+}

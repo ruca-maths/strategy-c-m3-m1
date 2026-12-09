@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0016",
+  "round": "R08",
+  "lemma_id": "L-0061",
+  "provisional_id": "C-R04-18",
+  "decl": "Proj.L0061",
+  "stmt": "Proj.L0061.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0061.lean",
+  "proof_file": "lean/Proj/Lemmas/L0061.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.99,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0061.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Second formal slot in R08 (FT-0016): hereditability of M_0 spaces (defining Proj.Aux.L0061.IsM0) to arbitrary subspaces F : Set X and resulting Proj.IsM1 F and Proj.IsM3 F (importing verified Proj.L0006), verified via check.ps1 -Mode lemma -Id L0061 (including kernel replay)."
+}

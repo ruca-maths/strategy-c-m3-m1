@@ -1,0 +1,12 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題の主張は、仮定（(X, τ) が SPEC.md §2.6 / Proj.IsM3 の意味で M₃ 空間であること）に対して自己完結しており、証明は構成された S' について開集合性、n に関する単調増大性、条件 (i)、および条件 (ii) のすべてを正確に示している。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 6（有限和の閉包と閉包の有限和の一致）：添字集合 {k ∈ ℕ : k ≤ n} が非空有限集合であることから、n = 0 の基底ケースおよび二項の閉包加法性 cl(A ∪ B) = cl(A) ∪ cl(B) を用いた帰納法により等式が成立しており、欠陥はない。",
+  "details": "### 1. 主張と仮定の照合\n- 仮定は $(X, \\tau)$ が $M_3$ 空間であること（`SPEC.md` §2.6 / `Proj.IsM3`）のみであり、元の草稿や文脈に暗黙に依存する箇所はない。\n- 結論は、開集合性 $S'(U,n) \\in \\tau$、単調増大性 $S'(U,n) \\subseteq S'(U,n+1)$、条件 (i) $U = \\bigcup_{n \\in \\mathbb{N}} S'(U,n) = \\bigcup_{n \\in \\mathbb{N}} \\overline{S'(U,n)}$、および条件 (ii) $U \\subseteq V \\implies \\forall n \\in \\mathbb{N},\\ S'(U,n) \\subseteq S'(V,n)$ であり、証明はこれらをすべて検証している。\n\n### 2. 依存関係の確認\n- `depends_on` および `unverified_premises` はともに空であり、位相空間の基本公理（有限和の開性、有限和の閉包の分配性、閉包の単調性）のみを用いている。\n\n### 3. ステップごとの検証\n- **ステップ 1–2**：$M_3$ 空間の定義から得られる層化写像 $S$ に対し、各 $U \\in \\tau$ と $n \\in \\mathbb{N} = \\{0, 1, 2, \\dots\\}$ について $S'(U,n) := \\bigcup_{k=0}^n S(U,k)$ を定義しており、well-defined である。\n- **ステップ 3（開集合性）**：各 $S(U,k)$ が開集合であるため、その和集合 $S'(U,n)$ も開集合である。\n- **ステップ 4（単調増大性）**：$\\{k \\in \\mathbb{N} : k \\le n\\} \\subseteq \\{k \\in \\mathbb{N} : k \\le n+1\\}$ から $S'(U,n) \\subseteq S'(U,n+1)$ が直ちに従う。\n- **ステップ 5（条件 (i) の第1等式）**：各 $k \\le n$ で $S(U,k) \\subseteq U$ より $S'(U,n) \\subseteq U$、また $k=n$ より $S(U,n) \\subseteq S'(U,n)$。よって $U = \\bigcup_n S(U,n) \\subseteq \\bigcup_n S'(U,n) \\subseteq U$ となり等号が成立する。\n- **ステップ 6（条件 (i) の第2等式）**：$\\overline{A \\cup B} = \\overline{A} \\cup \\overline{B}$ と $n$ に関する帰納法（$n=0$ は自明）により $\\overline{S'(U,n)} = \\bigcup_{k=0}^n \\overline{S(U,k)}$。各 $k \\le n$ で $\\overline{S(U,k)} \\subseteq U$ より $\\overline{S'(U,n)} \\subseteq U$、かつ $S(U,n) \\subseteq S'(U,n)$ より $\\overline{S(U,n)} \\subseteq \\overline{S'(U,n)}$。両包含から $U = \\bigcup_n \\overline{S'(U,n)}$ が従う。\n- **ステップ 7（条件 (ii)）**：$U, V \\in \\tau$ かつ $U \\subseteq V$ なら各 $k \\le n$ で $S(U,k) \\subseteq S(V,k)$ ゆえ、和集合 $S'(U,n) \\subseteq S'(V,n)$ が従う。\n\n### 4. 端点・退化ケースの確認\n- 空空間 $X = \\emptyset$、空集合 $U = \\emptyset$、全体集合 $U = X$、および $n = 0$ のいずれにおいてもすべての議論が破綻なく成り立つ。"
+}

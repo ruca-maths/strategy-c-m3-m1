@@ -1,0 +1,18 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "与えられた仮定（第一可算 M_3 空間 (X, \\tau)、各点 x \\in X の単調減少開近傍基 \\{U(n, x)\\}_{n \\in \\mathbb{N}}、[L-0007] の閉層化写像 G）および結論の 2 項目（1. 任意の n \\in \\mathbb{N} に対する X = \\bigcup_{m \\in \\mathbb{N}} A_{n, m}、2. 各 x \\in A_{n, m} に対する開近傍 S_{n, m}(x) \\subseteq U(n, x) \\cap G(\\{x\\}, m) の構成と交わり条件）は、証明のステップ 1–3 と完全に一致している。量化子の変更、仮定の追加、定数の緩和はない。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R05-14",
+      "verdict": "合格",
+      "confidence": 0.99
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 2 において x \\in G(\\{x\\}, m) を用いている点およびステップ 1 で F := X \\setminus U(n, x) が閉で x \\notin F としている点。いずれも M_3 空間が T_1 空間であること（したがって単元集合 \\{x\\} が閉集合であること）、[L-0007](1) の F \\subseteq G(F, m+1) \\subseteq G(F, m)、および開近傍基の定義（U(n, x) \\in \\tau かつ x \\in U(n, x)）から直接従うため、欠陥ではない。",
+  "details": "### 1. 主張と仮定の照合\n- 依存先 `[L-0007]` は台帳上で `status: \"非形式検証済み\"`, `formal_status: \"形式検証済み\"` であり、前提として利用可能である。`[L-0007]` の仮定「$(X, \\tau)$ が $M_3$ 空間」は本補題の仮定「$(X, \\tau)$ は第一可算 $M_3$ 空間」に含まれる。なお、`\\mathbb{N} = \\{0, 1, 2, \\dots\\}` の規約も `SPEC.md` および `[L-0007]` と一致している。\n- 本補題の結論 1, 2 は、証明のステップ 1 およびステップ 2–3 で過不足なく証明されている。\n\n### 2. ステップごとの検証\n- **ステップ 1**: 任意の $n \\in \\mathbb{N}$ と $x \\in X$ に対し、$U(n, x)$ は $x$ の開近傍基の元ゆえ開近傍（$U(n, x) \\in \\tau$ かつ $x \\in U(n, x)$）である。したがって $F := X \\setminus U(n, x)$ は閉集合であり $x \\in X \\setminus F$ を満たす。`[L-0007]`(4) をこの $F$ と $x$ に適用すれば、ある $m \\in \\mathbb{N}$ が存在して $x \\notin \\overline{\\bigcup_{y \\in F} G(\\{y\\}, m)}$ すなわち $x \\in A_{n, m}$ を得る。よって $X \\subseteq \\bigcup_{m \\in \\mathbb{N}} A_{n, m}$ であり、各 $A_{n, m} \\subseteq X$ より $X = \\bigcup_{m \\in \\mathbb{N}} A_{n, m}$ が成り立つ。\n- **ステップ 2**: 任意の $n, m \\in \\mathbb{N}$ と $x \\in A_{n, m}$ に対し、$W_{n, m}(x) := X \\setminus \\overline{\\bigcup_{y \\in X \\setminus U(n, x)} G(\\{y\\}, m)}$ は閉集合の補集合ゆえ開集合であり、$x \\in A_{n, m}$ の定義より $x \\in W_{n, m}(x)$。また $(X, \\tau)$ は $M_3$ 空間ゆえ $T_1$ 空間であり、単元集合 $\\{x\\}$ は閉集合であるから、`[L-0007]`(1) より $G(\\{x\\}, m) \\in \\tau$ かつ $\\{x\\} \\subseteq G(\\{x\\}, m+1) \\subseteq G(\\{x\\}, m)$（すなわち $x \\in G(\\{x\\}, m)$）が成り立つ。$U(n, x)$ も $x$ の開近傍であるから、有限交わり $S_{n, m}(x) := W_{n, m}(x) \\cap U(n, x) \\cap G(\\{x\\}, m)$ は $x$ の開近傍であり、$S_{n, m}(x) \\subseteq U(n, x) \\cap G(\\{x\\}, m)$ を満たす。\n- **ステップ 3**: $x, y \\in A_{n, m}$ かつ $S_{n, m}(x) \\cap S_{n, m}(y) \\neq \\emptyset$ とする。もし $y \\notin U(n, x)$ ならば $y \\in X \\setminus U(n, x)$ であるから $G(\\{y\\}, m) \\subseteq \\bigcup_{z \\in X \\setminus U(n, x)} G(\\{z\\}, m) \\subseteq \\overline{\\bigcup_{z \\in X \\setminus U(n, x)} G(\\{z\\}, m)} = X \\setminus W_{n, m}(x)$。よって $W_{n, m}(x) \\cap G(\\{y\\}, m) = \\emptyset$。一方 $S_{n, m}(x) \\subseteq W_{n, m}(x)$ かつ $S_{n, m}(y) \\subseteq G(\\{y\\}, m)$ ゆえ $S_{n, m}(x) \\cap S_{n, m}(y) = \\emptyset$ となり矛盾する。したがって $y \\in U(n, x)$。仮定「$x, y \\in A_{n, m}$ かつ $S_{n, m}(x) \\cap S_{n, m}(y) \\neq \\emptyset$」は $x, y$ について対称であるため、$x$ と $y$ を入れ替えた同様の議論により $x \\in U(n, y)$ も従う。\n\n### 3. 端点・退化したケースの確認\n- $X = \\emptyset$: 各 $A_{n, m} = \\emptyset$ となり、主張 1, 2 は空に成り立つ。\n- $U(n, x) = X$: $F = X \\setminus U(n, x) = \\emptyset$ となるが、空集合は閉集合であり空和 $\\bigcup_{y \\in \\emptyset} G(\\{y\\}, m) = \\emptyset$ の閉包も $\\emptyset$ であるため、ステップ 1–3 はそのまま成り立つ。\n- $A_{n, m} = \\emptyset$: 主張 2 は空に成り立つ。\n- $x = y$: $x \\in U(n, x)$ より成立し、背理法も破綻しない。\n\n### 4. 結論\nすべてのステップが厳密に成り立ち、反例や論理の飛躍は見当たらないため、判定は「合格」とする。"
+}

@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0013",
+  "stmt": "Proj.L0013.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0013` (Perfect and Monotone Normality of `M₃` Spaces)\n\nThis file states `Proj.L0013.Stmt`, corresponding to ledger lemma `L-0013`:\nevery M₃ topological space `(X, τ)` (with `X : Type`, per G0 decision) is:\n1. perfectly normal, i.e., `NormalSpace X` and every open set `U : Set X` is\n   an Fσ set (a countable union `⋃ n : ℕ, F n` of closed sets `F n`); and\n2. monotonically normal, i.e., there exists an operator `H : Set X → Set X → Set X`\n   such that:\n   - for disjoint closed sets `A, B`, `H A B` is open with `A ⊆ H A B` and\n     `closure (H A B) ⊆ Bᶜ`;\n   - for disjoint closed pairs `(A, B)` and `(A', B')` with `A ⊆ A'` and\n     `B' ⊆ B`, we have `H A B ⊆ H A' B'`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0013`: Every M₃ topological space `X : Type` is perfectly normal\n(`NormalSpace X` and every open set is a countable union of closed sets) and\nmonotonically normal. -/\nabbrev L0013.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    NormalSpace X ∧\n    (∀ U : Set X, IsOpen U →\n      ∃ F : ℕ → Set X, (∀ n : ℕ, IsClosed (F n)) ∧ U = ⋃ n : ℕ, F n) ∧\n    (∃ H : Set X → Set X → Set X,\n      (∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B →\n        IsOpen (H A B) ∧ A ⊆ H A B ∧ closure (H A B) ⊆ Bᶜ) ∧\n      (∀ A B A' B' : Set X,\n        IsClosed A → IsClosed B → Disjoint A B →\n        IsClosed A' → IsClosed B' → Disjoint A' B' →\n        A ⊆ A' → B' ⊆ B → H A B ⊆ H A' B'))\n\n/-- Nonvacuity witness: the empty space `Empty` satisfies the hypothesis `IsM3`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X), IsM3 X :=\n  ⟨Empty, inferInstance, inferInstance, fun _ _ => ∅,\n    fun U _ => by\n      have hU : U = ∅ := Set.eq_empty_of_forall_notMem fun x => x.elim\n      subst hU\n      exact ⟨fun _ => isOpen_empty, by simp, by simp⟩,\n    fun _ _ _ _ _ _ => Set.Subset.rfl⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0013\n\n/-!\n# Proof of Lemma `L-0013` (Perfect and Monotone Normality of `M₃` Spaces)\n\nFormalizes ledger lemma `L-0013` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0013`: Every M₃ topological space `X : Type` is perfectly normal\nand monotonically normal. -/\ntheorem L0013 : L0013.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "任意の $M_3$ 空間 $(X, \\tau)$（G0 決定により $X : \\mathrm{Type}_0$）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → ..."
+    },
+    {
+      "informal": "正規空間である（互いに素な閉集合が互いに素な開集合で分離される）",
+      "lean": "NormalSpace X"
+    },
+    {
+      "informal": "すべての開集合が $F_\\sigma$ 集合（閉集合の可算和）である",
+      "lean": "∀ U : Set X, IsOpen U → ∃ F : ℕ → Set X, (∀ n : ℕ, IsClosed (F n)) ∧ U = ⋃ n : ℕ, F n"
+    },
+    {
+      "informal": "互いに素な閉集合の組 $(A, B)$ に開集合 $H(A, B) \\in \\tau$ を割り当てる写像の存在",
+      "lean": "∃ H : Set X → Set X → Set X, ∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B → IsOpen (H A B) ∧ ..."
+    },
+    {
+      "informal": "(i) $A \\subseteq H(A, B) \\subseteq \\overline{H(A, B)} \\subseteq X \\setminus B$",
+      "lean": "A ⊆ H A B ∧ closure (H A B) ⊆ Bᶜ（`H A B ⊆ closure (H A B)` は `subset_closure` より自動成立）"
+    },
+    {
+      "informal": "(ii) $A, B$ が互いに素な閉集合、$A', B'$ が互いに素な閉集合で $A \\subseteq A'$ かつ $B' \\subseteq B$ ならば $H(A, B) \\subseteq H(A', B')$",
+      "lean": "∀ A B A' B' : Set X, IsClosed A → IsClosed B → Disjoint A B → IsClosed A' → IsClosed B' → Disjoint A' B' → A ⊆ A' → B' ⊆ B → H A B ⊆ H A' B'"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし（`⋃ n : ℕ, F n` を使用）"
+    },
+    {
+      "item": "型強制・宇宙レベル",
+      "result": "対処済み: G0 決定に従い `X : Type`（`Type 0`）に固定。`H : Set X → Set X → Set X` は全域関数として定義し部分型キャストを回避。"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: `F` は開集合 `U` ごとに存在量化（`∀ U, ... → ∃ F, ...`）、`H` は全空間 `X` に対して一度だけ存在量化し `(i)` と `(ii)` を束ねる。"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: `[TopologicalSpace X]` を明示し、`NormalSpace X`（`Mathlib.Topology.Separation.Regular` で定義済み、互いに素な閉集合の `SeparatedNhds` であり `T1Space` は不要）が同じインスタンスを参照することを確認。"
+    },
+    {
+      "item": "Set と Finset・可算和",
+      "result": "対処済み: `F : ℕ → Set X` は `F n = ∅` を許すため有限和や空集合も `⋃ n : ℕ, F n` で表せる。"
+    },
+    {
+      "item": "無限大・極限・漸近",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

@@ -1,0 +1,36 @@
+=== lake build Proj.Defs Proj.Problem Proj.DefsTest ===
+EXIT_CODE: 0
+⚠ [2056/2188] Replayed Proj.Defs
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2057/2188] Ran Proj.Defs:irArts
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2152/2302] Replayed Proj.Problem
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2153/2302] Ran Proj.Problem:irArts
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3491/3492] Replayed Proj.DefsTest
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDistance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Discrete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3492/3492] Ran Proj.DefsTest:irArts
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDistance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\DefsTest.lean: imports `Mathlib.Topology.Instances.Discrete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Proj\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3492 jobs).
+
+=== forbidden syntax scan (Defs.lean, Problem.lean) ===
+CLEAN (0 hits)

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0022",
+  "round": "R11",
+  "lemma_id": "L-0107",
+  "provisional_id": "C-R07-21",
+  "decl": "Proj.L0107",
+  "stmt": "Proj.L0107.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0107.lean",
+  "proof_file": "lean/Proj/Lemmas/L0107.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0107.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj.Aux.L0107.IsSemiBase・IsM2 を Statements/L0107.lean に定義し（一致 0.98）、部分空間での閉 CP 族和の閉性を IsClosed の前像保存性で直接証明して 3 反復で完了。check-ws.ps1 -Mode lemma -Id L0107 -Ns Proj で verified（1940 jobs、frozen_hashes/syntax_scan/lake_build/statement_match/axioms/kernel_replay すべて PASS）。"
+}

@@ -1,0 +1,41 @@
+{
+  "mode": "draft",
+  "target_match": true,
+  "target_match_note": "草稿 R07-P3 はターゲットの方向 (b) に含まれる距離空間からの接着空間（adjunction space）クラス M \\cup_f Y について、ZFC における厳密な除外定理（常に Proj.IsM3(Z) かつ Proj.IsM1(Z) を満たすこと）および非 M_0・非第一可算・非 Fréchet–Urysohn（非 Lašnev）な具体例 Z_{\\mathrm{adj}} を証明しており、ターゲットと完全に一致している。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L2",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L3",
+      "verdict": "合格",
+      "confidence": 0.98
+    },
+    {
+      "id": "D-L4",
+      "verdict": "合格",
+      "confidence": 0.98
+    },
+    {
+      "id": "D-L5",
+      "verdict": "合格",
+      "confidence": 0.98
+    }
+  ],
+  "unverified_premises": [
+    "選択公理（整列可能定理・可算選択公理 / Classical.choice：D-L4 における [L-0025] 経由および各点の近傍選択、D-L5 における点列選択で使用）",
+    "実数直線 \\mathbb{R} の連結性・Hausdorff 性・非可算性および無理数の稠密性（D-L5 における非 M_0 性・閉包所属・極限の一意性で使用）"
+  ],
+  "most_suspicious_step": "D-L3 ステップ 4(a) の T_1(U, n) 排除（r_U の 1-Lipschitz 性に基づく不等式評価）および D-L4 ステップ 4 の \\mathcal{O}_V における閉包保存性証明（m \\in M \\setminus A に対し N を固定して有限個の n < N へ帰着する箇所）を重点的に検証したが、いずれも退化ケースを含めて厳密に成立することを確認した。",
+  "details": "## 検証サマリー\\n\\n草稿 R07-P3（D-L1〜D-L5）の全ステップを個別かつ自己完結的に検算し、すべての主張が ZFC で正しく証明されていることを確認した。引用された台帳補題 `[L-0002]`（形式検証済み）、`[L-0025]`（非形式検証済み）、`[L-0026]`（非形式検証済み）はいずれも台帳上で利用可能な状態にあり、前提条件も正確に満たされている。\\n\\n### 各補題の検証結果\\n- **D-L1（距離空間の $M_3$ 性）**: 空集合 $X = \\emptyset$ および $U = \\emptyset, U = X$ の分岐を含め、$T_1$ 性、距離写像 $x \\mapsto d(x, X \\setminus U)$ の $1$-Lipschitz 連続性による開性、被覆性、閉包包含 $\\overline{S(U, n)}^X \\subseteq U$、および単調性のすべてを検算し、誤りがないことを確認した。\\n- **D-L2（閉部分集合上の開延長写像 $\\mathrm{ext}$）**: $A = \\emptyset, E = \\emptyset, E = A$ の退化ケースおよび $\\emptyset \\neq E \\subsetneq A$ のケースのすべてにおいて、(1) 開性、(2) $\\mathrm{ext}(E) \\cap A = E$（$E \\in \\tau_A$）、(3) 単調性、(4) 互いに素性の保存（三角不等式と矛盾による証明）が厳密に成立する。\\n- **D-L3（接着空間 $Z = M \\cup_f Y$ の `Proj.IsM3(Z)`）**:\\n  1. 商空間の同値類の記述、$Z = Y_Z \\sqcup (M \\setminus A)_Z$、$q_Y : Y \\to Y_Z$ および $q_M|_{M \\setminus A} : M \\setminus A \\to (M \\setminus A)_Z$ の位相同型性、$T_1$ 性、$Y = \\emptyset$ 時の退化ケース（$A = \\emptyset$ の強制）がいずれも正確である。\\n  2. $S_M(U, n) \\cap A = f^{-1}(U_{Y, n})$ が D-L2(2) と $d_M(a, A) = 0 < \\frac{n+1}{n+2} r_U(a)$（$a \\in f^{-1}(U_{Y, n}) \\subseteq U_M$ ゆえ $r_U(a) > 0$）より成立し、$S(U, n) \\in \\tau_Z$ かつ $U = \\bigcup_{n \\in \\mathbb{N}} S(U, n)$ となる。\\n  3. 閉包包含 $\\overline{S(U, n)}^Z \\subseteq U$：場合 (a) $m \\in (M \\setminus A) \\setminus U_M$ では $r_U(m) = 0$ と $r_U$ の $1$-Lipschitz 性から $O$ 上で $r_U(x) < \\rho/3$、一方 $d_M(x, A) > 2\\rho/3$ ゆえ $O \\cap T_1(U, n) = \\emptyset$（かつ $O \\cap T_2(U, n) = \\emptyset$）が成立する。場合 (b) $y \\in Y \\setminus U_Y$ では $\\delta = 1/(2(n+1))$ に対して D-L2(4) より $\\mathrm{ext}(f^{-1}(V_\\delta)) \\cap \\mathrm{ext}(f^{-1}(U_{Y, n})) = \\emptyset$、かつ $d_M(x, A) < 1/(2(n+1))$ より $T_2(U, n)$ とも交わらず $W_z \\cap S(U, n) = \\emptyset$ が成立する。\\n  4. 単調性も D-L2(3) と $r_U \\le r_V$ から直ちに従う。\\n- **D-L4（接着空間 $Z = M \\cup_f Y$ の `Proj.IsM1(Z)`）**:\\n  1. `[D-L1]` と `[L-0025]`(a) により直径 $< 1/(n+1)$（resp. $< 1/(k+1)$）の局所有限開被覆 $\\mathcal{E}_n, \\mathcal{V}_k$ が得られる。\\n  2. $\\mathcal{B}^{\\mathrm{out}}_n$ の CP 性：$A \\neq \\emptyset$ のとき $Y_Z$ の開近傍 $U_A$（$d_M(x, A) < 1/(2(n+1))$）が $\\bigcup \\mathcal{A}$ を避ける（$x \\in E \\implies d_M(x, A) \\ge 1/(n+1)$）ため $z \\notin Y_Z$ となり、$(M \\setminus A)_Z \\cong M \\setminus A$ 上で $\\mathcal{E}_n$ の局所有限性から CP 性が従う。\\n  3. $\\{q_Y(V) : V \\in \\mathcal{V}_k\\}$ の $Z$ における局所有限性は $Z \\setminus q_Y(Y \\setminus Q)$ の開性により正しく示されており、`[L-0025]`(b) が適用できる。\\n  4. $\\mathcal{O}_V$ の CP 性：任意の $C \\subseteq \\widetilde{O}_1(V) \\setminus A$ に対し $D := Y \\setminus \\overline{V}^Y$ から構成した開集合 $Q_V$ により $\\overline{q_Y(V) \\cup q_M(C)}^Z \\cap Y_Z \\subseteq q_Y(\\overline{V}^Y) = \\overline{q_Y(V)}^Z$ となる（$Y_Z$ 側の点への閉包が任意の $U_{\\alpha_0}$ の閉包に入る）。一方 $z = q_M(m)$（$m \\in M \\setminus A$）に対しては $\\frac{1}{N+1} < \\frac{\\rho}{2}$ により $n \\ge N$ の層の和が $B_M(m, \\rho/2)$ と交わらないため（$N=0$ のケースはそもそも $z \\in \\overline{\\bigcup_{\\alpha} U_\\alpha}^Z$ に矛盾して排除され $N \\ge 1$ が強制される）、有限和の閉包分配とある $n < N$ での $\\mathcal{E}_n$ の局所有限性により $z \\in \\overline{U_{\\alpha_0}}^Z$ を得る。\\n  5. `[L-0026]`(a) による貼合せと開基性の確認もすべて正確である。\\n- **D-L5（具体例 $Z_{\\mathrm{adj}}$）**:\\n  1. D-L3, D-L4 により `Proj.IsM3(Z_{\\mathrm{adj}})` かつ `Proj.IsM1(Z_{\\mathrm{adj}})`。\\n  2. $\\mathbb{R} \\cong Y_Z$ の連結性より非 $M_0$（clopen 開基が存在しない）。\\n  3. 無理数の稠密性より $q_Y(0) \\in \\overline{q_M(M \\setminus A)}^{Z_{\\mathrm{adj}}}$。\\n  4. 連続写像 $\\psi : Z_{\\mathrm{adj}} \\to \\mathbb{R} \\times [0, 1]$ と $1$-Lipschitz 関数 $g(y)$ による開近傍 $U_g$ の構成が正確であり、$t_n > 0$ より $g(y) = 0$ の仮定から $x_{n_k} \\to y$（$n_k \\to \\infty$）と $x_n \\to 0$ が得られ $y = 0 \\in \\mathbb{Q}$ となって矛盾する。よって非 Fréchet–Urysohn かつ非第一可算であり、第一可算空間の閉連続像（特に Lašnev 空間）でもない。"
+}

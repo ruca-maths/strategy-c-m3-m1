@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0105",
+  "stmt": "Proj.L0105.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0105` (Characterization of σ-CP and 1-CP Closed Neighborhood Bases)\n\nThis file defines the auxiliary notions in `Proj.Aux.L0105` and states `Proj.L0105.Stmt`,\ncorresponding to ledger lemma `L-0105`: for any topological space `(X, τ)` (`X : Type`)\nand any closed subset `M ⊆ X`:\n1. `M` admits a σ-CP closed neighborhood base in `X` iff there exists a sequence of\n   transitive open neighborhood assignments `W : ℕ → X → Set X` on `X \\ M` satisfying\n   the closed-set separation condition;\n2. `M` admits a 1-CP closed neighborhood base in `X` iff there exists a single\n   transitive open neighborhood assignment `W : X → Set X` on `X \\ M` satisfying\n   the closed-set separation condition.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0105\n\n/-- A family `ℬ : Set (Set X)` is a *σ-CP closed neighborhood base* of `M` in `X` if\n`ℬ = ⋃ n : ℕ, ℬseq n` where each `ℬseq n` is a closure-preserving family of closed\nsets, `(i)` `M ⊆ interior B` for every `B ∈ ℬ`, and `(ii)` for every open set `O`\nwith `M ⊆ O`, there exists `B ∈ ℬ` with `B ⊆ O`. -/\ndef IsSigmaCPClosedNbhdBase {X : Type*} [TopologicalSpace X]\n    (M : Set X) (ℬ : Set (Set X)) : Prop :=\n  (∃ ℬseq : ℕ → Set (Set X),\n    ℬ = (⋃ n : ℕ, ℬseq n) ∧\n    ∀ n : ℕ, IsClosurePreserving (ℬseq n) ∧ ∀ B ∈ ℬseq n, IsClosed B) ∧\n  (∀ B ∈ ℬ, M ⊆ interior B) ∧\n  (∀ O : Set X, IsOpen O → M ⊆ O → ∃ B ∈ ℬ, B ⊆ O)\n\n/-- A family `ℬ : Set (Set X)` is a *1-CP closed neighborhood base* of `M` in `X` if\nit is a closure-preserving family of closed sets (equivalently, a σ-CP closed\nneighborhood base with `ℬ_n = ∅` for `n ≥ 1`), `(i)` `M ⊆ interior B` for every\n`B ∈ ℬ`, and `(ii)` for every open set `O` with `M ⊆ O`, there exists `B ∈ ℬ` with\n`B ⊆ O`. -/\ndef IsOneCPClosedNbhdBase {X : Type*} [TopologicalSpace X]\n    (M : Set X) (ℬ : Set (Set X)) : Prop :=\n  IsClosurePreserving ℬ ∧\n  (∀ B ∈ ℬ, IsClosed B) ∧\n  (∀ B ∈ ℬ, M ⊆ interior B) ∧\n  (∀ O : Set X, IsOpen O → M ⊆ O → ∃ B ∈ ℬ, B ⊆ O)\n\n/-- A *transitive open neighborhood assignment* on `X \\ M` (`Mᶜ`) assigns to each\npoint `z ∉ M` an open set `W z` with `z ∈ W z ⊆ Mᶜ` such that for all `z, z' ∉ M`,\n`z' ∈ W z → W z' ⊆ W z`. -/\ndef IsTransitiveOpenNbhdAssignment {X : Type*} [TopologicalSpace X]\n    (M : Set X) (W : X → Set X) : Prop :=\n  (∀ z : X, z ∉ M → IsOpen (W z) ∧ z ∈ W z ∧ W z ⊆ Mᶜ) ∧\n  (∀ z z' : X, z ∉ M → z' ∉ M → z' ∈ W z → W z' ⊆ W z)\n\n/-- Condition (B) of `L-0105` for a sequence `W : ℕ → X → Set X`: each `W n` is a\ntransitive open neighborhood assignment on `Mᶜ`, and for every closed set `K ⊆ Mᶜ`\n(including `K = ∅`, where `⋃ z ∈ K, W n z = ∅`), there exists `n : ℕ` such that\n`M ∩ closure (⋃ z ∈ K, W n z) = ∅`. -/\ndef IsSigmaNbhdAssignment {X : Type*} [TopologicalSpace X]\n    (M : Set X) (W : ℕ → X → Set X) : Prop :=\n  (∀ n : ℕ, IsTransitiveOpenNbhdAssignment M (W n)) ∧\n  (∀ K : Set X, IsClosed K → K ⊆ Mᶜ →\n    ∃ n : ℕ, M ∩ closure (⋃ z ∈ K, W n z) = ∅)\n\n/-- The 1-CP counterpart of `IsSigmaNbhdAssignment` for a single assignment\n`W : X → Set X`: `W` is a transitive open neighborhood assignment on `Mᶜ`, and for\nevery closed set `K ⊆ Mᶜ` (including `K = ∅`), `M ∩ closure (⋃ z ∈ K, W z) = ∅`. -/\ndef IsOneNbhdAssignment {X : Type*} [TopologicalSpace X]\n    (M : Set X) (W : X → Set X) : Prop :=\n  IsTransitiveOpenNbhdAssignment M W ∧\n  (∀ K : Set X, IsClosed K → K ⊆ Mᶜ →\n    M ∩ closure (⋃ z ∈ K, W z) = ∅)\n\nend Aux.L0105\n\n/-- Ledger `L-0105`: For any topological space `(X, τ)` (`X : Type`) and any closed\nset `M : Set X`, `M` admits a σ-CP closed neighborhood base iff `M` admits a\nsequence of transitive open neighborhood assignments on `X \\ M` satisfying the\nclosed-set separation condition; moreover, `M` admits a 1-CP closed neighborhood\nbase iff `M` admits a single transitive open neighborhood assignment on `X \\ M`\nsatisfying the closed-set separation condition. -/\nabbrev L0105.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X] (M : Set X), IsClosed M →\n    ((∃ ℬ : Set (Set X), Aux.L0105.IsSigmaCPClosedNbhdBase M ℬ) ↔\n      (∃ W : ℕ → X → Set X, Aux.L0105.IsSigmaNbhdAssignment M W)) ∧\n    ((∃ ℬ : Set (Set X), Aux.L0105.IsOneCPClosedNbhdBase M ℬ) ↔\n      (∃ W : X → Set X, Aux.L0105.IsOneNbhdAssignment M W))\n\n/-- Nonvacuity witness: the empty subset of `Empty` is closed. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (M : Set X), IsClosed M :=\n  ⟨Empty, inferInstance, ∅, isClosed_empty⟩\n\nend Proj",
+  "proof_file": "import Proj.Statements.L0105\n\n/-!\n# Proof of Lemma `L-0105` (Characterization of σ-CP and 1-CP Closed Neighborhood Bases)\n\nFormalizes ledger lemma `L-0105` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0105`: For any topological space `(X, τ)` (`X : Type`) and any closed\nset `M : Set X`, `M` admits a σ-CP closed neighborhood base iff `M` admits a\nsequence of transitive open neighborhood assignments on `X \\ M` satisfying the\nclosed-set separation condition; moreover, `M` admits a 1-CP closed neighborhood\nbase iff `M` admits a single transitive open neighborhood assignment on `X \\ M`\nsatisfying the closed-set separation condition. -/\ntheorem L0105 : L0105.Stmt := by\n  sorry\n\nend Proj",
+  "aux_defs": [
+    "Proj.Aux.L0105.IsSigmaCPClosedNbhdBase",
+    "Proj.Aux.L0105.IsOneCPClosedNbhdBase",
+    "Proj.Aux.L0105.IsTransitiveOpenNbhdAssignment",
+    "Proj.Aux.L0105.IsSigmaNbhdAssignment",
+    "Proj.Aux.L0105.IsOneNbhdAssignment"
+  ],
+  "correspondence": [
+    {
+      "informal": "任意の位相空間 (X, τ)（Type 0 固定）と閉集合 M ⊆ X",
+      "lean": "∀ (X : Type) [TopologicalSpace X] (M : Set X), IsClosed M →"
+    },
+    {
+      "informal": "M の σ-CP 閉近傍基（各 B_n が閉集合の CP 族である B = ⋃_{n ∈ ℕ} B_n であって、(i) ∀ B ∈ B, M ⊆ int(B)、(ii) ∀ O ∈ τ, M ⊆ O → ∃ B ∈ B, B ⊆ O）",
+      "lean": "Proj.Aux.L0105.IsSigmaCPClosedNbhdBase M ℬ"
+    },
+    {
+      "informal": "M の 1-CP 閉近傍基（B_n = ∅ (n ≥ 1) ととれる σ-CP 閉近傍基 B = B_0、すなわち閉集合の CP 族である閉近傍基）",
+      "lean": "Proj.Aux.L0105.IsOneCPClosedNbhdBase M ℬ"
+    },
+    {
+      "informal": "各 z ∈ X \\ M への開近傍割当 W(z) ∈ τ（z ∈ W(z) ⊆ X \\ M）と推移性 z' ∈ W(z) → W(z') ⊆ W(z)",
+      "lean": "Proj.Aux.L0105.IsTransitiveOpenNbhdAssignment M W"
+    },
+    {
+      "informal": "条件 (B): 各 n ∈ ℕ に対する推移的開近傍割当 W_n と閉集合分離条件（∀ 閉集合 K ⊆ X \\ M, ∃ n, M ∩ closure(⋃_{z ∈ K} W_n(z)) = ∅）",
+      "lean": "Proj.Aux.L0105.IsSigmaNbhdAssignment M W"
+    },
+    {
+      "informal": "1-CP 版の条件 (B): 単一の推移的開近傍割当 W と閉集合分離条件（∀ 閉集合 K ⊆ X \\ M, M ∩ closure(⋃_{z ∈ K} W(z)) = ∅）",
+      "lean": "Proj.Aux.L0105.IsOneNbhdAssignment M W"
+    },
+    {
+      "informal": "(A) ⇔ (B) および 1-CP 版の同値性",
+      "lean": "((∃ ℬ, IsSigmaCPClosedNbhdBase M ℬ) ↔ (∃ W, IsSigmaNbhdAssignment M W)) ∧ ((∃ ℬ, IsOneCPClosedNbhdBase M ℬ) ↔ (∃ W, IsOneNbhdAssignment M W))"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし（ℕ の減算を使用していない）"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み（X : Type と M : Set X 上の全域写像 W : ℕ → X → Set X, W : X → Set X を用い、部分型への型強制を回避した）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み（(B) では ∃ W が ∀ K の外側にあり、∃ n が ∀ K の内側にある。1-CP 版では ∃ W が ∀ K の外側にある）"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み（[TopologicalSpace X] のみを仮定し、T1Space 等は仮定していない。また X : Type で Type 0 に固定した）"
+    },
+    {
+      "item": "Set と Finset・空集合和と端点",
+      "result": "対処済み（Set X と Set (Set X) を使用し、K = ∅ では ⋃ z ∈ ∅, W n z = ∅ となるため閉集合分離条件がそのまま成立し、M = ∅ や M = Set.univ でも定義が自然言語と一致する）"
+    },
+    {
+      "item": "無限大・極限・漸近",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した（Empty と M = ∅ で IsClosed M を満たす例を example で提示）",
+  "compile": "ok",
+  "return_reason": null
+}

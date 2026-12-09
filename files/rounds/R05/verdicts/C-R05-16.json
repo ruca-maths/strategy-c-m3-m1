@@ -1,0 +1,29 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定および目標の主張（n^*, t_0 の存在と A := {x ∈ [t_0] : n(x) = n^*} の任意の t_0 ⪯ s に対する A ∩ [s] の非第一類性・非可算性・[s] での稠密性）は証明内容と完全に一致している。なお、仮定に現れる K_{n, W} と L_x 自体は証明中で使用されず、n(x) ∈ ℕ のみが使用されているが、仮定を余分に含むことは主張の正しさを損なわない。また statement 内の括弧書きで言及された [L-0059](3) は depends_on には含まれていないが、単なる動機付けの注記であり [L-0059](3) と [L-0042](1) から実際に成り立つ。",
+  "verdict": "前提つき合格",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "ステップ 2 の括弧内で「可算選択公理は各 x ∈ ℙ ごとの (n(x), L_x) の選択に用いられる」と述べられているが、添字集合 ℙ = ℕ^ℕ は非可算（濃度 2^{\\aleph_0}）であるため、全 x ∈ ℙ に対して L_x を同時に選ぶには可算選択公理ではなく一般の選択公理（Classical.choice）が必要である（他方、n(x) のみであれば空でない自然数集合の最小元として選択公理なしで定義でき、また L_x は証明自体では使用されない）。SPEC.md §10 A8 に従い ZFC（Classical.choice）が前提とされているため、数学的妥当性は保たれる。",
+      "counterexample": null,
+      "suggested_fix": "「可算選択公理は…」を「選択公理（Classical.choice）は…（なお n(x) のみであれば各 x ごとに最小の n ∈ ℕ をとることで選択公理を用いずに定められる）」に修正する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R05-16",
+      "verdict": "前提つき合格",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [
+    "Baire の範疇定理（完備距離空間 (ℙ, d) が Baire 空間であること）"
+  ],
+  "most_suspicious_step": "ステップ 3（標準距離 d(x, y) = 2^{-\\min\\{i : x(i) ≠ y(i)\\}} が積位相を誘導する完備距離であり、Baire の範疇定理により ℙ が第一類でないことの主張）およびステップ 8（A ∩ [s] が [s] で非第一類かつ稠密であることの導出）",
+  "details": "## 検証の詳細（C-R05-16）\n\n### 1. 主張の照合と依存先の確認\n- **依存先**：`L-0039`（非形式検証済み）、`L-0042`（非形式検証済み）。なお `statement` 内の動機付け括弧書きでは `L-0059`（非形式検証済み）の (3) に言及しており、`Y_{\\mathrm{ctbl}}` が `Proj.IsM1` を満たせば $\\emptyset$ が $\\sigma$-CP 開近傍基を持つため `[L-0059]`(3) と `[L-0042]`(1)（単元集合 $\\{x\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}(\\mathbb{P})$）により仮定が満たされることは正しい（証明本体は一般の仮定から出発しているため `[L-0059]` に依存しない）。また `depends_on` にある `L-0042` は証明本体では未使用だが有害ではない。\n- **主張と目標の一致**：結論は $\\exists n^* \\in \\mathbb{N},\\ \\exists t_0 \\in \\mathbb{N}^{<\\mathbb{N}}$ であって、$A := \\{x \\in [t_0] : n(x) = n^*\\}$ に対し $\\forall s \\in \\mathbb{N}^{<\\mathbb{N}},\\ (t_0 \\preceq s \\implies A \\cap [s]$ が $\\mathbb{P}$ および $[s]$ で非第一類、特に非可算かつ $[s]$ で稠密$)$ というものであり、証明はこれを余すことなく導出している。\n\n### 2. ステップごとの検査\n- **ステップ 1**：任意の一点集合 $\\{y\\}$ は `[L-0039]`(1)（各 $[s]$ が clopen で可算開基をなすこと）より閉集合であり（$\\{y\\} = \\bigcap_{m \\in \\mathbb{N}} [y|_m]$）、また任意の $u \\in \\mathbb{N}^{<\\mathbb{N}}$（$|u| = m$）に対し $u^\\frown (y(m)+1)^\\frown 0^\\omega \\in [u] \\setminus \\{y\\}$ より内点が空であるため $\\operatorname{int}(\\overline{\\{y\\}}) = \\emptyset$（疎）。よって任意の高々可算部分集合は疎集合の高々可算和（空集合を含む）として第一類である。正しい。\n- **ステップ 2**：$A_n := \\{x \\in \\mathbb{P} : n(x) = n\\}$ とおくと、各 $x \\in \\mathbb{P}$ で $n(x) \\in \\mathbb{N}$ より $\\mathbb{P} = \\bigcup_{n \\in \\mathbb{N}} A_n$。ただし括弧内の「可算選択公理」という記述は、$\\mathbb{P}$ が非可算であるため全 $x \\in \\mathbb{P}$ にわたる $L_x$ の選択には一般の選択公理 `Classical.choice` を要する点で表現が不正確（軽微）。なお $n(x)$ の存在だけなら各 $x$ に対し最小の $n$ をとることで選択公理なしで定められる。\n- **ステップ 3**：標準超距離 $d(x, y) := 2^{-\\min\\{i : x(i) \\neq y(i)\\}}$（$x = y$ のとき $0$）は基本開球 $B_d(x, 2^{-m}) = [x|_{m+1}]$ を持つため `[L-0039]`(1) の積位相を誘導し、任意の Cauchy 列が各座標で安定して座標ごと極限に収束するため完備である。$\\mathbb{P} \\neq \\emptyset$（$0^\\omega \\in \\mathbb{P}$）より、外部定理である **Baire の範疇定理** の下では $\\mathbb{P}$ は Baire 空間であり自身において第一類になり得ない。したがって全 $n$ で $A_n$ が第一類ならば $\\mathbb{P} = \\bigcup_n A_n$ が第一類となり矛盾する。\n- **ステップ 4–5**：ステップ 3 よりある $n^* \\in \\mathbb{N}$ で $A_{n^*}$ は非第一類。$\\mathcal{V} := \\{v \\in \\mathbb{N}^{<\\mathbb{N}} : A_{n^*} \\cap [v]$ が第一類$\\}$ は可算集合 $\\mathbb{N}^{<\\mathbb{N}}$ の部分集合として高々可算なので、$A_{n^*} \\cap U = \\bigcup_{v \\in \\mathcal{V}} (A_{n^*} \\cap [v])$ は第一類である（$\\mathcal{V} = \\emptyset$ のときは $\\emptyset$ であり第一類）。正しい。\n- **ステップ 6**：$U = \\bigcup_{v \\in \\mathcal{V}} [v]$ は開集合。もし $U$ が稠密なら閉集合 $\\mathbb{P} \\setminus U$ は内点が空（$\\operatorname{int}(\\mathbb{P} \\setminus U) = \\mathbb{P} \\setminus \\overline{U} = \\emptyset$）ゆえ疎であり、$A_{n^*} \\subseteq (A_{n^*} \\cap U) \\cup (\\mathbb{P} \\setminus U)$ より $A_{n^*}$ が第一類となってステップ 4 に反する。正しい。\n- **ステップ 7**：ゆえに $\\mathbb{P} \\setminus \\overline{U}$ は空でない開集合であり、`[L-0039]`(1) の開基性より $[t_0] \\subseteq \\mathbb{P} \\setminus \\overline{U}$ を満たす $t_0 \\in \\mathbb{N}^{<\\mathbb{N}}$ が存在する（$t_0 = \\langle\\rangle$ の場合も含め成立）。正しい。\n- **ステップ 8**：$A := A_{n^*} \\cap [t_0]$ とおき $t_0 \\preceq s$ とする。$[s] \\subseteq [t_0] \\subseteq \\mathbb{P} \\setminus \\overline{U} \\subseteq \\mathbb{P} \\setminus U$ より $[s] \\cap U = \\emptyset$。さらに $[s] \\neq \\emptyset$（$s^\\frown 0^\\omega \\in [s]$）なので $s \\notin \\mathcal{V}$、すなわち $A \\cap [s] = A_{n^*} \\cap [s]$ は $\\mathbb{P}$ で非第一類である。$[s]$ は `[L-0039]`(1) より $\\mathbb{P}$ の clopen 集合であるため、$E \\subseteq [s]$ が $[s]$ で疎であることと $\\mathbb{P}$ で疎であることは同値であり（$\\overline{E}^{[s]} = \\overline{E}^{\\mathbb{P}}$ かつ $[s]$ が開ゆえ $\\operatorname{int}_{[s]} = \\operatorname{int}_{\\mathbb{P}}$）、$A \\cap [s]$ は $[s]$ でも非第一類である。ステップ 1 より非可算（特に空でない）。さらに $[s]$ の任意の空でない開部分集合 $O$ は $[s]$ が開ゆえ $\\mathbb{P}$ の開集合であり、`[L-0039]`(1) よりある $u \\in \\mathbb{N}^{<\\mathbb{N}}$ で $\\emptyset \\neq [u] \\subseteq O \\subseteq [s]$ を満たす。$[u] \\cap [s] = [u] \\neq \\emptyset$ より `[L-0039]`(1) の木構造性から $|u| \\le |s|$ なら $[s] \\subseteq [u] \\subseteq O$（$s' := s$ とおけば $s \\preceq s'$ かつ $[s'] \\subseteq O$）、$|s| \\le |u|$ なら $[u] \\subseteq [s]$ かつ $s \\preceq u$（$s' := u$ とおけば $s \\preceq s'$ かつ $[s'] \\subseteq O$）。いずれの場合も $t_0 \\preceq s \\preceq s'$ より $\\emptyset \\neq A \\cap [s'] \\subseteq (A \\cap [s]) \\cap O$ となり、$A \\cap [s]$ は $[s]$ で稠密である。正しい。\n\n### 3. 総合判定\n外部定理である Baire の範疇定理を前提として明記した上で、残りのすべての論理ステップが検証できたため、判定は「前提つき合格」とする。"
+}

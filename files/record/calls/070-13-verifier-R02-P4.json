@@ -1,0 +1,81 @@
+{
+  "mode": "draft",
+  "target_match": true,
+  "target_match_note": "本枠の目標（C_k(\\mathbb{P}) 以外の非可算・非\\sigma-離散・非第一可算空間の構成と M_3 性・非 M_1 性の検証）に対し、閉部分空間 Y = C_k(\\mathbb{P}, \\{0, 1\\}) の構成・M_3 性・標準近傍基の非閉包保存性、中間位相 C_{\\mathcal{K}}(\\mathbb{P}) の機構、および 1 点拡張モデル X_1〜X_4 の排除診断を与えており、未達の \\neg\\mathrm{IsM1}(Y) 等は行き詰まりとして正直に報告されている。目標とのすり替えはない。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.90,
+  "issues": [
+    {
+      "location": "D-L5 の主張 (4) 括弧書きおよび証明ステップ 6",
+      "severity": "重大",
+      "kind": "計算の誤り",
+      "description": "D-L5(4) の主張の括弧内に「他方『\\overline{U} がコンパクト』を課すと \\mathbb{P} の非局所コンパクト性より U = \\emptyset のみとなり X_4 で p_0 が孤立点になる」と書かれているが、定義式 W(K, U, \\varepsilon) := \\{p_0\\} \\cup ((\\mathbb{P} \\setminus U) \\times (0, 1]) \\cup (U \\times (0, \\varepsilon)) に U = \\emptyset を代入すると W(\\emptyset, \\emptyset, \\varepsilon) = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1]) = X_4 となるため、p_0 を含む開集合は全空間 X_4 のみになり p_0 は孤立点にならない（むしろ T_1 性が破れ p_0 周りが密着化する）。証明ステップ 6 では正しく W(\\emptyset, \\emptyset, \\varepsilon) = X_4 と計算しており、主張と証明が食い違っている。",
+      "counterexample": "U = \\emptyset のとき W(K, \\emptyset, \\varepsilon) = \\{p_0\\} \\cup ((\\mathbb{P} \\setminus \\emptyset) \\times (0, 1]) \\cup (\\emptyset \\times (0, \\varepsilon)) = X_4 \\neq \\{p_0\\}。",
+      "suggested_fix": "主張 (4) の括弧書きを「U = \\emptyset のみとなり p_0 の近傍が全空間 X_4 のみに退化する（K \\neq \\emptyset なら近傍が存在せず破綻する）」と修正する。"
+    },
+    {
+      "location": "D-L5 の証明ステップ 3（階段関数近傍基 \\mathcal{B}_0 の構成）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "任意の連続関数 f : \\mathbb{P} \\to (0, 1] に対し「各 x \\in \\mathbb{P} で 1/(m_x + 1) < f(x) かつ f([x|_{k_x}]) \\subseteq (1/(m_x+1), 1] となる最小の長さ k_x をとれば互いに素な clopen 分割 \\mathbb{P} = \\bigsqcup_{s \\in M} [s] が得られる」としているが、m_x を先に点ごとに選ぶと、異なる x, y で m_x \\neq m_y の場合に [x|_{k_x}] と [y|_{k_y}] が真に包含関係を持つことがあり、そのままでは互いに素な分割にならない。",
+      "counterexample": "f(x) が [0] 上で 0.4、それ以外で 0.9 のとき、x = 0^\\omega で m_x = 10 とすると k_x = 0（[x|_{k_x}] = \\mathbb{P}）、y = 1^\\omega で m_y = 1 とすると k_y = 1（[y|_{k_y}] = [1] \\subsetneq \\mathbb{P}）となり互いに素にならない。",
+      "suggested_fix": "「ある m \\in \\mathbb{N} が存在して f([x|_k]) \\subseteq (1/(m+1), 1] となる最小の k_x をとる」（あるいは得られた {[x|_{k_x}]} から包含関係で極大なもののみを残して M とする）と修正する。"
+    },
+    {
+      "location": "D-L5 の証明ステップ 2（X_2 の直接層化写像 S(U, n) 構成および位相・T_1 確認）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "S(U, n) による直接的な M_3 性証明において、(i) \\mathbb{P} \\times (0, 1] 上の距離 d の定義（例：d((x, t), (y, s)) = \\max(d_{\\mathbb{P}}(x, y), |t - s|)）および U^c が (\\mathbb{P} \\times (0, 1]) \\setminus U を意味すること（U^c = \\emptyset のときの規約を含む）、(ii) r_U(x) の 1-Lipschitz 性と (x, t) \\notin U \\implies r_U(x) \\le t を用いた \\overline{S(U, n)} \\subseteq U の検証、(iii) p_0 \\notin U かつ p_0 \\in V のときの単調性 S(U, n) \\subseteq S(V, n)、(iv) X_2 が有効な T_1 位相空間であることの明示的検証が省略されている。また「\\mathbb{P} \\times (0, 1] が閉部分空間 \\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1]) の内部にあり」は「全空間 X_2 の開部分空間であり」の誤記である。",
+      "counterexample": null,
+      "suggested_fix": "d((x, t), (y, s)) := \\max(d_{\\mathbb{P}}(x, y), |t - s|) および U^c := (\\mathbb{P} \\times (0, 1]) \\setminus U と明記し、S(U, n) の開性・被覆性・閉包包含・単調性と T_1 性・誤記を補筆する（なお数学的計算自体は補えば成立することを確認済み）。"
+    },
+    {
+      "location": "D-L5 の証明ステップ 5・6（X_3 の開性と X_4 の距離化可能性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "X_3 の有効な位相確認で (x, t) \\in W(K, \\varepsilon) \\setminus \\{p_0\\} の周りに W(K, \\varepsilon) に含まれる開近傍がある点（K \\times [\\varepsilon, 1] が閉であること）および t=1 端点での近傍 (t-\\delta, t+\\delta) \\cap (0, 1] の表記が省略されている。また X_4 が第一可算であるだけでなく「距離化可能」である理由（T_3 かつ第二可算、あるいは錐距離 \\rho((x, t), (y, s)) = |t-s| + \\min(t, s) d_{\\mathbb{P}}(x, y) による構成）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "K \\times [\\varepsilon, 1] の閉性、(t-\\delta, t+\\delta) \\cap (0, 1] への制限、および X_4 の距離化可能性の根拠を1行ずつ補う。"
+    },
+    {
+      "location": "D-L4 の証明ステップ 2（表記の軽微な揺れ）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "「{x(0) : x \\in K} は有限集合（ある M 以下）ゆえ \\beta|_M = \\alpha|_M \\implies \\iota(\\beta) \\cap K = \\iota(\\alpha) \\cap K」とあるが、\\beta|_M を \\{0, \\dots, M-1\\} 上の制限と読む場合は「ある M 未満」（または \\beta|_{M+1} = \\alpha|_{M+1}）が正確である。また「U \\triangle \\mathbf{1}_{[y|_{m_n}]}」は集合 U と指示関数の対称差を略記しており「U \\triangle [y|_{m_n}]」とすべきである。",
+      "counterexample": null,
+      "suggested_fix": "「ある M 未満」および「U \\triangle [y|_{m_n}]」に表記を統一する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L2",
+      "verdict": "合格",
+      "confidence": 0.98
+    },
+    {
+      "id": "D-L3",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L4",
+      "verdict": "合格",
+      "confidence": 0.98
+    },
+    {
+      "id": "D-L5",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.88
+    }
+  ],
+  "unverified_premises": [
+    "[文献: Slaughter 1973]（D-L5(2)(b) の「Lašnev 空間（距離空間の閉連続像）は M_1 である」という帰結のみ。なお D-L3 注記にある [文献: Tamano 2008] および探索記録の [文献: Gruenhage 1980] は補題の証明自体には使用されていない）"
+  ],
+  "most_suspicious_step": "D-L5 主張 (4) の括弧書き（「U = \\emptyset のみとなり X_4 で p_0 が孤立点になる」という誤り。実際には W(\\emptyset, \\emptyset, \\varepsilon) = X_4 となり孤立点にならない）および D-L5 ステップ 3 の階段関数構成（m_x を先に選んで最小長 k_x をとると互いに素な分割にならない点）。",
+  "details": "## 検証総括\n\n草稿 `R02-P4`（`P4.stripped.md`）を目標・台帳・`SPEC.md`・`lean/Proj/Defs.lean` と照合し、すべての補題 `D-L1`〜`D-L5` の証明をステップごとに独立検証した。\n\n### 1. 補題ごとの検査結果\n- **D-L1（合格, 0.99）**: `\\sigma`-クッション対開基（\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)）から `S(U, n)` を構成し、開性・被覆性・閉包包含・単調性および空集合の端点を過不足なく証明しており、`Proj.IsM3` の定義と完全に一致している。\n- **D-L2（合格, 0.98）**: 中間位相空間 C_{\\mathcal{K}}(\\mathbb{P}) の位相公理・T_3 性・定数関数空間 \\mathbb{R} の閉埋め込みによる非 \\sigma-離散性・\\mathbf{0} での非第一可算性・0次元分離補題・(\\varphi, \\Phi) \\implies M_3 十分条件・M_3 \\implies (\\varphi_{n,m}, \\Phi_{n,m}) 必要条件（`[L-0012]`(b) に依存）が、空集合を含むすべての端点を含めて厳密に証明されている。\n- **D-L3（合格, 0.99）**:\n  - (1) C_k(\\mathbb{P}) の M_3 性：単調上界 \\tilde{b}_K(i) = \\max_{0 \\le j \\le i} b_K(j) を用いた \\varphi(K) = T_{\\tilde{b}_K} と、König の補題で有限打ち切りされる木 T_V からの有限集合 \\Phi(V) の構成を検算し、ケース [x|_d] \\subseteq V と [x|_d] \\not\\subseteq V（x(d) > B_d \\ge M(V, x|_d)）の双方で z \\in \\varphi(K) \\cap \\Phi(V) が成り立つことを確認した。\n  - (2) C_p(\\mathbb{P}) の非 M_3 性：有限 \\Delta-システム補題（重複集合を許す形での帰納法、およびサイズ k_0 \\ge 1 により超限帰納法の各段の添字が相異なる点を含む）と `[D-L2]`(3) を組み合わせた矛盾の導出が完全に正しい。\n- **D-L4（合格, 0.98）**: Y = C_k(\\mathbb{P}, \\{0, 1\\}) について、`[D-L3]`(1), `[L-0005]`, `[L-0002]` を用いて閉部分空間・`Proj.IsM3(Y)`・T_3・基本近傍の clopen 性・Cantor 空間 \\{0, 1\\}^{\\mathbb{N}} の閉埋め込み・任意の点での非第一可算性・孤立点なし・標準近傍基の非閉包保存性・および \\{N(\\emptyset; K) : K \\in \\mathcal{C}\\} の閉包保存性同値特徴付けがすべて成立することを確認した（\\beta|_M と「M 以下」の境界や集合・関数の対称差記法に軽微な表記揺れのみ）。\n- **D-L5（軽微な欠陥, 0.88）**:\n  - (1) X_1 の第一可算化・距離空間商への崩壊は正しい。\n  - (2)(a) X_2 の直接 M_3 証明の S(U, n) について、距離 d = \\max(d_{\\mathbb{P}}, |t-s|) と U^c = (\\mathbb{P} \\times (0, 1]) \\setminus U を補えば、r_U の 1-Lipschitz 性と (x, t) \\notin U \\implies r_U(x) \\le t より \\overline{S(U, n)} \\subseteq U・被覆性・単調性（p_0 \\notin U, p_0 \\in V の場合を含む）が実際に成り立つことを独立に確認したが、本文では計算が省略されている。また階段関数近傍基 \\mathcal{B}_0 の構成で m_x を先に選んで最小長 k_x をとる手順は互いに素な分割を保証しない（最小の k_x を先に選べば修正可）。非閉包保存性の反例 g_k は完全に正しい。\n  - (2)(b) \\mathbb{P} \\times [0, 1] \\to X_2 の閉連続全射性は正しく検証されており、Lašnev \\implies M_1 の帰結のみ `[文献: Slaughter 1973]` を未検証前提として明示している。\n  - (3) X_3 の非正則性・非 M_3 性は正しい（K \\times [\\varepsilon, 1] の閉性確認と t=1 端点の補足のみ省略）。\n  - (4) 主張の括弧書き「U = \\emptyset のみとなり X_4 で p_0 が孤立点になる」は誤りである。定義式より W(\\emptyset, \\emptyset, \\varepsilon) = X_4 となるため p_0 は孤立点にならず（T_1 性が破れる）、証明ステップ 6 の記述とも食い違っている。また距離化可能性の根拠（錐距離 \\rho((x, t), (y, s)) = |t - s| + \\min(t, s) d_{\\mathbb{P}}(x, y) 等）の明記が省かれている。\n\n### 2. 台帳参照の確認\n引用されている `[L-0002]`（形式検証済み）、`[L-0005]`（非形式検証済み）、`[L-0012]`（非形式検証済み）はいずれも台帳上で利用可能な状態であり、仮定と帰結の引用も正確である。`[L-0019]` は対比参照のみ。"
+}

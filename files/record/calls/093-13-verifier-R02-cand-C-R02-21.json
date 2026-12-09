@@ -1,0 +1,31 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の (1), (2)(a), (2)(b), (3), (4) すべてが証明の対象と一致している。(2)(a) の Proj.IsM3(X_2) および (3) の非 Proj.IsM3(X_3) は lean/Proj/Defs.lean の Proj.IsM3 定義および L-0002 と整合している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "証明 ステップ 7（主張 (4)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "X_4 において U が開かつ閉でない（例: U = P \\ {0^ω}）とき、W(K, U, ε) \\ {p_0} は積位相空間 P × (0, 1] の開集合ではない。したがって「p_0 の基本近傍」を（必ずしも開でない）近傍基と解釈し、開集合は P × (0, 1] の開性と W(∅, P, ε) ⊆ W(K, U, ε) により誘導されるものとする（あるいは U を clopen に制限する）必要がある。文字通りの近傍基としては W(∅, P, ε) が開近傍として W(K, U, ε) に含まれるため問題なく錐距離 ρ の位相と一致する。",
+      "counterexample": null,
+      "suggested_fix": "U = P により得られる W(∅, P, ε) = {p_0} ∪ (P × (0, ε)) が P × (0, 1] との積位相と整合する開集合であり、任意の W(K, U, ε) に含まれるため、近傍基として有効かつ錐距離の位相と一致することを一行補記する。"
+    },
+    {
+      "location": "証明 ステップ 5・ステップ 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "ステップ 5 で「U(g) ⊆ π(W)」を導いた箇所に「（連続性・商位相一致）」とあるが、U(g) ⊆ π(W) は商位相一致（飽和開集合の像が開）と閉写像性を示しており、π の連続性自体は π^{-1}(U(f)) = {(x, t) ∈ P × [0, 1] : t < f(x)} が開集合であることから別途即座に従う。またステップ 6 で X_3 の T_1 性について、p_0 と (x, t) の分離に W({x}, t) をとることの明記が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "π の連続性の根拠（π^{-1}(U(f)) の開性）および X_3 の T_1 性の根拠（W({x}, t)）を各一行補記する。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "Slaughter 1973（Lašnev 空間（距離空間の閉連続像）は M_1 空間である：X_2 が M_1 であることの帰結のみ）"
+  ],
+  "most_suspicious_step": "証明 ステップ 7 の X_4 における W(K, U, ε) の扱い（非閉な開集合 U に対して W(K, U, ε) \\ {p_0} は P × (0, 1] で開でないため、基本開近傍ではなく近傍基として解釈する必要がある点）",
+  "details": "## 検証の詳細\n\n### (1) $X_1$ の崩壊\n- 任意の連続関数 $f : [0, 1] \\to (0, 1]$ はコンパクト区間 $[0, 1]$ 上で正の最小値 $m_f > 0$ をとるため、$1/(n+1) < m_f$ なる $n$ で $U(\\mathbf{1/(n+1)}) \\subseteq U(f)$ となり、$\\{U(\\mathbf{1/(n+1)}) : n \\in \\mathbb{N}\\}$ が $p_0$ の可算近傍基をなす。\n- $[0, 1] \\times (0, 1]$ は第二可算なので $X_1$ も第二可算・第一可算。商写像 $q : [0, 1]^2 \\to X_1$（$[0, 1] \\times \\{0\\} \\mapsto p_0$）は連続全射ゆえ $X_1$ はコンパクトであり、$p_0$ と $(x, t)$ は $U(\\mathbf{t/2})$ と $[0, 1] \\times (t/2, 1]$ で分離できるため Hausdorff。よって $X_1$ はコンパクト距離化可能空間である。\n\n### (2)(a) $X_2$ の性質と `Proj.IsM3(X_2)`・$\\mathcal{B}_0$ の非閉包保存性\n- **基本性質**: $\\mathbb{P} \\times \\{c\\}$ の補集合は $U(\\mathbf{c/2}) \\cup (\\mathbb{P} \\times ((0, 1] \\setminus \\{c\\}))$ で開集合ゆえ $\\mathbb{P} \\times \\{c\\}$ は閉で $\\mathbb{P}$ と同相。$\\mathbb{P}$ は非可算かつ第二可算なので、もし $X_2 = \\bigcup_n D_n$ が離散部分空間の可算和なら各 $D_n \\cap (\\mathbb{P} \\times \\{c\\})$ は可算となり矛盾（よって $X_2$ は非 $\\sigma$-離散）。$p_0$ での非第一可算性は、任意の可算近傍列 $\\{U(f_n)\\}$ に対し $[n]$ 上で定数 $f_n(x_n)/2$ をとる連続関数 $g$ で $(x_n, f_n(x_n)/2) \\in U(f_n) \\setminus U(g)$ より従う。$T_1$ 性も $U(\\mathbf{t/2})$ と $\\mathbb{P} \\times (0, 1]$ の積距離により成立。\n- **直接 $M_3$ 証明**: $r_U(x) > 0$（$p_0 \\in U$ で $U(f) \\subseteq U$ と $f$ の連続性による）および $1$-Lipschitz 連続性、$(x, t) \\notin U \\implies r_U(x) \\le t$ のすべてを確認した。$S(U, n)$ は開性（$p_0 \\in U$ で $U(\\frac{n+1}{n+2} r_U)$ が基本開近傍）、単調性（4 通りすべてで $V^c \\subseteq U^c$ と $r_U \\le r_V$ により成立）、被覆性、および $\\overline{S(U, n)} \\subseteq U$（$T_1$ 性より $\\overline{\\{p_0\\}} = \\{p_0\\}$ であり、$\\mathbb{P} \\times (0, 1]$ での閉包をとれば $s \\le \\frac{n+1}{n+2} r_U(y) < r_U(y)$ または $d((y, s), U^c) \\ge \\frac{1}{n+1} > 0$ を満たす）をすべて満たす。よって `Proj.IsM3(X_2)` が成立し、`[L-0002]` より $T_3$ も従う。\n- **$\\mathcal{B}_0$**: 極小 $k_x$ による clopen 反鎖分割 $\\{[s] : s \\in M\\}$ は互いに素な被覆をなし、$g|_{[s]} \\equiv 1/(m_s + 1)$ は連続で $U(g) \\subseteq U(f)$ を満たすため $\\mathcal{B}_0$ は $p_0$ の開近傍基である。$g_k$（$[0^k {}^\\frown 1]$ で $1$、他で $1/(k+2)$）については、$k \\ge 1$ で $1/(k+2) \\le 1/3$ かつ $[0^{k+1}] \\cap [0^k {}^\\frown 1] = \\emptyset$ より $([0^{k+1}] \\times (1/3, 2/3)) \\cap U(g_k) = \\emptyset$ ゆえ $(x_0, 1/2) \\notin \\overline{U(g_k)}$。他方 $(x_0, 1/2)$ の任意の近傍は $[0^N] \\times (1/2 - \\delta, 1/2 + \\delta)$ を含み $k \\ge \\max(1, N)$ で $(x_k, 1/2) \\in U(g_k)$ を含むため $(x_0, 1/2) \\in \\overline{\\bigcup_{k \\ge 1} U(g_k)}$。よって非閉包保存である。\n\n### (2)(b) Lašnev 空間性と $M_1$ 性\n- $\\pi : \\mathbb{P} \\times [0, 1] \\to X_2$ は $\\pi^{-1}(U(f)) = \\{(x, t) : t < f(x)\\}$ が開集合ゆえ連続全射であり、$\\mathbb{P} \\times \\{0\\}$ と素な閉集合 $F$ の補集合 $W$ に $U(g) \\subseteq \\pi(W)$ を作れる（$F \\cap (\\mathbb{P} \\times \\{0\\}) \\neq \\emptyset$ のときは $X_2 \\setminus \\pi(F) = (\\mathbb{P} \\times (0, 1]) \\setminus F$ が開）ため閉写像である。よって $X_2$ は Lašnev 空間であり、未検証の前提 `[文献: Slaughter 1973]` の下で $M_1$ 空間となる。\n\n### (3) $X_3$ の有効な $T_1$ 性と非正則性\n- $W(K_1, \\varepsilon_1) \\cap W(K_2, \\varepsilon_2) \\supseteq W(K_1 \\cup K_2, \\min(\\varepsilon_1, \\varepsilon_2))$ かつ $K \\times [\\varepsilon, 1]$ が閉集合ゆえ $W(K, \\varepsilon) \\setminus \\{p_0\\}$ は $\\mathbb{P} \\times (0, 1]$ で開。$T_1$ 性は $W(\\{x\\}, t)$ と $\\mathbb{P} \\times (0, 1]$ 内の分離により成立。各非空 $[s]$ は閉離散無限集合 $\\{s^\\frown n^\\frown 0^\\omega : n \\in \\mathbb{N}\\}$ を含むため非コンパクトで $[s] \\setminus K \\neq \\emptyset$、すなわち $\\mathbb{P} \\setminus K$ は稠密となり $\\overline{W(K, \\varepsilon)} = X_3$。よって非正則であり `[L-0002]` より `Proj.IsM3(X_3)` は偽。\n\n### (4) $X_4$ の崩壊と $\\overline{U}$ コンパクト制限での破綻\n- $U = \\mathbb{P}$ が許容されるとき $W(K, \\mathbb{P}, \\varepsilon) = \\{p_0\\} \\cup (\\mathbb{P} \\times (0, \\varepsilon)) \\subseteq W(K', U', \\varepsilon)$（任意の $K', U'$）であるため、近傍基として解釈する限り $p_0$ の可算開近傍基 $\\{\\{p_0\\} \\cup (\\mathbb{P} \\times (0, 1/(n+1)))\\}$ が生じ、錐距離 $\\rho$（$d' = \\min(1, d_{\\mathbb{P}}) \\le 1$ により三角不等式を全ケースで検算済み）が同一位相を誘導して距離化可能空間に崩壊する。\n- 一方「$\\overline{U}$ がコンパクト」を課すと、非空開集合 $U$ は閉非コンパクト集合 $[s]$ を含み矛盾するため $U = \\emptyset$ のみとなり、$W(\\emptyset, \\emptyset, \\varepsilon) = X_4$ に退化して $T_1$ 性が破れ、$K \\neq \\emptyset$ には開近傍 $U$ 自体が存在せず破綻する。"
+}

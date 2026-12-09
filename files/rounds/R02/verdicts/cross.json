@@ -1,0 +1,97 @@
+{
+  "shared_assumptions": [
+    {
+      "assumption": "$\\sigma$-クッション対開基から $\\mathrm{Proj.IsM3}$ が導かれること、および $\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ 上の 0 次元 clopen 分離補題と累積最大値写像 $\\varphi(K)$・非空閉部分集合への縮退写像 $\\Phi(V)$ を用いて Tietze 拡張定理なしに $\\mathrm{Proj.IsM3}(C_k(\\mathbb{P}))$ が自己完結に証明できること",
+      "drafts": ["P3", "P4"],
+      "assessment": "正しい",
+      "reason": "P3/D-L4(1) と P4/D-L1 は同一の構成 $S(U, n) = \\bigcup \\{P_1 : (P_1, P_2) \\in \\mathcal{P}_n,\\ P_2 \\subseteq U\\}$ を用いており（P4/D-L1 は第 2 成分に開性を課さない一般対 $\\mathcal{P}_n \\subseteq \\tau \\times \\mathcal{P}(X)$ としてわずかに強い形）、P3/D-L1(2) と P4/D-L2 ステップ 4 は同一の 0 次元分離を証明している。また P3/D-L2・D-L4(2)（整列順序による帰納的箱型 $\\Phi(V)$）と P4/D-L2(2)・D-L3(1)（有限木と König の補題による有限集合値 $\\Phi(V)$）はいずれも同一の $\\varphi(K)$ の下で厳密に成立している。"
+    },
+    {
+      "assumption": "コンパクトイデアル $\\mathcal{I} \\subseteq \\mathcal{K}^*(\\mathbb{P})$（P3/D-L7）および $\\mathcal{K} \\subseteq \\mathcal{K}(\\mathbb{P})$（P4/D-L2）による中間位相空間 $C_{\\mathcal{I}}(\\mathbb{P})$ / $C_{\\mathcal{K}}(\\mathbb{P})$ の構成と、イデアル内に閉じた $(\\varphi, \\Phi)$ 対による $\\mathrm{Proj.IsM3}$ の十分条件",
+      "drafts": ["P3", "P4"],
+      "assessment": "正しい",
+      "reason": "P3/D-L7 は空集合を除いた族 $\\mathcal{I} \\subseteq \\mathcal{K}^*(\\mathbb{P})$ を用い、P4/D-L2 は $\\emptyset$ を含む族 $\\mathcal{K} \\subseteq \\mathcal{K}(\\mathbb{P})$ から $\\mathcal{K}^* = \\mathcal{K} \\setminus \\{\\emptyset\\}$ を切り出しているが、公理（単元集合の包含・有限和閉性・閉部分集合での閉性）および生成される位相 $B(f; K, \\varepsilon)$ は完全に同値であり、$M_3$ 十分条件の証明も整合している。"
+    },
+    {
+      "assumption": "台帳補題 [L-0013]（単調正規性）が与える作用素 $H$ について、$H(A, B) \\cap H(B, A) = \\emptyset$ が [L-0013] の主張から直接使える（[L-0013] の証明内部ステップ番号で引用できる）",
+      "drafts": ["P2", "P3"],
+      "assessment": "誤り",
+      "reason": "P2/D-L2 ステップ 5（[L-0013] 証明ステップ 5 を引用）と P3/D-L5(1)（[L-0013] ステップ 3, 4, 5, 7 および構成式 $G(C, n) \\setminus \\overline{G(D, n)}$ を引用）が同じ補題独立性違反を共有している。ledger/ledger.jsonl 上の [L-0013] の主張自体は条件 (i)(ii) のみを述べており、$H(A, B) \\cap H(B, A) = \\emptyset$ を含まない（実際 $H_0(A, B) = \\{x \\in \\mathbb{R} : d(x, A) < 2d(x, B)\\}$ は (i)(ii) を満たすが $H_0(\\{0\\}, \\{1\\}) \\cap H_0(\\{1\\}, \\{0\\}) \\neq \\emptyset$）。ただし両草稿とも $H'(A, B) := H(A, B) \\setminus \\overline{H(B, A)}$ と定義し直すか [L-0007] から 3 行で再導出すれば即座に修復できる。"
+    },
+    {
+      "assumption": "すべての $M_3$ 空間は集団正規（離散閉族の離散開拡大が可能）であり、$\\sigma$-離散（または $\\sigma$-局所有限）閉網と各網元の閉包保存外開基が存在すれば $M_1$ 空間になる",
+      "drafts": ["P2", "P3"],
+      "assessment": "正しい",
+      "reason": "P2/D-L2・D-L3(b)・D-L7 と P3/D-L5(1)(2) が対応する結果を独立に証明している。集団正規性の証明には上記 [L-0013] の引用箇所（$H(A, B) \\cap H(B, A) = \\emptyset$）の修正が必要だが、結論とその他のステップは双方とも完全に正しい。"
+    },
+    {
+      "assumption": "$M_3$ 空間において $\\sigma$-離散性（離散部分空間の可算和）と $\\sigma$-閉離散性（閉離散部分空間の可算和、すなわち各層で単元集合族が離散閉族となる可算和）が一致し、実数直線の閉埋め込みにより $C_{\\mathcal{K}}(\\mathbb{P})$ や $Y = C_k(\\mathbb{P}, \\{0, 1\\})$ が非 $\\sigma$-離散であること",
+      "drafts": ["P1", "P2", "P4"],
+      "assessment": "正しい",
+      "reason": "P1/D-L4 が一般の $M_3$ 空間における $\\sigma$-離散性と $\\sigma$-閉離散性の同値性を証明し、$T_1$ 性のもとで閉離散部分空間の定義が P2/D-L6(a) の「$\\{\\{y\\} : y \\in Y_n\\}$ が離散閉集合族」と一致する。P4/D-L2(1)・D-L4(2) も同じ意味の $\\sigma$-離散性を反証しており、定義の齟齬はない。"
+    },
+    {
+      "assumption": "$C_k(\\mathbb{P})$ および閉部分空間 $Y = C_k(\\mathbb{P}, \\{0, 1\\})$ において標準的な近傍族（$\\varphi$-反復和族や $\\{N(\\emptyset; \\{x\\})\\}$）が閉包保存性を破り、その成否が $\\mathbb{P}$ 上の閉集合・コンパクト集合交差条件で特徴付けられること",
+      "drafts": ["P3", "P4"],
+      "assessment": "正しい",
+      "reason": "P3/D-L6 は連続レトラクションによる閉包条件から $\\varphi$-反復和族の破綻・2 値関数 $2 \\cdot \\mathbf{1}_W$ による $\\mathcal{U}_{\\mathrm{box}}$ 遮断・逃避列条件を示し、P4/D-L4(3) は $Y = C_k(\\mathbb{P}, \\{0, 1\\})$ 上で単元集合族 $\\{N(\\emptyset; \\{x\\})\\}$ が $\\mathbf{1}_{\\mathbb{P}}$ で閉包保存性を破ることおよび一般の $\\{N(\\emptyset; K)\\}$ の閉包保存同値条件を与えており、両者は矛盾せず相補的である。"
+    },
+    {
+      "assumption": "Tychonoff の定理（$K_b = \\prod_i \\{0, \\dots, b(i)\\}$ のコンパクト性）を背景事実として用いること（および unverified_premises の記録基準）",
+      "drafts": ["P3", "P4"],
+      "assessment": "正しい",
+      "reason": "P3/D-L1(3) と P4/D-L3(1) はともに Tychonoff の定理を用いている。P3/D-L1(3) および verdicts/P3.json は距離空間 $\\mathbb{P}$ における対角線論法による点列コンパクト性で代替可能であることを明記した上で unverified_premises に計上している一方、verdicts/P4.json は P4/D-L3(1) での Tychonoff の定理の明示的使用（66 行目）を unverified_premises に計上しておらず、記録基準に揺れがある。"
+    }
+  ],
+  "contradictions": [],
+  "suspected_ledger_errors": [],
+  "draft_flags": [
+    {
+      "draft": "P1",
+      "flag": "支持",
+      "reason": "verdicts/P1.json の合格判定（confidence 0.99）を完全に支持する。P2・P3 と異なり [L-0013] の公開主張（条件 (i) のみ）に忠実で外部未検証前提がなく、空・有限空間の端点処理も厳密であり、D-L4 により P2/D-L6 の $\\sigma$-閉離散条件を $\\sigma$-離散全体へ拡張できる。"
+    },
+    {
+      "draft": "P2",
+      "flag": "支持",
+      "reason": "verdicts/P2.json の判定（主目標「一般の Itō 型定理」未達により全体は重大な欠陥、D-L1・D-L2 に軽微な引用欠陥、D-L3〜D-L8 は合格）を支持する。特に D-L2 の [L-0013] 内部ステップ引用の誤りは P3/D-L5(1) と共通する横断的ミスだが、$H'(A, B) := H(A, B) \\setminus \\overline{H(B, A)}$ により容易に修復できる。"
+    },
+    {
+      "draft": "P3",
+      "flag": "支持",
+      "reason": "verdicts/P3.json の判定（第 2 目標未達により全体は重大な欠陥、D-L1・D-L2・D-L4 は合格、D-L3・D-L5・D-L6・D-L7 は軽微な欠陥）を支持する。D-L5(1) の [L-0013] 引用不備、D-L3(2) の未証明の距離化引用、D-L6(1)(2) の計算不備、D-L7(2) の軽微な記述不足（170 行目の $K_0 = \\{0^\\infty\\}$ と $\\{\\mathbf{1}\\} \\cup \\{e'_m\\}$ の揺れを含む）はすべて軽微な修正範囲に収まり、第 1 目標 $\\mathrm{Proj.IsM3}(C_k(\\mathbb{P}))$ の証明は完全に厳密である。"
+    },
+    {
+      "draft": "P4",
+      "flag": "疑義",
+      "reason": "D-L1〜D-L4 の数学的内容は極めて堅牢で P1〜P3 とも完全に整合しているが、verdicts/P4.json の運用・記録面に 2 点の疑義がある。(1) P4/D-L3(1)（66 行目）が Tychonoff の定理を明示的に使用しているにもかかわらず verdicts/P4.json の unverified_premises が Slaughter 1973 のみを挙げて Tychonoff の定理を漏らしており、verdicts/P3.json の基準と不整合である（P3/D-L1(3) の対角線論法で自己完結に置換可能）。(2) verdicts/P4.json は D-L5(4) 括弧書きの誤り（$p_0$ が孤立点になるという誤記）に severity「重大」を付している一方で、D-L5 補題判定および草稿全体判定を「軽微な欠陥」としている。草稿全体の採用は不可であり、D-L1〜D-L4 のみを補題として切り出して検証するのが適切である。"
+    }
+  ],
+  "combination_opportunities": [
+    {
+      "from": "P1/D-L4（$M_3$ 上の $\\sigma$-離散 $\\iff \\sigma$-閉離散）",
+      "to": "P2/D-L6(a)（CP 開近傍基を持つ $\\sigma$-閉離散 $M_3 \\implies M_1$）",
+      "note": "P1/D-L4 と P2/D-L6(a) を結合することで、「各点が閉包保存開近傍基を持つすべての $\\sigma$-離散 $M_3$ 空間（特にすべての $\\sigma$-離散・第一可算 $M_3$ 空間）は $M_1$ である」というより強い自己完結定理が得られる。"
+    },
+    {
+      "from": "P3/D-L1(3)（対角線論法による点列コンパクト性）と P3/D-L3（可算閉ネットワーク・$\\aleph_0$ 空間性・連結性）",
+      "to": "P4/D-L1〜D-L3(1)（一般 $\\sigma$-クッション対開基・$C_{\\mathcal{K}}(\\mathbb{P})$ 機構・有限集合値 $\\Phi(V)$ による $\\mathrm{Proj.IsM3}(C_k(\\mathbb{P}))$）",
+      "note": "P3/D-L1(3) の初等的な点列コンパクト性証明を P4/D-L3(1) の $\\varphi(K)$ のコンパクト性に組み込むことで、Tychonoff の定理への依存を完全に除いた自己完結な $\\mathrm{Proj.IsM3}(C_k(\\mathbb{P}))$ 証明（しかも $\\Phi(V)$ は有限集合、さらに第 2 成分が非開でもよい一般の $\\sigma$-クッション対開基同値付き）が統合できる。また P3/D-L2 の整列順序構成は König の補題を回避する別証明として並存させられる。"
+    },
+    {
+      "from": "P2/D-L2・D-L3(b)・D-L7（集団正規性・局所有限開拡大・$\\sigma$-局所有限閉網＋外開基 $\\implies M_1$）",
+      "to": "P3/D-L5(1)(2)(3)（集団正規性・可算/$\\sigma$-離散閉網＋外開基 $\\implies M_1$・開/稠密遺伝性）",
+      "note": "P2/D-L2 と P3/D-L5(1) の両方で [L-0013] の引用を $H'(A, B) := H(A, B) \\setminus \\overline{H(B, A)}$ に統一修正した上で、P2/D-L3(b)・D-L7（$\\sigma$-局所有限閉網版）と P3/D-L5(2)(3)（可算閉網への直接適用と開・稠密部分空間遺伝性）を統合すると、$M_1$ 性の標準橋渡し定理群が台帳上で一本化できる。"
+    },
+    {
+      "from": "P1/D-L1〜D-L3（可算 $M_3 \\implies M_1$ の完全証明）",
+      "to": "P2/D-L5(c)（$\\sigma$-閉離散・可算閉集合の CP 外開基）および [L-0010] の穴",
+      "note": "R01-P2/D-L6（[L-0010]）で未達だった「可算 $M_3 \\implies M_1$」が P1 で外部前提なしに完全解決されたため、台帳上の [L-0010] の先を埋める正準定理として採用でき、P2/D-L5(c) の可算・$\\sigma$-閉離散閉集合の外開基構成と相互補完する。"
+    },
+    {
+      "from": "P3/D-L6・D-L7(2)（連続レトラクション閉包条件・2 値遮断・$\\mathcal{I}_{\\mathrm{ctbl}}$ での $\\varphi$ 逸脱）",
+      "to": "P4/D-L2(3)・D-L4(3)（$C_{\\mathcal{K}}(\\mathbb{P})$ の $\\sigma$-層化必要条件・$Y = C_k(\\mathbb{P}, \\{0, 1\\})$ の標準近傍基破綻条件）",
+      "note": "P4/D-L4(3) の $Y$ における非 CP 同値条件と P3/D-L6 の連続レトラクション論法を組み合わせることで、$Y$ における一般の $\\sigma$-CP 開基否定の探索に直接利用できる。また P4/D-L2(3) の $(\\varphi_{n, m}, \\Phi_{n, m})$ 必要条件と P3/D-L7(2) の $\\varphi(\\{\\mathbf{1}\\}) = \\{0, 1\\}^{\\mathbb{N}}$ の障害は、次ラウンドでの $C_{\\mathcal{K}_{\\mathrm{ctbl}}}(\\mathbb{P})$ の $M_3$ 性判定に直結する。"
+    }
+  ]
+}

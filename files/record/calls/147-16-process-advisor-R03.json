@@ -1,0 +1,57 @@
+{
+  "recommendations": [
+    {
+      "target": "要約役",
+      "evidence": [
+        "rounds/R03/audit.json と rounds/R03/verdicts/cand_C-R03-{10,14,16,18}.json: R03 で不採択となった 4 件すべて（18 件中 4 件 = 22.2%）が、同一ラウンド内の先行補題（P1/D-L3, D-L4, D-L5 や P4/D-L1, D-L2）を depends_on に切り出さず「準備 1・2」へ圧縮再記述したことに起因している（R02 助言役提案 #1 の再発）",
+        "cand_C-R03-16.json（P4/D-L2: C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P}) の IsM3）および cand_C-R03-18.json（P4/D-L3(2): C_{\\mathcal{K}_P}(\\mathbb{P}) の IsM3）: audit.json が P4/D-L1, D-L2 の内容を圧縮した際に \\mathcal{O}^*(\\mathbb{P}) や \\mathcal{K}^* の定義、R_0 \\cong \\mathbb{R} の閉・非 \\sigma-離散性の根拠、および (P_1, P_2) の \\sigma-クッション対開基構成全体を省略したため「軽微な欠陥」（18 は severity: 重大を含む）となり、R03 最重要の新成果が台帳未登録となった",
+        "cand_C-R03-10.json・cand_C-R03-14.json（P1/D-L5, D-L9）: 同様に P1/D-L3, D-L4, D-L5 の圧縮により C_{\\mathcal{K}(\\mathbb{P})}(\\mathbb{P}, \\mathbb{R})・\\mathcal{O}^*(\\mathbb{P})・\\mathcal{P}_n の定義と被覆性・クッション性の論証が欠落した（一方、圧縮せず全手順を明示した C-R03-09 = L-0040 と、P1/D-L3(3) の初等 ZFC 証明で Tychonoff 依存を置換した C-R03-15 = L-0044 は合格した）"
+      ],
+      "change": "audit.json の lemma_candidates 生成時は次を徹底してください：(1) 同一ラウンド内でまだ台帳（ledger/ledger.jsonl）に入っていない基礎補題に依存する後続補題を、盲検検証用に「準備 1・2」として圧縮・要約再記述しないこと（圧縮により定義・仮定・分離証明が脱落して不採択となる）。(2) 当該ラウンドでは基礎補題（例：R03 における L-0039, L-0040）の台帳登録を優先し、前提を圧縮なしでは収まらない後続補題は次ラウンドの登録対象へ繰り越すか、やむを得ず自己完結化する場合は元の合格証明から定義（\\mathcal{O}^*(\\mathbb{P}) 等）と各ステップの根拠（R_0 \\cong \\mathbb{R}、クッション性）を一字も省略せず転記すること。(3) 既に L-0039・L-0040 が台帳登録された R04 冒頭では、C-R03-10, 14, 16, 18 を depends_on: [\"L-0039\", \"L-0040\"] 付きで再構成して確定させること。",
+      "expected_effect": "圧縮再記述に伴う定義漏れ・論証省略による不採択（R03: 4/18 件）をなくし、未定着となった C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P}) や C_{\\mathcal{K}_P}(\\mathbb{P}) の M_3 性を含む探索成果を確実に台帳へ定着させられる。",
+      "metric": "audit.json の lemma_candidates のうち cand_*.json で合格し ledger/ledger.jsonl に採択される割合（R02: 57.1% → R03: 77.8% → 目標 ≥ 95%）、および圧縮省略を理由とする不採択件数（R03: 4 件 → 0 件）"
+    },
+    {
+      "target": "配分",
+      "evidence": [
+        "rounds/R03/verdicts/cross.json（shared_assumptions 1, 2, 3）: plan.json で P1 へ委任したはずの C-R02-08, 09（P1/D-L1, D-L2）を P2 が D-L3, D-L4 として再証明し、さらに P1/D-L3, D-L4 の C_{\\mathcal{K}}(\\mathbb{P}) 基盤を P4 が D-L1 として丸ごと重複証明した",
+        "ledger/ledger.jsonl（L-0044, L-0045）および rounds/R03/verdicts/P2.json・P4.json: R03 で Y = C_k(\\mathbb{P}, \\{0, 1\\}) \\in M_0 \\subseteq M_1（L-0044）、M_3 \\implies \\sigma-space（L-0035）、\\mathcal{K}^{(<n)} の非 M_3 性（L-0045）が確定し、P2 は単一ギャップ (B*) まで絞り込まれ、P4 の蝶ネクタイ部分空間診断は誤り（X-0020）と判明した"
+      ],
+      "change": "R04 の plan.json 配分では以下を実施する：(1) 不採択 4 件（特に C-R03-16: C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P}) の IsM3、C-R03-18: C_{\\mathcal{K}_P}(\\mathbb{P}) の IsM3、および C-R03-10）の定着には新規探索枠を丸ごと 1 枠消費せず、既に台帳入りした [L-0039], [L-0040], [L-0044] を直接参照する軽微修復・定着枠（または事前補完）として最小コストで片付けること。(2) 肯定枠（主攻撃）は [L-0032]〜[L-0037] の再証明を厳禁とし、R03-P2 の残余単一ギャップ (B*)（\\sigma-離散閉ネットワーク [L-0035] の一般閉集合 D \\in \\mathcal{N}_r 上で点 CP 近傍基から \\sigma-CP 外開基または CP 閉準基を構成する Itō 1985 / Mizokami 2003 技法）のみに集中させること。(3) 否定枠（反例探索）は Y = C_k(\\mathbb{P}, \\{0, 1\\})（L-0044 で M_1 確定）・\\mathcal{K}^{(<n)}（L-0045）・蝶ネクタイ空間 B/S_2/W_I/X_1〜X_4 を除外し、C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega)・C_{\\mathcal{I}_{\\mathrm{ctbl}}}(\\mathbb{P})・C_{\\mathcal{K}_P}(\\mathbb{P})・C_k(\\mathbb{P}, S) における ¬IsM1 判定（または IsM1 構成）へ集中させること。(4) 各スロットは他スロットの新規補題を待たずに済むよう、既に ledger/ledger.jsonl に登録済みの補題のみを参照境界として設計すること。",
+      "expected_effect": "R03 で残ったスロット間の重複証明（3 組）と既決モデルへの再投資を防ぎ、残り予算（9 ラウンド）を真の未解決ギャップ (B*) と C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega) 等の ¬IsM1 判定へ集中投下できる。",
+      "metric": "cross.json で報告される重複補題組の件数（R03: 3 組 → 0〜1 組）、および未解決ギャップ (B*)・¬IsM1(C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega)) 等に投入される実質補題数の割合"
+    },
+    {
+      "target": "検証者",
+      "evidence": [
+        "rounds/R03/verdicts/P1.json と cand_C-R03-10.json・cand_C-R03-14.json の齟齬: P1.json は P1/D-L5 と P1/D-L9 をいずれも「合格（confidence 0.98）」と判定したが、cand_C-R03-10.json と cand_C-R03-14.json は D-L5 ステップ 2（P1.md 107 行目）の「[u] \\subseteq V \\cap [s] を先に選んでから [s] \\subseteq V で t = \\langle\\rangle に分岐する順序不整合（[s] \\subseteq V でも |u| > |s| を選びうる）」を軽微な欠陥として検出した",
+        "rounds/R03/verdicts/P4.json と cand_C-R03-18.json の齟齬: P4.json は P4/D-L3 を「軽微な欠陥」として 4 点を指摘したが、D-L3(2)（P4.md 90 行目）における Cantor 構成の添字オフバイワン誤り「p_0(m) \\neq p_1(m) なる m > |u_\\sigma| で u_{\\sigma^\\frown \\epsilon} := p_\\epsilon|_m」（p_\\epsilon|_m は座標 0..m-1 のみで互いに素にならない）を見落とし、cand_C-R03-18.json が反例（p_0 = (0,1,0^\\omega), p_1 = (0,2,0^\\omega), m=1）付きで検出した",
+        "rounds/R03/verdicts/cross.json（shared_assumptions 5）: P2.json は [L-0015](d) 経由の Baire 範疇定理を推移的に unverified_premises へ計上できた一方、P4/D-L4(2)(b) の W_I（0 \\notin F）における距離化可能 \\implies M_1（Nagata–Smirnov 等）や P4.md 内の推敲メモ残留の整合確認が分散した"
+      ],
+      "change": "草稿段階の検証では次の検算項目を必須チェックリストに加えてください：(1) 場合分け（例：[s] \\subseteq V か [s] \\not\\subseteq V か）に応じて異なる性質の代表元を構成する箇所では、「場合分けの分岐が先、条件付き選択が後」の順序になっているか（後の括弧書き注記が前段の自由選択と矛盾していないか）を必ず照合すること。(2) Baire 空間 \\mathbb{N}^{\\mathbb{N}} や Cantor 空間 \\{0, 1\\}^{\\mathbb{N}} の有限接頭辞 x|_m による分離・距離評価（2^{-(|s|+j)} 等）では、必ず最小具体例（m = 0, 1 や 0 番目・m 番目の座標一致）を代入してオフバイワン（p_\\epsilon|_m vs p_\\epsilon|_{m+1}）を検算すること。(3) 引用する台帳補題（例：[L-0015](d)）が ledger/ledger.jsonl 上で unverified_premises を持つ場合、その推移的依存を P2.json と同様に必ず unverified_premises に計上すること。",
+      "expected_effect": "草稿検証で「合格」または見落としとなった分岐順序・添字オフバイワンの誤りを草稿段階で捕捉でき、盲検補題検証（cand_*.json）との判定逆転を減らせる。",
+      "metric": "草稿検証で合格（または見落とし）だった論点に起因する cand_*.json での新規欠陥検出件数（R03: P1/D-L5 の分岐順序不整合・P4/D-L3(2) の p_\\epsilon|_m ズレの 2 件 → 0 件）"
+    },
+    {
+      "target": "形式トラック",
+      "evidence": [
+        "formal/reports/FT-0005.json（L-0013）および FT-0006.json（L-0004）: R03 の 2 枠はいずれも 1 回の忠実度審査「一致（0.99）」・c21 2 反復・標準 3 公理で verified となり、技術的な詰まりなく迅速に完了した",
+        "formal/queue.jsonl および record/STATE.md: R01〜R03 を通じて verified は 6 件（L-0002, L-0003, L-0004, L-0006, L-0007, L-0013）にとどまる一方、R03 で 14 件が新規登録されてキューは 39 件未完了（総計 45 件中 6 件完了）へ拡大した。また FT-0006 で L-0004 が完了して直接アンブロックされた最優先補題 L-0005（M_3 の部分空間遺伝性）が未着手であり、R02 助言役提案 #5 で保留対象とした L-0010 も formal/queue.jsonl 上では依然 status: \"queued\" のまま残っている"
+      ],
+      "change": "R04 の形式トラック運用を次の通り調整する：(1) 優先枠の筆頭に FT-0006（L-0004）で依存が解消した L-0005（M_3 の部分空間遺伝性：L-0045 等の基盤）を置き、次いでクリティカルパス上の L-0020・L-0029 を配置すること。(2) L-0004・L-0013 がいずれも c21 2 反復で短時間に通過した実績を踏まえ、難易度 S の基盤補題（L-0001, L-0009, L-0011, L-0034, L-0037 等）は 1 枠あたり複数件の連続消化または 1 ラウンド 3 枠への増強を検討し、形式検証スループットを引き上げること。(3) L-0021 に実質代替された L-0010、および未検証前提 Slaughter 1973 に依存する診断補題 L-0031 については、formal/queue.jsonl および ledger/ledger.jsonl の形式状態を明示的に「形式化保留」へ更新し、クリティカルパス外の滞留を整理すること。",
+      "expected_effect": "未消化キュー 39 件に対する形式トラックの追従遅れを緩和し、部分空間反例・副目標 3 の機械検証に必要な共通前提（L-0005, L-0020, L-0029）を早期に verified 化できる。",
+      "metric": "1 ラウンドあたりの形式検証完了件数（R01〜R03 平均 2.0 件 → R04 目標 3 件以上）、L-0005 の verified 完了、および L-0010・L-0031 の形式化保留へのステータス更新完了"
+    },
+    {
+      "target": "証明者",
+      "evidence": [
+        "rounds/R03/drafts/P4.md（108 行目）・verdicts/P4.json・ledger/dead_ends.jsonl（X-0020）: P4/D-L4 ステップ 3 が蝶ネクタイ空間 (B, \\tau_B)（[L-0015]）の閉部分空間 \\mathbb{R} \\times \\{0\\} を離散空間と誤認して [L-0022](3) を誤用した（[L-0017](3) の 0 < |v| 版との混同）",
+        "rounds/R03/drafts/P4.md（88, 90, 103 行目）・rounds/R03/drafts/P1.md（107 行目）: Baire/Cantor 空間での指数オフバイワン（2^{-(|s|+j+1)} vs 2^{-(|s|+j)}、p_\\epsilon|_m vs p_\\epsilon|_{m+1}）、分岐順序の前後不整合（[u] \\subseteq V \\cap [s] の先取り）、および草稿本文への推敲メモ残留（「非可算かつ P ⊆ ℙ \\ Q_0 と交わるか？注意：…」「< δ/2? 正確には…」）が発生した",
+        "rounds/R03/verdicts/cross.json（shared_assumptions 5）: P2, P3, P4 の 3 草稿が、台帳経由の Baire 範疇定理（[L-0015](d)）、Tychonoff の定理（P3/D-L2(1)）、距離化可能 \\implies M_1（P4/D-L4）といった未検証前提を「unverified_premises: なし」等として申告漏れした"
+      ],
+      "change": "草稿提出前の自己点検として次の 4 点を遵守してください：(1) 既知空間（[L-0015] の蝶ネクタイ空間や [L-0017](3) の変種など）へ部分空間・離散性補題を適用する際は、必ず ledger/ledger.jsonl の statement に書かれた近傍定義式（例：|v| < r|u - x| が v = 0 を含むか否か）を 1 行書き下して部分空間位相を確認すること。(2) 有限接頭辞 x|_m や距離評価 2^{-k} を使う箇所は、具体的な座標列（例：s = \\emptyset, j = 0 や座標 m での不一致）で 1 回検算し、分岐（[s] \\subseteq V）と選択（[u] \\subseteq V \\cap [s]）の順序を逆に書かないこと。(3) 提出前に草稿内の「?」「注意：」「正確には…」等の推敲メモを必ず削除すること。(4) 引用した台帳補題が持つ unverified_premises と証明中で使った古典定理（Tychonoff・Baire・Nagata–Smirnov 等）はすべて unverified_premises 欄に明記すること。",
+      "expected_effect": "X-0020 型の定義取り違え、オフバイワン・推敲メモ残留による軽微欠陥、および未検証前提の申告漏れが抑止され、草稿段階での一発合格率が向上する。",
+      "metric": "verdicts/*.json で指摘される「定義混同／オフバイワン／推敲メモ残留／unverified_premises 申告漏れ」の件数（R03: P1, P2, P3, P4 に跨る計 9 箇所 → 0〜1 件）"
+    }
+  ]
+}

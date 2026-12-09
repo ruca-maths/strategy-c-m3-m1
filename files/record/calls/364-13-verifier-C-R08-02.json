@@ -1,0 +1,21 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張（[C-R08-01] の 4 組 (X, K, Q)、基本円筒 V = [v] with V ∩ Q ≠ ∅、Q で非痩な E ⊆ V ∩ Q に対し、U* = [u*] ⊆ V with U* ∩ Q ≠ ∅ かつ U* 内の Q と交わる任意の基本円筒 B に対し E ∩ B が Q で非痩かつ非空）と証明の構成・結論は完全に一致している。",
+  "verdict": "合格",
+  "confidence": 0.97,
+  "issues": [],
+  "lemma_verdicts": [
+    {
+      "id": "C-R08-02",
+      "verdict": "合格",
+      "confidence": 0.97
+    }
+  ],
+  "unverified_premises": [
+    "Baire の範疇定理（[C-R08-01] を経由；本補題の証明内での直接参照は [C-R08-01](a) の距離と誘導位相に関する部分のみ）",
+    "選択公理（可算選択 / Classical.choice：[C-R08-01] を経由、ステップ 3 における Q での痩集合の高々可算和の疎集合列の選択、およびステップ 6 の [u'] ∩ [v] からの点選択）"
+  ],
+  "most_suspicious_step": "ステップ 6（U' ∩ Q ⊆ V ∩ Q のみからは U' ⊆ V が従わない点への対処として U* := U' ∩ V をとる部分）とステップ 3（E ∩ W = ⋃_{B ∈ S} (E ∩ B) および高々可算和の痩性）を重点的に点検したが、いずれも E ⊆ V ∩ Q ⊆ Q と [u'] ∩ [v] ≠ ∅ における接頭辞比較から厳密に正当化されることを確認した。",
+  "details": "## 検証詳細 (C-R08-02)\n\n### 1. 主張と依存の照合\n- 仮定は `[C-R08-01]` の 4 組 $(X, \\mathcal{K}, Q)$ のいずれか、基本円筒 $V = [v]$（$V \\cap Q \\neq \\emptyset$）、$Q$ で非痩な $E \\subseteq V \\cap Q$ であり、`[C-R08-01]` の仮定をそのまま満たす。なお `[C-R08-01]` は同一ラウンド R08 の補題候補であり、本検証はその公開主張のみを前提として行った。\n\n### 2. ステップごとの検算\n- **ステップ 1**：$\\Sigma_X$ が離散位相ゆえ有限個の座標条件 $\\bigcap_{i < |s|} \\pi_i^{-1}(\\{s(i)\\})$（空列 $s = \\langle\\rangle$ では $X$）は $X$ で clopen。開球 $B_{d_X}(x, 2^{-m}) = \\{y : d_X(x, y) < 2^{-m}\\}$ について、$y = x$ または $\\min\\{i : x(i) \\neq y(i)\\} \\ge m + 1$ となるので $B_{d_X}(x, 2^{-m}) = [x|_{m+1}]$（$m = 0$ の端点の $d_X(x, y) < 1 \\iff x(0) = y(0)$ も成立）。また $r > 1$ では常に $d_X(x, y) \\le 1 < r$ より $B_{d_X}(x, r) = X = [\\langle\\rangle]$。`[C-R08-01]`(a) より $d_X$ が $X$ の直積位相を誘導するため、基本円筒族が clopen な開基をなすことは正しい。\n- **ステップ 2**：$\n\\mathcal{S}$ と $W = \\bigcup_{B \\in \\mathcal{S}} (B \\cap Q) \\subseteq V \\cap Q$ の定義は well-defined であり、$\\mathcal{S} = \\emptyset$ のときの $W = \\emptyset$ も明記されている。\n- **ステップ 3**：$\\Sigma_X^{<\\mathbb{N}}$ は可算集合（$\\Sigma_X$ は $\\mathbb{N}$ または $\\{0, 1\\}$）、写像 $s \\mapsto [s]$ の像の部分集合として $\\mathcal{S}$ は高々可算。$E \\subseteq V \\cap Q \\subseteq Q$ より $E \\cap (B \\cap Q) = E \\cap B$ となるため $E \\cap W = \\bigcup_{B \\in \\mathcal{S}} (E \\cap B)$ が厳密に成り立つ（$\\mathcal{S} = \\emptyset$ のときは $\\emptyset$ で疎ゆえ痩集合）。各 $E \\cap B$ が $Q$ で痩集合であることから（可算選択を用いて各 $B \\in \\mathcal{S}$ に対し可算個の疎集合で覆うことで）、$E \\cap W$ も $Q$ で痩集合となる。\n- **ステップ 4**：各 $B \\cap Q$ は $Q$ の部分空間位相で開ゆえ $W$ は $Q$ で開。$V \\cap Q$ は $Q$ で clopen（とくに閉）ゆえ $F = (V \\cap Q) \\setminus W$ は $Q$ の閉集合。\n- **ステップ 5**：$F$ が $Q$ で閉かつ $\\operatorname{int}_Q(F) = \\emptyset$ なら $\\operatorname{int}_Q(\\operatorname{cl}_Q(F)) = \\operatorname{int}_Q(F) = \\emptyset$ で $F$ は $Q$ で疎、とくに痩集合。$E \\subseteq V \\cap Q = W \\cup F$ より $E = (E \\cap W) \\cup (E \\cap F)$ となり、痩集合の有限和として $E$ が $Q$ で痩集合となって仮定に矛盾する。\n- **ステップ 6**：$\\operatorname{int}_Q(F) \\neq \\emptyset$ より部分空間位相の定義とステップ 1 の開基性から $\\emptyset \\neq U' \\cap Q \\subseteq \\operatorname{int}_Q(F) \\subseteq F \\subseteq V \\cap Q$ なる $U' = [u']$ がとれる。これより $U' \\cap V \\neq \\emptyset$ であり、点 $x \\in [u'] \\cap [v]$ をとると、$|u'| \\le |v| \\implies V \\subseteq U'$、$|v| \\le |u'| \\implies U' \\subseteq V$（$|u'|=0$ または $|v|=0$ でも成立）。ゆえに $U^* := U' \\cap V$ は $U'$ または $V$ に一致する基本円筒 $[u^*] \\subseteq V$ であり、さらに $U' \\cap Q \\subseteq V \\cap Q$ から $U^* \\cap Q = (U' \\cap Q) \\cap (V \\cap Q) = U' \\cap Q$ となるため $\\emptyset \\neq U^* \\cap Q \\subseteq F$ が成り立つ。$U' \\not\\subseteq V$ となり得る場合（例えば $P \\cap U' = P \\cap V$ かつ $V \\subsetneq U'$）も $U^* = U' \\cap V$ により正確に処理されている。\n- **ステップ 7**：$B = [s] \\subseteq U^*$ かつ $B \\cap Q \\neq \\emptyset$ とすると、$\\emptyset \\neq B \\cap Q \\subseteq U^* \\cap Q \\subseteq F = (V \\cap Q) \\setminus W$ より $B \\cap Q \\not\\subseteq W$、よって $B \\notin \\mathcal{S}$。$B = [s] \\subseteq U^* \\subseteq V$ かつ $B \\cap Q \\neq \\emptyset$ より、$\\mathcal{S}$ の定義から $E \\cap B$ は $Q$ で非痩であり、$\\emptyset$ が $Q$ で痩集合であることから $E \\cap B \\neq \\emptyset$ も従う。\n\n### 3. 結論\nすべてのステップに飛躍・誤り・端点漏れはなく、補題 `C-R08-02` は `[C-R08-01]` の公開主張を前提として「合格」と判定する。"
+}
