@@ -1,9 +1,0 @@
-{
-  "mode": "lemma",
-  "verdict": "一致",
-  "confidence": 0.98,
-  "differences": [],
-  "suggested_fix": "",
-  "human_attention": [],
-  "explanation": "`lean/Proj/Statements/L0007.lean` の `Proj.L0007.Stmt` と台帳の主張 `L-0007` を要素ごとに比較した結果、両者は意味論的に完全に一致している。\n\n1. **空間と前提条件**: G0 決定（`problem/SPEC.md` §10）に従い `∀ (X : Type) [TopologicalSpace X], IsM3 X → ...` と宇宙レベル `Type 0` に固定されている。`Proj.IsM3`（`lean/Proj/Defs.lean` L43-50）も SPEC §2.6 の定義（$T_1$ 空間かつ開集合上の単調な層化写像 `S` の存在）と一致する。\n2. **写像 `G` の型**: 台帳では各閉集合 `F` と `n : ℕ` への対応としているのに対し、Lean 版では全域関数 `G : Set X → ℕ → Set X`（L23）としているが、条件 (1)–(4) において `G F n` は `IsClosed F` を満たす集合（および (4) の `{y}`、これは `T1Space X` より閉集合）に対してのみ参照されるため、部分型上の写像の存在と全域関数の存在は古典論理下で同値である。\n3. **条件 (1)–(4)**:\n   - (1) L24-25: `IsClosed F` かつ任意の `n : ℕ` に対し `IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n`（`n = 0` を含め開集合性および降鎖・包含関係が一致）。\n   - (2) L26-27: 閉集合 `F₁ ⊆ F₂` に対し任意の `n : ℕ` で `G F₁ n ⊆ G F₂ n`。\n   - (3) L28-30: 閉集合 `F` に対し `F = (⋂ n : ℕ, G F n) ∧ F = (⋂ n : ℕ, closure (G F n))`。\n   - (4) L31-32: 閉集合 `F` と `x ∉ F` に対し `∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n)`（`Set.biUnion` により $\\bigcup_{y \\in F} G(\\{y\\}, n)$ を正確に表現）。\n4. **端点・退化ケース**: $X = \\emptyset$（L35-41 の `Empty` による非空虚性例も含め `IsM3 Empty` が成立）、$F = \\emptyset$（(4) の和集合が空となり任意の `n` で成立）、$F = X$（(4) の前提 `x ∉ F` が空に真）のいずれでも両者の真偽・意味は一致する。"
-}

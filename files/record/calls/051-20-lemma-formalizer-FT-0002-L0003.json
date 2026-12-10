@@ -1,9 +1,0 @@
-{
-  "status": "ok",
-  "decl": "Proj.L0003",
-  "stmt": "Proj.L0003.Stmt",
-  "stmt_file": "lean/Proj/Statements/L0003.lean",
-  "proof_file": "lean/Proj/Lemmas/L0003.lean",
-  "compile": "pass",
-  "return_reason": ""
-}

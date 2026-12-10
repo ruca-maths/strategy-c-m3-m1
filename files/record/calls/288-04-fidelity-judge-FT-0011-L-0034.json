@@ -1,9 +1,0 @@
-{
-  "mode": "lemma",
-  "verdict": "一致",
-  "confidence": 0.99,
-  "differences": [],
-  "suggested_fix": "",
-  "human_attention": [],
-  "explanation": "台帳補題 `L-0034` の意図した主張と、`lean/Proj/Statements/L0034.lean` の `Proj.L0034.Stmt` は論理的・数学的に完全に一致している。\n\n### 要素ごとの照合\n1. **宇宙レベル・空間の仮定**（`L0034.lean` L26–27）：`∀ (X : Type) [TopologicalSpace X], IsM3 X → ...` として定式化されており、G0 決定（`X : Type` 固定）および `Proj/Defs.lean` の `Proj.IsM3`（`SPEC.md` §2.6 準拠）と一致する。\n2. **閉層化写像 `G` と `[L-0007]` の条件**（`L0034.lean` L28–37）：\n   - Lean 版は `G : Set X → ℕ → Set X` という全域関数として量化し、閉集合にのみ `IsClosed` ガードを課しているが、仮定 (1)–(4) および結論の `g n x := G {x} n`（`IsM3 X` が `T1Space X` を含むため `{x}` および `{y}` は常に閉集合）のいずれも閉集合上での値しか参照しないため、閉集合全体上で定義された写像との間で意味の差はない。\n   - 4つの仮定（(1) 開集合性と $F \\subseteq G(F, n+1) \\subseteq G(F, n)$、(2) 閉集合の包含に関する単調性、(3) $F = \\bigcap_n G(F, n) = \\bigcap_n \\overline{G(F, n)}$、(4) 閉集合 $F$ と $x \\notin F$ に対する $x \\notin \\overline{\\bigcup_{y \\in F} G(\\{y\\}, n)}$ の存在）は、`lean/Proj/Statements/L0007.lean`（L24–32）と一字一句同一である。\n3. **`g` の定義と結論 (1)**（`L0034.lean` L38–39）：`let g : ℕ → X → Set X := fun n x => G {x} n` に対し、`∀ n : ℕ, ∀ x : X, IsOpen (g n x) ∧ x ∈ g (n + 1) x ∧ g (n + 1) x ⊆ g n x` と書かれており、台帳の (1) と一致する。\n4. **結論 (2)（Heath–Hodel の条件 (C)）**（`L0034.lean` L40–42）：`∀ p : X, ∀ y x : ℕ → X, (∀ n : ℕ, p ∈ g n (y n) ∧ y n ∈ g n (x n)) → ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W`。量化子の順序・条件・収束の開近傍表現すべてが台帳の (2) と一致する。\n5. **結論 (3)（系：条件 (B)）**（`L0034.lean` L43–45）：`∀ p : X, ∀ x : ℕ → X, (∀ n : ℕ, p ∈ g n (x n)) → ∀ W : Set X, IsOpen W → p ∈ W → ∃ K : ℕ, ∀ n : ℕ, K ≤ n → x n ∈ W`。台帳の (3) と一致する。\n\n### 端点・退化ケースと非空虚性\n- 空空間 `X = Empty` については、`L0034.lean` L49–78 の `example` により `IsM3` と `G := fun _ _ => ∅` が前件 (1)–(4) を満たすことが確認されており（非空虚）、結論 (1)–(3) も両版で空に真となる。\n- `ℕ` の 0 始まりによるズレ（`n + 1` や収束の `K ≤ n`）についても、台帳・`SPEC.md`・Lean 間で完全に一致している。"
-}
