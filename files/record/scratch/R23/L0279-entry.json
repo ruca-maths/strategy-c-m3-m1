@@ -1,0 +1,26 @@
+{
+ "id": "L-0279",
+ "provisional_id": "C-R22-05",
+ "statement": "部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$\\mathcal C\\subseteq\\tau$ を開集合からなる単一の CP 族（$\\mathcal C=\\emptyset$ と $\\emptyset\\in\\mathcal C$ を許す）、$p\\in G\\in\\tau$ とする。このとき開集合 $E\\in\\tau$ が存在して、$p\\in E\\subseteq G$ であり、全ての $C\\in\\mathcal C$ で $$\\operatorname{cl}C\\cap\\operatorname{cl}E=\\operatorname{cl}(C\\cap E)$$ が成り立つ。さらに、この $E$ について $\\{C\\cap E:C\\in\\mathcal C\\}$ は開集合からなる単一の CP 族である。\n（$p\\in C$ は仮定しない。与えられた $G$ そのものを $E$ にとれるとは主張しない。）",
+ "hypotheses": [
+  "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）である。",
+  "$\\mathcal C$ は開集合からなる単一の CP 族である（元が開であることを証明で本質的に使う）。",
+  "$p\\in G\\in\\tau$ である。"
+ ],
+ "depends_on": [
+  "L-0002",
+  "L-0007",
+  "L-0024",
+  "L-0035",
+  "L-0050"
+ ],
+ "unverified_premises": [],
+ "status": "非形式検証済み",
+ "formal_status": "未着手",
+ "source": "R22-P2/D-L5",
+ "round": "R22",
+ "confidence": 0.96,
+ "difficulty": "L",
+ "proof_file": "ledger/proofs/L-0279.md",
+ "notes": "R22 単独検証: 合格（confidence: 0.96）。同ラウンドの依存先もすべて採択済み。軽微な注記 1 件（rounds/R22/verdicts/C-R22-05.json）。"
+}

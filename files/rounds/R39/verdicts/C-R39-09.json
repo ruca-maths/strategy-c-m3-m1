@@ -1,0 +1,59 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張文の 4 つの結論 (1)〜(4) および定義域・値域・境界条件を直接照合し、すべて字義どおり成立することを確認。依存なし（[]）。",
+  "verdict": "合格",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "証明冒頭の注記（行 17）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「`Classical.choice` 不要」とあるが、Lean 4 + Mathlib の `ℝ` では順序比較・`max`/`min`・`a ≠ 0` に対する符号分岐（`a > 0 ∨ a < 0`）および `b - r ≥ τ_0 - δ/2` の分岐に標準の `Classical.choice` を経由する（ZFC 上の初等実数議論としては完全に正当であり、`SPEC.md` の A8 でも `Classical.choice` は許容されている）。",
+      "counterexample": null,
+      "suggested_fix": "「（実数の初等不等式のみ；Lean 形式化時は ℝ の順序決定可能性で標準の Classical.choice を経由。）」"
+    },
+    {
+      "location": "証明 1 行目（ステップ 1）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`ψ(u) := max(0, min(1, u))` が 1-Lipschitz であることの根拠が省略されている（検証時に `|max(c, x) - max(c, y)| ≤ |x - y|` および `|min(c, x) - min(c, y)| ≤ |x - y|` の合成で補って確認）。",
+      "counterexample": null,
+      "suggested_fix": "「写像 ψ(u) := max(0, min(1, u)) は |max(c, x) - max(c, y)| ≤ |x - y| および |min(c, x) - min(c, y)| ≤ |x - y| より 1-Lipschitz であり、また [0, 1] 値・連続・非減少である。」"
+    },
+    {
+      "location": "定義および証明ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) `Φ_s` の値域が `[0, ∞)` に収まること（`s ≤ 1/2 < 1` と `r ≥ 0` ゆえ `(1 - s)r ≥ 0`）が明示されていない。(b) 等式 `min(2r, b) - r = min(r, b - r)` および最後の不等式 `min(r, b - r) ≤ r`（と `s > 0`）による `r + s min(r, b - r) ≤ (1 + s)r` の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「また s ≤ 1/2 < 1 より (1 - s)r ≥ 0 なので Φ_s(r, b) ≥ 0。さらに min(2r, b) - r = min(r, b - r) ≤ r と s > 0 より r + s min(r, b - r) ≤ (1 + s)r。」"
+    },
+    {
+      "location": "証明ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) `Φ_s(r', b') ≤ Φ_s(r', b)` の導出に `0 ≤ α(b' - r')`（(1) より）、(b) 第 2 項 `≥ 0` の導出に `s > 0`・`α(b - r) ≥ 0`・`min(·, b)` の単調性、(c) 最終結論 `Φ_s(r', b) ≤ Φ_s(r, b)` の導出に `r - r' ≥ 0` がそれぞれ暗黙に使われている。",
+      "counterexample": null,
+      "suggested_fix": "「(1) より 0 ≤ α(b' - r') ≤ α(b - r')、0 ≤ min(2r', b') ≤ min(2r', b)、s > 0 より Φ_s(r', b') ≤ Φ_s(r', b)。……s > 0、α(b - r) ≥ 0、r' ≤ r より min(2r', b) ≤ min(2r, b) ゆえ第 2 項は ≥ 0。……1 - s - 4sM/δ > 1/4 > 0 と r - r' ≥ 0 より Φ_s(r', b) ≤ Φ_s(r, b)。」"
+    },
+    {
+      "location": "証明ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`σ := sgn(a) ∈ {1, -1}` としたとき `a = σr` および `ab_0 ≥ 0, r > 0 ⇒ b_0 = σb`（`b_0 = 0` を含む）から `|a - b_0| = |b - r|`、`w - b_0 = σ(|w| - b)`（よって `|w - b_0| = ||w| - b|`）、`w - a = σ(|w| - r)`（よって `|w - a| = |Φ_s(r, b) - r|`）が導かれる点が省略されている。また (c) での `0 < τ_0 - δ` が `δ ≤ τ_0/4` と `τ_0 > 0` から従う点、および `b_0 = 0` では厳密な符号一致ではなく `w = σ|w|, b_0 = σ·0` の形で扱う点が簡潔化されている。",
+      "counterexample": null,
+      "suggested_fix": "「σ := sgn(a) ∈ {1, -1} とおくと a = σr であり、ab_0 ≥ 0 と r > 0 より σb_0 ≥ 0 すなわち b_0 = σb（b_0 = 0 を含む）。よって w - b_0 = σ(|w| - b)、a - b_0 = σ(r - b)、w - a = σ(|w| - r) となり |a - b_0| = |b - r|、|w - b_0| = ||w| - b|、|w - a| = |Φ_s(r, b) - r|。」"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R39-09",
+      "verdict": "合格",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3 における Φ_s(r, b) - Φ_s(r', b) の第 3 項の評価（(2/δ)-Lipschitz 性と r' ∈ [0, M] を組み合わせて 1 - s - 4sM/δ > 1/4 > 0 を導く箇所）、およびステップ 4(c) の b < r かつ r - b > τ_0 - δ/2 の分岐（b_0 = 0 や a < 0 の境界ケースを含む）。",
+  "details": "## 1. 主張と仮定の照合\n- 仮定：`\\tau_0 > 0`、`\\delta \\in (0, \\tau_0/4]`、`M > 0`、`s \\in (0, \\min(1/2, \\delta/(16M+1))]`。`\\tau_0/4 > 0` および `\\delta/(16M+1) > 0` より `s` の区間は非空。\n- 定義の整合性：`\\delta > 0` より `2/\\delta` は定義され、`\\alpha(t) = \\max(0, \\min(1, \\frac{2}{\\delta}(t - \\tau_0 + \\delta))) \\in [0, 1]`。`s \\le 1/2 < 1`、`s > 0`、`\\alpha \\ge 0`、`r, b \\ge 0` より `\\Phi_s(r, b) \\ge 0`。また (4) では `r = |a| \\in (0, M]` より `a \\neq 0` のため `\\operatorname{sgn}(a) \\in \\{1, -1\\}` は well-defined。\n- 主張の文中に字義どおり成り立たない箇所はない（(2) の「とくに `|\\Phi_s(r, b) - r| \\le sr`」も `r = 0`・`b = 0` を含む全 `r, b \\ge 0` で厳密に成立）。\n\n## 2. 引用先主張文との照合表\n依存補題なし（`依存: []`、`C-R39-09_deps.md` も空）。外部定理の引用もなし。\n\n| 引用箇所 | 引用先 | 状態 | 整合性 |\n|---|---|---|---|\n| なし | （依存なし） | - | 自己完結 |\n\n## 3. ステップごとの独立再計算\n- **ステップ (1)**：`\\psi(u) = \\max(0, \\min(1, u))` は `0 \\le 1` より `0 \\le \\psi(u) \\le 1`。`u \\le v` で `\\min(1, u) \\le \\min(1, v)` ゆえ `\\psi(u) \\le \\psi(v)`。`|\\max(c, x) - \\max(c, y)| \\le |x - y|`、` |\\min(c, x) - \\min(c, y)| \\le |x - y|` より `|\\psi(u) - \\psi(v)| \\le |u - v|`（連続・1-Lipschitz）。`L(t) = \\frac{2}{\\delta}(t - \\tau_0 + \\delta)` は傾き `2/\\delta > 0` のアフィン写像なので合成 `\\alpha = \\psi \\circ L` は連続・非減少・`(2/\\delta)`-Lipschitz・`[0, 1]` 値。`t \\le \\tau_0 - \\delta \\implies L(t) \\le 0 \\implies \\alpha(t) = 0`。`t \\ge \\tau_0 - \\delta/2 \\implies t - \\tau_0 + \\delta \\ge \\delta/2 \\implies L(t) \\ge 1 \\implies \\alpha(t) = 1`。全項確認済み。\n- **ステップ (2)**：連続な写像の合成・積・和ゆえ `\\Phi_s` は `[0, \\infty)^2` 上で連続。`r = 0, b \\ge 0 \\implies \\min(0, b) = 0 \\implies \\Phi_s(0, b) = 0`。`b = 0, r \\ge 0 \\implies \\min(2r, 0) = 0 \\implies \\Phi_s(r, 0) = (1 - s)r`。任意の `r, b \\ge 0` に対し `0 \\le \\min(2r, b) \\le 2r`、`0 \\le \\alpha(b - r) \\le 1`、`s > 0` より `0 \\le s\\alpha(b - r)\\min(2r, b) \\le s\\min(2r, b)`。ゆえに `(1 - s)r \\le \\Phi_s(r, b) \\le (1 - s)r + s\\min(2r, b) = r + s(\\min(2r, b) - r) = r + s\\min(r, b - r) \\le r + sr = (1 + s)r`（`b - r < 0` でも `\\min(2r, b) - r = \\min(r, b - r) \\le r` は成立）。よって `-sr \\le \\Phi_s(r, b) - r \\le sr` すなわち `|\\Phi_s(r, b) - r| \\le sr`。全項確認済み。\n- **ステップ (3)**：`b' \\le b \\implies b' - r' \\le b - r' \\implies 0 \\le \\alpha(b' - r') \\le \\alpha(b - r')`（(1)）。また `r', b' \\ge 0, b' \\le b \\implies 0 \\le \\min(2r', b') \\le \\min(2r', b)`。`s > 0` を掛けて `(1 - s)r'` を足すと `\\Phi_s(r', b') \\le \\Phi_s(r', b)`。次に恒等式 `\\Phi_s(r, b) - \\Phi_s(r', b) = (1 - s)(r - r') + s\\alpha(b - r)(\\min(2r, b) - \\min(2r', b)) + s(\\alpha(b - r) - \\alpha(b - r'))\\min(2r', b)` を展開して一致を確認。第 2 項は `s > 0, \\alpha(b - r) \\ge 0, r' \\le r` より `\\ge 0`。第 3 項は `(2/\\delta)`-Lipschitz 性 `|\\alpha(b - r) - \\alpha(b - r')| \\le \\frac{2}{\\delta}|r' - r| = \\frac{2}{\\delta}(r - r')` より `\\alpha(b - r) - \\alpha(b - r') \\ge -\\frac{2}{\\delta}(r - r')`、また `0 \\le \\min(2r', b) \\le 2r' \\le 2M`、`s > 0`、`-\\frac{2s}{\\delta}(r - r') \\le 0` より `\\ge -\\frac{4sM}{\\delta}(r - r')`。よって `\\Phi_s(r, b) - \\Phi_s(r', b) \\ge (1 - s - \\frac{4sM}{\\delta})(r - r')`。仮定より `s \\le 1/2` かつ `\\frac{4sM}{\\delta} \\le \\frac{4M}{16M + 1} < \\frac{1}{4}`（`16M < 16M + 1`、`16M + 1 > 0`）ゆえ係数は `> 1 - 1/2 - 1/4 = 1/4 > 0`。`r - r' \\ge 0` より `\\Phi_s(r', b) \\le \\Phi_s(r, b)`。推移律で `\\Phi_s(r', b') \\le \\Phi_s(r, b)`。全項確認済み。\n- **ステップ (4)**：`sM \\le \\frac{\\delta M}{16M + 1} < \\frac{\\delta}{16} < \\frac{\\delta}{2}`（`\\delta > 0, M > 0`）。`\\delta \\le \\tau_0/4` と `\\tau_0 > 0` より `\\delta/2 \\le \\tau_0/8 < 7\\tau_0/8 \\le \\tau_0 - \\delta/2`、かつ `\\tau_0 - \\delta \\ge 3\\tau_0/4 > 0`。`\\sigma := \\operatorname{sgn}(a) \\in \\{1, -1\\}` とすると `a = \\sigma r`、`ab_0 \\ge 0`、`r > 0` より `\\sigma b_0 \\ge 0` ゆえ `b_0 = \\sigma b`。よって `|a - b_0| = |b - r|`、`w = \\sigma \\Phi_s(r, b)`、` |w| = \\Phi_s(r, b) \\ge (1 - s)r \\ge r/2 > 0`、`|w - b_0| = ||w| - b|`、`|w - a| = |\\Phi_s(r, b) - r|`。\n  - (a) `b - r \\ge \\tau_0 - \\delta/2`：`\\tau_0 - \\delta/2 > 0` より `b > r > 0`、`|a - b_0| = b - r \\le \\tau_0`。`\\alpha(b - r) = 1` より `|w| = r + s\\min(r, b - r)`。`\\min(r, b - r) > 0` かつ `0 < s \\le 1/2` より `0 < s\\min(r, b - r) \\le \\frac{1}{2}(b - r) < b - r`、よって `r < |w| < b`。ゆえに `|w - b_0| = b - |w| = (b - r) - s\\min(r, b - r) < b - r \\le \\tau_0`。\n  - (b) `b - r < \\tau_0 - \\delta/2` かつ `b \\ge r`：`|a - b_0| = b - r < \\tau_0 - \\delta/2`、`|w - a| = |\\Phi_s(r, b) - r| \\le sr \\le sM < \\delta/2`、三角不等式で `|w - b_0| < \\tau_0`。\n  - (c) `b - r < \\tau_0 - \\delta/2` かつ `b < r`：`b - r < 0 < \\tau_0 - \\delta` より `\\alpha(b - r) = 0`、`|w| = (1 - s)r`、`|a - b_0| = r - b \\le \\tau_0`、`|w - a| = sr`。\n    - `r - b \\le \\tau_0 - \\delta/2` のとき `|w - b_0| \\le |a - b_0| + sr \\le (\\tau_0 - \\delta/2) + sM < \\tau_0`。\n    - `r - b > \\tau_0 - \\delta/2` のとき `sr \\le sM < \\delta/2 < \\tau_0 - \\delta/2 < r - b` より `|w| = r - sr > b \\ge 0`、よって `|w - b_0| = |w| - b = (r - b) - sr < r - b \\le \\tau_0`（`sr > 0`）。\n  - (a)(b)(c) は全場合を尽くしており、厳密不等号 `< \\tau_0` も全分岐で確認済み。\n\n## 4. 端の場合の確認\n- `t = \\tau_0 - \\delta`：`\\alpha(t) = 0`；`t = \\tau_0 - \\delta/2`：`\\alpha(t) = 1`；`\\delta = \\tau_0/4`：`3\\tau_0/4 < 7\\tau_0/8` で整合。\n- `r = b = 0`：`\\Phi_s(0, 0) = 0 = (1-s)\\cdot 0`、`|\\Phi_s(0, 0) - 0| = 0 \\le 0`。\n- `r = 0, b > 0`：`\\Phi_s(0, b) = 0`；`r > 0, b = 0`：`\\Phi_s(r, 0) = (1-s)r`、`|\\Phi_s(r, 0) - r| = sr \\le sr`。\n- `b = 2r, r > 0, \\alpha(r) = 1`：`\\Phi_s(r, 2r) = (1+s)r`、等号成立。\n- (3) で `r' = r` または `b' = b` または `r' = 0`：すべて成立。\n- (4) で `b_0 = 0`（`b = 0 < r`）：`ab_0 = 0 \\ge 0` で仮定を満たし、(c) で `\\alpha(-r) = 0`、`|w - 0| = (1-s)r < r \\le \\tau_0`。`a < 0, b_0 < 0` でも `\\sigma = -1` により `a = -r, b_0 = -b, w = -|w|` で同様に成立。\n- (4) で `|a - b_0| = \\tau_0`（境界）かつ `r = M` または `r` 極小（`0 < r \\ll \\tau_0`）：(a) では `s\\min(r, \\tau_0) > 0` ゆえ厳密に `< \\tau_0`、(c) では `r - b = \\tau_0 > \\tau_0 - \\delta/2` ゆえ `sr > 0` で厳密に `< \\tau_0`。\n- (4) で `b = |b_0| > M`（例：`r = M, b = M + \\tau_0`）：(3) の `b` 範囲は `[0, \\infty)` であり、(4) は `b` に上限を課さず成立。\n- 空の和・量化子の順序：和は現れない。全称・存在の順序はすべて固定されており曖昧さなし。\n\n## 5. 各仮定を外すとどの段が壊れるか\n- `\\tau_0 > 0`：仮定 `\\delta \\in (0, \\tau_0/4]` が空になり前提が崩壊（`\\delta > 0` を独立に与えても (4) の `\\delta/2 < \\tau_0 - \\delta/2`・`0 < \\tau_0 - \\delta`・`|w - b_0| < \\tau_0` が壊れる）。なお (1)(2)(3) の主張自体は `\\tau_0 \\in \\mathbb{R}` でも成立。\n- `\\delta > 0`：(1) の `2/\\delta` が未定義または負になり、非減少性・端点条件および `s` の区間が空になって崩壊。\n- `\\delta \\le \\tau_0/4`：(4) の `\\delta/2 < \\tau_0 - \\delta/2` および (4)(c) の `0 < \\tau_0 - \\delta` が壊れる（例：`\\tau_0 = 1, \\delta = 2` で `\\tau_0 - \\delta/2 = 0` となり `b = r` が (a) に入り `b > r` が破綻；`\\tau_0 = 1, \\delta = 3` で `b - r = -1 > \\tau_0 - \\delta = -2` となり (c) の `\\alpha(b - r) = 0` が破綻）。\n- `M > 0`：`M = 0` で (4) の `(0, M]` が空（`M < 0` では (3) の `[0, M]` も空かつ `16M + 1 \\le 0` となりうるため `s` の定義域および (3) の係数評価が壊れる）。\n- `s > 0`：`s = 0` で `\\Phi_0(r, b) = r` となり (4) の厳密不等号が `a = \\tau_0, b_0 = 0`（`|w - b_0| = \\tau_0`）で破綻。`s < 0` では (2) の `(1-s)r \\le \\Phi_s(r, b) \\le (1+s)r`・`|\\Phi_s(r, b) - r| \\le sr` および (3) の `b` に関する単調性が破綻。\n- `s \\le 1/2`：(3) の `1 - s - 4sM/\\delta > 1/4` の評価が壊れ、`s > 1` では値域 `[0, \\infty)`（`s = 2, r = 10, b = 0` で `\\Phi_2 = -10`）および (4)(a)（`s = 2, \\tau_0 = 4, \\delta = 1, M = 10, a = 10, b_0 = 14` で `\\Phi_2(10, 14) = 18` ゆえ `|w - b_0| = 4 \\not< 4`）が破綻。\n- `s \\le \\delta/(16M + 1)`：(3) の `4sM/\\delta < 1/4` が壊れ主張自体も破綻する（反例：`\\tau_0 = 4, \\delta = 1, M = 10, s = 1/2, r' = 9.5, r = 10, b' = b = 13` で `\\Phi_s(9.5, 13) = 4.75 + 6.5 = 11.25 > 5 = \\Phi_s(10, 13)`）。(4) の証明でも `sM < \\delta/2`（(b)(c1) の三角不等式）が壊れる（ただし (4) の結論自体の反例は構成していない）。\n- `(3)` の仮定 `r', r \\in [0, M]`：外すと (3) が破綻する（反例：`\\tau_0 = 4, \\delta = 1, M = 1, s = 1/17, r' = 99.5, r = 100, b' = b = 103` で `\\Phi_s(99.5, 103) = 1695/17 \\approx 99.706 > 1600/17 \\approx 94.118 = \\Phi_s(100, 103)`）。\n- `(4)` の仮定 `r = |a| > 0`：`a = 0` では `\\operatorname{sgn}(0)` が未定義（`0` と定義しても `b_0 = \\pm\\tau_0` で `|w - b_0| = \\tau_0 \\not< \\tau_0`）。\n- `(4)` の仮定 `ab_0 \\ge 0`：外すと (4) が破綻する（反例：`\\tau_0 = 4, \\delta = 1, M = 1, s = 1/17, a = 0.01, b_0 = -3.99` で `b - r = 3.98 \\ge 3.5` ゆえ `w = 0.01(1+s)`、`|w - b_0| = 4 + 0.01s > 4`）。\n- `(4)` の仮定 `|a - b_0| \\le \\tau_0`：外すと (4) が破綻する（例：`\\tau_0 = 10, \\delta = 1, M = 1, s = 1/17, a = 1, b_0 = 21` で `|w| \\le 1 + s < 2` ゆえ `|w - b_0| > 19 > 10`）。"
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明された内容は主張 (1)〜(4) と一致する。仮定の追加、量化子の入れ替え、定数の変更はない。表現の点では、「M_2 空間が M_1 空間であるとは主張していない」と明記され、Proj.IsM1(F) の結論はすべて E=∅、または (4) の追加仮定（Z_0(F)=F かつ E が局所的に σ-局所有限開基を持つ）の下に限られている。未解決の含意 M_2⇒M_1、M_3⇒M_1 を既知のように読ませる箇所はない。",
+  "verdict": "合格",
+  "confidence": 0.96,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "C-R21-12", "verdict": "合格", "confidence": 0.96}
+  ],
+  "unverified_premises": [
+    "ZFC の選択公理（ステップ 3 の B_U、ステップ 4 の B_O の選択、および依存補題経由）",
+    "引用した台帳の補題は主張だけを前提として使った（非形式検証済み）。とくに (4) の Proj.IsM1(F) は [L-0262](2b) に全面的に依存する。L-0262 の証明は目を通したが、その上流（L-0261 など）は再検証していない"
+  ],
+  "most_suspicious_step": "ステップ 8（U_{n,k} の単一 CP 性）。差集合が L_F^ess(B_n) に含まれることと、cl_F(∪T) が F∖E に含まれることを組み合わせる箇所。確かめた結果、正しい。",
+  "details": "**引用の照合**：L-0002, 0004, 0005, 0006, 0007, 0037, 0127, 0139, 0146, 0178, 0179, 0184, 0188, 0189, 0216, 0262 は、いずれも台帳の一覧で「非形式検証済み」。引用番号と仮定は候補ファイル末尾の主張と合う。L-0139 と L-0262 は ledger/proofs の主張とも一致した。逆向きの含意や使用禁止の主張は使っていない（L-0139(2) は (i)⇒(iv) だけを使用）。\n\n**(1)**：$D=F\\setminus\\operatorname{cl}_F(B\\cap F)$ は $B\\cap F$ と素なので、L-0037(2) より $\\kappa(D)\\cap\\kappa(B\\cap F)=\\emptyset$。$D\\subseteq\\kappa(D)$ から逆包含が出る。$B\\cap F=\\emptyset$、$D=\\emptyset$ も成り立つ。\n\n**(2)**：$L^{\\mathrm{ess}}_F$ の消滅と $\\mathcal B|_F$ の CP 性の同値は、添字の部分族 $\\mathcal S$ が $\\mathcal B|_F$ の部分族を尽くすことによる（重複があっても和は変わらない）。$\\mathcal B^\\#$ が CP ⇒ $\\mathcal B|_F$ が CP は、(1) の境界保存性で $\\operatorname{cl}_Z(B_U^\\#)\\cap F=\\operatorname{cl}_F(U)$ となることから従う。逆は、$z\\in Z\\setminus F$ では孤立性、$z\\in F$ では $D=F\\setminus\\operatorname{cl}_F(W)$ に対する $\\kappa(D)$ の一様な分離から従う。$W=\\emptyset$ と $O=\\emptyset$ の場合も処理されている。\n\n**(3)**：包含は $\\mathcal B_n$ の CP 性から直接従う（$\\mathcal S=\\emptyset$ の寄与は空）。$E\\neq\\emptyset$ の場合、$\\bigcup\\mathcal T$ は開集合 $G_F(E,k)$ と素なので $\\operatorname{cl}_F(\\bigcup\\mathcal T)\\subseteq F\\setminus G_F(E,k)\\subseteq F\\setminus E$。一方、CP 性の不足分は $L^{\\mathrm{ess}}_F(\\mathcal B_n)\\subseteq E$ に入るので空になる。$E$ が閉であること、L-0007(3) による $k$ の選択、$U'\\in\\tau_F$ 全体に対する局所開基性、可算の番号づけを確認した。$R_F(F)\\subseteq E$ は L-0179(2) の具体的な定義から従う。$E=\\emptyset$ では (2) と (1) から L-0139(2)(iv) の (a)(b)(c) がすべて出る。\n\n**(4)**：$F\\setminus E$ は $F$ の開集合なので、L-0189(1)、$F\\setminus E$ の零次元性、L-0216、L-0188(3) を順に使って $F\\setminus E\\subseteq C_{\\mathrm{CP}}(F)$、L-0184(1) より $K_H(F)\\subseteq E$。L-0262(2b) の仮定（$M_3$ 空間 $F$、$K_H(F)$ を含む閉集合 $E$、局所的 σ-局所有限開基）は主張の仮定と一致する。$E=\\emptyset$ では局所条件が空虚に成り立ち、(3) とも整合する。\n\n**端点と攻撃**：$Z=\\emptyset$、$F=\\emptyset$、$F=Z$、$F\\setminus E=\\emptyset$ で成り立つ。収束列 $\\omega+1$ と $F=\\{\\omega\\}$ では、奇数点の族が $\\operatorname{Leak}_F=\\{\\omega\\}$、$L^{\\mathrm{ess}}_F=\\emptyset$ を与え、包含が真になり得ることと整合する。$F=\\{0\\}\\cup\\{1/k\\}$ の各点に孤立点列を付けた型の例（各 $B_k$ が $1/k$ を含み、孤立点を通じて $0$ に漏れる）では $\\mathcal B|_F$ は $0$ で CP でなく、$L^{\\mathrm{ess}}_F=\\{0\\}$ となって (2)(3) と合う。反例は見つからなかった。"
+}

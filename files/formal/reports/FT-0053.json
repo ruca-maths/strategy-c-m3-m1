@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0053",
+  "round": "R42",
+  "lemma_id": "L-0396",
+  "provisional_id": "C-R30-07",
+  "decl": "Proj.L0396",
+  "stmt": "Proj.L0396.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0396.lean",
+  "proof_file": "lean/Proj/Lemmas/L0396.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0396.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R42 形式トラック 1 枠目。c20（1552）→ 盲目 c03（1553）→ c04（1554、一致 0.95）→ 凍結 → c21（1555、3 反復・sorry 0）→ check-ws.ps1 1 回目で verified（標準 3 公理のみ）。Proj.Lemmas.L0395 と Proj.Lemmas.L0392 を import し、L-0391 の aux_T 等は L0395.lean から private コピー（Proj 閉包 34、8GB RAM 上で完走 14m50s）。(H15)＝L-0397 鎖の残りは L-0397 の 1 件のみ。"
+}

@@ -1,0 +1,250 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R28-11",
+      "source": "R28-P2/D-L2（ステップ 1 は R28-P2/D-L1(1)）",
+      "statement": "位相空間が $F_\\sigma$-距離化可能とは、その空間の閉集合の可算和 $\\bigcup_{k\\in\\mathbb N}Y_k$ として表され、各 $Y_k$ が部分空間位相で距離化可能であることをいう（$Y_k=\\emptyset$ を許す。[L-0265] と同じ定義）。$J$ を高々可算集合とし、$J=J_0\\sqcup J_1$、$J_0$ は有限とする（$J_0=\\emptyset$、$J_1=\\emptyset$、$J=\\emptyset$ を許す）。$\\{W_j\\}_{j\\in J}$ を位相空間の族で、$j\\in J_0$ なら $W_j$ は $F_\\sigma$-距離化可能、$j\\in J_1$ なら $W_j$ は距離化可能であるものとする（パラコンパクト性は仮定しない）。位相空間 $X$ が積空間 $\\prod_{j\\in J}W_j$ に位相埋め込みできるとする。このとき次が成り立つ。\n(1) $X$ は $F_\\sigma$-距離化可能である。\n(2) さらに $X$ が $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）ならば、$X$ は $M_1$ 空間（`Proj.IsM1`）である。\n（距離化可能でない因子が無限個ある場合については何も主張しない。）",
+      "hypotheses": [
+        "$J=J_0\\sqcup J_1$ は高々可算集合で、$J_0$ は有限である",
+        "$j\\in J_0$ なら $W_j$ は $F_\\sigma$-距離化可能、$j\\in J_1$ なら $W_j$ は距離化可能である",
+        "$X$ は $\\prod_{j\\in J}W_j$ に位相埋め込みできる",
+        "(2) だけで、$X$ が $M_3$ 空間であることを仮定する"
+      ],
+      "depends_on": [
+        "L-0264"
+      ],
+      "proof": "1. $F_\\sigma$-距離化可能性、$M_3$ 性、$M_1$ 性は同相で保たれるので、$X$ を埋め込みの像と同一視し、$X\\subseteq\\prod_{j\\in J}W_j$（部分空間位相）とする。\n2. 各 $j\\in J_0$ で $W_j=\\bigcup_{k\\in\\mathbb N}Y_{j,k}$（$Y_{j,k}$ は $W_j$ で閉、部分空間として距離化可能、空を許す）と書く。\n3. 各 $s\\in\\mathbb N^{J_0}$ に対し $P_s:=\\{w\\in\\prod_{j\\in J}W_j:\\forall j\\in J_0,\\ w_j\\in Y_{j,s(j)}\\}$ とおく。第 $j$ 射影を $\\pi_j$ とすると $P_s=\\bigcap_{j\\in J_0}\\pi_j^{-1}(Y_{j,s(j)})$（$J_0=\\emptyset$ なら積全体）で、閉集合の共通部分なので $\\prod_jW_j$ で閉である。\n4. $P_s$ の部分空間位相は、$Y_{j,s(j)}$（$j\\in J_0$）と $W_j$（$j\\in J_1$）の積位相に等しい [標準: 積位相と部分空間位相の可換性]。因子は高々可算個で、どれも距離化可能なので、$P_s$ は距離化可能である [標準: 可算個の距離化可能空間の積は距離化可能]。\n5. $\\bigcup_{s}P_s=\\prod_jW_j$ である。点 $w$ に対し、各 $j\\in J_0$ で $w_j\\in Y_{j,s(j)}$ となる $s(j)$ を選べばよい。$J_0$ が有限なので、添字の集合 $\\mathbb N^{J_0}$ は高々可算である（$J_0=\\emptyset$ なら 1 点）。\n6. よって $X=\\bigcup_s(X\\cap P_s)$ は高々可算個の和で、$X\\cap P_s$ は $X$ で閉であり、距離化可能空間 $P_s$ の部分空間なので距離化可能である。$\\mathbb N$ で番号をつけ直し、足りない分は空集合とすれば、$X$ は $F_\\sigma$-距離化可能である。これで (1) が示された。\n7. $X$ が $M_3$ ならば、(1) と [L-0264](2) より $X$ は $M_1$ である。∎\n（監査役の注：草稿 D-L2 のステップ 1 が引いていた D-L1(1) を、同相による同一視としてステップ 1 に取り込んだ。$J_0$ の有限性は、ステップ 5 で添字の集合が可算になることに使う。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0264",
+        "relation": "より弱い",
+        "proposal": "(2) は (1) と L-0264(2) から直ちに出る。新しい部分は (1)（この型の可算積の部分空間は F_σ-距離化可能）である。L-0264 とは仮定の形が違うので、統合せずに別の補題として登録し、L-0264(2) の適用範囲を示すものと注記することを提案する。(1) と L-0265 から、M_3 空間 X の K_H(X) の点の開近傍はこの型の積に埋め込めないことも出るが、短い系なので独立の候補にしない。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "可算積の距離化可能性（宣言名は未確認）",
+          "積空間の射影の連続性と閉集合の逆像",
+          "有限型から ℕ への関数の型の可算性",
+          "部分空間の距離化可能性の遺伝",
+          "自前の定義：F_σ-距離化可能"
+        ],
+        "difficulty": "M",
+        "split": "(1) を S〜M の独立した補題として先に形式化できる。(2) は L-0264（形式は未着手、難しさ L）に依存するので、当面は条件付きになる。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-12",
+      "source": "R28-P2/D-L4（ステップ 1〜5 の範囲だけ）",
+      "statement": "位相空間の部分集合族 $\\mathcal A$ が CP（閉包保存）とは、任意の部分族 $\\mathcal S\\subseteq\\mathcal A$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A,B$ を位相空間（分離公理は仮定しない）、$X\\subseteq A\\times B$ を任意の部分集合とし、$X$ には積位相からの部分空間位相を入れる（$X=\\emptyset$ を許す）。\n(1) $\\mathcal C$ を $A$ の clopen（開かつ閉）集合からなる CP 族、$\\mathcal L$ を $B$ の部分集合からなる局所有限族（$B$ の各点に、$\\mathcal L$ の有限個の元としか交わらない開近傍がある）とする。どちらも空族を許す。このとき $\\{(C\\times L)\\cap X:C\\in\\mathcal C,\\ L\\in\\mathcal L\\}$ は $X$ で CP である。\n(2) $\\bigcup_{m\\in\\mathbb N}\\mathcal C_m$ が $A$ の開基で、各 $\\mathcal C_m$ が clopen 集合からなる CP 族であり、$\\bigcup_{l\\in\\mathbb N}\\mathcal L_l$ が $B$ の開基で、各 $\\mathcal L_l$ が開集合からなる局所有限族であるとする。$\\mathcal F_{m,l}:=\\{(C\\times L)\\cap X:C\\in\\mathcal C_m,\\ L\\in\\mathcal L_l\\}$ とおくと、$\\bigcup_{m,l}\\mathcal F_{m,l}$ は $X$ の開基で、各 $\\mathcal F_{m,l}$ は $X$ で CP である。",
+      "hypotheses": [
+        "$A,B$ は位相空間、$X\\subseteq A\\times B$ は任意の部分集合（部分空間位相）である",
+        "(1) では、$\\mathcal C$ は $A$ の clopen 集合の CP 族、$\\mathcal L$ は $B$ の局所有限族である",
+        "(2) では、$\\bigcup_m\\mathcal C_m$ は $A$ の開基で各層が clopen 集合の CP 族、$\\bigcup_l\\mathcal L_l$ は $B$ の開基で各層が開集合の局所有限族である"
+      ],
+      "depends_on": [],
+      "proof": "次の事実 (∗) を使う。空間 $X$ で $x\\in\\operatorname{cl}T$、$V$ が $x$ の開近傍ならば $x\\in\\operatorname{cl}(T\\cap V)$。理由：$x$ の任意の開近傍 $N$ に対し $N\\cap V$ も $x$ の開近傍なので、$N\\cap V\\cap T\\neq\\emptyset$。\n(1) の証明\n1. 与えられた族の任意の部分族は、その元を表す対を全て集めれば、ある $S\\subseteq\\mathcal C\\times\\mathcal L$ の像として書ける。$T:=\\bigcup_{(C,L)\\in S}(C\\times L)\\cap X$ とおき、$x=(x_1,x_2)\\in\\operatorname{cl}_XT$ とする。ある $(C,L)\\in S$ で $x\\in\\operatorname{cl}_X((C\\times L)\\cap X)$ となることを示せばよい（逆の包含は閉包の単調性から常に成り立つ）。\n2. （有限個の $L$ への絞り込み）$x_2$ の開近傍 $O\\subseteq B$ で、$O$ と交わる $\\mathcal L$ の元が有限個 $L_1,\\dots,L_r$ であるものをとる。$(A\\times O)\\cap X$ は $x$ の $X$ での開近傍なので、(∗) より $x\\in\\operatorname{cl}_X(T\\cap(A\\times O))$。$z=(z_1,z_2)\\in T\\cap(A\\times O)$ なら、ある $(C,L)\\in S$ で $z\\in C\\times L$ かつ $z_2\\in L\\cap O$ なので、$L$ は $L_1,\\dots,L_r$ のどれかである。$S_i:=\\{C:(C,L_i)\\in S\\}$、$T_i:=\\bigcup_{C\\in S_i}(C\\times L_i)\\cap X$ とおくと、$T\\cap(A\\times O)\\subseteq T_1\\cup\\dots\\cup T_r$。$r=0$ なら $x\\in\\operatorname{cl}_X\\emptyset=\\emptyset$ となり矛盾するので $r\\ge1$。有限和の閉包は閉包の和なので、ある $i$ で $x\\in\\operatorname{cl}_XT_i$。\n3. （$x_1$ を含む $C_0$）$K_i:=\\bigcup S_i$ とおく。$\\mathcal C$ は閉集合からなる CP 族なので、$\\operatorname{cl}_AK_i=\\bigcup_{C\\in S_i}\\operatorname{cl}_AC=K_i$、すなわち $K_i$ は $A$ で閉である。$T_i=(K_i\\times L_i)\\cap X\\subseteq(K_i\\times B)\\cap X$ で、右辺は $X$ で閉なので $x_1\\in K_i$。よって $x_1\\in C_0$ となる $C_0\\in S_i$ がある。\n4. （局所化）$C_0$ は $A$ で開なので、$V:=(C_0\\times B)\\cap X$ は $x$ の $X$ での開近傍である。(∗) より $x\\in\\operatorname{cl}_X(T_i\\cap V)$。$C_0\\subseteq K_i$ より $T_i\\cap V=((K_i\\cap C_0)\\times L_i)\\cap X=(C_0\\times L_i)\\cap X$。$(C_0,L_i)\\in S$ なので、1 の目標が示された。\n(2) の証明\n5. 各 $\\mathcal F_{m,l}$ が CP であることは (1) による。$C\\in\\mathcal C_m$、$L\\in\\mathcal L_l$ は開なので、$\\mathcal F_{m,l}$ の元は $X$ で開である。\n6. $x=(x_1,x_2)\\in G$、$G$ を $X$ の開集合とする。積位相の定義より、$A$ の開集合 $U_1\\ni x_1$ と $B$ の開集合 $U_2\\ni x_2$ で $(U_1\\times U_2)\\cap X\\subseteq G$ となるものがある。開基の性質から $x_1\\in C\\subseteq U_1$、$x_2\\in L\\subseteq U_2$ となる $C\\in\\mathcal C_m$、$L\\in\\mathcal L_l$ をとると、$x\\in(C\\times L)\\cap X\\subseteq G$。∎\n（監査役の注：草稿 D-L4 から、$M_1$・$M_3$ の結論と、$M_0$ 空間・距離化可能空間への当てはめ（ステップ 6、7）を外した。$M_0$ 空間と距離化可能空間の積の任意の部分空間が $M_1$ であることは [L-0174] から出るためである。1 つの層についての主張を (1) として分けて書いた。草稿のステップ 2〜5 は $\\mathcal L_l$ の元が開であることを使っていないので、(1) では $L$ の開性を仮定していない。開性は (2) のステップ 5、6 で使う。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0174",
+        "relation": "より弱い",
+        "proposal": "A が M_0、B が距離化可能のとき、A×B の部分空間の M_1 性は L-0174 に含まれる（L-0174 は B を第一可算 M_3 まで許す）。この候補が加えるのは、部分空間 X の σ-CP 開基を、層ごとの矩形の跡として具体的に与えることである（L-0174 の証明は、部分空間では各点の CP 開近傍基を経由する）。その範囲だけを別の補題として登録することを提案する。使い道：未解決型 (S1)（X⊆A×B、A は M_0、B は F_σ-距離化可能、X は M_3）で、各閉片 X∩(A×Y_k) が L-0360 の (P★) を満たすかを調べるとき、層の番号が分かっている CP 族として使う。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "LocallyFinite",
+          "IsClopen",
+          "TopologicalSpace.IsTopologicalBasis",
+          "有限和の閉包",
+          "自前の定義：CP 族（Proj 側）"
+        ],
+        "difficulty": "S",
+        "split": "(1) と (2) を分ける。(1) だけで独立に使え、依存する補題はない。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-21",
+      "source": "R28-P3/D-L5",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とする。$G$ を位相群（乗法と逆元が連続。分離公理は仮定しない）、$e$ をその単位元とし、写像 $g$ が各 $(n,x)\\in\\mathbb N\\times G$ に部分集合 $g(n,x)\\subseteq G$ を対応させ、次の (B$_e$) を満たすとする。\n(B$_e$) $G$ の点列 $(x_n)_{n\\in\\mathbb N}$ が全ての $n$ で $e\\in g(n,x_n)$ を満たすならば、$x_n\\to e$。\nさらに、$e$ の開近傍の列 $(U_n)_{n\\in\\mathbb N}$ と $e$ の近傍 $N$ があって、「全ての $n\\in\\mathbb N$ と $x\\in N$ で $xU_n\\subseteq g(n,x)$」または「全ての $n\\in\\mathbb N$ と $x\\in N$ で $U_nx\\subseteq g(n,x)$」が成り立つとする。このとき次が成り立つ。\n(1) $\\{U_n^{-1}\\cap\\operatorname{int}N:n\\in\\mathbb N\\}$ は $e$ の開近傍基であり、$G$ は第一可算である（$N=G$ なら $\\{U_n^{-1}\\}_n$ が $e$ の開近傍基である）。\n(2) $G$ の台空間が $M_3$ 空間（`Proj.IsM3`）ならば、$G$ は $M_1$ 空間（`Proj.IsM1`）である。\n(3) $G$ の台空間が第一可算でない $M_3$ 空間ならば、[L-0034] の関数 $g(n,x)=G_0(\\{x\\},n)$（$G_0$ は [L-0007] の写像）、$e$ の開近傍の任意の列 $(U_n)$、$e$ の任意の近傍 $N$ に対し、$xU_n\\not\\subseteq g(n,x)$ となる $n\\in\\mathbb N$ と $x\\in N$ がある。$U_nx$ についても同じである。とくに、[L-0034] の関数を $g(n,x)=xU_n$ の形にとることはできない。",
+      "hypotheses": [
+        "$G$ は位相群である（分離公理は仮定しない）。",
+        "$g$ は (B$_e$) を満たす（$g(n,x)$ が開であること、$x\\in g(n,x)$、$n$ についての減少性は仮定しない）。",
+        "$e$ の開近傍 $U_n$ と近傍 $N$ があって、$x\\in N$ で $xU_n\\subseteq g(n,x)$（または $U_nx\\subseteq g(n,x)$）である。",
+        "(2)(3) では $G$ の台空間は $M_3$ 空間（`Proj.IsM3`）である。(3) ではさらに第一可算でない。"
+      ],
+      "depends_on": [
+        "L-0034",
+        "L-0151"
+      ],
+      "proof": "1. （準備）逆元写像は $G$ の自己同相なので、$U_n^{-1}$ は $e$ を含む開集合である。$N$ は $e$ の近傍なので $e\\in\\operatorname{int}N$。よって各 $U_n^{-1}\\cap\\operatorname{int}N$ は $e$ の開近傍である。\n2. （主張 A）$e$ の任意の開近傍 $O$ に対し、$U_n^{-1}\\cap N\\subseteq O$ となる $n$ があることを示す。ないとすると、各 $n$ で $x_n\\in(U_n^{-1}\\cap N)\\setminus O$ を選べる。$x_n^{-1}\\in U_n$ である。左の形の仮定のもとでは、$x_n\\in N$ より $e=x_nx_n^{-1}\\in x_nU_n\\subseteq g(n,x_n)$。右の形の仮定のもとでは、$e=x_n^{-1}x_n\\in U_nx_n\\subseteq g(n,x_n)$。どちらの場合も (B$_e$) より $x_n\\to e$ なので、十分大きい $n$ で $x_n\\in O$ となり、$x_n\\notin O$ に反する。\n3. （(1)）主張 A の $n$ について $U_n^{-1}\\cap\\operatorname{int}N\\subseteq U_n^{-1}\\cap N\\subseteq O$。1 と合わせて、$\\{U_n^{-1}\\cap\\operatorname{int}N\\}_n$ は $e$ の可算開近傍基である。$N=G$ のときは $\\operatorname{int}N=G$ なので、これは $\\{U_n^{-1}\\}_n$ である。任意の $x\\in G$ について、左平行移動 $y\\mapsto xy$ は連続で、連続な逆写像 $y\\mapsto x^{-1}y$ を持つので自己同相であり、$e$ を $x$ に移す。よって $e$ の可算開近傍基の像は $x$ の可算開近傍基となり、$G$ は第一可算である。\n4. （(2)）(1) より $G$ は第一可算な $M_3$ 空間なので、[L-0151](2) より $M_1$ 空間である。\n5. （(3)）[L-0034](3) より、[L-0034] の関数 $g$ は全ての点で条件 (B) を満たし、とくに (B$_e$) を満たす。ある $(U_n)$ と $N$ について、全ての $n$ と $x\\in N$ で $xU_n\\subseteq g(n,x)$（または全ての $n$ と $x\\in N$ で $U_nx\\subseteq g(n,x)$）が成り立つとすると、(1) より $G$ は第一可算となり、仮定に反する。最後の文は $N=G$ の場合である。∎\n（監査役の注：草稿は $G$ が $M_3$ であること、$g(n,x)$ が開で $x\\in g(n,x)$ であることを仮定していたが、(1) の証明はどれも使わないので外した。$M_3$ 性は (2)(3) だけで使う。最後の段は、草稿の [L-0054]・[L-0281](1) の代わりに、横断検証の指摘に従って [L-0151](2) を引いた。平行移動が同相であることは、草稿の [D-L1](a) を引かずに本文に書いた。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "位相群（`IsTopologicalGroup` に当たる型クラス。名前は未検索）",
+          "第一可算空間と近傍フィルターの可算基（名前は未検索）",
+          "点列の収束（`Filter.Tendsto`）",
+          "左平行移動の同相写像（名前は未検索）"
+        ],
+        "difficulty": "S",
+        "split": "(1) は台帳に依存せずに形式化できる。(2) は [L-0151]（形式は未着手）、(3) は [L-0034]（形式検証済み）に依存するので、(1)(3) と (2) に分けるとよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-31",
+      "source": "R28-P4/D-L1",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族。空族を許す）とする。$(X,\\tau)$ を $T_1$ 空間（$X=\\emptyset$ を許す）とし、$g$ を次の (i) を満たす写像とする。\n(i) $g$ は $X$ の各閉集合 $E$ と $j\\in\\mathbb N$ に開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$x\\in X\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}g(E,m)$」を満たす。\n写像 $U:X\\to\\tau$ が推移的近傍割当であるとは、全ての $z\\in X$ で $z\\in U(z)$ であり、$z'\\in U(z)$ ならば $U(z')\\subseteq U(z)$ となることをいう。$A\\subseteq X$ に対し $U[A]:=\\bigcup_{z\\in A}U(z)$ と書く。この $g$ について、次の 2 条件は同値である。\n(Q) $X$ の閉集合からなる CP 族の列 $\\{\\mathcal Q_j\\}_{j\\in\\mathbb N}$ で、「全ての $y\\in X$ と $y\\in W\\in\\tau$ に対し、ある $j\\in\\mathbb N$ と $Q\\in\\mathcal Q_j$ で $y\\in\\operatorname{int}Q\\subseteq Q\\subseteq W\\cap g(\\{y\\},j)$」を満たすものがある。\n(T) 推移的近傍割当の列 $\\{U_j\\}_{j\\in\\mathbb N}$ で、「全ての $y\\in X$ と $y\\in W\\in\\tau$ に対し、ある $j\\in\\mathbb N$ で $y\\notin\\operatorname{cl}U_j[X\\setminus(W\\cap g(\\{y\\},j))]$」を満たすものがある。\n（列 $\\{U_j\\}$ が $j$ について減少することは求めない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $T_1$ 空間（$X=\\emptyset$ を許す）である。",
+        "$g$ は (i) を満たす写像で、(Q) と (T) で同じものを使う。"
+      ],
+      "depends_on": [],
+      "proof": "$X$ は $T_1$ なので $\\{y\\}$ は閉で、$g(\\{y\\},j)$ は意味を持ち、$y\\in g(\\{y\\},j)$ である。\n1. （(T)⇒(Q)：定義）各 $j$ で $\\mathcal Q_j:=\\{X\\setminus U_j[K]:K\\subseteq X\\}$ とおく。$U_j[K]$ は開集合の和なので開で、$\\mathcal Q_j$ の各元は閉である。\n2. （$\\mathcal Q_j$ は CP）$\\mathcal Q'\\subseteq\\mathcal Q_j$ とし、各 $Q\\in\\mathcal Q'$ に $Q=X\\setminus U_j[K_Q]$ となる $K_Q\\subseteq X$ を 1 つ選ぶ。$x\\notin\\bigcup\\mathcal Q'$ とする。各 $Q\\in\\mathcal Q'$ で $x\\in U_j[K_Q]$ なので、$x\\in U_j(z)$ となる $z\\in K_Q$ があり、推移性から $U_j(x)\\subseteq U_j(z)\\subseteq U_j[K_Q]=X\\setminus Q$。よって $x$ の開近傍 $U_j(x)$ は $\\bigcup\\mathcal Q'$ と交わらない。ゆえに $\\bigcup\\mathcal Q'$ は閉で、各元も閉なので $\\operatorname{cl}\\bigcup\\mathcal Q'=\\bigcup\\mathcal Q'=\\bigcup_{Q\\in\\mathcal Q'}\\operatorname{cl}Q$（$\\mathcal Q'=\\emptyset$ なら自明）。\n3. （(T)⇒(Q)：分離）$y\\in W\\in\\tau$ とし、(T) の $j$ をとる。$O:=W\\cap g(\\{y\\},j)$、$K:=X\\setminus O$、$Q:=X\\setminus U_j[K]\\in\\mathcal Q_j$ とおく。$z\\in U_j(z)$ より $K\\subseteq U_j[K]$ なので $Q\\subseteq O$。(T) より $y$ は開集合 $X\\setminus\\operatorname{cl}U_j[K]$ に属し、この集合は $Q$ に含まれるので、$y\\in\\operatorname{int}Q$。\n4. （(Q)⇒(T)：定義）各 $j$ と $z\\in X$ に対し $U_j(z):=X\\setminus\\bigcup\\{Q\\in\\mathcal Q_j:z\\notin Q\\}$ とおく。$\\mathcal Q_j$ は閉集合の CP 族なので、その部分族の和は閉であり、$U_j(z)$ は開である。定義から $z\\in U_j(z)$。$z'\\in U_j(z)$ ならば、$z$ を含まない全ての $Q\\in\\mathcal Q_j$ は $z'$ も含まないので、$\\{Q\\in\\mathcal Q_j:z\\notin Q\\}\\subseteq\\{Q\\in\\mathcal Q_j:z'\\notin Q\\}$、したがって $U_j(z')\\subseteq U_j(z)$。よって $U_j$ は推移的近傍割当である。\n5. （(Q)⇒(T)：分離）$y\\in W\\in\\tau$ とし、(Q) の $j$ と $Q\\in\\mathcal Q_j$ をとる。$O:=W\\cap g(\\{y\\},j)$ とおく。$z\\in X\\setminus O$ なら、$Q\\subseteq O$ より $z\\notin Q$ なので $U_j(z)\\cap Q=\\emptyset$。よって $U_j[X\\setminus O]\\cap\\operatorname{int}Q=\\emptyset$ で、$\\operatorname{int}Q$ は $y$ の開近傍なので、$y\\notin\\operatorname{cl}U_j[X\\setminus O]$。∎\n（監査役の注：ステップ 2 は、草稿の背理法を「和が閉である」ことの直接の証明に書き直した。内容は同じである。証明は $g$ の単調性、減少性、分離を使わず、$g(\\{y\\},j)$ が $y$ の開近傍であることだけを使う。構成は [L-0129](1) の証明のステップ 2 と 5 と同じ型だが、[L-0129](1) は $g(\\{y\\},j)$ と層の番号 $j$ を結びつける条件を含まないので、重複ではない。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "`closure`、`interior`、`IsOpen`、`IsClosed`",
+          "$T_1$ 空間での 1 点集合の閉性（名前は未検索）",
+          "`Proj` の閉包保存族の定義"
+        ],
+        "difficulty": "S",
+        "split": "(a) 推移的近傍割当 $U$ から族 $\\{X\\setminus U[K]\\}$ が閉集合の CP 族であること、(b) 閉 CP 族から推移的近傍割当を作ること、(c) 2 つの分離条件の翻訳、の 3 つに分けられる。(a)(b) は $g$ によらない。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-32",
+      "source": "R28-P4/D-L2",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族。空族を許す）とする。$T_1$ 空間 $(Y,\\tau)$ について、写像 $g$ の条件 (i) を次で定める。\n(i) $g$ は $Y$ の各閉集合 $E$ と $j\\in\\mathbb N$ に開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$x\\in Y\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}g(E,m)$」を満たす。\n次の 3 条件を考える。\n(P★) (i) を満たす $g$ と、開集合からなる CP 族の列 $\\{\\mathcal B_j\\}_{j\\in\\mathbb N}$ で、「全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}U\\subseteq W\\cap g(\\{y\\},j)$」を満たすものがある（[L-0361] の条件 (P★) と同じ）。\n(Q★) (i) を満たす $g$ と、閉集合からなる CP 族の列 $\\{\\mathcal Q_j\\}_{j\\in\\mathbb N}$ で、「全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $Q\\in\\mathcal Q_j$ で $y\\in\\operatorname{int}Q\\subseteq Q\\subseteq W\\cap g(\\{y\\},j)$」を満たすものがある。\n(T★) (i) を満たす $g$ と、写像 $U_j:Y\\to\\tau$ の列 $\\{U_j\\}_{j\\in\\mathbb N}$（各 $U_j$ は推移的近傍割当、すなわち全ての $z$ で $z\\in U_j(z)$、かつ $z'\\in U_j(z)$ なら $U_j(z')\\subseteq U_j(z)$）で、「全ての $y\\in W\\in\\tau$ に対し、ある $j$ で $y\\notin\\operatorname{cl}\\bigcup\\{U_j(z):z\\in Y\\setminus(W\\cap g(\\{y\\},j))\\}$」を満たすものがある。\nこのとき次が成り立つ。\n(a) $T_1$ 空間 $Y$ が $g$ と $\\{\\mathcal B_j\\}$ で (P★) を満たすならば、同じ $g$ と $\\mathcal Q_j:=\\{\\operatorname{cl}U:U\\in\\mathcal B_j\\}$ で (Q★) を満たす。\n(b) $Y$ が $M_1$ 空間（`Proj.IsM1`、$Y=\\emptyset$ を許す）で、$g$ と $\\{\\mathcal Q_j\\}$ で (Q★) を満たすならば、同じ $g$ と、ある開 CP 族の列 $\\{\\mathcal B_j\\}$ で (P★) を満たす。\n(c) $M_1$ 空間について、(P★)、(Q★)、(T★) は互いに同値である。\n（全ての $M_1$ 空間がこれらを満たすかどうかは主張しない。）",
+      "hypotheses": [
+        "(a) では $(Y,\\tau)$ は $T_1$ 空間である。",
+        "(b)(c) では $(Y,\\tau)$ は $M_1$ 空間（`SPEC.md` §2.4 / `Proj.IsM1`、$Y=\\emptyset$ を許す）である。"
+      ],
+      "depends_on": [
+        "L-0006",
+        "L-0013",
+        "L-0074",
+        "L-0349",
+        "C-R28-31"
+      ],
+      "proof": "1. （(a)：$\\mathcal Q_j$ は閉集合の CP 族）$\\mathcal Q'\\subseteq\\mathcal Q_j$ とし、各 $Q\\in\\mathcal Q'$ に $\\operatorname{cl}U_Q=Q$ となる $U_Q\\in\\mathcal B_j$ を 1 つ選ぶ。$\\{U_Q:Q\\in\\mathcal Q'\\}$ は $\\mathcal B_j$ の部分族なので、$\\bigcup_QU_Q\\subseteq\\bigcup\\mathcal Q'\\subseteq\\operatorname{cl}\\bigcup_QU_Q$ と $\\mathcal B_j$ の CP 性から、$\\operatorname{cl}\\bigcup\\mathcal Q'=\\operatorname{cl}\\bigcup_QU_Q=\\bigcup_Q\\operatorname{cl}U_Q=\\bigcup\\mathcal Q'$。$\\mathcal Q'$ の各元は閉なので、右辺は $\\bigcup_{Q\\in\\mathcal Q'}\\operatorname{cl}Q$ に等しい。\n2. （(a)：分離条件）$y\\in W\\in\\tau$ に対し、(P★) の $j$ と $U\\in\\mathcal B_j$ をとり、$Q:=\\operatorname{cl}U\\in\\mathcal Q_j$ とおく。$U$ は開で $U\\subseteq Q$ なので $y\\in U\\subseteq\\operatorname{int}Q$、また $Q\\subseteq W\\cap g(\\{y\\},j)$。$g$ は変えていないので (i) も成り立つ。\n3. （(b)：準備）$Y=\\emptyset$ なら $\\mathcal B_j:=\\emptyset$ でよい。以下 $Y\\neq\\emptyset$ とする。[L-0006] より $Y$ は $M_3$ 空間で、[L-0349] より $Y$ の全ての点は単一の CP 開近傍基を持つ。よって $Y$ は [L-0074] の空間についての仮定を満たす。\n4. （(b)：$\\mathcal B_j$）各 $j$ で、閉集合の CP 族 $\\mathcal Q_j$ に [L-0074] を使い、開集合の CP 族 $\\mathcal B_j$ で「$B\\in\\mathcal Q_j$、$O\\in\\tau$、$B\\subseteq O$ ならば、$\\operatorname{int}B\\subseteq U\\subseteq O$ となる $U\\in\\mathcal B_j$ がある」を満たすものを選ぶ（可算選択）。\n5. （(b)：分離条件）$y\\in W\\in\\tau$ とし、(Q★) の $j$ と $Q\\in\\mathcal Q_j$ をとる。$O_0:=W\\cap g(\\{y\\},j)$ は開で $Q\\subseteq O_0$。$O_0=Y$ なら $O:=Y$ とおく。$O_0\\neq Y$ なら、$Q$ と $Y\\setminus O_0$ は互いに素な閉集合なので、[L-0013] の $O:=H(Q,Y\\setminus O_0)$ をとる。どちらの場合も $O$ は開で $Q\\subseteq O\\subseteq\\operatorname{cl}O\\subseteq O_0$。4 より $\\operatorname{int}Q\\subseteq U\\subseteq O$ となる $U\\in\\mathcal B_j$ があり、$y\\in\\operatorname{int}Q\\subseteq U$、$\\operatorname{cl}U\\subseteq\\operatorname{cl}O\\subseteq W\\cap g(\\{y\\},j)$。$g$ は変えていないので (i) も成り立ち、(P★) が示された。\n6. （(c)）$M_1$ 空間は $T_1$ なので、(a) と (b) から (P★) と (Q★) は同値である。(Q★) と (T★) の同値は、同じ $g$ について C-R28-31 を使えばよい。∎\n（監査役の注：個別判定の指摘に従い、ステップ 1 に、部分族の各元の代表 $U_Q$ を選ぶことを書き加えた。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "`closure`、`interior`",
+          "`Proj.IsM1`、`Proj.IsM3`、閉包保存族の定義",
+          "可算選択（`Classical.choice`）"
+        ],
+        "difficulty": "M",
+        "split": "(a) は単独で形式化できる（難しさ S）。(b) は [L-0074] と [L-0349]（どちらも形式は未着手）に依存し、[L-0074] が律速になる。(c) は (a)(b) と C-R28-31 から出る。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-33",
+      "source": "R28-P4/D-L3",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族。空族を許す）とする。$T_1$ 空間 $(Y,\\tau)$ について、写像 $g$ の条件 (i) を次で定める。\n(i) $g$ は $Y$ の各閉集合 $E$ と $j\\in\\mathbb N$ に開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$x\\in Y\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}g(E,m)$」を満たす。\n(Q★) を「(i) を満たす $g$ と、閉集合からなる CP 族の列 $\\{\\mathcal Q_j\\}_{j\\in\\mathbb N}$ で、全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $Q\\in\\mathcal Q_j$ で $y\\in\\operatorname{int}Q\\subseteq Q\\subseteq W\\cap g(\\{y\\},j)$ となるものがある」、(P★) を「(i) を満たす $g$ と、開集合からなる CP 族の列 $\\{\\mathcal B_j\\}_{j\\in\\mathbb N}$ で、全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}U\\subseteq W\\cap g(\\{y\\},j)$ となるものがある」（[L-0361] の条件と同じ）と定める。このとき次が成り立つ。\n(1) $T_1$ 空間 $Y$ が (Q★) を満たすならば、$Y$ の任意の部分集合 $S$（閉でなくてよい。$S=\\emptyset$ を許す）は、部分空間位相で (Q★) を満たす。\n(2) $T_1$ 空間 $Y$ が (P★) を満たし、$S\\subseteq Y$ が部分空間として $M_1$ 空間（`Proj.IsM1`）ならば、$S$ は (P★) を満たす。\n（$M_1$ 性が部分空間に遺伝することは主張しない。(2) では $S$ が $M_1$ であることを仮定している。）",
+      "hypotheses": [
+        "$(Y,\\tau)$ は $T_1$ 空間で、(1) では (Q★)、(2) では (P★) を満たす。",
+        "$S\\subseteq Y$ は任意の部分集合で、部分空間位相を入れる。(2) ではさらに $S$ は $M_1$ 空間である。"
+      ],
+      "depends_on": [
+        "C-R28-32"
+      ],
+      "proof": "(1) を示す。$g$、$\\{\\mathcal Q_j\\}$ を $Y$ の (Q★) を与えるものとする。$S$ は $T_1$ 空間の部分空間なので $T_1$ である。\n1. （$g_S$ の定義と単調性）$S$ の閉集合 $E$ と $j\\in\\mathbb N$ に対し $g_S(E,j):=g(\\operatorname{cl}_YE,j)\\cap S$ とおく。これは $S$ の開集合である。$E\\subseteq\\operatorname{cl}_YE\\cap S\\subseteq g_S(E,j+1)\\subseteq g_S(E,j)$。$E_1\\subseteq E_2$ なら $\\operatorname{cl}_YE_1\\subseteq\\operatorname{cl}_YE_2$ なので $g_S(E_1,j)\\subseteq g_S(E_2,j)$。\n2. （$g_S$ の分離）$x\\in S\\setminus E$ とする。$E$ は $S$ で閉なので $E=\\operatorname{cl}_YE\\cap S$、よって $x\\notin\\operatorname{cl}_YE$。$g$ の (i) より $x\\notin\\operatorname{cl}_Yg(\\operatorname{cl}_YE,m)$ となる $m$ がある。$\\operatorname{cl}_Sg_S(E,m)\\subseteq\\operatorname{cl}_Yg(\\operatorname{cl}_YE,m)\\cap S$ なので $x\\notin\\operatorname{cl}_Sg_S(E,m)$。1 と合わせて、$g_S$ は $S$ で (i) を満たす。\n3. （1 点集合での値）$Y$ は $T_1$ なので、$y\\in S$ に対し $\\operatorname{cl}_Y\\{y\\}=\\{y\\}$、したがって $g_S(\\{y\\},j)=g(\\{y\\},j)\\cap S$。\n4. （層）$\\mathcal Q^S_j:=\\{Q\\cap S:Q\\in\\mathcal Q_j\\}$ とおく。各元は $S$ で閉である。部分族の各元に代表 $Q_i\\in\\mathcal Q_j$（$i\\in I$）を 1 つずつ選び、その部分族を $\\{Q_i\\cap S\\}_{i\\in I}$ と書く。$\\mathcal Q_j$ は閉集合の CP 族なので $\\bigcup_iQ_i$ は $Y$ で閉であり、$\\operatorname{cl}_S\\bigcup_i(Q_i\\cap S)\\subseteq\\operatorname{cl}_Y\\bigl(\\bigcup_iQ_i\\bigr)\\cap S=\\bigl(\\bigcup_iQ_i\\bigr)\\cap S=\\bigcup_i(Q_i\\cap S)$。よって $\\mathcal Q^S_j$ は $S$ で閉集合の CP 族である。\n5. （分離条件）$y\\in S$ とし、$W_S$ を $y$ を含む $S$ の開集合とする。$W_S=W\\cap S$ となる $W\\in\\tau$ をとり、$y\\in W$ に対する (Q★) の $j$ と $Q\\in\\mathcal Q_j$ をとる。$\\operatorname{int}_YQ\\cap S$ は $S$ の開集合で、$y$ を含み、$Q\\cap S$ に含まれるので、$y\\in\\operatorname{int}_S(Q\\cap S)$。3 より $Q\\cap S\\subseteq W\\cap g(\\{y\\},j)\\cap S=W_S\\cap g_S(\\{y\\},j)$。よって $S$ は (Q★) を満たす。\n6. （(2)）C-R28-32(a) より $Y$ は (Q★) を満たし、(1) より $S$ も (Q★) を満たす。$S$ は $M_1$ 空間なので、C-R28-32(b) より $S$ は (P★) を満たす。∎\n（監査役の注：草稿の系は $Y$ が $M_1$ であることも仮定していたが、証明では $T_1$ 性と (P★) しか使わないので外した。$M_1$ 空間 $Y$ はその特別な場合である。対偶として、ある $M_1$ 空間 $Y$ が (Q★) を満たさない部分空間を持てば、$Y$ は (P★) を満たさない。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "部分空間位相（`Subtype`、`Topology.IsInducing`。名前は未検索）",
+          "部分空間の閉包と全体の閉包の関係（[L-0004] が形式検証済み）",
+          "`Proj` の閉包保存族の定義"
+        ],
+        "difficulty": "M",
+        "split": "(1) は台帳の未形式化の補題に依存しないので、単独で形式化できる。(2) は C-R28-32(b)（[L-0074] に依存）を待つ。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-34",
+      "source": "R28-P4/D-L4",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族。空族を許す）とする。$T_1$ 空間 $(X,\\tau)$ について、写像 $g$ の条件 (i) を「$g$ は $X$ の各閉集合 $E$ と $j\\in\\mathbb N$ に開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、かつ $x\\in X\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}g(E,m)$」で定める。推移的近傍割当とは、写像 $U:X\\to\\tau$ で、全ての $z$ で $z\\in U(z)$、かつ $z'\\in U(z)$ なら $U(z')\\subseteq U(z)$ となるものをいい、$U[A]:=\\bigcup_{z\\in A}U(z)$ と書く。次の条件を考える。\n(Q★) (i) を満たす $g$ と閉集合の CP 族の列 $\\{\\mathcal Q_j\\}$ で、全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $Q\\in\\mathcal Q_j$ で $y\\in\\operatorname{int}Q\\subseteq Q\\subseteq W\\cap g(\\{y\\},j)$ となるものがある。\n(T★) (i) を満たす $g$ と推移的近傍割当の列 $\\{U_j\\}$ で、全ての $y\\in W\\in\\tau$ に対し、ある $j$ で $y\\notin\\operatorname{cl}U_j[X\\setminus(W\\cap g(\\{y\\},j))]$ となるものがある。\n(P★) (i) を満たす $g$ と開集合の CP 族の列 $\\{\\mathcal B_j\\}$ で、全ての $y\\in W\\in\\tau$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}U\\subseteq W\\cap g(\\{y\\},j)$ となるものがある（[L-0361] の条件と同じ）。\n族 $\\mathcal F\\subseteq\\mathbb N^{\\mathbb N}$ が支配族であるとは、全ての $d\\in\\mathbb N^{\\mathbb N}$ に対し、ある $f\\in\\mathcal F$ で、有限個を除く全ての $c\\in\\mathbb N$ について $d(c)\\le f(c)$ となることをいい、$\\mathfrak d$ を支配族の濃度の最小値とする。\n$(X,\\tau)$ を $M_3$ 空間（`Proj.IsM3`、$X=\\emptyset$ を許す）とし、$\\{V_n\\}_{n\\in\\mathbb N}$ を推移的近傍割当の列で、(V1) 全ての $n,z$ で $V_{n+1}(z)\\subseteq V_n(z)$、(V2) $K$ が閉で $p\\in X\\setminus K$ ならば、ある $n$ で $p\\notin\\operatorname{cl}V_n[K]$、を満たすものとする（このような列は [L-0146] により存在する）。$y\\in X$、$c\\in\\mathbb N$ に対し $F_y(c):=\\min\\{n\\in\\mathbb N:y\\notin\\operatorname{cl}V_n[X\\setminus V_c(y)]\\}$ とおく（(V2) により定まる）。このとき次が成り立つ。\n(1) $\\{F_y:y\\in X\\}$ が支配族でなければ、$X$ は (T★) と (Q★) を満たす。\n(2) 高々可算な $M_3$ 空間は (Q★) を満たし、高々可算な $M_1$ 空間（`Proj.IsM1`）は (P★) を満たす。\n(3) $|X|<\\mathfrak d$ である $M_3$ 空間 $X$ は (Q★) を満たし、$|Y|<\\mathfrak d$ である $M_1$ 空間 $Y$ は (P★) を満たす。\n（(1) の逆、すなわち $\\{F_y\\}$ が支配族のときに (Q★) が破れるかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "$\\{V_n\\}$ は (V1)(V2) を満たす推移的近傍割当の列である（[L-0146] により存在する）。",
+        "(1) では $\\{F_y:y\\in X\\}$ は支配族でない。(2) では空間は高々可算、(3) では濃度が $\\mathfrak d$ 未満である。",
+        "(2)(3) の (P★) の部分では、空間は $M_1$ 空間（`Proj.IsM1`）である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0006",
+        "L-0146",
+        "C-R28-31",
+        "C-R28-32"
+      ],
+      "proof": "$X$ は $T_1$ なので [L-0002]、1 点集合は閉である。\n1. （$F_y$ と単調性）$V_c(y)$ は $y$ を含む開集合なので、$X\\setminus V_c(y)$ は $y$ を含まない閉集合で、(V2) より $F_y(c)$ は定まる。閉集合 $K$ と $n\\le n'$ について (V1) より $V_{n'}[K]\\subseteq V_n[K]$ なので、(M)「$y\\notin\\operatorname{cl}V_n[K]$ ならば、全ての $n'\\ge n$ で $y\\notin\\operatorname{cl}V_{n'}[K]$」が成り立つ。とくに、全ての $n\\ge F_y(c)$ で $y\\notin\\operatorname{cl}V_n[X\\setminus V_c(y)]$。\n2. （$\\kappa$ の構成）$\\{F_y\\}$ は支配族でないので、ある $d\\in\\mathbb N^{\\mathbb N}$ があって、全ての $y\\in X$ で $\\{c:F_y(c)<d(c)\\}$ は無限集合である。$a(0):=0$、$a(c+1):=\\max(a(c)+1,d(c))$ とおくと、$a$ は狭義増加で、区間 $[a(c),a(c+1))$（$c\\in\\mathbb N$）は $\\mathbb N$ を分割する。$n\\in[a(c),a(c+1))$ のとき $\\kappa(n):=c$ とおく。$\\kappa$ は非減少で、$\\kappa(a(c))=c$。\n3. （$g$）$X$ の閉集合 $E$ に対し $g(E,j):=V_{\\kappa(j)}[E]$ とおく。(i) を確かめる。開集合の和なので開である。$z\\in V_n(z)$ より $E\\subseteq g(E,j+1)$。$\\kappa(j)\\le\\kappa(j+1)$ と (V1) より $g(E,j+1)\\subseteq g(E,j)$。$E$ についての単調性は、和をとる範囲が広がることによる。$x\\in X\\setminus E$ なら、(V2) より $x\\notin\\operatorname{cl}V_k[E]$ となる $k$ があり、$m:=a(k)$ とおくと $\\kappa(m)=k$ なので $x\\notin\\operatorname{cl}g(E,m)$。また $g(\\{y\\},j)=V_{\\kappa(j)}(y)$ である。\n4. （$j$ の選択）$U_j:=V_j$ とおく。$y\\in W\\in\\tau$ とする。$X\\setminus W$ は $y$ を含まない閉集合なので、(V2) と (M) より、ある $n_0$ があって全ての $n\\ge n_0$ で $y\\notin\\operatorname{cl}V_n[X\\setminus W]$。2 の無限集合と $a(c+1)\\to\\infty$ から、$F_y(c)<d(c)$ かつ $a(c+1)-1\\ge n_0$ となる $c$ をとり、$j:=a(c+1)-1$ とおく。$a(c)\\le j<a(c+1)$ なので $\\kappa(j)=c$、よって $g(\\{y\\},j)=V_c(y)$。$F_y(c)<d(c)\\le a(c+1)$ より $j\\ge F_y(c)$。また $j\\ge n_0$。\n5. （(1)）$X\\setminus(W\\cap V_c(y))=(X\\setminus W)\\cup(X\\setminus V_c(y))$ で、$V_j[A\\cup B]=V_j[A]\\cup V_j[B]$、2 つの集合の和の閉包は閉包の和である。4 の $j\\ge n_0$ と、1 の $j\\ge F_y(c)$ より、$y\\notin\\operatorname{cl}V_j[X\\setminus W]\\cup\\operatorname{cl}V_j[X\\setminus V_c(y)]=\\operatorname{cl}U_j[X\\setminus(W\\cap g(\\{y\\},j))]$。よって (T★) が成り立ち、同じ $g$ について C-R28-31 より (Q★) も成り立つ。\n6. （(2)）$X$ を高々可算な $M_3$ 空間とし、[L-0146] の $\\{V_n\\}$ をとる。$X=\\emptyset$ なら $\\{F_y\\}$ は空族で、空族は支配族でない。$X\\neq\\emptyset$ なら、$X=\\{y_0,y_1,\\dots\\}$ と（有限なら繰り返して）並べ、$d(c):=1+\\max_{i\\le c}F_{y_i}(c)$ とおく。各 $i$ で、全ての $c\\ge i$ について $F_{y_i}(c)<d(c)$ なので、$\\{F_y\\}$ は支配族でない。(1) より $X$ は (Q★) を満たす。高々可算な $M_1$ 空間は [L-0006] より $M_3$ なので (Q★) を満たし、C-R28-32(b) より (P★) を満たす。\n7. （(3)）$|\\{F_y:y\\in X\\}|\\le|X|<\\mathfrak d$ なので、$\\mathfrak d$ の定義から $\\{F_y\\}$ は支配族でなく、(1) より (Q★) が成り立つ。$M_1$ 空間については、6 と同じく [L-0006] と C-R28-32(b) を使う。∎\n（監査役の注：個別判定の指摘に従い、依存に [L-0006] を加えた。[L-0129](1) の条件 (i)(ii) は、(V1)(V2) と推移性として主張に書き込んだ。[L-0021] より高々可算な $M_3$ 空間は $M_1$ なので、(2) の 2 つの仮定は同じ範囲である。高々可算な空間は 1 点集合の可算和で $F_\\sigma$-距離化可能なので、主定理の側では (2) は [L-0264](2) を超えない。(3) の非可算な場合が既知の範囲を超えるかどうかは確かめていない。[L-0284]・[L-0305] も $\\mathfrak d$ を使うが、$\\pi_{\\mathrm{cl}}(p,X)$ と $A_H$ についての別の主張である。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "`Nat.find`（$F_y$ と $\\kappa$ の定義）",
+          "`Finset.sup`（(2) の対角化）",
+          "$\\mathbb N^{\\mathbb N}$ の支配族（自前で定義する。Mathlib に支配数があるかは未検索）",
+          "`Cardinal`（(3) だけ）",
+          "[L-0146] の形式版（形式検証済み）"
+        ],
+        "difficulty": "M",
+        "split": "(α) 狭義増加列 $a$ と $\\kappa$ についての $\\mathbb N$ 上の補題、(β) (1) の (T★)、(γ) (2) の (Q★)、(δ) (3) の (Q★)、(ε) $M_1$ 空間の (P★)、に分けられる。(ε) だけが C-R28-32(b)（[L-0074]、形式は未着手）を待つ。"
+      }
+    },
+    {
+      "provisional_id": "C-R28-35",
+      "source": "R28-P4/D-L5",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族）とする。$(B,\\tau_B)$ を [L-0015] の蝶ネクタイ空間とする。すなわち $B=\\mathbb R^2$ で、$v\\neq0$ の点 $(u,v)$ は孤立点であり、$(x,0)$ の基本近傍は $T(x,r):=\\{(x,0)\\}\\cup\\{(u,v)\\in\\mathbb R^2:|u-x|<r,\\ |v|<r|u-x|\\}$（$r>0$）である。このとき $(B,\\tau_B)$ は [L-0361] の条件 (P★) を満たす。すなわち、次の (i)(ii)(iii) を満たす $g$ と $\\{\\mathcal B_j\\}_{j\\in\\mathbb N}$ が存在する。\n(i) $g$ は $B$ の各閉集合 $E$ と $j\\in\\mathbb N$ に開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$q\\in B\\setminus E$ ならば、ある $m$ で $q\\notin\\operatorname{cl}g(E,m)$」を満たす。\n(ii) 各 $\\mathcal B_j$ は開集合からなる CP 族である。\n(iii) 全ての $p\\in B$ と、$p$ を含む全ての開集合 $W$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $p\\in U\\subseteq\\operatorname{cl}U\\subseteq W\\cap g(\\{p\\},j)$ となる。",
+      "hypotheses": [
+        "$(B,\\tau_B)$ は [L-0015] の蝶ネクタイ空間である（他の仮定はない）。"
+      ],
+      "depends_on": [
+        "L-0015",
+        "L-0026"
+      ],
+      "proof": "[L-0015] より $B$ は $T_1$ である。$r'\\le r$ なら $T(x,r')\\subseteq T(x,r)$ である。また $(z,0)\\in T(x,r)$ は $|z-x|<r$ と同値である。\n1. （$g$）$v\\neq0$ のとき $h((u,v),j):=\\{(u,v)\\}$、$h((x,0),j):=T(x,2^{-j})$ とおく。どれも開で、$p\\in h(p,j+1)\\subseteq h(p,j)$。閉集合 $E$ に対し $g(E,j):=\\bigcup_{p\\in E}h(p,j)$ とおく。$g(E,j)$ は開で、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$ を満たし、$E$ について単調で、$g(\\{p\\},j)=h(p,j)$。\n2. （(i) の分離：孤立点）$q=(u,v)$、$v\\neq0$、$q\\notin E$ とする。$\\{q\\}$ は開なので、$q\\notin g(E,m)$ となる $m$ を見つければよい。$4^{-m}\\le|v|$ となる $m$ をとる。$p\\in E$ が孤立点なら $h(p,m)=\\{p\\}\\not\\ni q$。$p=(x,0)\\in E$ で $q\\in T(x,2^{-m})$ なら、$|v|<2^{-m}|u-x|<4^{-m}$ となり $m$ の選び方に反する。よって $q\\notin g(E,m)$。\n3. （(i) の分離：軸上の点）$q=(z,0)\\notin E$ とする。$E$ は閉なので $T(z,r)\\cap E=\\emptyset$ となる $r>0$ がある。$2^{-m}\\le r/2$ となる $m$ をとり、$T(z,r/2)\\cap g(E,m)=\\emptyset$ を示す。$p\\in E$ が孤立点なら $p\\notin T(z,r)$ なので $h(p,m)=\\{p\\}$ は $T(z,r/2)$ と交わらない。$p=(x,0)\\in E$ なら $(x,0)\\notin T(z,r)$ より $|x-z|\\ge r$。$w=(u,v)\\in T(x,2^{-m})$ は $|u-x|<r/2$ を満たす（$w=(x,0)$ のときは $|u-x|=0$）ので、$|u-z|>r/2$ で $w\\notin T(z,r/2)$。よって $q\\notin\\operatorname{cl}g(E,m)$ で、(i) が成り立つ。\n4. （$\\mathcal B_j$ の定義）$\\delta_j:=2^{-j-3}$、$I_{j,i}:=(i\\delta_j,(i+2)\\delta_j)$（$i\\in\\mathbb Z$）とおく。端点は有理数で、$\\bigcup_iI_{j,i}=\\mathbb R$、$I_{j,i}$ の長さは $2^{-j-2}$ である。[L-0015] の証明のステップ 5・6 の記号で、$n\\ge1$ に対し $\\mathcal B^{(1)}_n:=\\{\\{(u,v)\\}:|v|\\ge1/n\\}$、端点が有理数の開区間 $I=(p_0,q_0)$、整数 $k\\ge1$、$x\\in I$ に対し $B(x,I,k):=(I\\times\\{0\\})\\cup\\{(u,v):u\\in I,\\ 0<|v|<\\tfrac1k\\min(|u-x|,u-p_0,q_0-u)\\}$、$\\mathcal B_{I,k}:=\\{B(x,I,k):x\\in I\\}$ とする。同ステップにより、$B(x,I,k)$ は開で、$\\mathcal B^{(1)}_n$ と $\\mathcal B_{I,k}$ は CP である。$\\mathcal B_j:=\\mathcal B^{(1)}_{j+1}\\cup\\bigcup_{i\\in\\mathbb Z}\\mathcal B_{I_{j,i},2^j}$ とおく。\n5. （(ii)）$\\mathcal B_{I_{j,i},2^j}$ の元は帯 $S_i:=I_{j,i}\\times\\mathbb R$ に含まれる。$\\{S_i\\}_{i\\in\\mathbb Z}$ は $\\tau_B$ で局所有限である。実際、$(z,0)$ の近傍 $T(z,1)\\subseteq(z-1,z+1)\\times\\mathbb R$ と、孤立点 $p$ の近傍 $\\{p\\}$ は、有限個の $S_i$ としか交わらない。[L-0026](a) より $\\bigcup_i\\mathcal B_{I_{j,i},2^j}$ は CP である。2 つの CP 族の和は、2 つの集合の和の閉包が閉包の和であることから CP なので、$\\mathcal B_j$ は開集合からなる CP 族である。\n6. （(iii)：孤立点）$p=(u,v)\\in W$、$v\\neq0$ とする。$j+1\\ge1/|v|$ となる $j$ をとると $U:=\\{p\\}\\in\\mathcal B^{(1)}_{j+1}\\subseteq\\mathcal B_j$。$T_1$ 性より $\\operatorname{cl}U=\\{p\\}\\subseteq W\\cap h(p,j)=W\\cap g(\\{p\\},j)$。\n7. （(iii)：軸上の点）$p=(x,0)\\in W$ とする。$T(x,r)\\subseteq W$ となる $r>0$、$2^{-j}\\le r$ となる $j$、$x\\in I_{j,i}=:(p_0,q_0)$ となる $i$ をとり、$I:=I_{j,i}$、$U:=B(x,I,2^j)\\in\\mathcal B_j$ とおく。$p\\in U$ である。$I$ の長さから $[p_0,q_0]\\subseteq[x-2^{-j-2},x+2^{-j-2}]$。\n　7a. $\\operatorname{cl}U\\subseteq U\\cup([p_0,q_0]\\times\\{0\\})$：孤立点は、閉包に入るなら $U$ に入る。$z\\notin[p_0,q_0]$ なら、$s:=\\operatorname{dist}(z,[p_0,q_0])>0$ について $T(z,s)$ は $I\\times\\mathbb R$ と交わらないので、$(z,0)\\notin\\operatorname{cl}U$。\n　7b. $U\\subseteq T(x,2^{-j})$：$(u,v)\\in U$ なら $u\\in I$ で $|u-x|\\le2^{-j-2}<2^{-j}$。$v=0$ のとき、$u=x$ なら $(x,0)$ 自身、$u\\neq x$ なら $0<2^{-j}|u-x|$ なので、$(u,0)\\in T(x,2^{-j})$。$v\\neq0$ のとき、$|v|<2^{-j}\\min(|u-x|,u-p_0,q_0-u)\\le2^{-j}|u-x|$ なので $(u,v)\\in T(x,2^{-j})$。\n　7c. $[p_0,q_0]\\times\\{0\\}\\subseteq T(x,2^{-j})$：$z\\in[p_0,q_0]$ なら $|z-x|\\le2^{-j-2}<2^{-j}$。\n　7a〜7c より $\\operatorname{cl}U\\subseteq T(x,2^{-j})=g(\\{p\\},j)$ で、$T(x,2^{-j})\\subseteq T(x,r)\\subseteq W$ なので $\\operatorname{cl}U\\subseteq W\\cap g(\\{p\\},j)$。∎\n（監査役の注：[L-0015] の未検証の前提（Nagata–Smirnov の定理、Baire の範疇定理）は同補題の (d) だけに関わり、ここでは使わない。$B$ は閉集合 $\\mathbb R\\times\\{0\\}$ と閉離散集合 $\\{|v|\\ge1/n\\}$ の可算和なので $F_\\sigma$-距離化可能であり、主定理の側では [L-0264](2) を超える情報を与えない。この補題の価値は、第一可算で距離化可能でない空間で (P★) が成り立つ具体例を与えることにある。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "$\\mathbb R^2$ 上の不等式（`linarith`、`nlinarith`）",
+          "基本近傍から生成される位相（名前は未検索）",
+          "局所有限族（`LocallyFinite`）",
+          "[L-0026](a) の形式版（形式検証済み）"
+        ],
+        "difficulty": "L",
+        "split": "[L-0015] が未形式化なので、位相 $\\tau_B$ の定義と、$\\mathcal B^{(1)}_n$・$\\mathcal B_{I,k}$ の開性と CP 性を先に形式化する。その後は、(i) の分離（ステップ 2・3）、CP 性（ステップ 5）、(iii)（ステップ 6・7）に分けられ、それぞれは S〜M である。主定理に直接は効かないので、優先度は低い。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "【条件付き】対象は、原稿 arXiv:1809.03763v2（未査読。以下の L 番号は TeX ファイル revise2n=1.tex の行）の Prop 8.3 の、$k=3$、$\\alpha^-=\\{\\alpha\\}$ の場合に限る。次の前提と読みが全て成り立つ状況で、「Prop 8.3 の仮定（L5288–5292）を満たす $y$ の $\\tau$-開近傍 $V$ は、全て fine（L5276–5283）である」という主張は成り立たない。\n前提（原稿の主張。再証明していない）：(S1) 各 $c\\in S_t$ の列は狭義減少で $c$ に収束し、$S_{t+1}\\cap(c,c_0)$ に含まれる（L223–239）。(R0) $Q=\\bigsqcup_tS_t$（L271–274）。(S2) Prop 3.3(4)(5) の飽和と単調性、および各 $n$ で $H(n,\\cdot)$-セルが分割をなすこと（L989–992）。(S3) 片 $H'(m,1_j)$、トレース、レベルのセル、番号のセル、ℜ2 の $m_5$-片が順に分割をなし、$m_5$-片は $N$ で番号づけられて空でないこと。(S4、修正版) 番号のセルの Ln cover の元 $g(v_0,u)$ の族がセルを覆い、各元の $H$-セル（親）はセルに含まれ、各親は無限個の $H(v_1,\\cdot)$-部分セルを含み、穴は親ごとに 1 個でその親に含まれること。(S6) $E(\\alpha k,\\cdot)\\cap H_0=\\emptyset$（L3897）。\n読み：(R2) $E(\\alpha3,\\cdot)$ の添字を列 $(p_1,p_2,p)$ と読む（P-seq）。(R3) $\\alpha^-=\\{\\alpha\\}$ のとき、$\\beta(v)<\\alpha(v)<\\gamma(v)$ と読む。(R6) fine の定義の穴のレベルを、fine の $n$ にとる。(R7) fine の穴の族は、選別なしの B2 の族である（L5265、L3017–3019）。(R8) Claim 8.2 と B2 の $m_5$-片は同じ ℜ2 の分割である。",
+      "counterexample": "$V^0:=(Y\\cap g_c(b,y))-E(\\alpha3,(p_1,p_2,p_3))$ から始める。可算個の仕事 $(j,z,n,q)$（$z\\in\\mathscr G(m_1,1_j)$、$n\\ge1$、$q\\in N$）を順に処理する。各段で、大きい番号 $v_s>q$ の指定セル $C_{v_s}=H(m_5,t^{v_s}_{\\alpha(v_s)+1,\\alpha(v_s)})$ の中に、親 $P_s$、その穴の点 $x_s$、穴の外の点 $r_s\\in P_s$ をとる。(1) $x_s\\notin g_c(b,y)$、または $x_s\\in g_c(b,y)\\cap E(\\alpha2,p_2)$ なら、$r_s$ を以後ずっと除外する。(2) $x_s\\in g_c(b,y)-E(\\alpha2,p_2)$ なら、$x_s\\notin E(\\alpha3,(p_1,p_2,p^s))$ となる大きい $p^s$ と、それまでの除外点を含まない大きい $\\ell_s$ をとり、$W_s:=g(\\ell_s,x_s)-E(\\alpha3,(p_1,p_2,p^s))$ を加える。$V:=V^0\\cup\\bigcup_sW_s$ は $\\tau$-開で $y$ を含み、仮定の包含 $U[\\{\\alpha\\}b'3',p_3y]\\subset V\\subset U(\\alpha b2,p_2y)\\subset g_c(b,y)$ を満たす。一方、どの $z$、$n$、$q_n$、$e$ についても、$\\mathcal R-\\mathcal O$ の点で $V$ に入らないものか、$\\mathcal O$ の点で $V$ に入るものがあるので、fine の条件 $\\mathcal R-\\mathcal O\\subset V$ か $\\mathcal O\\cap\\operatorname{Cl}_\\tau V=\\emptyset$ のどちらかが破れる。",
+      "how_verified": "個別の検証（rounds/R28/verdicts/P1.json）が、D-L1〜D-L6 と定理の議論を確かめた。横断検証（cross.json）は、草稿のままでは回収できないとして「疑義」としたうえで、次の修正をすれば P-seq の議論は通ると判断した。どちらも LLM による検証で、修正後の全文を通した独立の検証はまだない。\n修正 1：草稿の前提 S4(a) のうち「親の $H$-セルが番号のセルを覆う」は、原稿の Ln cover の定義（L1404–1409）と両立しない。$u$ の第 $m+1$ 座標だけを $u_{m+1}^{(b)}$（$b$ は十分大）に変えた点は、番号のセルと $g(v_0,u)$ に入るが、どの元の $H$-セルにも入らない。そこで、覆うのは $g(v_0,u)$ の族とする。D-L4 では、$w\\in C_v$ を含む元 $g(v_0,u)$ をとり、$u'\\in H(v_0,u)\\cap(\\text{番号のセル})$ の $m_5$-片が $w$ の片と一致することから $H(v_0,u)\\subset C_v$ を出す。\n修正 2：cover の読みは前提に入れない。原稿の定義 Ln/Ln'（L1387–1421）と Prop 3.3(4) から、同じ集合の同じレベルの Ln cover は一意なので、全レベルで同じ cover を使う読みに決まる。上の構成はこの点に依らない。\n修正 3：P-const の読みについての D-L7 は、選別 $\\mathscr G^*$ が $p$ に依存しうるため示されておらず、上の主張に含めない。\n範囲の注意：(R0) は構成の選び方によっては成り立たない可能性がある（未検証）。前提が両立しなければ、この条件付きの主張は空虚になる。P-const の読み、穴のレベルを常に 3 とする読みでの $n=2$、fine の穴の族を選別ありとする読みは、決着していない。ここから言えるのは、上の前提と読みのもとで、原稿の非 $M_1$ 性の証明がこの段で切れることだけである。$(Y,\\tau)$ が $M_1$ か、$M_3$ か、Prop 9.5 の結論の真偽、主定理の真偽は何も決まらない。",
+      "source": "R28-P1（D-L1〜D-L6、定理。P1.json の issues 1〜3 と cross.json の修正を反映）"
+    },
+    {
+      "statement": "$M_3$ 空間で $M_1$ でないもの $X$ で、高々可算個の位相空間の積 $\\prod_{j\\in J}W_j$ に位相埋め込みでき、因子が次の (i) または (ii) を満たすものが存在する。(i) 有限個の $j$ を除いて $W_j$ は距離化可能で、残りの有限個の $W_j$ は $F_\\sigma$-距離化可能（部分空間として距離化可能な閉集合の可算和）である。(ii) 全ての $W_j$ が、$M_0$ 空間（clopen 集合からなる $\\sigma$-閉包保存開基を持つ $T_3$ 空間）か距離化可能空間である（どちらの型の因子も無限個あってよい）。",
+      "counterexample": "存在しない（否定の証明）。(i) では、$X$ は $F_\\sigma$-距離化可能になるので、[L-0264](2) より $M_1$ である（候補 C-R28-11）。(ii) では、$M_0$ の因子の積 $A$ は [L-0068] より $M_0$、距離化可能な因子の積 $B$ は距離化可能なので第一可算 $M_3$ であり、[L-0174] より $A\\times B$ の任意の部分空間は $M_1$ である。",
+      "how_verified": "個別の検証（rounds/R28/verdicts/P2.json）が D-L2 と D-L5 を合格とした。(ii) が台帳の [L-0068] と [L-0174] から出ることは、横断検証（cross.json）が指摘した。[X-0021]（$M_0$ 空間の可算積の閉部分空間）を、任意の部分空間と距離化可能な因子を含む場合に広げたものである。決着していないのは、距離化可能でない因子が無限個あり、そのうち少なくとも 1 個が $M_0$ でない場合である。したがって、$\\mu$-空間である $M_3$ 空間が全て $M_1$ かどうかは未解決である。",
+      "source": "R28-P2（D-L2、D-L5）"
+    },
+    {
+      "statement": "$M_3$ 空間を台とする任意の位相群 $G$、$G$ の閉集合からなる任意の CP 族（任意の部分族の和の閉包が各元の閉包の和に等しい族）$\\{B_i\\}_{i\\in I}$、単位元の任意の開近傍 $V$ に対し、開集合の族 $\\{B_iV\\}_{i\\in I}$ は CP である。（固定した開近傍を掛けて閉 CP 族を開 CP 族に変える操作は、CP 性を保つ。）",
+      "counterexample": "$G=\\ell^2$（加法群、ノルム位相。距離空間なので $M_3$）、$(e_k)_{k\\in\\mathbb N}$ を標準正規直交系、$q:=3e_0$、$p_i:=q+(1+\\tfrac1i)e_i$（$i\\ge1$）、$B_i:=\\{p_i\\}$、$V:=\\{x:\\|x\\|<1\\}$ とする。$\\{B_i\\}_{i\\ge1}$ は閉集合からなる CP 族だが、$\\{B_i+V\\}_{i\\ge1}$ は CP でない。壊れる点は $q$ である。",
+      "how_verified": "手計算（R28-P3/D-L4。個別判定で合格、確信度 0.99。横断検証でも計算をやり直した）。(1) $i\\neq j$ なら $\\|p_i-p_j\\|^2=(1+\\tfrac1i)^2+(1+\\tfrac1j)^2>2$ なので、$\\{p_i\\}$ の全ての部分集合は閉で、$\\{B_i\\}$ は CP。(2) $\\operatorname{cl}(B_i+V)=\\{x:\\|x-p_i\\|\\le1\\}$ で、$\\|q-p_i\\|=1+\\tfrac1i>1$ なので、どの $i$ でも $q\\notin\\operatorname{cl}(B_i+V)$。(3) $i\\ge2$ で $y_i:=q+\\tfrac2ie_i$ とおくと $\\|y_i-p_i\\|=1-\\tfrac1i<1$ なので $y_i\\in B_i+V$、かつ $y_i\\to q$。よって $q\\in\\operatorname{cl}\\bigcup_i(B_i+V)$。適用範囲：$\\{B_i\\}$ は単位元の近傍基ではないので、「単位元の CP 閉近傍基に開集合を掛ける」場合の破れは示していない。$V$ を元 $B$ ごとに変える操作 $B\\mapsto BV_B$ についても何も示していない。$\\operatorname{cl}V$ がコンパクトなら主張は正しい（R28-P3/D-L3）が、空でないそのような $V$ がある $M_3$ 位相群は局所コンパクトなので、[L-0159](1) より距離化可能で $M_1$ である。",
+      "source": "R28-P3/D-L4"
+    },
+    {
+      "statement": "$M_3$ 空間（$M_3$ 位相群に限っても）の点 $p$ の CP 閉近傍基 $\\mathcal B$（閉集合からなる単一の CP 族で、全ての元の内部が $p$ を含み、$p$ の任意の開近傍がある元を含むもの）に対し、内部の族 $\\{\\operatorname{int}B:B\\in\\mathcal B\\}$ は常に CP である。",
+      "counterexample": "加法群 $\\mathbb R$（通常の位相）、$p=0$、$\\mathcal B:=\\{[-\\tfrac1k,\\tfrac1k]:k\\ge3\\}\\cup\\{C_k:k\\ge2\\}$、$C_k:=[-\\tfrac13,\\tfrac13]\\cup\\{1\\}\\cup[1+\\tfrac1k,2]$。壊れる点は $1$ である。",
+      "how_verified": "手計算（個別判定 R28-P3 が補った例を、監査役が計算し直した）。$\\mathcal B$ の全ての元は閉で、内部に $0$ を含み、$[-\\tfrac1k,\\tfrac1k]$ が $0$ の近傍を細分する。区間 $[-\\tfrac1k,\\tfrac1k]$ の部分族の和は、その最大の元に等しいので閉。$C_k$ の無限部分族の和は $[-\\tfrac13,\\tfrac13]\\cup[1,2]$ で閉、有限部分族の和も閉なので、$\\mathcal B$ は CP。一方 $\\operatorname{int}C_k=(-\\tfrac13,\\tfrac13)\\cup(1+\\tfrac1k,2)$ なので、$1\\in\\operatorname{cl}\\bigcup_k\\operatorname{int}C_k$ だが、どの $k$ でも $1\\notin\\operatorname{cl}\\operatorname{int}C_k$。[X-0003] は一般の閉 CP 族についての反例で、これはそれを点の近傍基の場合に強めたものである。否定されるのは「どの CP 閉近傍基でも内部をとればよい」という一般手順だけで、近傍基をうまく選ぶ方法は否定されない（$\\mathbb R$ は $M_1$ である）。",
+      "source": "R28-P3（「行き詰まった箇所」1 の主張。反例は verdicts/P3.json の issues 3）"
+    }
+  ]
+}

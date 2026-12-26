@@ -1,0 +1,16 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [
+    {"element": "有限列と始切片", "intended": "$\\mathbb N^{<\\mathbb N}$（空列を含む）、$s\\subseteq t$ は等号を含む始切片関係", "lean": "`List ℕ` と `<+:`（等号を含む接頭辞関係）", "direction": "無関係", "lean_ref": "32, 42"},
+    {"element": "$\\mathbb B$ の表し方", "intended": "非減少列の集合 $\\mathbb B$ の元 $b$", "lean": "`b : ℕ → ℕ` に仮定 `∀ i, b i ≤ b (i + 1)` を付ける", "direction": "無関係", "lean_ref": "53"},
+    {"element": "有限集合 $F$", "intended": "有限集合 $F\\subseteq A$", "lean": "`F : Set (List ℕ)` と `F.Finite ∧ F ⊆ A`", "direction": "無関係", "lean_ref": "52"},
+    {"element": "交わりが空でないこと", "intended": "$T_b\\cap A\\neq\\emptyset$、$T_b\\cap F\\neq\\emptyset$", "lean": "`(T b ∩ A).Nonempty`、`(T b ∩ F).Nonempty`", "direction": "無関係", "lean_ref": "54"}
+  ],
+  "suggested_fix": "",
+  "recommended_candidate": "",
+  "equivalence_lemmas": [],
+  "human_attention": [],
+  "explanation": "Lean のコードを直接読んで、要素ごとに比べた。Lean でのコンパイルは、この判定では行っていない。\n\n- **対象**：`seg x n = (List.range n).map x` は $[x(0),\\dots,x(n-1)]$ で、$x|_n$ と一致する。`T b` は、$i<|s|$ を満たすすべての $i$ で $s(i)\\le b(i)$ となる列の集合で、$T_b$ と一致する。`s[i]` は範囲の証明を伴うので、既定値の問題はない。\n- **条件 (∗)**：`SegCond` は $\\forall x\\,[(\\forall n,\\ \\{s\\in A:x|_n\\subseteq s\\}\\text{ が無限})\\to\\exists n,\\ x|_n\\in A]$ で、括弧の付き方も意図と同じである。`Set.Infinite` は「有限でない」の意味である。\n- **結論と量化子の順序**：$\\forall A\\,((∗)\\to\\exists F\\,(\\text{有限}\\wedge F\\subseteq A\\wedge\\forall b\\in\\mathbb B\\,(\\cdots)))$ で、$F$ は $b$ より先に選ばれる。意図と同じである。\n- **仮定**：余分な仮定も、落ちた仮定もない。$b$ の非減少性は残っており、$A$ の無限性は仮定されていない。\n- **端点**：$A=\\emptyset$、有限の $A$、空列を含む $A$、$n=0$、$b\\equiv0$ のどれでも、両者は同じ真偽を与える。空列はどちらでも常に $T_b$ に属する。\n\n逆翻訳も、この読みと一致している。違いは表し方だけで、意味には影響しない。"
+}

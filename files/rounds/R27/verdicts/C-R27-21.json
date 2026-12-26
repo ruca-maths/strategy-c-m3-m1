@@ -1,0 +1,23 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は (a)⇒(b) を任意の位相空間で、(b)⇒(a) を逐次空間で示しており、主張と一致する。仮定の追加、量化子の変更はない。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [
+    {
+      "location": "ステップ 2「逆の包含は常に成り立つ」",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "理由が書かれていない。検証者が補った内容：各 A∈S について A⊆∪S なので、閉包の単調性から cl A⊆cl∪S、よって ∪cl A⊆cl∪S。標準的な一行で、結論に影響しない。",
+      "counterexample": null,
+      "suggested_fix": "「閉包の単調性より」と添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "C-R27-21", "verdict": "合格", "confidence": 0.98 }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3(ii)：相異なる元の部分列を選び (b) を適用するところ。極限が一意でない空間でも、固定した z に対して (b) を使っているので正しい。",
+  "details": "## ステップごとの確認\n\n- **ステップ 1**：$\\mathcal S=\\{A_k\\}\\subseteq\\mathcal A$。$z_k\\in\\operatorname{cl}A_k\\subseteq\\operatorname{cl}\\bigcup\\mathcal S$ で、閉集合はその点列の全ての極限を含む（補集合が開なので、極限が外にあれば点列がやがて外に出て矛盾）。CP から $z\\in\\bigcup_k\\operatorname{cl}A_k$。$A_k$ の相異性も逐次性も使っていない。\n- **ステップ 2**：$S$ が列閉なら逐次性の定義から閉。$A\\subseteq\\operatorname{cl}A$ より $\\bigcup\\mathcal S\\subseteq S$ なので $\\operatorname{cl}\\bigcup\\mathcal S\\subseteq S$。逆の包含は閉包の単調性（issues に記載）。\n- **ステップ 3**：$S$ の点列 $s_m\\to z$ を任意にとる。(i) 部分列も $z$ に収束し、$\\operatorname{cl}A$ は閉なので $z\\in\\operatorname{cl}A$。(ii) 各元の現れる $m$ が有限個なので、有限個の元が現れる $m$ の合併も有限で、次の $m_{k+1}$ を選べる（$m_1$ は任意）。各 $k$ で新しい元がそれ以前の全ての元と異なるので、全体が互いに相異なる。$A^{(m_k)}\\in\\mathcal S\\subseteq\\mathcal A$ なので (b) が使え、得られる $\\operatorname{cl}A^{(m_k)}$ は $S$ に含まれる。\n- **ステップ 4**：(i) は「ある元が無限回現れる」、(ii) はその否定なので、場合分けは尽きている。\n\n依存する台帳の補題と外部の引用はない。\n\n## 端の場合\n\n- $Y=\\emptyset$：(b) は空虚に真。$\\mathcal A\\subseteq\\{\\emptyset\\}$ で (a) も真。\n- $\\mathcal A=\\emptyset$、$\\mathcal S=\\emptyset$：両辺とも空集合。\n- $\\mathcal A$ が有限：(b) は空虚に真で、証明では常に (i) になる。有限族は CP なので整合する。\n- $\\emptyset\\in\\mathcal A$：$\\operatorname{cl}\\emptyset=\\emptyset$ から点は選ばれず、支障はない。\n- 孤立点、定値の点列：(i) または (ii) でそのまま扱える。\n\n## 攻撃\n\n- 極限が一意でない例：$\\mathbb N$ の補有限位相（第一可算なので逐次）と一点集合の族。$A_k=\\{k+1\\}$、$z_k=k+1$、$z=0$ で (b) は偽。$\\bigcup_kA_k$ は無限な真部分集合で閉でないので (a) も偽。同値と整合する。\n\n## 仮定を外すとどこが壊れるか\n\n- $Y$ が逐次空間：外すとステップ 2 の「列閉なら閉」が壊れる。反例：非可算集合の補可算位相と一点集合の族。収束点列はやがて定値なので (b) は空虚に真だが、非可算な真部分集合は閉でないので (a) は偽。(a)⇒(b) では未使用。\n- $\\mathcal A$ は任意の部分集合族：制限ではない。元の開性、閉性、空でないことは未使用。\n- 分離公理：仮定されておらず、どの段でも使われていない。\n- (b) の「互いに相異なる」：ステップ 3(ii) で満たされることを確かめた。重複する場合は (i) が扱う。"
+}

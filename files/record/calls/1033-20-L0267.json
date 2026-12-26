@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0267",
+  "stmt": "Proj.L0267.Stmt",
+  "stmt_file": "import Mathlib.Data.Set.Finite.Basic\nimport Mathlib.Data.Set.Finite.Range\n\n/-!\n# Statement of Lemma `L-0267`\n\nThis file states `Proj.L0267.Stmt`, corresponding to ledger lemma `L-0267`.\n\nFinite sequences of natural numbers are modelled as `List ℕ` (the empty list\nincluded), and \"`s` is an initial segment of `t`\" (equality allowed) is the\nlist prefix relation `s <+: t`.\n\nLet `A` be a set of finite sequences satisfying the condition\n\n(∗) for every `x : ℕ → ℕ`, if for all `n` the set `{s ∈ A | x|ₙ <+: s}` is\ninfinite, then `x|ₙ ∈ A` for some `n`.\n\nThen there is a finite `F ⊆ A` such that for every nondecreasing `b : ℕ → ℕ`,\nif `T_b ∩ A` is nonempty then `T_b ∩ F` is nonempty, where `T_b` is the set of\nfinite sequences bounded termwise by `b`.\n\nThe lemma has no ledger dependencies and uses no topological definitions, so\n`Proj.Defs` is not imported.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0267\n\n/-- The initial segment `x|ₙ = [x 0, …, x (n - 1)]` of length `n` of\n`x : ℕ → ℕ`. -/\ndef seg (x : ℕ → ℕ) (n : ℕ) : List ℕ := (List.range n).map x\n\n/-- `T b`: the finite sequences `s` with `s(i) ≤ b(i)` for all `i < |s|`. -/\ndef T (b : ℕ → ℕ) : Set (List ℕ) :=\n  {s | ∀ (i : ℕ) (hi : i < s.length), s[i] ≤ b i}\n\n/-- Condition (∗): for every `x : ℕ → ℕ`, if every initial segment of `x` is an\ninitial segment of infinitely many members of `A`, then some initial segment of\n`x` belongs to `A`. -/\ndef SegCond (A : Set (List ℕ)) : Prop :=\n  ∀ x : ℕ → ℕ, (∀ n : ℕ, {s ∈ A | seg x n <+: s}.Infinite) → ∃ n : ℕ, seg x n ∈ A\n\nend Aux.L0267\n\nopen Aux.L0267 in\n/-- Ledger `L-0267`: if `A` satisfies (∗) (`Proj.Aux.L0267.SegCond`), then there is\na finite `F ⊆ A` such that for every nondecreasing `b : ℕ → ℕ`, `T b ∩ A ≠ ∅`\nimplies `T b ∩ F ≠ ∅`. The set `F` is chosen before `b`. -/\nabbrev L0267.Stmt : Prop :=\n  ∀ A : Set (List ℕ), SegCond A →\n    ∃ F : Set (List ℕ), F.Finite ∧ F ⊆ A ∧\n      ∀ b : ℕ → ℕ, (∀ i : ℕ, b i ≤ b (i + 1)) →\n        (T b ∩ A).Nonempty → (T b ∩ F).Nonempty\n\nopen Aux.L0267 in\n/-- Sanity check: `seg x n` has length `n` and its `i`-th entry is `x i`. -/\nexample (x : ℕ → ℕ) (n : ℕ) :\n    (seg x n).length = n ∧ ∀ (i : ℕ) (hi : i < (seg x n).length), (seg x n)[i] = x i := by\n  simp [seg]\n\nopen Aux.L0267 in\n/-- Nonvacuity witness: the infinite set `A` of all sequences of length one\nsatisfies (∗) (every `x` has `x|₁ ∈ A`), and `T b ∩ A` is nonempty\nfor the nondecreasing sequence `b = 0`. -/\nexample : ∃ A : Set (List ℕ), A.Infinite ∧ SegCond A ∧\n    ∃ b : ℕ → ℕ, (∀ i, b i ≤ b (i + 1)) ∧ (T b ∩ A).Nonempty := by\n  refine ⟨Set.range fun k : ℕ => [k], Set.infinite_range_of_injective ?_, ?_,\n    fun _ => 0, fun _ => le_rfl, [0], ?_, 0, rfl⟩\n  · intro a b h\n    simpa using h\n  · intro x _\n    exact ⟨1, x 0, by simp [seg]⟩\n  · intro i hi\n    have : i = 0 := by simpa using hi\n    subst this\n    simp\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0267\n\n/-!\n# Proof of Lemma `L-0267`\n\nInformal proof: `ledger/proofs/L-0267.md`. Ledger dependencies: none.\nNo other `Proj.*` file is imported (to keep the kernel replay within memory).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0267`. Depends on no other ledger lemma. -/\ntheorem L0267 : L0267.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0267.seg",
+    "Proj.Aux.L0267.T",
+    "Proj.Aux.L0267.SegCond"
+  ],
+  "correspondence": [
+    {
+      "informal": "ℕ の有限列全体（空列を含む）",
+      "lean": "List ℕ"
+    },
+    {
+      "informal": "長さ n の始切片 x|_n",
+      "lean": "seg x n := (List.range n).map x"
+    },
+    {
+      "informal": "s ⊆ t（始切片、等号を含む）",
+      "lean": "s <+: t（List.IsPrefix）"
+    },
+    {
+      "informal": "b ∈ 𝔹（非減少列）",
+      "lean": "b : ℕ → ℕ と仮定 ∀ i, b i ≤ b (i + 1)"
+    },
+    {
+      "informal": "T_b",
+      "lean": "T b := {s | ∀ i (hi : i < s.length), s[i] ≤ b i}"
+    },
+    {
+      "informal": "条件 (∗)",
+      "lean": "SegCond A := ∀ x, (∀ n, {s ∈ A | seg x n <+: s}.Infinite) → ∃ n, seg x n ∈ A"
+    },
+    {
+      "informal": "有限集合 F ⊆ A が存在して",
+      "lean": "∃ F : Set (List ℕ), F.Finite ∧ F ⊆ A ∧ …（F は b より先に選ぶ）"
+    },
+    {
+      "informal": "すべての b ∈ 𝔹 について T_b ∩ A ≠ ∅ ⇒ T_b ∩ F ≠ ∅",
+      "lean": "∀ b, (∀ i, b i ≤ b (i + 1)) → (T b ∩ A).Nonempty → (T b ∩ F).Nonempty"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "対処済み: List.range n は 0,…,n-1。seg x n の長さが n で i 番目が x i であることを example で証明した"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: A → F → b の順。(∗) の「すべての n」は前提の中だけにかかる"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "該当なし"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: Set と Set.Finite / Set.Infinite を使用"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "対処済み: 無限集合は Set.Infinite"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    },
+    {
+      "item": "リストの添字の範囲外",
+      "result": "対処済み: 範囲の証明つきの s[i] を使い、既定値は現れない"
+    }
+  ],
+  "nonvacuity": "示した（長さ 1 の列全体の集合 A は無限で (∗) を満たし、b = 0 で T b ∩ A が空でないことを example で証明）",
+  "compile": "ok（lake build Proj.Lemmas.L0267 が成功。証明ファイルの sorry の警告のほかに、主張ファイルの Mathlib の import 2 件に module システムについての警告が出る）",
+  "return_reason": null
+}

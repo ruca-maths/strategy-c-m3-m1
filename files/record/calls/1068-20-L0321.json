@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0321",
+  "stmt": "Proj.L0321.Stmt",
+  "stmt_file": "import Proj.Statements.L0188\n\n/-!\n# Statement of Lemma `L-0321`\n\nThis file states `Proj.L0321.Stmt`, corresponding to ledger lemma `L-0321`.\n\nLet `Y` be a topological space (`Y : Type`, per G0 decision; no separation axiom is\nassumed), let `M ⊆ Y` be a subspace such that every point of `Y \\ M` is an isolated\npoint of `Y`, and let `r : Y → M` be a continuous map with `r|_M = id_M`.\nThen `A_H(M) ⊆ A_H(Y)`.\n\n`A_H` is `Proj.Aux.L0188.AH`, borrowed from the frozen statement file of `L-0188`.\n`A_H(M)` is formed in the subspace `↥M` and embedded into `Y` via `Subtype.val`.\n\nLedger dependency: `L-0188` (only for the definition of `A_H`).\n-/\n\nnamespace Proj\n\nopen Aux.L0188 in\n/-- Ledger `L-0321`: let `Y` be an arbitrary topological space and `M ⊆ Y` a subset such\nthat `{y}` is open in `Y` for every `y ∉ M`. If `r : Y → ↥M` is continuous and `r m = m`\nfor every `m : ↥M`, then the image in `Y` of `A_H(↥M)` is contained in `A_H(Y)`\n(`Proj.Aux.L0188.AH`). -/\nabbrev L0321.Stmt : Prop :=\n  ∀ (Y : Type) [TopologicalSpace Y] (M : Set Y),\n    (∀ y : Y, y ∉ M → IsOpen ({y} : Set Y)) →\n    ∀ r : Y → ↥M, Continuous r → (∀ m : ↥M, r (m : Y) = m) →\n      Subtype.val '' AH ↥M ⊆ AH Y\n\n/-- Nonvacuity witness: in the discrete space `Bool`, the proper subset `M = {true}` with\nthe constant map `r` satisfies all hypotheses of `L0321.Stmt`, and `A_H(↥M)` is\nnonempty. -/\nexample : ∃ (Y : Type) (_ : TopologicalSpace Y) (M : Set Y) (r : Y → ↥M),\n    (∃ y : Y, y ∉ M) ∧ (∀ y : Y, y ∉ M → IsOpen ({y} : Set Y)) ∧\n      Continuous r ∧ (∀ m : ↥M, r (m : Y) = m) ∧ (Aux.L0188.AH ↥M).Nonempty := by\n  refine ⟨Bool, inferInstance, {true}, fun _ => ⟨true, rfl⟩, ⟨false, by simp⟩,\n    fun _ _ => isOpen_discrete _, continuous_const, fun m => Subtype.ext m.property.symm,\n    ⟨true, rfl⟩, {Set.univ}, ?_, ?_, ?_, ?_⟩\n  · rintro _ rfl; exact isOpen_univ\n  · intro 𝒜' h\n    rcases Set.subset_singleton_iff_eq.mp h with rfl | rfl <;> simp\n  · rintro _ rfl; exact subset_closure trivial\n  · intro O _ hO\n    exact ⟨Set.univ, rfl, fun x _ => (Subtype.ext x.property : x = ⟨true, rfl⟩) ▸ hO⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0321\n\n/-!\n# Proof of Lemma `L-0321`\n\nLedger dependency: `L-0188`, used only through the definition `Proj.Aux.L0188.AH`\n(the theorem `Proj.L0188` itself is not needed).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0321`. See `Proj.L0321.Stmt`. -/\ntheorem L0321 : L0321.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "Y は位相空間（分離公理なし）",
+      "lean": "∀ (Y : Type) [TopologicalSpace Y]"
+    },
+    {
+      "informal": "M ⊆ Y は部分空間",
+      "lean": "M : Set Y、↥M の部分空間位相（標準インスタンス）"
+    },
+    {
+      "informal": "Y∖M の全ての点が Y の孤立点",
+      "lean": "∀ y : Y, y ∉ M → IsOpen ({y} : Set Y)"
+    },
+    {
+      "informal": "r : Y → M は連続",
+      "lean": "r : Y → ↥M, Continuous r"
+    },
+    {
+      "informal": "r|_M = id_M",
+      "lean": "∀ m : ↥M, r (m : Y) = m"
+    },
+    {
+      "informal": "A_H(Z)",
+      "lean": "Proj.Aux.L0188.AH Z（凍結済みの L-0188 の主張ファイルから借用）"
+    },
+    {
+      "informal": "CP（閉包保存）",
+      "lean": "Proj.IsClosurePreserving（AH の定義の中）"
+    },
+    {
+      "informal": "A_H(M) ⊆ A_H(Y)",
+      "lean": "Subtype.val '' AH ↥M ⊆ AH Y"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: A_H(M) は ↥M の中で作り、Subtype.val の像で Y に埋め込む。r の値域は ↥M で、r (m : Y) = m は ↥M の等式"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: Y, M, 孤立点の仮定, r の順で、すべて全称"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: TopologicalSpace Y だけ。分離公理は仮定しない"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: すべて Set。有限性の仮定はない"
+    },
+    {
+      "item": "宇宙",
+      "result": "対処済み: 既存の主張ファイルと MainStatement に合わせて Y : Type とした"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    },
+    {
+      "item": "端点（空の場合）",
+      "result": "対処済み: 制限を加えていない。Y が空のとき結論は自明に成り立ち、M が空で Y が空でないとき r は存在しない"
+    }
+  ],
+  "nonvacuity": "示した（主張ファイルの example: 離散空間 Bool、M = {true}、定値写像 r。M は真部分集合で、A_H(↥M) は空でない。sorry なし）",
+  "compile": "ok（build Proj.Lemmas.L0321 が成功。L0321 で sorry の警告 1 件。ほかに、Proj/Defs.lean の import について module system の利用を勧める既存の警告が出る）",
+  "return_reason": null
+}

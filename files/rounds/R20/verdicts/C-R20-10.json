@@ -1,0 +1,58 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定（Proj.IsM3(X)、¬ Proj.IsM1(X)、cl_X(A_H(X)) = X、U := int_X(cl_X(K_H(X))) ≠ ∅）および B の定義（U が Baire なら B := U、非 Baire なら B := G(U)）のもとで、3 条件の排他的・網羅的分類と各分岐の結論 (1)(2)(3) が過不足なく主張・証明されている。なお (1)(2) では ¬ Proj.IsM1(W) を主張していない旨も明記されており、[L-0239](2)(3) の適用も W = U の場合に限定されている。一方向制約（[L-0151](1)・[L-0192](1)・[L-0224](3) の逆向き禁止、[L-0161]・Q-0019 不使用）および [L-0109](iii) の誤用はいずれも認められない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "主張の記号導入部（第一類空間の定義参照）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「疎閉集合・第一類集合・第一類空間・Baire 空間は `[L-0232]`」とあるが、`第一類空間`（および `非第一類空間`）の明示的な定義は `[L-0235]` にある（`[L-0232]` には「空空間も空に Baire かつ第一類」という括弧書きの言及のみ）。",
+      "counterexample": null,
+      "suggested_fix": "「疎閉集合・第一類集合・Baire 空間は `[L-0232]`、第一類空間は `[L-0235]`」と書き分ける。"
+    },
+    {
+      "location": "証明 2・3 における同ラウンド補題候補の参照",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "証明本文では `C-R20-06`–`C-R20-09` を「依存する非 Baire・$G(U) = \\emptyset$ 禁止補題」「依存する Baire 第一可算核・$D$-痕跡復元・層 CP 禁止の各補題」と記述的に参照しており、ID が明記されていない（`depends_on` と `unverified_premises` には明記済み）。",
+      "counterexample": null,
+      "suggested_fix": "台帳登録時に各参照箇所を正式な台帳 ID（例: `[L-xxxx]`）で明記する。"
+    },
+    {
+      "location": "証明 3 の Baire 開部分空間遺伝および $A_H(B), K_H(B)$・$G_A(W) = W$ の確認",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a)「開部分空間 Baire 遺伝」は正当な事実（`C-R20-06` ステップ 3・`C-R20-08` ステップ 1 にも 3 行の直接証明あり）だが、本補題本文には根拠の一行が省かれている。(b) $B \\neq \\emptyset$ に対する $A_H(B) = A_H(U) \\cap B$ と $K_H(B) = K_H(U) \\cap B$ の非空性・$B$-稠密性・$B$-内部空性、および $W$ における $G_A(W) := \\operatorname{int}_W(\\operatorname{cl}_W(A_H(W))) = W$（`[L-0238]`(2c) の $G_{\\mathrm{good}}(\\mathcal{Q}_W)$ を $W$ の稠密 $G_\\delta$ として読む際や `[L-0240]`(2) との接続で使用）が一行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "開部分空間の Baire 性（$W$-稠密開集合 $D_j$ に対し $D_j \\cup (B \\setminus \\operatorname{cl}_B(W))$ をとる）と、$B \\in \\tau_U$ かつ $A_H(U), K_H(U)$ が互いに素で $U$-稠密であることから $A_H(B), K_H(B)$（同様に $A_H(W), K_H(W)$）が非空・稠密・内部空となり $G_A(W) = W$ となることを一言添える。"
+    },
+    {
+      "location": "主張 (1) の第一可算核に関する括弧書き",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「稠密 $G_\\delta$ 第一可算点核 $G_{\\mathrm{1st}} \\subseteq C_{\\mathrm{CP}}(W) \\subseteq A_H(W)$（`Proj.IsM1(G_{\\mathrm{1st}})`、$\\sigma$-離散 $\\pi$-基を持ち、ccc／可分なら第二可算）」は、「$\\sigma$-離散 $\\pi$-基を持つ」および「ccc／可分」の主語が $W$ か $G_{\\mathrm{1st}}$ かやや曖昧である。ただし数学的にはどちらの解釈でも真である（$W$ には `C-R20-06`(3a) より $\\sigma$-離散 $\\pi$-基 $\\mathcal{P}_{P2}$ があり、$G_{\\mathrm{1st}}$ には稠密性と `C-R20-06`(3d) より $\\sigma$-離散開基すなわち $\\sigma$-離散 $\\pi$-基 $\\mathcal{P}_{P2}|_{G_{\\mathrm{1st}}}$ がある；また $G_{\\mathrm{1st}}$ の稠密性より $G_{\\mathrm{1st}}$ が ccc／可分なら $W$ も ccc／可分となるため `C-R20-06`(4) より $G_{\\mathrm{1st}}$ が第二可算となる）。",
+      "counterexample": null,
+      "suggested_fix": "「$W$ は $\\sigma$-離散 $\\pi$-基を持ち、$G_{\\mathrm{1st}}$ は `Proj.IsM1` かつ $\\sigma$-離散開基を持ち、$W$（または $G_{\\mathrm{1st}}$）が ccc／可分なら $G_{\\mathrm{1st}}$ は第二可算」のように主語を明示する。"
+    },
+    {
+      "location": "主張 (2) の $G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W)$ の表現",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "「$G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W) \\subseteq W \\setminus Z^K(W)$ の全点で同時有限回避付き区間被覆が成立し」は全称命題としては `[L-0240]`(2a)(2b) から完全に成立するが、交わり $G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W)$ 自体の非空性は主張も証明もされていない（空集合の場合、全称部分は空に真）。",
+      "counterexample": null,
+      "suggested_fix": "非空性は主張していない旨を注記しておくと誤読を防げる。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "上流の同ラウンド補題候補（C-R20-06, C-R20-07, C-R20-08, C-R20-09；盲目検証済みだが台帳未登録）",
+    "ZFC の選択公理（Classical.choice / 可算選択 / 従属選択；C-R20-06..09 および [L-0146], [L-0234], [L-0235], [L-0238], [L-0239], [L-0240] 経由）",
+    "依存補題 [L-0218], [L-0229], [L-0235], [L-0239], [L-0240] が前提とする標準事実（Urysohn の補題、Weierstrass の M 判定法および一様収束極限の連続性、|(0, 1)| = 2^{\\aleph_0}、Zorn の補題）",
+    "C-R20-08 経由の [L-0157](1)（第二可算性の前半のみ使用）"
+  ],
+  "most_suspicious_step": "分岐 (1) における $Z^K(W) = W$ の導出（$W := \\operatorname{int}_B(Z^K(B))$ に対して $H \\in \\tau_B$, $H \\subseteq O \\subseteq W$ から $\\partial_W(H) \\cap K_H(W) \\subseteq \\partial_B(H) \\cap K_H(B) = \\emptyset$ を得る箇所）と、分岐 (2) における `[L-0240]`(1a) の適用（`¬ Proj.IsM1(W)` や Baire 仮定なしに $|K_H(W) \\cap O| < 2^{\\aleph_0} \\implies O \\subseteq Z^K(W)$ を使う箇所）。いずれも台帳定義・主張を直接照合し、完全に成り立つことを確認した。",
+  "details": "## 検証の詳細（盲目補題検証: C-R20-10）\n\n### 1. 主張と仮定の照合・制約確認\n- 仮定: $(X, \\tau)$ が `Proj.IsM3(X)`、`¬ Proj.IsM1(X)`、$\\operatorname{cl}_X(A_H(X)) = X$、$U := \\operatorname{int}_X(\\operatorname{cl}_X(K_H(X))) \\neq \\emptyset$ を満たす。これは `[L-0212]` の仮定と完全に一致する。\n- $B$ の定義: $(U, \\tau_U)$ が Baire なら $B := U$、非 Baire なら $B := G(U)$（`[L-0235]`）。排中律より $B \\in \\tau_U$ は一意に定まる。\n- 3 分岐の条件 ($B \\neq \\emptyset \\land \\operatorname{int}_B(Z^K(B)) \\neq \\emptyset$, $B \\neq \\emptyset \\land \\operatorname{int}_B(Z^K(B)) = \\emptyset$, $B = \\emptyset$) は排中律により真に排他的かつ網羅的である。\n- 一方向制約チェック:\n  - `[L-0151](1)`・`[L-0192](1)`・`[L-0224](3)` の逆向き使用: なし（いずれも未引用）。\n  - `[L-0161]`・`Q-0019` の使用: なし。\n  - `[L-0109](iii)` の非 $M_1$ 空間への誤用: なし。\n  - `(1)(2)` において `¬ Proj.IsM1(W)` は主張しておらず、使用する全依存補題（`C-R20-06`, `C-R20-07`, `C-R20-08`, `[L-0234]`, `[L-0238]`, `[L-0240]`）も `¬ Proj.IsM1(W)` を要求しない。`[L-0239](2)(3)` の適用は $W = U$ の場合（このとき $(X, \\tau)$ 自体がクラス (B) かつ $U$ が Baire かつ $Z^K(U) = U$）に限定されている。\n\n### 2. 台帳依存の状態確認\n`ledger/ledger.jsonl` にて以下すべての依存が `非形式検証済み` であることを確認した:\n- `[L-0002]`, `[L-0004]`, `[L-0005]`, `[L-0146]`（形式検証済み）\n- `[L-0184]`, `[L-0188]`, `[L-0194]`, `[L-0212]`, `[L-0220]`, `[L-0232]`, `[L-0234]`, `[L-0235]`, `[L-0238]`, `[L-0239]`, `[L-0240]`（非形式検証済み）\nまた同ラウンド上流依存 `C-R20-06`, `C-R20-07`, `C-R20-08`, `C-R20-09` の仮定・主張を照合した。\n\n### 3. ステップごとの検査\n\n#### ステップ 1\n- `[L-0212](1)` より $U \\neq \\emptyset$、$(U, \\tau_U)$ は $M_3$、$A_H(U) = A_H(X) \\cap U$ と $K_H(U) = K_H(X) \\cap U$ はともに非空・$U$-稠密・$U$-内部空。問題なし。\n- 3 条件の排他性・網羅性は排中律より成立。問題なし。\n\n#### ステップ 2（$B = \\emptyset$）\n- $U \\neq \\emptyset$ なので、$(U, \\tau_U)$ が Baire なら $B = U \\neq \\emptyset$ となり矛盾。よって $(U, \\tau_U)$ は非 Baire かつ $G(U) = B = \\emptyset$。\n- `C-R20-09` の仮定（クラス (B) かつ $(U, \\tau_U)$ 非 Baire かつ $G(U) = \\emptyset$）がすべて満たされる。\n- `C-R20-09`(1)(2)(i)(ii)(iii) の結論が `C-R20-10`(3) の主張と逐一一致することを確認した。\n\n#### ステップ 3 共通部（$B \\neq \\emptyset$）\n- $B \\in \\tau_U$ は非空 Baire（$U$ が Baire なら $B = U$、非 Baire なら `[L-0235](2)` より $G(U)$ が Baire）。\n- `[L-0005]` より $(B, \\tau_B)$ は $M_3$、`[L-0002]` より $(U, \\tau_U)$ と $(B, \\tau_B)$ は $T_3$。\n- `[L-0188](3)` より $A_H(B) = A_H(U) \\cap B$、$K_H(B) = K_H(U) \\cap B$。\n- $B \\in \\tau_U$ が非空で $A_H(U), K_H(U)$ が互いに素かつ $U$-稠密（`[L-0212](1)`、`[L-0194](2)`）であるため、任意の非空 $O \\in \\tau_B \\subseteq \\tau_U$ が双方と交わり、$A_H(B)$ と $K_H(B)$ はともに非空・$B$-稠密・$B$-内部空となる。\n\n#### ステップ 3 分岐 (1)（$\\operatorname{int}_B(Z^K(B)) \\neq \\emptyset$）\n- $W := \\operatorname{int}_B(Z^K(B)) \\in \\tau_B \\subseteq \\tau_U$ は空でない開部分空間。\n- Baire 性は開部分空間へ遺伝する（任意の $W$-稠密開列 $\\{D_j\\}$ に対し $\\widetilde{D}_j := D_j \\cup (B \\setminus \\operatorname{cl}_B(W))$ は $B$-稠密開であり、非空 $O \\in \\tau_W \\subseteq \\tau_B$ で $O \\cap \\bigcap_j D_j = O \\cap \\bigcap_j \\widetilde{D}_j \\neq \\emptyset$）。\n- `[L-0005]`・`[L-0002]`・`[L-0188](3)`・`[L-0194](2)` より $(W, \\tau_W)$ は $M_3, T_3$ であり $A_H(W) = A_H(B) \\cap W = A_H(U) \\cap W$、$K_H(W) = K_H(B) \\cap W = K_H(U) \\cap W$ はともに非空・$W$-稠密・$W$-内部空。\n- $Z^K(W) = W$ の確認: 任意 $x \\in W$ と $O \\in \\tau_W$ ($x \\in O$) に対し $O \\in \\tau_B$ かつ $x \\in Z^K(B)$ より $x \\in H \\subseteq O$ かつ $\\partial_B(H) \\cap K_H(B) = \\emptyset$ なる $H \\in \\tau_B$ が存在。$H \\subseteq O \\subseteq W$ より $H \\in \\tau_W$、`[L-0004](1)` より $\\operatorname{cl}_W(H) = \\operatorname{cl}_B(H) \\cap W$ ゆえ $\\partial_W(H) = \\partial_B(H) \\cap W \\subseteq \\partial_B(H)$、`[L-0188](3)` より $K_H(W) = K_H(B) \\cap W \\subseteq K_H(B)$、したがって $\\partial_W(H) \\cap K_H(W) = \\emptyset$。よって $Z^K(W) = W$。\n- `C-R20-06`（仮定: Baire $M_3$）: (1)(2)(3a)(3c)(3d)(4) より第一可算核 $G_{\\mathrm{1st}}$ の全性質が成立。\n- `C-R20-07`(2)（仮定: $M_3$ と稠密 $D \\subseteq A_H(W)$）: $A_H(W)$・$C_{\\mathrm{CP}}(W)$ の痕跡特徴付けが成立（$A_H(W)$ 稠密ゆえそのような $D$ は存在する）。\n- `C-R20-08`(1)(2a)（仮定: 非空 Baire $M_3$ かつ $A_H(W), K_H(W)$ がともに稠密・内部空）: $\\sigma$-CP 閉被覆の内部和稠密性・層 CP 閉層分解禁止が成立。\n- `[L-0234](1)(3)(4)`（仮定: $M_3$ + Baire + 任意の閉 $\\sigma$-CP 準基 $\\mathcal{Q}_W$）および `[L-0238](2b)(2c)`（同上；$G_A(W) = W$）が成立。\n- $W = U$ のとき: $W = B = U$ より $(U, \\tau_U)$ は Baire かつ $Z^K(U) = U$ であり、元の仮定と合わせて `[L-0239]` の全仮定（クラス (B) + $U$ Baire + $Z^K(U) = U$）を満たすため、`[L-0239](2)(3)` が成立。\n\n#### ステップ 3 分岐 (2)（$\\operatorname{int}_B(Z^K(B)) = \\emptyset$）\n- $W := B$ は空でない Baire $M_3$ 開部分空間であり、$A_H(W), K_H(W)$ は非空・$W$-稠密・$W$-内部空、$\\operatorname{int}_W(Z^K(W)) = \\emptyset$（同値に $W \\setminus Z^K(W)$ は $W$-稠密）。\n- もしある非空 $O \\in \\tau_W$ で $|K_H(W) \\cap O| < 2^{\\aleph_0}$ ならば、`[L-0240](1a)`（任意の $M_3$ 空間で成立）より $O \\subseteq Z^K(W)$ となり、$O$ の開性より $\\emptyset \\neq O \\subseteq \\operatorname{int}_W(Z^K(W)) = \\emptyset$ で矛盾。よって全非空 $O \\in \\tau_W$ で $|K_H(W) \\cap O| \\ge 2^{\\aleph_0}$。\n- 任意の閉 $\\sigma$-CP 準基 $\\mathcal{Q}_W$（`[L-0146]` より存在）に対し、`[L-0234](3)` より $K_H(W) \\subseteq E_{\\neg\\mathrm{CP}}(W) \\subseteq W \\setminus V(\\mathcal{Q}_W)$ は $W$-第一類。\n- `[L-0238](1b)(2c)` より $G_{\\mathrm{good}}(\\mathcal{Q}_W)$ は $G_A(W) = W$ の稠密 $G_\\delta$ 部分集合（非空・Baire・補第一類）であり、$G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W) \\subseteq W \\setminus Z^K(W)$。\n- `[L-0240](2a)(2b)` より、$G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W)$ の任意の点 $x$ と任意の開近傍 $O \\in \\tau_W$ ($x \\in O$) に対し同時有限回避付き区間被覆が成立。\n- `C-R20-06`, `C-R20-07`, `C-R20-08` の仮定はすべて分岐 (1) と同様に満たされる。\n\n### 4. 端点・退化ケース\n- $B = \\emptyset$ のときは分岐 (3) のみが適用され、$B \\neq \\emptyset$ のときは $W \\neq \\emptyset$ が分岐 (1)(2) のいずれでも保証される。\n- $G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W) = \\emptyset$ の可能性は排除されていないが、主張は全称量化なので空に真となり矛盾しない。\n- $\\mathcal{Q}_W$ の層に空集合や $\\{\\emptyset\\}$ が混じる 3 端点は `[L-0234]`, `[L-0238]` の仮定で許容されている。\n\n### 5. 総合判定\nすべての論理ステップと依存補題の仮定充足を検査し、致命的・重大な欠陥は一切なかった。軽微な記述・引用上の注記 5 点のみあり、上流の同ラウンド補題候補および ZFC 選択公理・標準事実を前提に含むため **前提つき合格（confidence: 0.95）** と判定する。"
+}

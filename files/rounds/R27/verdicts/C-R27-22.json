@@ -1,0 +1,12 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は主張の (a)⇒(b) と (b)⇒(a) の両方向を、書かれた仮定（T_1、逐次、L の元は空でない開集合）だけで示している。仮定の追加や量化子の変更はない。A_H の定義は L-0188 と L-0276 の記述と一致する。",
+  "verdict": "合格",
+  "confidence": 0.97,
+  "issues": [],
+  "lemma_verdicts": [{ "id": "C-R27-22", "verdict": "合格", "confidence": 0.97 }],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3(ii)：どの L も有限回しか現れない場合に相異なる部分列を選び、(b2) を z≠p のときだけ使う場合分け。確かめた結果、正しい。",
+  "details": "## 依存の確認\n- [L-0188] は A_H の定義としてだけ使われている（(1)〜(3) の結論や T_3 の仮定は使わない）。\n- [L-0276] は非形式検証済みで、任意の位相空間で成り立つ主張なので、適用の条件は「L の元が空でない開集合」と (ii-1)(ii-2) だけである。使われる (ii)⇒(i) は自分でも証明し直した：p の開近傍 O ごとに $W_O:=\\bigcup\\{L\\in\\mathcal L: L\\subseteq O\\}$ とおく。p の任意の開近傍 O' に対し、(ii-1) で $L\\subseteq O\\cap O'$ がとれ、L は空でないので $p\\in\\operatorname{cl}W_O$。$x\\in\\operatorname{cl}\\bigcup_{O\\in S}W_O$ なら、x=p のときは S が空でないので明白、x≠p のときは (ii-2) よりある $O\\in S$ と $L\\subseteq O$ で $x\\in\\operatorname{cl}L\\subseteq\\operatorname{cl}W_O$。よって $\\{W_O\\}$ は証拠になる。\n\n## 各ステップ\n- 1：$p\\in\\operatorname{cl}W$ から W は空でない。(b2) は、$z\\in\\operatorname{cl}\\bigcup_k\\operatorname{cl}L_k\\subseteq\\operatorname{cl}\\bigcup_kL_k$ と、部分族 $\\{L_k\\}$ への閉包保存性から従う。z≠p は不要。正しい。\n- 2：(ii-1) と (b1) は同文。(ii-2) の書き直しも正しい。\n- 3(i)：z の任意の開近傍は十分大きい全ての m で $s_m$ を含み、無限個の m で $s_m=p$ なので p を含む。$z\\in\\operatorname{cl}\\{p\\}=\\{p\\}$。正しい。\n- 3(ii)：ある L が無限回現れれば、部分列の極限として $z\\in\\operatorname{cl}L$。どの L も有限回なら、既出の有限個の集合が現れる番号は有限個なので、次の番号を選び続けられる。z=p は S に入り、z≠p は (b2) で処理される。極限が一意でない（Hausdorff でない）場合も、z は任意の極限なので問題ない。正しい。\n- 4：逐次性で S は閉。$\\bigcup\\mathcal L'\\subseteq S$ から $\\operatorname{cl}\\bigcup\\mathcal L'\\subseteq S$。正しい。\n- 5：L-0276 の適用条件は満たされる。正しい。\n\n## 端の場合\n- $\\mathcal L'=\\emptyset$：S={p} で、x は存在しない。証明に記載がある。\n- $\\mathcal L$ または $\\mathcal L'$ が有限：相異なる無限列がなく (b2) は空に成り立つ。証明では常に「ある L が無限回現れる」側に入り、問題ない。\n- p が孤立点、または Y が 1 点：$\\mathcal L=\\{\\{p\\}\\}$ で (a)(b) とも成り立つ。\n- $p\\in\\operatorname{cl}L$ となる L がある場合：$s_m=p$ の項は (i) か有限個の除外で処理され、矛盾しない。\n\n## 攻撃\n(b2) は z=p の場合に何も言わないので、ここで S が閉でなくなる可能性を調べたが、S に p を加えてあるので問題ない。(b2) は相異なる $L_k$ だけを扱うが、同じ L が繰り返される場合は cl L の閉性で処理される。反例は作れなかった。\n\n## 仮定を外すとどこが壊れるか\n- T_1：ステップ 3(i) の $\\operatorname{cl}\\{p\\}=\\{p\\}$ が壊れる（使うのは {p} が閉であることだけ）。\n- 逐次性：ステップ 4 の「列閉な S は閉」が壊れる。\n- $\\mathcal L$ の元が空でない：ステップ 5（L-0276 の適用）が壊れる。$\\{\\emptyset\\}$ は (b1)(b2) を満たしてしまう。\n- $\\mathcal L$ の元が開：ステップ 5 が壊れる（証拠の族が開集合族にならない）。\n- M_3 性：未使用（主張でも仮定していない）。"
+}

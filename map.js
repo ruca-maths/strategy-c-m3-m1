@@ -122,6 +122,10 @@
     edges = graph.edges.filter(e => byId.has(e.from) && byId.has(e.to)).map(e => ({ ...e, a: byId.get(e.from), b: byId.get(e.to) }));
     adj = new Map(nodes.map(n => [n.id, new Set()]));
     for (const e of edges) { adj.get(e.from).add(e.to); adj.get(e.to).add(e.from); }
+    // ばねの力は線の本数だけ足し合わされ、線が集まる点では配置計算が発散するので、本数が多い点の線は弱める
+    const deg = new Map();
+    for (const e of edges) { deg.set(e.from, (deg.get(e.from) || 0) + 1); deg.set(e.to, (deg.get(e.to) || 0) + 1); }
+    for (const e of edges) e.soft = 1 / Math.max(1, Math.max(deg.get(e.from), deg.get(e.to)) / 16);
     for (const n of nodes) {
       const out = edges.filter(e => e.a === n && (e.type === 'dep' || e.type === 'uses' || e.type === 'def')).length;
       n.r = KIND[n.kind].base + (n.kind === 'lemma' ? Math.sqrt(out) * 1.5 : n.kind === 'def' ? Math.sqrt(out) * 0.45 : n.kind === 'concept' ? Math.sqrt(out) * 0.6 : 0);
@@ -171,7 +175,7 @@
     for (const e of edges) {
       const s = EDGE[e.type], a = e.a, b = e.b;
       const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-      const f = (d - s.len) / d * s.k * alpha;
+      const f = (d - s.len) / d * s.k * e.soft * alpha;
       const wa = a.kind === 'problem' || a.kind === 'def' ? 0.15 : 1, wb = b.kind === 'problem' || b.kind === 'def' ? 0.15 : 1;
       a.vx += dx * f * wa; a.vy += dy * f * wa; a.vz += dz * f * wa; b.vx -= dx * f * wb; b.vy -= dy * f * wb; b.vz -= dz * f * wb;
     }

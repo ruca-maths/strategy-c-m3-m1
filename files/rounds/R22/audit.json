@@ -1,0 +1,441 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R22-01",
+      "source": "R22-P1/D-L1",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とする。添字付き部分集合族 $\\{A_i\\}_{i\\in I}$ が CP とは、全ての $J\\subseteq I$ で $\\operatorname{cl}\\bigcup_{i\\in J}A_i=\\bigcup_{i\\in J}\\operatorname{cl}A_i$ となることをいう。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、$A_H(X)$、$K_H(X)=X\\setminus A_H(X)$、$C_{\\mathrm{CP}}(X)$ は `[L-0188]` の定義による。$\\operatorname{cl},\\operatorname{int}$ は $X$ でとる。$Q\\subseteq X$ に対し $$\\Gamma(Q):=\\operatorname{cl}(\\operatorname{int}Q)\\cup\\operatorname{cl}(Q\\cap A_H(X))$$ とおく。閉集合 $Y\\subseteq X$ と、$X$ の閉集合の対 $(D,F)$ の全てに集合 $M(D,F)\\subseteq X$ を対応させる写像 $M$ について、次の条件を考える。\n(a) 全ての $(D,F)$ で $M(D,F)\\cap F=\\emptyset$。\n(c) 閉集合の対の添字付き族 $\\{(D_i,F_i)\\}_{i\\in I}$ で $\\{D_i\\}_{i\\in I}$ が CP なら、$\\{D_i\\cup M(D_i,F_i)\\}_{i\\in I}$ は閉集合からなる CP 族である。\n(e) 全ての $(D,F)$ で、$Q:=D\\cup M(D,F)$ とおくと $(Q\\cap Y\\cap K_H(X))\\setminus F\\subseteq\\Gamma(Q)$。\nこのとき次が成り立つ。\n(1) $X$ の閉集合の列 $\\{Y_k\\}_{k\\in\\mathbb N}$ で $X=\\bigcup_kY_k$ となるものと、各 $k$ で $Y:=Y_k$ について (a)(c)(e) を満たす写像 $M^{(k)}$ が存在するならば、$C_{\\mathrm{CP}}(X)=X$ であり、`Proj.IsM1(X)` が成り立つ。\n(2) (1) の仮定を満たす $\\{Y_k\\}$、$\\{M^{(k)}\\}$ が存在することと、$K_H(X)=\\emptyset$ とは同値である（どちらが成り立つかは主張しない）。\n(3) $M$ が (a)(c) と、(b) 全ての $(D,F)$ で $(D\\cap Y)\\setminus F\\subseteq\\operatorname{int}M(D,F)$、(d) 全ての $(D,F)$ で $M(D,F)\\cap Y\\subseteq\\operatorname{cl}\\operatorname{int}M(D,F)$ を満たすならば、$M$ は (e) を満たす。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "(1) では、$X$ の閉集合の列 $\\{Y_k\\}$ が $X$ を覆い、各 $k$ で (a)(c)(e) を満たす写像 $M^{(k)}$ が与えられている。",
+        "(3) では、$M$ は閉集合 $Y$ について (a)(b)(c)(d) を満たす。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0151",
+        "L-0182",
+        "L-0184",
+        "L-0188",
+        "L-0205",
+        "L-0263"
+      ],
+      "proof": "閉集合の族 $\\{A_i\\}_{i\\in I}$ については、CP であることと次の (CP′) は同値である（部分族の和が閉であることの言い換え）。(CP′) 任意の $J\\subseteq I$ と $x\\notin\\bigcup_{i\\in J}A_i$ に対し、$\\bigcup_{i\\in J}A_i$ と交わらない $x$ の開近傍がある。\n1. （$\\Gamma$ の単調性）$Q\\subseteq Q'$ なら $\\Gamma(Q)\\subseteq\\Gamma(Q')$。内部をとる操作、$A_H(X)$ との交わり、閉包が、どれも包含を保つからである。\n2. （(1) の設定）$X=\\emptyset$ なら自明。$p\\in X$ を固定し、$p\\in C_{\\mathrm{CP}}(X)$ を示す。各 $l\\in\\mathbb N$ を無限回とる写像 $e:\\mathbb N\\to\\mathbb N$ をとり、$Z_k:=Y_{e(k)}$、$M_k:=M^{(e(k))}$ とおく。$X=\\bigcup_lY_l$ なので、各 $x\\in X$ は無限個の $k$ で $x\\in Z_k$ を満たす。`[L-0263]`(1) の写像 $\\mu$ をとる。$x\\in U\\in\\tau$ に対し $\\mu(x,U)$ は開で $x\\in\\mu(x,U)\\subseteq U$、また $\\mu(x,U)\\cap\\mu(y,V)\\neq\\emptyset$ なら $x\\in V$ または $y\\in U$ である。\n3. （$p$ だけで決まる族）$\\mathcal D_0$ を `[L-0182]` による $p$ の単一 CP 閉近傍基とし、帰納的に $$\\mathcal D_{k+1}:=\\{D\\cup M_k(D,F):D\\in\\mathcal D_k,\\ F\\subseteq X\\text{ は閉}\\}$$ とおく。各 $\\mathcal D_k$ は閉集合からなる CP 族である。$k=0$ は選び方による。$\\mathcal D_k$ がそうなら、$(D,F)$（$D\\in\\mathcal D_k$、$F$ は閉）で添字付けた族 $(D,F)\\mapsto D$ は $\\mathcal D_k$ の元を繰り返すだけなので CP で、(c) より $\\mathcal D_{k+1}$ もそうである。$x\\in X$ に対し $N_k(x):=X\\setminus\\bigcup\\{D\\in\\mathcal D_{k+1}:x\\notin D\\}$ とおく。$\\mathcal D_{k+1}$ が閉集合の CP 族なので、$N_k(x)$ は $x$ の開近傍で、$D\\in\\mathcal D_{k+1}$、$x\\notin D$ なら $N_k(x)\\cap D=\\emptyset$ である。\n4. （$p$ の近傍 $U$ ごとの列）$p$ の開近傍 $U$ を任意にとる。`[L-0002]` の正則性より、開集合 $U_1$ を $p\\in U_1\\subseteq\\operatorname{cl}U_1\\subseteq U$ となるようにとる。$D_0\\in\\mathcal D_0$ を $D_0\\subseteq U_1$ となるようにとり、$E_0:=X\\setminus\\operatorname{cl}U_1$ とおく。帰納的に $$D_{k+1}:=D_k\\cup M_k(D_k,\\operatorname{cl}E_k),\\qquad E_{k+1}:=E_k\\cup\\bigcup_{x\\in Z_k\\setminus D_{k+1}}\\mu(x,N_k(x))$$ とおく。$D_k\\in\\mathcal D_k$ は閉、$E_k$ は開で、どちらも $k$ について増大する。\n5. （不変条件 (I1)：$D_k\\cap E_k=\\emptyset$）$k=0$ は $D_0\\subseteq U_1$ による。$k$ で成り立つとする。(a) より $M_k(D_k,\\operatorname{cl}E_k)\\cap E_k=\\emptyset$ なので $D_{k+1}\\cap E_k=\\emptyset$。$x\\in Z_k\\setminus D_{k+1}$ なら、$D_{k+1}\\in\\mathcal D_{k+1}$ と 3 より $N_k(x)\\cap D_{k+1}=\\emptyset$、よって $\\mu(x,N_k(x))\\cap D_{k+1}=\\emptyset$。したがって $D_{k+1}\\cap E_{k+1}=\\emptyset$。\n6. （不変条件 (I2)：$D_k\\cap\\operatorname{cl}E_k\\cap K_H(X)\\subseteq\\Gamma(D_k)$）$k=0$：$E_0\\subseteq X\\setminus U_1$ で右辺は閉なので $\\operatorname{cl}E_0\\cap U_1=\\emptyset$、よって $D_0\\cap\\operatorname{cl}E_0=\\emptyset$。$k$ で成り立つとし、$y\\in D_{k+1}\\cap\\operatorname{cl}E_{k+1}\\cap K_H(X)$ とする。\n　6a. $y\\in\\operatorname{cl}E_k$ のとき：(a) より $y\\notin M_k(D_k,\\operatorname{cl}E_k)$ なので $y\\in D_k$。帰納法の仮定と 1 より $y\\in\\Gamma(D_k)\\subseteq\\Gamma(D_{k+1})$。\n　6b. $y\\notin\\operatorname{cl}E_k$ のとき：$y\\in\\operatorname{cl}\\bigcup_{x\\in Z_k\\setminus D_{k+1}}\\mu(x,N_k(x))$ である。$H:=\\operatorname{cl}(Z_k\\setminus D_{k+1})$ とおくと、$Z_k$ が閉なので $H\\subseteq Z_k$。$y\\notin H$ と仮定する。$\\mu(y,X\\setminus H)$ は $y$ の開近傍なので、ある $x\\in Z_k\\setminus D_{k+1}$ で $\\mu(x,N_k(x))$ と交わる。$\\mu$ の性質より $x\\in X\\setminus H$ または $y\\in N_k(x)$ である。前者は $x\\in Z_k\\setminus D_{k+1}\\subseteq H$ に反し、後者は $y\\in D_{k+1}$ と $N_k(x)\\cap D_{k+1}=\\emptyset$ に反する。よって $y\\in H\\subseteq Z_k$。したがって $y\\in(D_{k+1}\\cap Z_k\\cap K_H(X))\\setminus\\operatorname{cl}E_k$ であり、対 $(D_k,\\operatorname{cl}E_k)$ に対する (e)（$Q=D_{k+1}$）より $y\\in\\Gamma(D_{k+1})$。\n7. （極限）$D^U:=\\bigcup_kD_k$、$E^U:=\\bigcup_kE_k$ とおく。(I1) と単調性より $D^U\\cap E^U=\\emptyset$。$x\\notin D^U$ とすると、$x\\in Z_k$ となるどの $k$ についても $x\\in Z_k\\setminus D_{k+1}$ なので $$\\mu(x,N_k(x))\\subseteq E_{k+1}\\subseteq E^U\\qquad(\\ast)$$ である。そのような $k$ は存在するので $E^U=X\\setminus D^U$ であり、$D^U$ は閉である。$E_0\\subseteq E^U$ より $D^U\\subseteq\\operatorname{cl}U_1\\subseteq U$。また $p\\in\\operatorname{int}D_0\\subseteq\\operatorname{int}D^U$。\n8. （$K_H$ の点）$D^U\\cap K_H(X)\\subseteq\\Gamma(D^U)$ を示す。$x\\in D^U\\cap K_H(X)$ とし、$x\\in D_m$ となる $m$ と、$n\\ge m$ かつ $x\\in Z_n$ となる $n$ をとる（$x\\in Z_n$ となる $n$ は無限個ある）。$x\\in D_n\\subseteq D_{n+1}$ である。$x\\in\\operatorname{cl}E_n$ なら (I2) より $x\\in\\Gamma(D_n)$。$x\\notin\\operatorname{cl}E_n$ なら $x\\in(D_{n+1}\\cap Z_n\\cap K_H(X))\\setminus\\operatorname{cl}E_n$ なので、(e) より $x\\in\\Gamma(D_{n+1})$。どちらでも 1 より $x\\in\\Gamma(D^U)$。\n9. （CP 性）$\\mathcal C:=\\{D^U:U\\text{ は }p\\text{ の開近傍}\\}$ が閉集合の CP 族であることを、(CP′) で確かめる。$p$ の開近傍からなる集合 $\\mathcal U$ と、全ての $U\\in\\mathcal U$ で $x\\notin D^U$ となる $x$ をとる。$k$ を $x\\in Z_k$ となる最小の数とする。$k$、$N_k(x)$、$\\mu(x,N_k(x))$ は $U$ によらない。(∗) と $D^U\\cap E^U=\\emptyset$ より、全ての $U\\in\\mathcal U$ で $\\mu(x,N_k(x))\\cap D^U=\\emptyset$。よって (CP′) が成り立つ。\n10. （$p\\in C_{\\mathrm{CP}}(X)$）8 より、全ての $Q\\in\\mathcal C$ が `[L-0205]` の仮定（その主張文にある同値な形 $Q\\cap K_H(X)\\subseteq\\operatorname{cl}(\\operatorname{int}Q)\\cup\\operatorname{cl}(Q\\cap A_H(X))$）を満たす。$D^U\\subseteq U$ なので $(D^U,U)$ は `[L-0205]` の $\\Lambda$ に属する。`[L-0205]`(2) より、開集合 $V_U:=\\operatorname{int}(\\operatorname{cl}W(D^U,U))$ は $p\\in\\operatorname{int}D^U\\subseteq V_U\\subseteq U$ を満たし、$\\{V_U\\}$ は CP 族 $\\mathcal V$ の部分族なので CP である。よって $\\{V_U\\}$ は $p$ の単一 CP 開近傍基である。\n11. （(1) の結論）$p$ は任意だったので $C_{\\mathrm{CP}}(X)=X$。`[L-0151]`(1)（全点が CP 開近傍基を持つ $M_3$ 空間は $M_1$、の向き）より `Proj.IsM1(X)`。\n12. （(2)）仮定を満たすものがあれば、(1) と `[L-0184]`(1) の $C_{\\mathrm{CP}}(X)\\subseteq A_H(X)$ より $K_H(X)=\\emptyset$。逆に $K_H(X)=\\emptyset$ なら、全ての $k$ で $Y_k:=X$、$M^{(k)}(D,F):=\\emptyset$ とおく。(a) は自明、(c) は $\\{D_i\\}$ が閉集合の CP 族であることそのもの、(e) は左辺が空なので成り立つ。\n13. （(3)）$y\\in(Q\\cap Y)\\setminus F$、$Q=D\\cup M(D,F)$ とする。$y\\in M(D,F)$ なら、(d) より $y\\in\\operatorname{cl}\\operatorname{int}M(D,F)\\subseteq\\operatorname{cl}(\\operatorname{int}Q)\\subseteq\\Gamma(Q)$。$y\\in D$ なら、(b) より $y\\in\\operatorname{int}M(D,F)\\subseteq\\operatorname{int}Q\\subseteq\\Gamma(Q)$。よって (e) が成り立つ。∎\n（選択公理を、$\\mu$、$D_0$、$U_1$ の選択と、依存補題の中で使う。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0264",
+        "relation": "より強い",
+        "proposal": "`[L-0264]`(1) は (a)(b)(c)(d) を仮定する。本候補の (3) より、本候補の (1) は `[L-0264]`(1) を含む。`[L-0264]`(2) は `[L-0263]`(2) の作用素を使う別の結論なので、`[L-0264]` は残し、(1) に「C-R22-01 で仮定を弱めた版がある」と注記するのがよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "interior",
+          "IsClosed",
+          "Nat.rec による列の再帰的定義",
+          "選択（Classical.choose）"
+        ],
+        "difficulty": "L",
+        "split": "(i) $\\mathcal D_k$、$N_k$ の定義と閉 CP 性（$U$ によらない部分）、(ii) $D_k$、$E_k$ の再帰と不変条件 (I1)(I2)、(iii) 極限 $D^U$ の閉性・CP 性・$\\Gamma$ の条件、(iv) `[L-0205]` と `[L-0151]`(1) による結論、に分ける。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-02",
+      "source": "R22-P1/D-L3",
+      "statement": "位相空間 $X$ の部分集合族 $\\mathcal W$ が単一 CP 族とは、任意の部分族 $\\mathcal S\\subseteq\\mathcal W$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{W\\in\\mathcal S}\\operatorname{cl}W$ となることをいう。$X$ を任意の位相空間（分離公理は仮定しない）、$p\\in X$ とし、$A_H(X)$ は `[L-0188]` の定義による（すなわち $p\\in A_H(X)$ は、開集合の単一 CP 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $p\\in\\operatorname{cl}W$ を満たし、$p$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものが存在することをいう）。このとき次の 2 条件は同値である。\n(i) $p\\in A_H(X)$。\n(ii) $X$ の空でない開集合からなる族 $\\mathcal L$ で、次の 2 条件を満たすものが存在する。(ii-1) $p$ の任意の開近傍 $O$ に対し、$L\\subseteq O$ となる $L\\in\\mathcal L$ がある。(ii-2) 任意の $\\mathcal L'\\subseteq\\mathcal L$ と、$x\\neq p$ を満たす任意の $x\\in\\operatorname{cl}\\bigcup\\mathcal L'$ に対し、$x\\in\\operatorname{cl}L$ となる $L\\in\\mathcal L'$ がある。\n（(ii) では、$p\\in\\operatorname{cl}L$ も、点 $p$ における閉包保存性も仮定していない。）",
+      "hypotheses": [
+        "$X$ は任意の位相空間、$p\\in X$ である。",
+        "(ii) の族 $\\mathcal L$ の元は、全て空でない開集合である（この条件は外せない。空集合だけの族 $\\{\\emptyset\\}$ は (ii-1)(ii-2) を満たす）。"
+      ],
+      "depends_on": [
+        "L-0188"
+      ],
+      "proof": "1. （(i)⇒(ii)）$p\\in A_H(X)$ の証拠となる CP 開族 $\\mathcal W$ をとり、$\\mathcal L:=\\mathcal W$ とおく。全ての $W\\in\\mathcal W$ で $p\\in\\operatorname{cl}W$ なので $W\\neq\\emptyset$。(ii-1) は $A_H$ の定義、(ii-2) は CP 性による。\n2. （(ii)⇒(i)：族の定義）$\\mathcal L$ を (ii) の族とする。$p$ の開近傍 $O$ に対し $W_O:=\\bigcup\\{L\\in\\mathcal L:L\\subseteq O\\}$ とおく。$W_O$ は開で $W_O\\subseteq O$ を満たす。\n3. （$p\\in\\operatorname{cl}W_O$）$P$ を $p$ の任意の開近傍とする。$O\\cap P$ は $p$ の開近傍なので、(ii-1) より $L\\subseteq O\\cap P$ となる $L\\in\\mathcal L$ がある。$L\\neq\\emptyset$ かつ $L\\subseteq W_O\\cap P$ なので $W_O\\cap P\\neq\\emptyset$。\n4. （CP 性）族 $\\{W_O:O\\text{ は }p\\text{ の開近傍}\\}$ の任意の部分族は、$p$ の開近傍からなるある集合 $\\mathcal O$ によって $\\{W_O:O\\in\\mathcal O\\}$ と書ける。$x\\in\\operatorname{cl}\\bigcup_{O\\in\\mathcal O}W_O$ とし、ある $O\\in\\mathcal O$ で $x\\in\\operatorname{cl}W_O$ となることを示せばよい（逆の包含 $\\bigcup_O\\operatorname{cl}W_O\\subseteq\\operatorname{cl}\\bigcup_OW_O$ は常に成り立つ）。閉包が空でないので $\\mathcal O\\neq\\emptyset$ である。\n　4a. $x=p$ のとき：3 より、任意の $O\\in\\mathcal O$ で $x\\in\\operatorname{cl}W_O$。\n　4b. $x\\neq p$ のとき：$\\mathcal L':=\\{L\\in\\mathcal L:\\exists O\\in\\mathcal O,\\ L\\subseteq O\\}$ とおくと $\\bigcup_{O\\in\\mathcal O}W_O=\\bigcup\\mathcal L'$ である。(ii-2) より $x\\in\\operatorname{cl}L$ となる $L\\in\\mathcal L'$ がある。$L\\subseteq O$ となる $O\\in\\mathcal O$ をとると $L\\subseteq W_O$ なので $x\\in\\operatorname{cl}W_O$。\n5. 2 の $W_O\\subseteq O$、3、4 より、$\\{W_O\\}$ は $p\\in A_H(X)$ の証拠となる単一 CP 開族である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "Set.sUnion",
+          "IsOpen",
+          "mem_closure_iff"
+        ],
+        "difficulty": "S",
+        "split": "分割は不要。`[L-0188]` の形式化にある $A_H$ の定義を再利用できる。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-03",
+      "source": "R22-P2/D-L1, D-L2",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$ と $K_H(Z)=Z\\setminus A_H(Z)$ は `[L-0188]` の定義による。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）とし、部分集合には部分空間位相を入れる。$\\operatorname{cl}$ は $X$ でとる。\n(1)（間引き）$A\\subseteq X$、$s\\in\\operatorname{cl}A\\setminus A$ とする。このとき、集合 $D\\subseteq A$ と開集合 $G\\in\\tau$ で $A\\subseteq G$ となるものが存在し、$H:=\\operatorname{cl}D$ とおくと次が成り立つ。(a) $s\\in H$。(b) $H\\cap G=D$。(c) 部分空間 $H$ の孤立点の集合はちょうど $D$ で、$D$ は $H$ で稠密である。(d) $H\\setminus D=H\\setminus G$ は $X$ の閉集合で、$s$ を含み、$A$ と交わらない。\n(2)（条件 (D) の閉部分空間）$s\\in K_H(X)\\cap\\operatorname{cl}A_H(X)$ とする。このとき $X$ の閉集合 $H$ で $s\\in H$ となるものが存在し、部分空間 $H$ は空でない $M_3$ 空間（`Proj.IsM3(H)`）で、$H$ の孤立点の集合を $I$ とすると、$I=H\\cap A_H(X)$ は $H$ で稠密であり、$A_H(H)=I$、$K_H(H)=H\\setminus I=H\\cap K_H(X)\\ni s$ が成り立つ。$H\\setminus I$ は $X$ の閉集合である。\n（(2) の仮定を満たす $X$ と $s$ が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）である。",
+        "(1) では $A\\subseteq X$、$s\\in\\operatorname{cl}A\\setminus A$（したがって $A\\neq\\emptyset$）である。",
+        "(2) では $s\\in K_H(X)\\cap\\operatorname{cl}A_H(X)$ である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0050",
+        "L-0182",
+        "L-0188",
+        "L-0254"
+      ],
+      "proof": "離散族とは、各点が高々 1 つの元としか交わらない開近傍を持つ族をいう。閉集合の離散族（とその部分族）の和は閉である。\n**(1) の証明**\n1. （準備）`[L-0182]` より、$s$ の単一 CP 閉近傍基 $\\mathcal B$（閉集合の CP 族で、全ての $B$ で $s\\in\\operatorname{int}B$、$s$ の任意の開近傍がある $B$ を含む）をとる。$y\\in X$ に対し $N_y:=X\\setminus\\bigcup\\{B\\in\\mathcal B:y\\notin B\\}$ とおく。$\\mathcal B$ は閉集合の CP 族なので、除いた和は閉で $y$ を含まない。よって $N_y$ は $y$ の開近傍で、次が成り立つ。\n　(E) $B\\in\\mathcal B$、$B\\cap N_y\\neq\\emptyset$ ならば $y\\in B$。（$y\\notin B$ なら $B\\cap N_y=\\emptyset$ だから。）\n　`[L-0050]`(1)(3) を $\\mathcal B$ に適用し、離散閉族の列 $\\mathcal F_k$（$k\\in\\mathbb N$）で、$\\bigcup_k\\bigcup\\mathcal F_k=X$、かつ「$F\\in\\mathcal F_k$、$B\\in\\mathcal B$、$F\\cap B\\neq\\emptyset$ ならば $F\\subseteq B$」となるものをとる。\n2. （点の選択）$k=0,1,\\dots$ の順に $Y_k\\subseteq A$ を選ぶ。$G_k:=\\bigcup_{j<k}\\bigcup_{y\\in Y_j}N_y$（$G_0=\\emptyset$）とおき、$(F\\cap A)\\setminus G_k\\neq\\emptyset$ である各 $F\\in\\mathcal F_k$ から 1 点 $y_F\\in(F\\cap A)\\setminus G_k$ を選んで、$Y_k$ をその全体とする。$D:=\\bigcup_kY_k\\subseteq A$、$G:=\\bigcup_kG_k$ とおく。$G$ は開で、$G_k$ は $k$ について増大し、$Y_k\\cap G_k=\\emptyset$ である。\n3. $Y_k$ の点は離散閉族 $\\mathcal F_k$ の各元から高々 1 つずつ選んだので、$\\{\\{y\\}:y\\in Y_k\\}$ は離散族である。$X$ は $T_1$ なので、$Y_k$ の任意の部分集合は $X$ で閉である。\n4. （$A\\subseteq G$。より強く、各 $a\\in A$ はある $y\\in D$ で $a\\in N_y$）$a\\in A$ とし、$a\\in F\\in\\mathcal F_k$ をとる。$a\\in G_k$ ならよい。$a\\notin G_k$ なら $y_F$ が選ばれている。$B\\in\\mathcal B$、$y_F\\notin B$ なら $F\\not\\subseteq B$ なので $F\\cap B=\\emptyset$、よって $a\\notin B$。したがって $a\\in N_{y_F}\\subseteq G_{k+1}\\subseteq G$。\n5. 各 $x\\in G$ は、$D$ との交わりが $\\{x\\}$ に含まれる開近傍を持つ。$x\\in N_y$、$y\\in Y_k$ とする。$j>k$ なら $N_y\\subseteq G_{k+1}\\subseteq G_j$ で $Y_j\\cap G_j=\\emptyset$ なので、$N_y\\cap Y_j=\\emptyset$。3 より $\\bigcup_{j\\le k}(Y_j\\setminus\\{x\\})$ は閉なので、$N_y\\setminus\\bigcup_{j\\le k}(Y_j\\setminus\\{x\\})$ が求める開近傍である。\n6. （(b)）$D\\subseteq A\\subseteq G$ より $D\\subseteq H\\cap G$。$x\\in G\\setminus D$ なら、5 の近傍は $D$ と交わらないので $x\\notin H$。よって $H\\cap G=D$。\n7. （(a)）$O$ を $s$ の開近傍とし、$B\\subseteq O$ となる $B\\in\\mathcal B$ をとる。$\\operatorname{int}B$ は $s\\in\\operatorname{cl}A$ の近傍なので、$a\\in B\\cap A$ がある。4 より、ある $y\\in D$ で $a\\in N_y$。(E) より $y\\in B\\subseteq O$。よって $s\\in\\operatorname{cl}D=H$。\n8. （(c)(d)）$D$ は $H=\\operatorname{cl}D$ で稠密である。$x\\in D$ なら、5 の近傍を $O_x$ とすると $O_x\\cap G\\cap H=O_x\\cap D=\\{x\\}$ なので、$x$ は $H$ の孤立点である。$x\\in H\\setminus D$ が $H$ の孤立点なら、$O\\cap H=\\{x\\}$ となる $O\\in\\tau$ があり、$O\\cap D=\\emptyset$ となって $x\\in\\operatorname{cl}D$ に反する。(b) より $H\\setminus D=H\\setminus G$ で、これは閉であり、$A\\subseteq G$ より $A$ と交わらない。$s\\notin A\\supseteq D$ と (a) より $s\\in H\\setminus D$。\n**(2) の証明**\n9. $s\\in\\operatorname{cl}A_H(X)\\setminus A_H(X)$ なので、(1) を $A:=A_H(X)$ に適用し、$D$ と $H:=\\operatorname{cl}D$ を得る。$H$ の孤立点の集合は $I=D\\subseteq A_H(X)$ で、$H$ で稠密である。$H\\setminus I$ は $X$ の閉集合で $s$ を含み、$A_H(X)$ と交わらない。よって $H\\cap A_H(X)=I$、$H\\cap K_H(X)=H\\setminus I$。`[L-0005]` より $H$ は $M_3$ 空間で、$s\\in H$ なので空でない。\n10. （$I\\subseteq A_H(H)$）$a\\in I$ なら、$\\{a\\}$ は $H$ で開（孤立点）なので、1 つの元からなる族 $\\{\\{a\\}\\}$ が $a\\in A_H(H)$ の証拠になる。\n11. （$A_H(H)\\subseteq I$：設定）$a\\in A_H(H)\\setminus I$ と仮定し、証拠の CP 開族を $\\mathcal W\\subseteq\\tau_H$ とする。$H$ は $X$ で閉なので、$H$ の部分集合の閉包は $X$ と $H$ で一致する。よって $\\mathcal T:=\\{\\operatorname{cl}W:W\\in\\mathcal W\\}$ は $X$ の閉集合の単一 CP 族である。\n12. （`[L-0254]`(1) の仮定）`[L-0254]`(1) を、その $D$ を $I$（$I\\subseteq A_H(X)$）、$p$ を $a$ として使う。(i) $W\\in\\mathcal W$ は $H$ で開で、$I$ は $H$ で稠密なので $\\operatorname{cl}W=\\operatorname{cl}(W\\cap I)$。$T:=\\operatorname{cl}W$ とすると $T=\\operatorname{cl}(W\\cap I)\\subseteq\\operatorname{cl}(T\\cap I)\\subseteq T$ なので $T=\\operatorname{cl}(T\\cap I)$。(ii) $a\\in\\operatorname{cl}W=T$。(iii) $a\\in O\\in\\tau$ に対し、`[L-0002]` の正則性より $a\\in O'\\subseteq\\operatorname{cl}O'\\subseteq O$ となる $O'\\in\\tau$ をとる。$W\\subseteq O'\\cap H$ となる $W\\in\\mathcal W$ をとると $\\operatorname{cl}W\\subseteq O$。\n13. よって `[L-0254]`(1) より $a\\in A_H(X)$。しかし $a\\in H\\setminus I\\subseteq K_H(X)$ なので矛盾する。したがって $A_H(H)=I$、$K_H(H)=H\\setminus I=H\\cap K_H(X)\\ni s$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "Nat.rec（$Y_k$ の再帰的選択）",
+          "部分空間位相（Subtype）",
+          "DiscreteTopology"
+        ],
+        "difficulty": "M",
+        "split": "(1) と (2) に分ける。(1) は `[L-0050]`（形式は未着手）と `[L-0182]`（同）だけを使う。(2) は `[L-0254]`(1) の形式化が先に要る。(1) の相対離散性は「$G$ の各点が、$D$ との交わりが $\\{x\\}$ に含まれる開近傍を持つ」の形で書くと扱いやすい。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-04",
+      "source": "R22-P2/D-L3, D-L4",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$、$K_H(Z)=Z\\setminus A_H(Z)$、$C_{\\mathrm{CP}}(Z)$ は `[L-0188]` の定義による。空間が $F_\\sigma$-距離化可能とは、部分空間として距離化可能な閉集合の可算和で表される（空集合を許す）ことをいい（`[L-0265]`）、$\\sigma$-離散とは、高々可算個の離散部分空間の和であることをいう（`[L-0266]`）。\n(1) $H$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）とし、$H$ の孤立点の集合 $I$ が $K_H(H)=H\\setminus I$ を満たすとする。$W$ が $H$ の開集合で $W\\setminus I\\neq\\emptyset$ ならば、部分空間 $W\\setminus I$ は $F_\\sigma$-距離化可能でなく、$\\sigma$-離散でもない。\n以下 $(X,\\tau)$ を $M_3$ 空間（$X=\\emptyset$ を許す）とする。\n(2) 各 $s\\in K_H(X)$ に対し、$X$ の閉集合 $C$ で、$s\\in C\\subseteq K_H(X)$ であり、部分空間 $C$ の空でない開集合がどれも $F_\\sigma$-距離化可能でないものが存在する。\n(3) $O\\in\\tau$ とし、$\\{Y_k\\}_{k\\in\\mathbb N}$ を、部分空間 $O$ の閉集合で部分空間として距離化可能なもの（空集合を許す）の列とする。$K_H(X)\\cap O\\subseteq\\bigcup_{k\\in\\mathbb N}Y_k$ ならば、$K_H(X)\\cap O=\\emptyset$ である。\n（(3) では、$A_H(X)\\cap O$ の点が $\\bigcup_kY_k$ に入ることは仮定していない。$K_H(X)\\neq\\emptyset$ となる $M_3$ 空間が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "(1) では $H$ は $M_3$ 空間（`Proj.IsM3`）、$I$ は $H$ の孤立点の集合で $K_H(H)=H\\setminus I$、$W$ は $H$ の開集合で $W\\setminus I\\neq\\emptyset$ である。",
+        "(2)(3) では $(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "(3) では $O\\in\\tau$、各 $Y_k$ は $O$ の閉集合で距離化可能、$K_H(X)\\cap O\\subseteq\\bigcup_kY_k$ である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0007",
+        "L-0184",
+        "L-0188",
+        "L-0264",
+        "L-0265",
+        "L-0266",
+        "C-R22-03"
+      ],
+      "proof": "以下、部分空間が $M_3$ であることは `[L-0005]`、$T_3$ であることは `[L-0002]` による。\n**(1) の証明**\n1. $W$ は $M_3$ 空間で、`[L-0188]`(3) より $K_H(W)=K_H(H)\\cap W=W\\setminus I$ である。\n2. $W\\setminus I$ が $F_\\sigma$-距離化可能だとし、$W\\setminus I=\\bigcup_kY_k$（各 $Y_k$ は $W\\setminus I$ で閉かつ距離化可能）と書く。$W\\cap I$ は $W$ で開なので、$W\\setminus I$ は $W$ で閉、よって各 $Y_k$ は $W$ で閉である。\n3. `[L-0007]` の写像 $G$ を空間 $W$ についてとり、$C_n:=W\\setminus G(W\\setminus I,n)$ とおく。$C_n$ は $W$ で閉で、`[L-0007]`(3) より $W\\cap I=\\bigcup_nC_n$。$C_n$ は $H$ の孤立点だけからなるので離散、したがって距離化可能である。\n4. 2 と 3 より、$W$ は $W$ の閉集合で距離化可能なものの可算和である。`[L-0264]`(2) より $C_{\\mathrm{CP}}(W)=W$。`[L-0184]`(1) より $C_{\\mathrm{CP}}(W)\\subseteq A_H(W)$ なので $K_H(W)=\\emptyset$ となり、1 と $W\\setminus I\\neq\\emptyset$ に矛盾する。\n5. $W\\setminus I=K_H(H)\\cap W$ が $\\sigma$-離散だとすると、`[L-0266]`(1) を空間 $H$ と開集合 $W$ に使って $K_H(H)\\cap W=\\emptyset$ となり、矛盾する。\n**(2) の証明**\n6. （$s\\in\\operatorname{cl}_XA_H(X)$ のとき）`C-R22-03`(2) の $H$ と $I$ をとり、$C:=H\\setminus I$ とおく。$C$ は $X$ の閉集合で、$s\\in C=H\\cap K_H(X)\\subseteq K_H(X)$。$H$ は $M_3$ 空間で $K_H(H)=H\\setminus I$ である。$C$ の空でない開集合は、$H$ のある開集合 $W$ によって $W\\cap C=W\\setminus I$ と書けるので、(1) より $F_\\sigma$-距離化可能でない。\n7. （$s\\notin\\operatorname{cl}_XA_H(X)$ のとき）正則性より、$V\\in\\tau$ を $s\\in V$、$C:=\\operatorname{cl}_XV\\subseteq X\\setminus\\operatorname{cl}_XA_H(X)$ となるようにとる。$C$ は閉で $s\\in C\\subseteq K_H(X)$。$C$ の空でない開集合 $C\\cap W$（$W\\in\\tau$）が $F_\\sigma$-距離化可能だと仮定し、$C\\cap W=\\bigcup_kP_k$（各 $P_k$ は $C\\cap W$ で閉かつ距離化可能）と書く。\n8. $W$ は $\\operatorname{cl}_XV$ と交わるので、$W':=W\\cap V$ は空でない。$W'$ は $X$ で開で、$W'=(C\\cap W)\\cap V$ なので $C\\cap W$ でも開である。`[L-0007]`(3) を $M_3$ 空間 $C\\cap W$ とその閉集合 $(C\\cap W)\\setminus W'$ に使うと、3 と同じく $W'=\\bigcup_nE_n$（各 $E_n$ は $C\\cap W$ で閉）と書ける。よって $W'=\\bigcup_{n,k}(E_n\\cap P_k)$ で、各項は $W'$ で閉かつ距離化可能である。\n9. `[L-0264]`(2) を $M_3$ 空間 $W'$ に使って $C_{\\mathrm{CP}}(W')=W'$。`[L-0188]`(3) より $C_{\\mathrm{CP}}(W')=C_{\\mathrm{CP}}(X)\\cap W'$、`[L-0184]`(1) より $C_{\\mathrm{CP}}(X)\\subseteq A_H(X)$ なので、$W'\\subseteq A_H(X)$。一方 $\\emptyset\\neq W'\\subseteq V\\subseteq K_H(X)$ なので矛盾する。\n**(3) の証明**\n10. 部分空間 $O$ は $M_3$ 空間で、`[L-0188]`(3) より $K_H(O)=K_H(X)\\cap O$。$s\\in K_H(O)$ があると仮定し、(2) を空間 $O$ に適用して、$O$ の閉集合 $C$ で $s\\in C\\subseteq K_H(O)$、$C$ の空でない開集合がどれも $F_\\sigma$-距離化可能でないものをとる。\n11. $C\\subseteq K_H(O)\\subseteq\\bigcup_kY_k$ なので $C=\\bigcup_k(C\\cap Y_k)$ で、各 $C\\cap Y_k$ は $C$ で閉かつ距離化可能である。よって $C$ は $F_\\sigma$-距離化可能である。$C$ は自分自身の空でない開集合なので、矛盾する。したがって $K_H(X)\\cap O=\\emptyset$。∎",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-03（台帳登録時に ID 置換）",
+        "[標準: A. H. Stone の定理（距離化可能空間はパラコンパクト）]。`[L-0264]`(2) が `[L-0263]`(2) を通じて使う。"
+      ],
+      "overlap": {
+        "with": "L-0265",
+        "relation": "より強い",
+        "proposal": "(3) は `[L-0265]`(1)(2) を含む（$W\\cap\\operatorname{cl}K_H(X)$ が $F_\\sigma$-距離化可能なら (3) より $W\\cap K_H(X)=\\emptyset$、$W$ が開なので $W\\cap\\operatorname{cl}K_H(X)=\\emptyset$）。横断検証の指摘では、`[L-0266]`(1) の結論 $K_H(X)\\cap O=\\emptyset$ も (3) から出る。`[L-0265]` と `[L-0266]` は残し、「C-R22-04(3) で強められた」と注記するのがよい。草稿 R22-P1 の D-L2 も (3) に含まれるので、別には登録しない。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace.MetrizableSpace",
+          "部分空間位相（Subtype）",
+          "IsClosed の可算和"
+        ],
+        "difficulty": "M",
+        "split": "(1)、(2)、(3) に分ける。`[L-0264]`(2) の形式化が先に要る。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-05",
+      "source": "R22-P2/D-L5",
+      "statement": "部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$\\mathcal C\\subseteq\\tau$ を開集合からなる単一の CP 族（$\\mathcal C=\\emptyset$ と $\\emptyset\\in\\mathcal C$ を許す）、$p\\in G\\in\\tau$ とする。このとき開集合 $E\\in\\tau$ が存在して、$p\\in E\\subseteq G$ であり、全ての $C\\in\\mathcal C$ で $$\\operatorname{cl}C\\cap\\operatorname{cl}E=\\operatorname{cl}(C\\cap E)$$ が成り立つ。さらに、この $E$ について $\\{C\\cap E:C\\in\\mathcal C\\}$ は開集合からなる単一の CP 族である。\n（$p\\in C$ は仮定しない。与えられた $G$ そのものを $E$ にとれるとは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）である。",
+        "$\\mathcal C$ は開集合からなる単一の CP 族である（元が開であることを証明で本質的に使う）。",
+        "$p\\in G\\in\\tau$ である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0007",
+        "L-0024",
+        "L-0035",
+        "L-0050"
+      ],
+      "proof": "離散族とは、各点が高々 1 つの元としか交わらない開近傍を持つ族をいう。離散族は局所有限なので CP である。\n1. （準備）(1a) `[L-0007]` の写像 $G(\\cdot,\\cdot)$ を使い、$g(n,x):=G(\\{x\\},n)$ とおく。$g(n,x)$ は $x$ の開近傍で、$n$ について減少する（`[L-0007]`(1)）。また、閉集合 $A$ と $x\\notin A$ に対し、ある $n$ で $x\\notin\\operatorname{cl}\\bigcup_{a\\in A}g(n,a)$（`[L-0007]`(4)）。この性質を (E1) と呼ぶ。単調性から、$n$ はいくらでも大きくとれる。\n　(1b) $\\overline{\\mathcal C}:=\\{\\operatorname{cl}C:C\\in\\mathcal C\\}$ は閉集合の CP 族である。$a\\in X$ に対し $N_a:=X\\setminus\\bigcup\\{\\operatorname{cl}C:C\\in\\mathcal C,\\ a\\notin\\operatorname{cl}C\\}$ とおくと、除いた和は閉で $a$ を含まないので、$N_a$ は $a$ の開近傍である。定義から、$C\\in\\mathcal C$、$x\\in N_a\\cap\\operatorname{cl}C$ ならば $a\\in\\operatorname{cl}C$。この性質を (E2) と呼ぶ。\n2. （離散閉族の列）`[L-0050]`(1)(3) を $\\overline{\\mathcal C}$ に適用して、離散閉族の列 $\\{\\mathcal F_i\\}_{i\\in\\mathbb N}$ で、全体で $X$ を覆い、$F\\in\\mathcal F_i$、$F\\cap\\operatorname{cl}C\\neq\\emptyset$ ならば $F\\subseteq\\operatorname{cl}C$ となるものをとる。`[L-0035]` の $\\sigma$-離散閉ネットワーク $\\bigcup_{r\\in\\mathbb N}\\mathcal N_r$ もとる。$(i,r)$ ごとに、空でない $F\\cap N$（$F\\in\\mathcal F_i$、$N\\in\\mathcal N_r$）の全体は離散閉族である（各点に、$\\mathcal F_i$ の高々 1 元、$\\mathcal N_r$ の高々 1 元としか交わらない開近傍があるから）。$(i,r)$ を $\\mathbb N$ で番号づけて、これらを $\\mathcal H_m$（$m\\in\\mathbb N$）と書く。次が成り立つ。\n　(2.1) $x\\in O\\in\\tau$ ならば、ある $m$ と $S\\in\\mathcal H_m$ で $x\\in S\\subseteq O$ であり、$x\\in\\operatorname{cl}C$ である全ての $C\\in\\mathcal C$ で $S\\subseteq\\operatorname{cl}C$。（$x\\in F\\in\\mathcal F_i$ と $x\\in N\\subseteq O$、$N\\in\\mathcal N_r$ をとり、$S:=F\\cap N$ とする。$x\\in F\\cap\\operatorname{cl}C$ なら $F\\subseteq\\operatorname{cl}C$ である。）\n　閉集合 $K$ と $m$ に対し、$S\\cap K\\neq\\emptyset$ である各 $S\\in\\mathcal H_m$ から $S\\cap K$ の点を 1 つ選んだ集合を $D_m(K)$ とする。$\\{\\{a\\}:a\\in D_m(K)\\}$ は離散閉族である（$X$ は $T_1$）。\n3. （木の構成）深さ $j$ の節 $\\nu$ と、その点 $a_\\nu$、開集合 $V_\\nu,W_\\nu$ で $a_\\nu\\in V_\\nu\\subseteq\\operatorname{cl}V_\\nu\\subseteq W_\\nu$ となるものを、$j$ について帰納的に作る。\n　深さ $0$ の節は根だけで、その点は $p$、$W:=G$ とし、$V$ は `[L-0002]` の正則性で選ぶ。\n　深さ $j$ の節 $\\nu$ があるとき、$K_\\nu:=\\operatorname{cl}V_\\nu\\setminus V_\\nu$（閉）とおく。$\\nu$ の子を $(\\nu,m,a)$（$m\\in\\mathbb N$、$a\\in D_m(K_\\nu)$）の全体とし、子 $(\\nu,m,a)$ の点を $a$ とする。各 $m$ で `[L-0024]` より離散開族 $\\{U_a:a\\in D_m(K_\\nu)\\}$（$a\\in U_a$）をとる。$a\\in K_\\nu\\subseteq\\operatorname{cl}V_\\nu\\subseteq W_\\nu$ なので、正則性より、子 $\\mu=(\\nu,m,a)$ の開集合 $W_\\mu$ を $$a\\in W_\\mu\\subseteq\\operatorname{cl}W_\\mu\\subseteq U_a\\cap N_a\\cap g(m+j+1,a)\\cap W_\\nu\\tag{3.1}$$ となるように選べる。続いて $V_\\mu$ を $a\\in V_\\mu\\subseteq\\operatorname{cl}V_\\mu\\subseteq W_\\mu$ となるように選ぶ。\n4. （$E$ の定義）$E$ を全ての節の $V_\\nu$ の和とする。(3.1) より子の $W$ は親の $W$ に含まれるので、$p\\in E\\subseteq G$ で、$E$ は開である。節 $\\nu$ に対し、$E^\\nu$ を、$\\nu$ とその子孫 $\\mu$ 全ての $V_\\mu$ の和とする。$E^\\nu\\subseteq W_\\nu$、$E^\\nu=V_\\nu\\cup\\bigcup\\{E^\\mu:\\mu\\text{ は }\\nu\\text{ の子}\\}$ で、根 $\\nu_0$ では $E^{\\nu_0}=E$ である。\n5. （示すこと）$C\\in\\mathcal C$、$x\\in\\operatorname{cl}C\\cap\\operatorname{cl}E$ とし、$x\\in\\operatorname{cl}(C\\cap E)$ を示す。逆の包含は、$C\\cap E$ が $C$ と $E$ の両方に含まれることから出る。$O$ を $x$ の任意の開近傍とし、$O\\cap C\\cap E\\neq\\emptyset$ を示せばよい。$\\operatorname{cl}V_\\nu=V_\\nu\\cup K_\\nu$ なので、次の場合 A、B、C で尽くされる。\n6. （場合 A：ある節 $\\nu$ で $x\\in V_\\nu$）$O\\cap V_\\nu$ は $x\\in\\operatorname{cl}C$ の開近傍なので $C$ と交わる。$V_\\nu\\subseteq E$ より $O\\cap C\\cap E\\neq\\emptyset$。\n7. （場合 B：ある節 $\\nu$ で $x\\in K_\\nu$）(2.1) より、$x\\in S\\subseteq O$、$S\\subseteq\\operatorname{cl}C$ となる $m$ と $S\\in\\mathcal H_m$ をとる。$x\\in S\\cap K_\\nu$ なので、$S\\cap K_\\nu$ から選んだ点 $a\\in D_m(K_\\nu)$ がある。$a\\in S\\subseteq O\\cap\\operatorname{cl}C$ である。子 $\\mu=(\\nu,m,a)$ について、$O\\cap V_\\mu$ は $a\\in\\operatorname{cl}C$ の開近傍なので $C$ と交わる。$V_\\mu\\subseteq E$ より $O\\cap C\\cap E\\neq\\emptyset$。\n8. （場合 C：全ての節 $\\nu$ で $x\\notin\\operatorname{cl}V_\\nu$。枝の構成）根 $\\nu_0$ から始めて、深さ $j$ の節 $\\nu_j$ で $x\\in\\operatorname{cl}E^{\\nu_j}$ となる列を、$\\nu_{j+1}$ が $\\nu_j$ の子であるように作る。$j=0$ は $E^{\\nu_0}=E$ による。$\\nu:=\\nu_j$ まで得たとする。$x\\notin K_\\nu$ で $K_\\nu$ は閉なので、(E1) より $x\\notin\\operatorname{cl}\\bigcup_{a\\in K_\\nu}g(n,a)$ となる $n$ がある。$m\\ge n$ の子 $\\mu=(\\nu,m,a)$ では $E^\\mu\\subseteq W_\\mu\\subseteq g(m+j+1,a)\\subseteq g(n,a)$ で $a\\in K_\\nu$ なので、これらの $E^\\mu$ の和の閉包は $x$ を含まない。$x\\notin\\operatorname{cl}V_\\nu$ と合わせて、4 の式より、$x$ は有限個の $m<n$ についての $\\bigcup_{a\\in D_m(K_\\nu)}E^{(\\nu,m,a)}$ の和の閉包に属する。有限和の閉包は閉包の和なので、ある 1 つの $m$ の分の閉包に属する。$E^{(\\nu,m,a)}\\subseteq U_a$ で $\\{U_a\\}$ は離散だから、$\\{E^{(\\nu,m,a)}\\}_a$ は CP で、ある $a$ で $x\\in\\operatorname{cl}E^{(\\nu,m,a)}$。$\\nu_{j+1}:=(\\nu,m,a)$ とする。\n9. （場合 C の結論）$a_j$ を $\\nu_j$ の点とする。$j\\ge1$ とし、$\\nu_j=(\\nu_{j-1},m,a_j)$ と書く。親 $\\nu_{j-1}$ の深さは $j-1$ なので、(3.1) より $x\\in\\operatorname{cl}E^{\\nu_j}\\subseteq\\operatorname{cl}W_{\\nu_j}\\subseteq N_{a_j}\\cap g(m+j,a_j)\\subseteq N_{a_j}\\cap g(j,a_j)$。(E2) と $x\\in\\operatorname{cl}C$ より、全ての $j\\ge1$ で $a_j\\in\\operatorname{cl}C$。\n　ある $j\\ge1$ で $a_j\\in O$ である。そうでないなら、閉集合 $A:=X\\setminus O$ が全ての $a_j$（$j\\ge1$）を含む。$x\\notin A$ なので、(E1) より $x\\notin\\operatorname{cl}\\bigcup_{a\\in A}g(n,a)$ となる $n\\ge1$ があるが、$a_n\\in A$ と $x\\in g(n,a_n)$ に反する。\n　この $j$ で、$O\\cap V_{\\nu_j}$ は $a_j\\in\\operatorname{cl}C$ の開近傍なので $C$ と交わり、$V_{\\nu_j}\\subseteq E$ より $O\\cap C\\cap E\\neq\\emptyset$。以上で等式が示された。\n10. （CP 性）$\\{C\\cap E:C\\in\\mathcal C\\}$ の部分族は、各元に $C$ を 1 つずつ選べば、ある $\\mathcal S\\subseteq\\mathcal C$ によって $\\{C\\cap E:C\\in\\mathcal S\\}$ と書ける。$\\mathcal C$ の CP 性と 9 までの等式より $$\\operatorname{cl}\\bigcup_{C\\in\\mathcal S}(C\\cap E)\\subseteq\\operatorname{cl}\\bigl(\\bigcup\\mathcal S\\bigr)\\cap\\operatorname{cl}E=\\bigcup_{C\\in\\mathcal S}(\\operatorname{cl}C\\cap\\operatorname{cl}E)=\\bigcup_{C\\in\\mathcal S}\\operatorname{cl}(C\\cap E).$$ 逆の包含は常に成り立つ。∎\n（選択公理を、$D_m(K)$、$U_a$、$V_\\nu$、$W_\\nu$ の選択と、8 の列の構成で使う。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "RegularSpace",
+          "List による木の節",
+          "従属選択（exists_seq 型の構成）",
+          "LocallyFinite"
+        ],
+        "difficulty": "L",
+        "split": "(i) $\\mathcal H_m$ の構成と (2.1)、(ii) 節の再帰的な選択、(iii) 場合 A・B、(iv) 場合 C の枝の構成と結論、(v) CP 性、に分ける。`[L-0050]` の (1) と (3) の前半の形式化が先に要る（`[L-0002]`・`[L-0007]`・`[L-0024]`・`[L-0035]` は形式検証済み）。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-06",
+      "source": "R22-P2/D-L6(1)",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$p\\in X$ とし、$C_{\\mathrm{CP}}(X)$ は `[L-0188]` の定義（単一 CP 開近傍基を持つ点の全体）による。$\\mathcal C=\\bigcup_{n\\in\\mathbb N}\\mathcal C_n\\subseteq\\tau$（各 $\\mathcal C_n$ は開集合からなる単一の CP 族。空族を許す）が「$p\\in O\\in\\tau$ ならば、ある $C\\in\\mathcal C$ で $p\\in C\\subseteq O$」を満たすとする。このとき $p\\in C_{\\mathrm{CP}}(X)$ である。すなわち、$p$ は開集合からなる単一の CP 開近傍基を持つ。\n（$\\mathcal C$ の元が全て $p$ を含むことは仮定しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$p\\in X$ である。",
+        "$\\mathcal C=\\bigcup_n\\mathcal C_n$ は $\\sigma$-CP 開族で、$p$ の任意の開近傍 $O$ に対し $p\\in C\\subseteq O$ となる $C\\in\\mathcal C$ がある。"
+      ],
+      "depends_on": [
+        "L-0007",
+        "L-0188",
+        "C-R22-05"
+      ],
+      "proof": "1. （準備）各 $\\mathcal C_n$ を部分族 $\\{C\\in\\mathcal C_n:p\\in C\\}$ に取り替える。CP 族の部分族は CP で、仮定の条件も保たれる。`[L-0007]` の写像 $G$ を使い $G_n:=G(\\{p\\},n)$ とおく。$G_n$ は $p$ の開近傍で、$n$ について減少し、$\\bigcap_n\\operatorname{cl}G_n=\\{p\\}$ である（`[L-0007]`(1)(3)）。\n2. （切り取り）各 $n$ で `C-R22-05` を CP 開族 $\\mathcal C_n$ と $p\\in G_n$ に適用し、$p\\in E_n\\subseteq G_n$ である開集合 $E_n$ で、$\\mathcal U_n:=\\{C\\cap E_n:C\\in\\mathcal C_n\\}$ が CP となるものをとる。$\\mathcal U:=\\bigcup_n\\mathcal U_n$ とおく。\n3. （近傍基）$\\mathcal U$ の元は $p$ を含む開集合である。$p\\in O\\in\\tau$ なら、$C\\subseteq O$ となる $n$ と $C\\in\\mathcal C_n$ をとると $C\\cap E_n\\in\\mathcal U$、$C\\cap E_n\\subseteq O$ である。\n4. （CP 性）$\\mathcal S\\subseteq\\mathcal U$、$x\\in\\operatorname{cl}\\bigcup\\mathcal S$ とし、ある $U\\in\\mathcal S$ で $x\\in\\operatorname{cl}U$ となることを示す（逆の包含は常に成り立つ）。閉包が空でないので $\\mathcal S\\neq\\emptyset$ である。\n　4a. $x=p$ なら、$x$ は $\\mathcal S$ の全ての元に属する。\n　4b. $x\\neq p$ なら、1 より $x\\notin\\operatorname{cl}G_N$ となる $N$ がある。$n\\ge N$ の $\\mathcal U_n$ の元は $E_n\\subseteq G_n\\subseteq G_N$ に含まれるので、$x\\in\\operatorname{cl}\\bigcup_{n<N}\\bigcup(\\mathcal S\\cap\\mathcal U_n)$。有限和の閉包は閉包の和なので、ある $n<N$ で $x\\in\\operatorname{cl}\\bigcup(\\mathcal S\\cap\\mathcal U_n)$。$\\mathcal U_n$ は CP だから、ある $U\\in\\mathcal S\\cap\\mathcal U_n$ で $x\\in\\operatorname{cl}U$。\n5. 3 と 4 より $\\mathcal U$ は $p$ の単一 CP 開近傍基で、$p\\in C_{\\mathrm{CP}}(X)$。∎",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-05（台帳登録時に ID 置換）"
+      ],
+      "overlap": {
+        "with": "L-0151",
+        "relation": "より強い",
+        "proposal": "`[L-0151]`(3) は、高々可算閉集合 $E$ の各点の $\\sigma$-CP 開近傍基と、$E$ の外の点の単一 CP 開近傍基から $M_1$ を結論する。本候補は 1 点ごとに $\\sigma$-CP を単一 CP に直すので、`[L-0151]`(3) は本候補と `[L-0151]`(1) から出る（$E$ の可算性も閉性も要らない）。`[L-0151]` は (1) の結論が別なので残し、(3) に注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "closure_iUnion（有限和）",
+          "IsOpen"
+        ],
+        "difficulty": "S",
+        "split": "分割は不要。`C-R22-05` の形式化が先に要る。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-07",
+      "source": "R22-P2/D-L6(2)(3)",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、$A_H(X)$、$K_H(X)=X\\setminus A_H(X)$、$C_{\\mathrm{CP}}(X)$ は `[L-0188]`、述語 $I_X(\\cdot)$ は `[L-0178]`、残余核 $R_X(X)=X\\setminus\\bigcup\\{W\\in\\tau:I_X(W)\\}$ は `[L-0179]` の定義による。このとき次が成り立つ。\n(1) この $X$ について、次の 3 条件は互いに同値である：`Proj.IsM1(X)`（`SPEC.md` §2.4）；$C_{\\mathrm{CP}}(X)=X$；$K_H(X)=\\emptyset$。\n(2) $R_X(X)=\\operatorname{cl}_X(K_H(X))$。\n（(1) は、与えられた $M_3$ 空間について 3 条件の真偽が一致することを述べるだけで、全ての $M_3$ 空間でこれらが成り立つかどうかは主張しない。$M_1$ 空間は `[L-0006]` より $M_3$ 空間なので、(1) から、$M_1$ 空間の全ての点は単一 CP 開近傍基を持つ。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。"
+      ],
+      "depends_on": [
+        "L-0006",
+        "L-0151",
+        "L-0178",
+        "L-0179",
+        "L-0184",
+        "L-0188",
+        "L-0192",
+        "C-R22-06"
+      ],
+      "proof": "1. （`Proj.IsM1(X)` ⇒ $C_{\\mathrm{CP}}(X)=X$）$X$ の $\\sigma$-CP 開基 $\\mathcal B=\\bigcup_n\\mathcal B_n$ をとる。$\\mathcal B$ は開基なので、任意の $p\\in X$ と $p\\in O\\in\\tau$ に対し $p\\in B\\subseteq O$ となる $B\\in\\mathcal B$ がある。`C-R22-06` より $p\\in C_{\\mathrm{CP}}(X)$。\n2. （$C_{\\mathrm{CP}}(X)=X$ ⇒ $K_H(X)=\\emptyset$）`[L-0184]`(1) の $C_{\\mathrm{CP}}(X)\\subseteq A_H(X)$ による。\n3. （$K_H(X)=\\emptyset$ ⇒ `Proj.IsM1(X)`）$A_H(X)=X$ なので、`[L-0184]`(1) の $\\operatorname{int}_X(A_H(X))\\subseteq C_{\\mathrm{CP}}(X)$ より $C_{\\mathrm{CP}}(X)=X$。`[L-0151]`(1)（全点が CP 開近傍基を持つ $M_3$ 空間は $M_1$、の向き）より `Proj.IsM1(X)`。1〜3 で (1) が示された。\n4. （(2) の $\\subseteq$）`[L-0192]`(1) の $R_X(X)\\subseteq\\operatorname{cl}_X(K_H(X))$ による。\n5. （(2) の $\\supseteq$）$W\\in\\tau$ が $I_X(W)$ を満たすとする。すなわち、$X$ の $\\sigma$-CP 開族 $\\mathcal B$ で、任意の $x\\in W$ と $x\\in U\\in\\tau$ に対し $x\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があるものが存在する。各 $x\\in W$ で `C-R22-06` の仮定が満たされるので、$W\\subseteq C_{\\mathrm{CP}}(X)\\subseteq A_H(X)$（後の包含は `[L-0184]`(1)）。よって $K_H(X)$ は、$I_X(W)$ を満たすどの $W\\in\\tau$ とも交わらず、$K_H(X)\\subseteq R_X(X)$。`[L-0179]`(3) より $R_X(X)$ は閉なので、$\\operatorname{cl}_X(K_H(X))\\subseteq R_X(X)$。\n6. （最後の注記）$X$ が $M_1$ 空間なら、`[L-0006]` より $M_3$ 空間なので、1 が使える。∎\n（`[L-0151]`(1) と `[L-0192]`(1) は、上に書いた向きだけで使っている。`Proj.IsM1(X)` から $C_{\\mathrm{CP}}(X)=X$ を出す向きと、(2) の $\\supseteq$ は、`C-R22-06` から出している。）",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-06（台帳登録時に ID 置換）"
+      ],
+      "overlap": {
+        "with": "L-0192",
+        "relation": "より強い",
+        "proposal": "(2) は `[L-0192]`(1) の包含 $R_X(X)\\subseteq\\operatorname{cl}_X(K_H(X))$ を等式に強める。(1) は、`[L-0151]`(1) に逆向きを加えたもので、`[L-0217]` の命題 (i) を証明する（命題 (ii) も `[L-0217]`(1) から従う）。登録後は、`[L-0217]` の命題 (i)(ii) の状態、`[L-0224]`(3) の見出し「厳密一方向」、`[L-0273]`(3)(ii)（$R_Y(Y)$ は $\\operatorname{cl}_Y(K_H(Y))=Y$ に等しくなる）に注記を付け、`[L-0151]`(1)・`[L-0192]`(1) の逆向きの使用禁止は「C-R22-07 を引用すれば使える」に改めるのがよい。既存の補題は残す。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace.IsTopologicalBasis",
+          "closure",
+          "interior"
+        ],
+        "difficulty": "S",
+        "split": "分割は不要。`C-R22-06`、`[L-0184]`(1)、`[L-0151]`(1)、`[L-0192]`(1) の形式化が先に要る（後の 3 つは依存の連鎖が長い）。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-08",
+      "source": "R22-P3/D-L1",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$Z:=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相、`[L-0047]`）とし、$C_{\\mathrm{CP}}(\\cdot)$（単一 CP 開近傍基を持つ点の全体）は `[L-0188]` の定義による。$F\\subseteq Z$ を任意の部分集合（閉でなくてよい）とし、部分空間位相を入れる。$p\\in F$、$r\\in(0,\\infty]$ とし、次の条件 $(S_p)$ を仮定する。\n$(S_p)$ 全ての $f\\in F$、コンパクト集合 $M\\subseteq\\mathbb P$、$U\\cap M=\\emptyset$ である clopen 集合 $U\\subseteq\\mathbb P$（空を許す）、$\\varepsilon>0$、有限集合 $Q\\subseteq\\mathbb P$ に対し、次の (i)〜(iv) を満たす $g\\in F$ が存在する。(i) $U$ 上 $g=p$。(ii) $M$ 上 $|g-f|<\\varepsilon$。(iii) $\\mathbb P$ 上 $|g-p|\\le|f-p|$。(iv) $q\\in Q$、$0<|f(q)-p(q)|<r$ ならば $|g(q)-p(q)|<|f(q)-p(q)|$。\nこのとき $p\\in C_{\\mathrm{CP}}(F)$ である。すなわち、$p$ は部分空間 $F$ で、開集合からなる単一の CP 開近傍基を持つ。",
+      "hypotheses": [
+        "$Z=C_k(\\mathbb P,\\mathbb R)$ はコンパクト開位相を持つ。",
+        "$F\\subseteq Z$ は任意の部分集合、$p\\in F$、$r\\in(0,\\infty]$ で、$(S_p)$ が成り立つ。"
+      ],
+      "depends_on": [
+        "L-0039",
+        "L-0047",
+        "L-0188",
+        "L-0267",
+        "L-0268"
+      ],
+      "proof": "**A. 記号と基本事実**（`[L-0268]` の記号を使う。以下の B と C は、`[L-0268]` の主張ではなく証明の中（その A、C、D、F）にある事実なので、証明を書き直しておく。）\n$B(f;K,\\varepsilon)=\\{g\\in Z:\\forall x\\in K,\\ |g(x)-f(x)|<\\varepsilon\\}$（$K$ はコンパクト）は $f$ の基本近傍である（`[L-0047]`(2)）。有限列 $s$ の長さを $|s|$、円筒を $[s]$、$x$ の長さ $n$ の始切片を $x|_n$、「$s$ は $t$ の始切片（等号を含む）」を $s\\subseteq t$ と書く。$K_b=\\prod_i\\{0,\\dots,b(i)\\}$。$z_s:=s^\\frown0^\\omega$、$D:=\\{z_s:s\\in\\mathbb N^{<\\mathbb N}\\}$、$D_s:=D\\cap[s]=\\{y^s_0,y^s_1,\\dots\\}$（番号づけは固定）、$\\theta_k=2-2^{-k}$、$\\eta_k=2-2^{-(k+1)}$ とし、$L^k_s$、状態 $\\kappa_f$、$\\mathbb B$（非減少列の全体）、$T_b$、$W_b$、条件 (W1)(W2) は `[L-0268]` の主張文の通りとする。$1\\le\\theta_k<\\eta_k<2$ で、どちらも $k$ について狭義増加し、$\\theta_k\\to2$。$D_s$ は $[s]$ で稠密である。$T_b$ は始切片で閉じ、$s\\in T_b\\Rightarrow z_s\\in K_b$、$x\\in K_b\\Rightarrow\\forall n,\\ x|_n\\in T_b$。\nさらに $N^k_s:=\\{f\\in Z:\\exists n,\\ |f(y^s_n)|>\\eta_k\\land\\forall i<n,\\ |f(y^s_i)|>\\frac12\\}$ とおき、$\\bar\\kappa_f:\\mathbb N^{<\\mathbb N}\\to\\mathbb N$ を、$\\bar\\kappa_f(\\langle\\rangle)=0$、$f\\notin N^{\\bar\\kappa_f(s)}_s$ のとき $\\bar\\kappa_f(s^\\frown j)=\\bar\\kappa_f(s)+1$、$f\\in N^{\\bar\\kappa_f(s)}_s$ のとき $\\bar\\kappa_f(s^\\frown j)=\\bar\\kappa_f(s)$、で定める。$\\mathrm{Bad}(f):=\\{s:|f(z_s)|>\\theta_{\\bar\\kappa_f(s)}\\}$ とおく。\n(F1) $L^k_s,N^k_s$ は開（点の評価は連続で、各集合は有限個の狭義不等式で定まる集合の可算和）。\n(F2) $L^k_s\\cap N^k_s=\\emptyset$（$L$ の証人 $m$ と $N$ の証人 $n$ について、$n<m$ なら $|f(y^s_n)|<\\eta_k$、$n>m$ なら $|f(y^s_m)|>\\frac12$、$n=m$ なら $\\eta_k<|f(y^s_n)|<\\frac12$ となり、どれも矛盾する）。\n(F3) $k\\le k'$ なら $L^k_s\\subseteq L^{k'}_s$、$N^{k'}_s\\subseteq N^k_s$。\n(F4) $s\\subseteq t$ なら $\\kappa_f(s)\\le\\kappa_f(t)$、$\\bar\\kappa_f(s)\\le\\bar\\kappa_f(t)$。\n**B. 悪い節による分離**\n1. $u\\in Z$、$s\\in\\mathrm{Bad}(u)$ とする。$s_i:=s|_i$、$k_i:=\\bar\\kappa_u(s_i)$（$i\\le|s|$）とおき、$V_s:=\\{g:|g(z_s)|>\\theta_{k_{|s|}}\\}\\cap\\bigcap\\{N^{k_i}_{s_i}:i<|s|,\\ u\\in N^{k_i}_{s_i}\\}$ とする。$V_s$ は $u$ の開近傍で、$b$ によらない。$g\\in V_s$ なら全ての $i\\le|s|$ で $\\kappa_g(s_i)\\le k_i$ であることを $i$ の帰納法で示す。$i=0$ は両辺 $0$。$\\kappa_g(s_i)\\le k_i$ とする。$u\\notin N^{k_i}_{s_i}$ なら $k_{i+1}=k_i+1\\ge\\kappa_g(s_i)+1\\ge\\kappa_g(s_{i+1})$。$u\\in N^{k_i}_{s_i}$ なら $k_{i+1}=k_i$ で、(F3) より $g\\in N^{k_i}_{s_i}\\subseteq N^{\\kappa_g(s_i)}_{s_i}$、(F2) より $g\\notin L^{\\kappa_g(s_i)}_{s_i}$、よって $\\kappa_g(s_{i+1})=\\kappa_g(s_i)\\le k_{i+1}$。したがって $|g(z_s)|>\\theta_{k_{|s|}}\\ge\\theta_{\\kappa_g(s)}$ で、$s\\in T_b$ なら (W1) が破れる。すなわち、$s\\in T_b$ である全ての $b$ で $V_s\\cap W_b=\\emptyset$。\n2. $u\\in Z$、$x\\in\\mathbb P$ とし、全ての $n$ で $x|_n\\notin\\mathrm{Bad}(u)$ とする。このとき次が成り立つ。\n　(D1) ある $n$ で $|u(x)|<\\theta_{\\bar\\kappa_u(x|_n)}$。\n　(D2) ある $n$ で、$x|_n\\subseteq s$ である全ての $s$ が $s\\notin\\mathrm{Bad}(u)$ を満たす。\n　(D1) の証明：$k_n:=\\bar\\kappa_u(x|_n)$ は非減少である。$|u(x)|<1$ なら $n=0$ でよい。$|u(x)|\\ge1$ とし、$[x|_{n_0}]$ 上 $|u|>\\frac12$ となる $n_0$ をとる。$\\{k_n\\}$ が有界なら、ある $n_1$ と $k$ があって $n\\ge n_1$ で $k_n=k$ となり、定義より $n\\ge n_1$ で $u\\in N^k_{x|_n}$、よって $[x|_n]$ に $|u(y)|>\\eta_k$ となる $y$ がある。$n\\to\\infty$ として $|u(x)|\\ge\\eta_k$。一方 $x|_n\\notin\\mathrm{Bad}(u)$ より $|u(z_{x|_n})|\\le\\theta_k$ で、$z_{x|_n}\\to x$ より $|u(x)|\\le\\theta_k<\\eta_k$ となり矛盾する。よって $\\{k_n\\}$ は非有界で、ある $n\\ge n_0$ で $k_{n+1}=k_n+1$、すなわち $u\\notin N^{k_n}_{x|_n}$ である。$[x|_n]$ 上 $|u|>\\frac12$ なので、$|u(y^{x|_n}_i)|>\\eta_{k_n}$ となる $i$ があれば $u\\in N^{k_n}_{x|_n}$ となって矛盾する。よって $D_{x|_n}$ 上 $|u|\\le\\eta_{k_n}$ で、稠密性から $|u(x)|\\le\\eta_{k_n}<2$。$\\theta_{k_n}\\to2$ なので (D1) が成り立つ。\n　(D2) の証明：(D1) の $n$ を $n'$、$k:=k_{n'}$ とし、連続性から $[x|_n]$ 上 $|u|<\\theta_k$ となる $n\\ge n'$ をとる。$x|_n\\subseteq s$ なら $z_s\\in[x|_n]$ なので、(F4) より $|u(z_s)|<\\theta_k\\le\\theta_{\\bar\\kappa_u(s)}$。\n3. （分離）$u\\in Z$、$\\mathbb B'\\subseteq\\mathbb B$ とし、全ての $b\\in\\mathbb B'$ で $T_b\\cap\\mathrm{Bad}(u)\\neq\\emptyset$ とする。このとき、$u$ の開近傍 $V$ で、全ての $b\\in\\mathbb B'$ について $V\\cap W_b=\\emptyset$ となるものがある。実際、(D2) より $\\mathrm{Bad}(u)$ は `[L-0267]` の条件 (∗) を満たす（全ての $n$ で $x|_n\\notin\\mathrm{Bad}(u)$ なら、ある $n$ で $\\{s\\in\\mathrm{Bad}(u):x|_n\\subseteq s\\}=\\emptyset$）。`[L-0267]` の有限集合 $S_0\\subseteq\\mathrm{Bad}(u)$ をとり、$V:=\\bigcap_{s\\in S_0}V_s$（$S_0=\\emptyset$ なら $V:=Z$）とおく。$b\\in\\mathbb B'$ なら $T_b\\cap S_0$ の元 $s$ があり、1 より $V\\cap W_b\\subseteq V_s\\cap W_b=\\emptyset$。\n**C. 跡の閉包に入る十分条件**\n$c>0$ を $2c\\le r$ を満たす数、$b\\in\\mathbb B$、$f\\in F$、$u:=(f-p)/c\\in Z$ とする。**$T_b\\cap\\mathrm{Bad}(u)=\\emptyset$ ならば $f\\in\\operatorname{cl}_F(F\\cap(p+cW_b))$** であることを示す。コンパクト集合 $M_0\\subseteq\\mathbb P$ と $\\varepsilon>0$ を任意にとり、$M:=M_0\\cup K_b$（コンパクト）とおく。\n4. （有限個の節）各 $x\\in K_b$ で、全ての $n$ について $x|_n\\in T_b$ なので $x|_n\\notin\\mathrm{Bad}(u)$。(D1)、連続性、(F4) から、ある $m_x$ で $[x|_{m_x}]$ 上 $|u|<\\theta_{\\bar\\kappa_u(x|_{m_x})}$。$K_b$ のコンパクト性から、有限個の $t_1,\\dots,t_l\\in T_b$ で、$K_b\\subseteq\\bigcup_i[t_i]$ かつ $[t_i]$ 上 $|u|<\\theta_{\\bar\\kappa_u(t_i)}$ となるものがある。$H:=\\{s:\\exists i,\\ s\\subseteq t_i\\}\\subseteq T_b$ は始切片で閉じた有限集合である。$j_s:=\\bar\\kappa_u(s)$、$H_1:=\\{s\\in H:u\\notin N^{j_s}_s\\}$ とおく。各 $s\\in H_1$ は次のどちらかを満たす。\n　(α) ある $n_s$ で $|u(y^s_{n_s})|\\le\\frac12$、かつ $i<n_s$ では $\\frac12<|u(y^s_i)|\\le\\eta_{j_s}$。\n　(β) 全ての $i$ で $\\frac12<|u(y^s_i)|\\le\\eta_{j_s}$。\n　実際、(β) でなければ $|u(y^s_i)|\\notin(\\frac12,\\eta_{j_s}]$ となる最小の $i$ を $n_s$ とする。$|u(y^s_{n_s})|>\\eta_{j_s}$ なら $u\\in N^{j_s}_s$ となって矛盾するので、(α) が成り立つ。\n5. （切り貼りの場所と有限集合 $Q$）(β) の各 $s$ に点 $p_s\\in D_s\\setminus M$ をとる。$M\\subseteq K_a$ となる $a\\in\\mathbb N^{\\mathbb N}$ があり（`[L-0039]`(3)）、$s^\\frown(a(|s|)+1)^\\frown0^\\omega\\in D_s\\setminus K_a$ なので存在する。$M$ は閉なので、clopen 集合 $U_s\\ni p_s$ で $U_s\\cap M=\\emptyset$ となるものがある。$p_s=y^s_{n_s}$ で $n_s$ を定める。$U$ をこれら有限個の $U_s$ の和（なければ $\\emptyset$）とする。$U$ は clopen で $U\\cap M=\\emptyset$。$Q:=\\{z_s:s\\in H\\}\\cup\\{y^s_i:s\\in H_1,\\ i\\le n_s\\}$ は有限集合である。\n6. （$(S_p)$ の適用）この $f,M,U,\\varepsilon,Q$ に $(S_p)$ を使って $g\\in F$ をとり、$v:=(g-p)/c\\in Z$ とおく。(iii) より $|v|\\le|u|$。また、$q\\in Q$、$0<|u(q)|<2$ なら $0<|f(q)-p(q)|<2c\\le r$ なので、(iv) より $|v(q)|<|u(q)|$。\n7. （$s\\in H_1$ なら $v\\in L^{j_s}_s$）$i<n_s$ では $0<|u(y^s_i)|\\le\\eta_{j_s}<2$ なので、6 より $|v(y^s_i)|<\\eta_{j_s}$。$i=n_s$ では $|v(y^s_{n_s})|<\\frac12$ である。(α) のとき、$u(y^s_{n_s})=0$ なら $|v|\\le|u|$ より $v(y^s_{n_s})=0$、そうでなければ 6 より $|v(y^s_{n_s})|<|u(y^s_{n_s})|\\le\\frac12$。(β) のとき、$p_s\\in U$ と (i) より $v(p_s)=0$。\n8. （$s\\in H$ なら $\\kappa_v(s)\\ge\\bar\\kappa_u(s)$）$|s|$ の帰納法による。$s=\\langle\\rangle$ では両辺 $0$。$s^\\frown j\\in H$、$\\kappa_v(s)\\ge j_s$ とする。$s\\in H_1$ なら、7 と (F3) より $v\\in L^{j_s}_s\\subseteq L^{\\kappa_v(s)}_s$ なので $\\kappa_v(s^\\frown j)=\\kappa_v(s)+1\\ge j_s+1=\\bar\\kappa_u(s^\\frown j)$。$s\\in H\\setminus H_1$ なら $\\bar\\kappa_u(s^\\frown j)=j_s\\le\\kappa_v(s)\\le\\kappa_v(s^\\frown j)$。\n9. （$v\\in W_b$）\n　(W1)、$s\\in H$ のとき：$s\\in T_b$ なので $s\\notin\\mathrm{Bad}(u)$、よって $|u(z_s)|\\le\\theta_{j_s}<2$。$u(z_s)=0$ なら $v(z_s)=0$、そうでなければ $z_s\\in Q$ と 6 より $|v(z_s)|<|u(z_s)|$。どちらでも $|v(z_s)|<\\theta_{j_s}\\le\\theta_{\\kappa_v(s)}$（8）。\n　(W1)、$s\\in T_b\\setminus H$ のとき：$z_s\\in K_b$ はある $[t_i]$ に入る。$s$ と $t_i$ はともに $z_s$ の始切片で比較可能であり、$s\\notin H$ なので $t_i\\subsetneq s$。よって $|v(z_s)|\\le|u(z_s)|<\\theta_{\\bar\\kappa_u(t_i)}\\le\\theta_{\\kappa_v(t_i)}\\le\\theta_{\\kappa_v(s)}$（8 と (F4)）。\n　(W2)：$x\\in K_b\\cap[t_i]$ なら、$n:=|t_i|$ で $|v(x)|\\le|u(x)|<\\theta_{\\bar\\kappa_u(t_i)}\\le\\theta_{\\kappa_v(t_i)}=\\theta_{\\kappa_v(x|_n)}$。\n　したがって $g=p+cv\\in F\\cap(p+cW_b)$ で、(ii) と $M_0\\subseteq M$ より $g\\in B(f;M_0,\\varepsilon)$。$M_0$ と $\\varepsilon$ は任意だったので、C の主張が示された。\n**D. 近傍基**\n10. （固定した $c$ での跡の CP 性）$2c\\le r$ とする。$\\{F\\cap(p+cW_b):b\\in\\mathbb B\\}$ は $F$ で CP である。$\\mathbb B'\\subseteq\\mathbb B$、$f\\in F\\setminus\\bigcup_{b\\in\\mathbb B'}\\operatorname{cl}_F(F\\cap(p+cW_b))$、$u:=(f-p)/c$ とする。C の対偶より、全ての $b\\in\\mathbb B'$ で $T_b\\cap\\mathrm{Bad}(u)\\neq\\emptyset$。3 の $V$ をとる。$h\\mapsto p+ch$ は $Z$ の自己同相なので、$F\\cap(p+cV)$ は $f$ の $F$ での開近傍で、全ての $F\\cap(p+cW_b)$（$b\\in\\mathbb B'$）と交わらない。\n11. （近傍基の定義）$D=\\{d_0,d_1,\\dots\\}$ と番号づけ、$2^{1-n_0}\\le r$ となる $n_0\\in\\mathbb N$ を固定し、$$\\mathcal U:=\\{F\\cap(p+2^{-n}W_b):n\\ge n_0,\\ b\\in\\mathbb B,\\ d_0,\\dots,d_n\\in K_b\\}$$ とおく。`[L-0268]`(1) より、各元は $p$ を含む $F$ の開集合で、$B(p;K_b,2^{1-n})$ に含まれる。$p$ の任意の近傍 $B(p;K,\\varepsilon)$ に対し、$n\\ge n_0$ を $2^{1-n}<\\varepsilon$ となるようにとる。$K\\cup\\{d_0,\\dots,d_n\\}$ はコンパクトなので、`[L-0039]`(3) より、ある $K_{b'}$ に含まれる。$b(i):=\\max_{j\\le i}b'(j)$ とすると $b\\in\\mathbb B$、$K_{b'}\\subseteq K_b$ で、$F\\cap(p+2^{-n}W_b)\\in\\mathcal U$ は $B(p;K,\\varepsilon)$ に含まれる。\n12. （$\\mathcal U$ の CP 性）$\\mathcal S\\subseteq\\mathcal U$、$f\\in\\operatorname{cl}_F\\bigcup\\mathcal S$ とする。$\\mathcal S\\neq\\emptyset$ である。$\\mathcal S$ の各元に表示 $(n,b)$ を一つ選ぶ。$f=p$ なら、$\\mathcal S$ のどの元も $f$ を含む。$f\\neq p$ なら、$D$ の稠密性から $e:=|f(d_i)-p(d_i)|>0$ となる $i$ がある。$N\\ge\\max(i,n_0)$ を $2^{1-N}<e/2$ となるようにとる。表示の $n$ が $N$ 以上の元に属する $h$ は、$d_i\\in K_b$ なので $|h(d_i)-p(d_i)|<2^{1-n}\\le2^{1-N}<e/2$ を満たす。よって $f$ の開近傍 $\\{h\\in F:|h(d_i)-p(d_i)|>e/2\\}$ は、そのような元と交わらない。したがって $f$ は、$n_0\\le n<N$ のどれか一つの $n$ を表示に持つ元の和の閉包に入る（有限和の閉包は閉包の和）。$c=2^{-n}$ は $2c\\le2^{1-n_0}\\le r$ を満たすので、10 より、$f$ は $\\mathcal S$ のある元の閉包に入る。\n13. 11 と 12 より、$\\mathcal U$ は $p$ の $F$ での単一 CP 開近傍基で、$p\\in C_{\\mathrm{CP}}(F)$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0269",
+        "relation": "より強い",
+        "proposal": "$F=Z$、$p=\\mathbf 0$、$r=\\infty$ とすると $(S_p)$ は $g:=(1-\\eta)f\\cdot\\mathbf 1_{\\mathbb P\\setminus U}$ で成り立ち、`[L-0269]`(1) が出る。`[L-0269]` は独立に引用されているので残す。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap のコンパクト開位相",
+          "List による有限列",
+          "IsCompact の有限部分被覆",
+          "closure"
+        ],
+        "difficulty": "L",
+        "split": "(i) B の 1〜3（`[L-0268]` の形式化と共用できる独立の補題）、(ii) C（跡の閉包に入る十分条件）、(iii) D（近傍基の組み立て）に分ける。`[L-0268]` の形式化が前提になる。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-09",
+      "source": "R22-P3/D-L2, D-L3",
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$、$Z:=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相、`[L-0047]`）とし、$Z$ の部分集合には部分空間位相を入れる。$A_H(\\cdot)$、$K_H(\\cdot)$、$C_{\\mathrm{CP}}(\\cdot)$ は `[L-0188]` の定義による。$F\\subseteq Z$、$p\\in F$、$r\\in(0,\\infty]$ に対し、条件 $(S_p)$（パラメータ $r$）を次で定める：全ての $f\\in F$、コンパクト集合 $M\\subseteq\\mathbb P$、$U\\cap M=\\emptyset$ である clopen 集合 $U\\subseteq\\mathbb P$（空を許す）、$\\varepsilon>0$、有限集合 $Q\\subseteq\\mathbb P$ に対し、(i) $U$ 上 $g=p$、(ii) $M$ 上 $|g-f|<\\varepsilon$、(iii) $\\mathbb P$ 上 $|g-p|\\le|f-p|$、(iv) $q\\in Q$、$0<|f(q)-p(q)|<r$ ならば $|g(q)-p(q)|<|f(q)-p(q)|$、を満たす $g\\in F$ が存在する。このとき次が成り立つ。\n(1) $F\\subseteq Z$ が空でなく、各 $p\\in F$ に対しある $r_p\\in(0,\\infty]$ で $(S_p)$（パラメータ $r_p$）が成り立つならば、`Proj.IsM1(F)`。\n(2) $\\alpha,\\beta:\\mathbb P\\to[-\\infty,\\infty]$ を任意の関数（連続性は仮定しない）とし、$F_{\\alpha,\\beta}:=\\{f\\in Z:\\forall x\\in\\mathbb P,\\ \\alpha(x)\\le f(x)\\le\\beta(x)\\}$ とおく。$F_{\\alpha,\\beta}\\neq\\emptyset$ ならば、$F_{\\alpha,\\beta}$ は $Z$ の閉集合で、`Proj.IsM1`$(F_{\\alpha,\\beta})$ が成り立つ。$\\alpha\\equiv0$、$\\beta\\equiv1$ の場合として、$F_{[0,1]}:=\\{f\\in Z:\\forall x,\\ 0\\le f(x)\\le1\\}$ は $M_1$ 空間である。\n(3) $S\\subseteq\\mathbb R$ を空でない閉集合とし、ある $d>0$ があって、$S$ の異なる連結成分に属する 2 点の距離は常に $d$ 以上であるとする。このとき $\\{f\\in Z:f(\\mathbb P)\\subseteq S\\}$ は $Z$ の空でない閉集合で、$M_1$ 空間である。\n(4) $F\\subseteq Z$ を任意の部分集合とする。$K_H(F)\\cap\\operatorname{int}_Z(F)=\\emptyset$ であり、$p\\in K_H(F)$ ならば、どの $r\\in(0,\\infty]$ についても $(S_p)$ は成り立たない。したがって、$F$ が $Z$ の閉集合で $\\operatorname{cl}_F(K_H(F))=F$ を満たすならば、$F$ は $Z$ で疎（$\\operatorname{int}_Z(F)=\\emptyset$）である。\n（$K_H(F)\\neq\\emptyset$ となる $F\\subseteq Z$ が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "$Z=C_k(\\mathbb P,\\mathbb R)$ はコンパクト開位相を持つ。",
+        "(1) では $F\\neq\\emptyset$ で、各 $p\\in F$ である $r_p$ について $(S_p)$ が成り立つ。",
+        "(2) では $F_{\\alpha,\\beta}\\neq\\emptyset$ である。",
+        "(3) では $S$ は空でない閉集合で、異なる連結成分の点の距離が $d>0$ 以上である。"
+      ],
+      "depends_on": [
+        "L-0005",
+        "L-0047",
+        "L-0151",
+        "L-0188",
+        "L-0269",
+        "C-R22-08"
+      ],
+      "proof": "1. （(1)）`[L-0047]`(2) より $Z$ は $M_3$ 空間で、`[L-0005]` より $F$ も $M_3$ 空間である。`C-R22-08` より、$F$ の全ての点が $F$ で単一 CP 開近傍基を持つ。`[L-0151]`(1)（全点が CP 開近傍基を持つ $M_3$ 空間は $M_1$、の向き）より `Proj.IsM1(F)`。\n2. （(2)(3) の閉性）点の評価 $f\\mapsto f(x)$ は連続で、$[\\alpha(x),\\beta(x)]\\cap\\mathbb R$ と $S$ は $\\mathbb R$ の閉集合である。よって、(2)(3) の集合は閉集合の共通部分で、$Z$ の閉集合である。(3) の集合は、$S$ の点を値とする定数関数を含むので空でない。\n3. （$\\eta$ の選択）$f,p\\in Z$、コンパクト集合 $M$、$\\varepsilon>0$ に対し、$\\eta\\in(0,1)$ を $\\eta\\cdot\\sup_M|f-p|<\\varepsilon$ となるようにとる（$M=\\emptyset$ なら任意の $\\eta\\in(0,1)$ でよい）。$\\sup_M|f-p|$ は $M$ のコンパクト性より有限である。\n4. （(2)）$F:=F_{\\alpha,\\beta}$、$p\\in F$ とし、$r=\\infty$ で $(S_p)$ を確かめる。$f,M,U,\\varepsilon,Q$ に対し 3 の $\\eta$ をとり、$g:=p+(1-\\eta)(f-p)\\mathbf 1_{\\mathbb P\\setminus U}$ とおく。$U$ は clopen なので $g$ は連続である。$g(x)$ は、$x\\in U$ なら $p(x)$、$x\\notin U$ なら $\\eta p(x)+(1-\\eta)f(x)$ で、$\\alpha(x)$ 以上 $\\beta(x)$ 以下である。よって $g\\in F$。(i) は定義、(iii) は $|g-p|\\le(1-\\eta)|f-p|$ による。(ii)：$M\\cap U=\\emptyset$ なので $M$ 上 $g-f=-\\eta(f-p)$、よって $|g-f|<\\varepsilon$。(iv)：$f(q)\\neq p(q)$ なら $|g(q)-p(q)|\\le(1-\\eta)|f(q)-p(q)|<|f(q)-p(q)|$。(1) より `Proj.IsM1(F)`。\n5. （(3)：同じ成分に属する場所）$F:=\\{f\\in Z:f(\\mathbb P)\\subseteq S\\}$、$p,f\\in F$ とし、$G:=\\{x\\in\\mathbb P:f(x)\\text{ と }p(x)\\text{ は }S\\text{ の同じ連結成分に属する}\\}$ とおく。$x\\in\\mathbb P$ に対し、$f$、$p$ の連続性より、$x$ の近傍 $O_x$ で、$y\\in O_x$ なら $|f(y)-f(x)|<d$、$|p(y)-p(x)|<d$ となるものがある。仮定より、$O_x$ 上で $f(y)$ は $f(x)$ と同じ成分、$p(y)$ は $p(x)$ と同じ成分に属する。よって $O_x\\subseteq G$ または $O_x\\cap G=\\emptyset$ で、$G$ は clopen である。\n6. （(3)：$(S_p)$ の確認）$r:=d$ とする。$f,M,U,\\varepsilon,Q$ に対し 3 の $\\eta$ をとり、$g$ を、$U$ 上 $p$、$G\\setminus U$ 上 $p+(1-\\eta)(f-p)$、$\\mathbb P\\setminus(G\\cup U)$ 上 $f$ と定める。$U,G$ は clopen なので $g$ は連続である。$S$ の連結成分は区間（1 点を含む）なので凸で、$G$ 上の値 $\\eta p(x)+(1-\\eta)f(x)$ は $S$ に入る。よって $g\\in F$。(i)(iii) は定義から従う。(ii)：$M\\cap U=\\emptyset$ なので、$M$ 上で $g-f$ は $-\\eta(f-p)$ または $0$ で、$|g-f|<\\varepsilon$。(iv)：$0<|f(q)-p(q)|<d$ なら、$f(q)$ と $p(q)$ は同じ成分に属するので $q\\in G$。よって $g(q)-p(q)$ は $0$ または $(1-\\eta)(f(q)-p(q))$ で、絶対値は $|f(q)-p(q)|$ より真に小さい。(1) より `Proj.IsM1(F)`。\n7. （(4)：内点）$q\\in\\operatorname{int}_Z(F)$ とする。`[L-0269]`(2) より $A_H(Z)=Z\\ni q$。$Z$ は $T_3$（`[L-0047]`(2)）で $q\\in\\operatorname{int}_Z(F)$ なので、`[L-0188]`(1)（$X:=Z$、$Y:=F$）より $q\\in A_H(F)$。よって $K_H(F)\\cap\\operatorname{int}_Z(F)=\\emptyset$。\n8. （(4)：$(S_p)$ の破れ）$p\\in F$ で、ある $r$ について $(S_p)$ が成り立てば、`C-R22-08` より $p\\in C_{\\mathrm{CP}}(F)$。$p$ の単一 CP 開近傍基の元 $W$ は $p\\in W\\subseteq\\operatorname{cl}_F(W)$ を満たすので、この族は $p\\in A_H(F)$ の証拠にもなる。よって $p\\notin K_H(F)$。\n9. （(4)：疎）$\\operatorname{int}_Z(F)$ は $F$ の開集合で、7 より $K_H(F)$ と交わらない。$K_H(F)$ が $F$ で稠密なら $\\operatorname{int}_Z(F)=\\emptyset$。$F$ は閉なので疎である。∎",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-08（台帳登録時に ID 置換）"
+      ],
+      "overlap": {
+        "with": "L-0269",
+        "relation": "より強い",
+        "proposal": "(2) で $\\alpha\\equiv-\\infty$、$\\beta\\equiv\\infty$ とすると $F=Z$ となり、`[L-0269]`(2) の `Proj.IsM1` の部分を含む。ただし (4) の証明が `[L-0269]`(2) を使うので、`[L-0269]` は残す。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap のコンパクト開位相",
+          "IsClopen",
+          "connectedComponentIn",
+          "Set.OrdConnected"
+        ],
+        "difficulty": "M",
+        "split": "(1)(4)、(2)、(3) に分ける。`C-R22-08` と `[L-0269]` の形式化が先に要る。(2) は `C-R22-08` があれば短い。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-10",
+      "source": "R22-P4/D-L1, D-L2",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族、$A_H(\\cdot)$ は `[L-0188]` の定義による。位相空間 $X$ と $p\\in X$ について、次のように定める。\n・$X$ の $\\sigma$-CP $\\pi$-基とは、開集合の族 $\\mathcal B=\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は CP）で、$X$ の全ての空でない開集合 $U$ に対し $\\emptyset\\neq B\\subseteq U$ となる $B\\in\\mathcal B$ があるものをいう（$\\sigma$-CP 開基は $\\sigma$-CP $\\pi$-基である）。\n・$\\pi_{\\mathrm{cl}}(p,X)$ を、次を満たす開集合の族 $\\mathcal P$ の濃度の最小値とする：全ての $P\\in\\mathcal P$ で $p\\in\\operatorname{cl}_X(P)$、かつ $p$ の任意の開近傍 $O$ に対し $P\\subseteq O$ となる $P\\in\\mathcal P$ がある（$\\mathcal P$ の CP 性は求めない。$p$ の開近傍基はこの条件を満たすので、$\\pi_{\\mathrm{cl}}(p,X)$ は $p$ の指標以下である）。\n・$\\mathfrak d$ は、支配的な族 $\\mathcal D\\subseteq\\mathbb N^{\\mathbb N}$ の濃度の最小値とする。$\\mathcal D$ が支配的とは、全ての $h\\in\\mathbb N^{\\mathbb N}$ に対し、有限個を除く全ての $k$ で $h(k)\\le\\psi(k)$ となる $\\psi\\in\\mathcal D$ があることをいう。\n(1) $(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$\\mathcal B=\\bigcup_n\\mathcal B_n$ を $X$ の $\\sigma$-CP $\\pi$-基、$p\\in X$ を孤立点でない点とする。このとき、互いに素な開集合の列 $(A_k)_{k\\in\\mathbb N}$ が存在して次が成り立つ。\n　(a) 全ての $k$ で $p\\notin A_k$ であり、全ての $x\\in X\\setminus\\{p\\}$ は、有限個の $A_k$ としか交わらない開近傍を持つ。\n　(b) $P\\in\\tau$ が $p\\in\\operatorname{cl}_X(P)$ を満たすならば、$\\{k:P\\cap A_k\\neq\\emptyset\\}$ は無限集合である。\n　(c) $n\\in\\mathbb N$、$U\\in\\tau$ に対し $H_n(U):=\\bigcup\\{B\\in\\mathcal B_0\\cup\\dots\\cup\\mathcal B_n:B\\subseteq U\\}$ とおき、$g\\in\\mathbb N^{\\mathbb N}$ と $p$ の開近傍 $O$ に対し $W_g(O):=\\bigcup_kH_{g(k)}(O\\cap A_k)$ とおく。一つの $g$ について、$p$ の全ての開近傍 $O$ で $W_g(O)\\neq\\emptyset$ となるならば、$p\\in A_H(X)$ である。\n(2) $(X,\\tau)$ を $M_3$ 空間、$p\\in X$、$W$ を $p$ の開近傍とする。部分空間 $W$ が $\\sigma$-CP $\\pi$-基を持ち、かつ $\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$ ならば、$p\\in A_H(X)$ である。\n（全ての $M_3$ 空間が $\\sigma$-CP $\\pi$-基を持つかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）である。",
+        "(1) では $X$ が $\\sigma$-CP $\\pi$-基 $\\mathcal B$ を持ち、$p$ は $X$ の孤立点でない。",
+        "(2) では $p$ のある開近傍 $W$ が $\\sigma$-CP $\\pi$-基を持ち、$\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$ である（$p$ は孤立点でもよい）。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0007",
+        "L-0188"
+      ],
+      "proof": "**(1) の証明**\n1. （$A_k$ の構成）`[L-0007]` の写像 $G$ をとり、$G_0:=X$ とする。$X$ は正則なので（`[L-0002]`）、帰納的に、$p\\in G_{k+1}$ かつ $\\operatorname{cl}G_{k+1}\\subseteq G_k\\cap G(\\{p\\},k)$ を満たす開集合 $G_{k+1}$ がとれる。`[L-0007]`(3) より $\\bigcap_k\\operatorname{cl}G_k=\\{p\\}$。$A_k:=G_k\\setminus\\operatorname{cl}G_{k+1}$ とおくと、$A_k$ は開である。$i<k$ なら $A_k\\subseteq G_k\\subseteq G_{i+1}$ なので $A_i\\cap A_k=\\emptyset$。$p\\in G_{k+1}$ より $p\\notin A_k$。\n2. （(a)）$x\\neq p$ なら、ある $j$ で $x\\notin\\operatorname{cl}G_j$。開近傍 $X\\setminus\\operatorname{cl}G_j$ は、$k\\ge j$ の $A_k\\subseteq G_k\\subseteq G_j$ と交わらない。\n3. （(b)：$x$ の選択）$k_0\\in\\mathbb N$ を任意にとる。$P\\cap G_{k_0}$ は、$p\\in\\operatorname{cl}P$ より空でない開集合である。$p$ は孤立点でないので $P\\cap G_{k_0}\\neq\\{p\\}$ で、$x\\in P\\cap G_{k_0}$、$x\\neq p$ がとれる。$x\\notin\\operatorname{cl}G_j$ となる $j$ をとる。$j\\le k_0$ なら $x\\in G_{k_0}\\subseteq G_j$ となって矛盾するので、$j>k_0$。\n4. （(b)：$y$ の選択）$U:=(P\\cap G_{k_0})\\setminus\\operatorname{cl}G_j$ は $x$ を含む開集合で、空でない。$\\operatorname{cl}G_i\\setminus G_i$（$i\\le j$）は疎閉集合で、有限個の疎閉集合の和は疎閉なので、どの $i\\le j$ についても $y\\notin\\operatorname{cl}G_i\\setminus G_i$ となる $y\\in U$ がある。\n5. （(b)：結論）$y\\in G_{k_0}$、$y\\notin G_j$ で、$G_k$ は減少列なので、$y\\in G_i$ となる最大の $i$ があり、$k_0\\le i<j$ である。$y\\notin G_{i+1}$、$i+1\\le j$ と 4 より $y\\notin\\operatorname{cl}G_{i+1}$。よって $y\\in P\\cap A_i$ で $i\\ge k_0$。$k_0$ は任意なので (b) が従う。\n6. （(c)：準備）$\\mathcal B'_n:=\\mathcal B_0\\cup\\dots\\cup\\mathcal B_n$ は CP である（部分族を $n+1$ 個に分けると、有限和の閉包は閉包の有限和になる）。定義から、$W_g(O)$ は開で $W_g(O)\\subseteq O$、また $O'\\subseteq O$ ならば $W_g(O')\\subseteq W_g(O)$。\n7. （(c)：$p\\in\\operatorname{cl}W_g(O)$）$p$ の任意の開近傍 $O'$ に対し、仮定より $\\emptyset\\neq W_g(O\\cap O')\\subseteq W_g(O)\\cap O'$。\n8. （(c)：CP 性）族 $\\{W_g(O)\\}$ の部分族は、$p$ の開近傍からなる集合 $\\mathcal S$ によって $\\{W_g(O):O\\in\\mathcal S\\}$ と書ける。$x\\in\\operatorname{cl}\\bigcup_{O\\in\\mathcal S}W_g(O)$ とする。$\\mathcal S\\neq\\emptyset$ である。$x=p$ なら、7 より、どの $O\\in\\mathcal S$ でも $x\\in\\operatorname{cl}W_g(O)$。\n9. $x\\neq p$ とする。(a) の開近傍が交わる $A_k$ の番号の集合を $e$（有限）とする。$H_{g(k)}(O\\cap A_k)\\subseteq A_k$ なので、$x\\in\\operatorname{cl}\\bigcup_{k\\in e}\\bigcup_{O\\in\\mathcal S}H_{g(k)}(O\\cap A_k)$。$e$ は有限なので、ある $k\\in e$ で $x\\in\\operatorname{cl}\\bigcup_{O\\in\\mathcal S}H_{g(k)}(O\\cap A_k)$。\n10. この和は、$\\mathcal B'_{g(k)}$ の部分族 $\\{B:\\exists O\\in\\mathcal S,\\ B\\subseteq O\\cap A_k\\}$ の和である。$\\mathcal B'_{g(k)}$ は CP なので、ある $O\\in\\mathcal S$ と、$B\\subseteq O\\cap A_k$ となる $B\\in\\mathcal B'_{g(k)}$ で $x\\in\\operatorname{cl}B$。$B\\subseteq H_{g(k)}(O\\cap A_k)\\subseteq W_g(O)$ なので $x\\in\\operatorname{cl}W_g(O)$。\n11. 6〜10 より、$\\{W_g(O):O\\text{ は }p\\text{ の開近傍}\\}$ は $p\\in A_H(X)$ の証拠となる単一 CP 開族である。\n**(2) の証明**\n12. （$W$ への移行）$W$ は $M_3$ 空間である（`[L-0005]`）。$X$ は $T_3$（`[L-0002]`）で $p\\in W=\\operatorname{int}_X(W)$ なので、`[L-0188]`(1) より $p\\in A_H(W)$ を示せばよい。また $\\pi_{\\mathrm{cl}}(p,W)\\le\\pi_{\\mathrm{cl}}(p,X)$ である。$X$ での族 $\\mathcal P$ に対し $\\{P\\cap W:P\\in\\mathcal P\\}$ をとると、$W$ は $p$ の開近傍なので $p\\in\\operatorname{cl}_W(P\\cap W)$ であり、$p\\in O\\subseteq W$、$O$ 開に対し $P\\subseteq O$ となる $P\\in\\mathcal P$ は $P\\cap W=P\\subseteq O$ を満たすからである。\n13. 以下 $W$ の中で考える。$\\mathcal B$ を $W$ の $\\sigma$-CP $\\pi$-基、$\\mathcal P$ を $|\\mathcal P|<\\mathfrak d$ で $\\pi_{\\mathrm{cl}}(p,W)$ の定義の条件を満たす族とする。$p$ が $W$ の孤立点なら、$\\{\\{p\\}\\}$ が証拠となり $p\\in A_H(W)$。以下、孤立点でないとし、(1) の $(A_k)$、$H_n(\\cdot)$、$W_g(\\cdot)$ を空間 $W$ についてとる。\n14. $P\\in\\mathcal P$ に対し、$S_P:=\\{k:P\\cap A_k\\neq\\emptyset\\}$ は (b) より無限集合である。$k\\in S_P$ に対し $\\mu_P(k):=\\min\\{n:H_n(P\\cap A_k)\\neq\\emptyset\\}$ とおく。$\\mathcal B$ は $\\pi$-基なので、これは有限の値である。$k\\in\\mathbb N$ に対し $k^P:=\\min(S_P\\cap[k,\\infty))$、$\\psi_P(k):=\\mu_P(k^P)$ とおく。\n15. $|\\{\\psi_P:P\\in\\mathcal P\\}|\\le|\\mathcal P|<\\mathfrak d$ なので、この族は支配的でない。よって、ある $h\\in\\mathbb N^{\\mathbb N}$ が、全ての $P\\in\\mathcal P$ について、無限個の $k$ で $h(k)>\\psi_P(k)$ を満たす。$g(k):=\\max_{i\\le k}h(i)$ とおく。$g$ は非減少で、$h\\le g$ である。\n16. $p$ の開近傍 $O\\subseteq W$ を任意にとる。$P\\subseteq O$ となる $P\\in\\mathcal P$ をとり、$h(k)>\\psi_P(k)$ となる $k$ を一つとる。$k':=k^P\\ge k$ とすると、$g(k')\\ge h(k)>\\mu_P(k')$。$H_n(U)$ は $n$ と $U$ について単調なので、$\\emptyset\\neq H_{g(k')}(P\\cap A_{k'})\\subseteq H_{g(k')}(O\\cap A_{k'})\\subseteq W_g(O)$。\n17. $g$ は $O$ によらないので、(1)(c) より $p\\in A_H(W)$。12 より $p\\in A_H(X)$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "IsNowhereDense",
+          "LocallyFinite",
+          "Cardinal（(2) だけ）"
+        ],
+        "difficulty": "M",
+        "split": "(1) と (2) に分ける。(2) は、$\\mathfrak d$ を定義せずに「$\\{\\psi_P\\}$ が支配的でない」ことを仮定に置く形にすると、基数論を避けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-11",
+      "source": "R22 横断検証 combination_opportunities 1・5 件目（R22-P2/D-L2 ＋ L-0271(1) ＋ R22-P2/D-L6(2)）",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$ と $K_H(Z)=Z\\setminus A_H(Z)$ は `[L-0188]` の定義による。部分集合には部分空間位相を入れる。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とする。\n(1) 各 $s\\in K_H(X)$ に対し、$X$ の閉集合 $C$ で、$s\\in C\\subseteq K_H(X)$ かつ $A_H(C)=\\emptyset$ となるものが存在する（$A_H(C)$ は部分空間 $C$ についてとる。$C$ は `[L-0005]` より空でない $M_3$ 空間である）。\n(2) この $X$ について、次の 2 条件は同値である。(a) $X$ の全ての閉部分空間が $M_1$ 空間（`Proj.IsM1`）である。(b) $X$ の空でない全ての閉部分空間 $C$ で $A_H(C)\\neq\\emptyset$。\n(3) 次の 2 命題は同値である（位相空間は `SPEC.md` §10 の通り `Type 0` に固定する）。(a) 全ての $M_3$ 空間は $M_1$ 空間である（`SPEC.md` §1 の肯定命題）。(b) 空でない全ての $M_3$ 空間 $Y$ で $A_H(Y)\\neq\\emptyset$。\n（(2) と (3) は同値を述べるだけで、(a)、(b) のどれが成り立つかは主張しない。$K_H(X)\\neq\\emptyset$ となる $M_3$ 空間や、$A_H(Y)=\\emptyset$ となる空でない $M_3$ 空間 $Y$ が存在するかどうかも主張しない。）",
+      "hypotheses": [
+        "(1)(2) では $(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "(1) では $s\\in K_H(X)$ である。",
+        "(3) は仮定のない同値である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0271",
+        "C-R22-03",
+        "C-R22-07"
+      ],
+      "proof": "$\\operatorname{cl}$ は $X$ でとる。\n**(1) の証明**\n1. （場合 1：$s\\in\\operatorname{cl}A_H(X)$）$s\\in K_H(X)\\cap\\operatorname{cl}A_H(X)$ なので、`C-R22-03`(2) の $H$ をとり、$I$ を $H$ の孤立点の集合とする。$H$ は $X$ の閉集合で $M_3$ 空間であり、$A_H(H)=I$、$K_H(H)=H\\setminus I=H\\cap K_H(X)\\ni s$ で、$H\\setminus I$ は $X$ の閉集合である。$C:=H\\setminus I$ とおく。$s\\in C\\subseteq K_H(X)$ で、$C$ は $X$ でも $H$ でも閉である。\n2. $K_H(H)=C$ なので、$M_3$ 空間 $H$ とその閉集合 $C$ は `[L-0271]` の仮定（$X:=H$、$F:=C$、$K_H(H)\\subseteq C$）を満たす。`[L-0271]`(1) より $A_H(C)\\subseteq A_H(H)=I$。一方 $A_H(C)\\subseteq C=H\\setminus I$。よって $A_H(C)=\\emptyset$。（$C$ の部分空間位相は、$H$ から入れても $X$ から入れても同じである。）\n3. （場合 2：$s\\notin\\operatorname{cl}A_H(X)$。$C$ の選択）`[L-0002]` の正則性より、$V\\in\\tau$ を、$s\\in V$ かつ $C:=\\operatorname{cl}V\\subseteq X\\setminus\\operatorname{cl}A_H(X)$ となるようにとる。$C$ は $X$ の閉集合で、$s\\in C\\subseteq K_H(X)$。$A_H(C)=\\emptyset$ を示すため、$a\\in A_H(C)$ と仮定し、証拠となる $C$ の開集合の単一 CP 族を $\\mathcal W$ とする。すなわち、全ての $W\\in\\mathcal W$ で $a\\in\\operatorname{cl}_C(W)$ であり、$a$ の $C$ での任意の開近傍がある $W\\in\\mathcal W$ を含む。\n4. （$W\\cap V$ の性質）$W\\in\\mathcal W$ とし、$W=O_W\\cap C$ となる $O_W\\in\\tau$ をとる。$V\\subseteq C$ なので $W\\cap V=O_W\\cap V$ は $X$ の開集合である。また $\\operatorname{cl}(W\\cap V)=\\operatorname{cl}(W)$ である。$\\subseteq$ は明らか（$W\\cap V\\subseteq W$）。$\\supseteq$：$x\\in W$、$N$ を $x$ の $X$ での開近傍とする。$N\\cap O_W$ は $x\\in C=\\operatorname{cl}V$ の開近傍なので $N\\cap O_W\\cap V\\neq\\emptyset$、すなわち $N\\cap(W\\cap V)\\neq\\emptyset$。よって $W\\subseteq\\operatorname{cl}(W\\cap V)$ で、閉包をとればよい。$C$ は $X$ で閉なので、$C$ の部分集合の閉包は $C$ と $X$ で一致し、$\\operatorname{cl}(W\\cap V)=\\operatorname{cl}(W)=\\operatorname{cl}_C(W)$。\n5. （$X$ での証拠）$\\mathcal W':=\\{W\\cap V:W\\in\\mathcal W\\}$ は、$a\\in A_H(X)$ の証拠になる。\n　・4 より、各元は $X$ の開集合で、$a\\in\\operatorname{cl}_C(W)=\\operatorname{cl}(W\\cap V)$。\n　・CP 性：$\\mathcal W'$ の部分族は、各元に $W$ を 1 つずつ選べば、ある $\\mathcal S\\subseteq\\mathcal W$ によって $\\{W\\cap V:W\\in\\mathcal S\\}$ と書ける。$\\operatorname{cl}\\bigcup_{W\\in\\mathcal S}(W\\cap V)\\subseteq\\operatorname{cl}\\bigcup\\mathcal S=\\operatorname{cl}_C\\bigcup\\mathcal S=\\bigcup_{W\\in\\mathcal S}\\operatorname{cl}_C(W)=\\bigcup_{W\\in\\mathcal S}\\operatorname{cl}(W\\cap V)$。逆の包含は常に成り立つ。\n　・細分：$a\\in O\\in\\tau$ とすると、$O\\cap C$ は $a$ の $C$ での開近傍なので、$W\\subseteq O\\cap C$ となる $W\\in\\mathcal W$ があり、$W\\cap V\\subseteq O$。\n6. よって $a\\in A_H(X)$ となるが、$a\\in C\\subseteq K_H(X)$ なので矛盾する。したがって $A_H(C)=\\emptyset$。1〜6 で (1) が示された。\n**(2) の証明**\n7. （(a)⇒(b)）$C$ を $X$ の空でない閉部分空間とする。$C$ は $M_3$ 空間（`[L-0005]`）で、(a) より $M_1$ 空間なので、`C-R22-07`(1) より $K_H(C)=\\emptyset$、すなわち $A_H(C)=C\\neq\\emptyset$。\n8. （(b)⇒(a)）$F$ を $X$ の閉部分空間とし、$M_1$ 空間でないと仮定する。$F$ は $M_3$ 空間（`[L-0005]`）なので、`C-R22-07`(1) より $K_H(F)\\neq\\emptyset$。$s\\in K_H(F)$ をとり、(1) を空間 $F$ に適用すると、$F$ の閉集合 $C\\ni s$ で $A_H(C)=\\emptyset$ となるものがある。$C$ は $X$ の空でない閉集合なので、(b) に反する。\n**(3) の証明**\n9. （(a)⇒(b)）$Y$ を空でない $M_3$ 空間とする。(a) より $M_1$ 空間なので、`C-R22-07`(1) より $A_H(Y)=Y\\neq\\emptyset$。\n10. （(b)⇒(a)）$X$ を任意の $M_3$ 空間とする。$X$ の空でない閉部分空間は空でない $M_3$ 空間（`[L-0005]`。`Type 0` の空間の部分空間は `Type 0` の空間である）なので、(b) より (2)(b) が成り立つ。(2) より $X$ の全ての閉部分空間は $M_1$ 空間で、とくに $X$ 自身が $M_1$ 空間である。∎",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-03、C-R22-07（台帳登録時に ID 置換）",
+        "この候補の (1)〜(3) は、草稿の検証では個別に判定されていない（横断検証が証明の案を示し、監査役が証明を書き下した）。"
+      ],
+      "overlap": {
+        "with": "L-0273",
+        "relation": "より強い",
+        "proposal": "`[L-0273]`(3) は、$M_1$ でない $M_3$ 空間があれば、(N) を満たし (i) $A_H(Y)=\\emptyset$ または (ii) を満たす $Y$ があることを述べる。本候補の (3) により、(ii) の場合を (i) と別に調べる必要はなくなる。`[L-0192]`(2) の条件 (a) と `[L-0272]`(5) の (a′) も、本候補の (3) と `C-R22-07` を通じて `SPEC.md` の肯定命題と同値になる。既存の補題は残し、注記を付けるのがよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "部分空間位相（Subtype）",
+          "IsClosedEmbedding",
+          "宇宙レベル Type 0"
+        ],
+        "difficulty": "M",
+        "split": "場合 2（3〜6）は任意の位相空間の開集合 $V$ について「$A_H(\\operatorname{cl}V)\\subseteq A_H(X)$」の形の独立の補題にできる（難しさ S）。場合 1 は `C-R22-03`(2) と `[L-0271]`(1) の形式化が先に要る。(2)(3) は (1) と `C-R22-07` から短く出る。"
+      }
+    },
+    {
+      "provisional_id": "C-R22-12",
+      "source": "R22 横断検証 combination_opportunities 2 件目（R22-P2/D-L5 を $A_H$ に使う）",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$p\\in X$ とし、$A_H(X)$ は `[L-0188]` の定義による。次の 2 条件は同値である。\n(i) $p\\in A_H(X)$。すなわち、開集合からなる単一の CP 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $p\\in\\operatorname{cl}W$ を満たし、$p$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものが存在する。\n(ii) 開集合の族 $\\mathcal L=\\bigcup_{n\\in\\mathbb N}\\mathcal L_n$（各 $\\mathcal L_n$ は単一の CP 族。空族を許す）で、全ての $L\\in\\mathcal L$ が $p\\in\\operatorname{cl}L$ を満たし、$p$ の任意の開近傍がある $L\\in\\mathcal L$ を含むものが存在する。\n（(ii) から条件 $p\\in\\operatorname{cl}L$ を外してよいとは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$p\\in X$ である。",
+        "(ii) では、$\\mathcal L$ の全ての元 $L$ が $p\\in\\operatorname{cl}L$ を満たす。"
+      ],
+      "depends_on": [
+        "L-0007",
+        "L-0188",
+        "C-R22-05"
+      ],
+      "proof": "1. （(i)⇒(ii)）$\\mathcal L_0:=\\mathcal W$、$n\\ge1$ で $\\mathcal L_n:=\\emptyset$ とおけばよい。\n2. （(ii)⇒(i)：切り取り）`[L-0007]` の写像 $G$ を使い $G_n:=G(\\{p\\},n)$ とおく。$G_n$ は $p$ の開近傍で、$n$ について減少し、$\\bigcap_n\\operatorname{cl}G_n=\\{p\\}$ である（`[L-0007]`(1)(3)）。各 $n$ で `C-R22-05` を CP 開族 $\\mathcal L_n$ と $p\\in G_n$ に適用し、開集合 $E_n$ で、$p\\in E_n\\subseteq G_n$、全ての $L\\in\\mathcal L_n$ で $\\operatorname{cl}L\\cap\\operatorname{cl}E_n=\\operatorname{cl}(L\\cap E_n)$ となるものをとる。同じ補題より $\\mathcal W_n:=\\{L\\cap E_n:L\\in\\mathcal L_n\\}$ は CP である。$\\mathcal W:=\\bigcup_n\\mathcal W_n$ とおく。$\\mathcal W$ の元は開集合である。\n3. （$p$ が閉包に入る）$L\\in\\mathcal L_n$ とする。$p\\in\\operatorname{cl}L$ かつ $p\\in E_n$ なので $p\\in\\operatorname{cl}L\\cap\\operatorname{cl}E_n=\\operatorname{cl}(L\\cap E_n)$。\n4. （細分）$p$ の開近傍 $O$ に対し、$L\\subseteq O$ となる $n$ と $L\\in\\mathcal L_n$ をとると、$L\\cap E_n\\in\\mathcal W$、$L\\cap E_n\\subseteq O$。\n5. （CP 性）$\\mathcal S\\subseteq\\mathcal W$、$x\\in\\operatorname{cl}\\bigcup\\mathcal S$ とし、ある $W\\in\\mathcal S$ で $x\\in\\operatorname{cl}W$ となることを示す（逆の包含は常に成り立つ）。閉包が空でないので $\\mathcal S\\neq\\emptyset$ である。\n　5a. $x=p$ なら、3 より $\\mathcal S$ の全ての元 $W$ で $x\\in\\operatorname{cl}W$。\n　5b. $x\\neq p$ なら、2 より $x\\notin\\operatorname{cl}G_N$ となる $N$ がある。$n\\ge N$ の $\\mathcal W_n$ の元は $E_n\\subseteq G_n\\subseteq G_N$ に含まれるので、$x\\in\\operatorname{cl}\\bigcup_{n<N}\\bigcup(\\mathcal S\\cap\\mathcal W_n)$。有限和の閉包は閉包の和なので、ある $n<N$ で $x\\in\\operatorname{cl}\\bigcup(\\mathcal S\\cap\\mathcal W_n)$。$\\mathcal W_n$ は CP だから、ある $W\\in\\mathcal S\\cap\\mathcal W_n$ で $x\\in\\operatorname{cl}W$。\n6. 3〜5 より、$\\mathcal W$ は $p\\in A_H(X)$ の証拠となる単一 CP 開族である。∎",
+      "unverified_premises": [
+        "同ラウンドの候補 C-R22-05（台帳登録時に ID 置換）",
+        "この候補は、草稿の検証では個別に判定されていない（横断検証が証明の案を示し、監査役が証明を書き下した）。"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "closure_iUnion（有限和）",
+          "IsOpen"
+        ],
+        "difficulty": "S",
+        "split": "分割は不要。`C-R22-06` と証明の形が同じなので、「$x\\neq p$ では有限個の層に帰着する」部分を共通の補題にできる。`C-R22-05` の形式化が先に要る。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "$C_k(\\mathbb P,\\mathbb R)$（$\\mathbb P=\\mathbb N^{\\mathbb N}$、コンパクト開位相）は $F_\\sigma$-距離化可能（部分空間として距離化可能な閉集合の可算和、`[L-0265]`）である。",
+      "counterexample": "$C_{k,j}:=[0^k{}^\\frown(j+1)]$、$E:=\\{\\mathbf 0\\}\\cup\\{\\mathbf 1_{C_{k,j}}:k,j\\in\\mathbb N\\}$ とおく。$E$ は閉で、$\\mathbf 0$ 以外の点は孤立し、$\\mathbf 0$ で第一可算でない。制限写像による同相 $C_k(\\mathbb P,\\mathbb R)\\cong C_k(\\mathbb P,\\mathbb R)^{\\mathbb N}$ により、$E^{\\mathbb N}$ は $C_k(\\mathbb P,\\mathbb R)$ の閉部分空間 $Y$ と同相である。$Y$ は空でない Baire 空間で、空でない開部分空間はどれも $E$ のコピーを含むので距離化可能でない。$C_k(\\mathbb P,\\mathbb R)$ が距離化可能な閉集合の可算和なら、Baire 性より $Y$ の空でない開部分空間で距離化可能なものがあることになり、矛盾する。",
+      "how_verified": "証明は `rounds/R22/drafts/P3.md` の D-L4。`rounds/R22/verdicts/P3.json` で合格（確信度 0.96）、横断検証でも証明を追って支持。使った台帳の補題は L-0039 と L-0047。$C_k(\\mathbb P,\\mathbb R)$ が $M_1$ であること（L-0269）とは矛盾しない。",
+      "source": "R22-P3/D-L4"
+    },
+    {
+      "statement": "`[L-0268]` の CP 族 $\\{W_b:b\\in\\mathbb B\\}$ の跡 $\\{W_b\\cap F:b\\in\\mathbb B\\}$ は、$C_k(\\mathbb P,\\mathbb R)$ の全ての閉部分空間 $F$ で CP である。",
+      "counterexample": "$b_k:=0^k{}^\\frown1^\\omega$、$\\varepsilon_k:=2^{-k-1}$ とし、$h_k$ を、$\\bigcup_{i<k}[0^i{}^\\frown1]$ 上で $1+\\varepsilon_k$、その他で $1-\\varepsilon_k$ と定める。$F:=\\{\\mathbf 1\\}\\cup\\{h_k:k\\in\\mathbb N\\}$（収束列とその極限。コンパクトなので閉）では、$h_k\\in W_{b_k}$、$i<k$ なら $h_k\\notin W_{b_i}$、$\\mathbf 1\\notin W_{b_i}$ である。各 $W_{b_i}\\cap F$ は $\\mathbf 1$ を含まない有限集合だが、$\\mathbf 1$ は $\\bigcup_i(W_{b_i}\\cap F)$ の閉包に属する。",
+      "how_verified": "$h_k\\in W_{b_k}$ は、$K_{b_k}$ 上 $h_k=1-\\varepsilon_k<1$ と `[L-0268]`(1) の $B(\\mathbf 0;K_{b_k},1)\\subseteq W_{b_k}$ から出る。$h_k\\notin W_{b_i}$ は、$|h_k|\\ge\\frac12$ なので状態が常に $0$ で、$s=0^i{}^\\frown1\\in T_{b_i}$ について $|h_k(z_s)|=1+\\varepsilon_k>\\theta_0=1$ となり (W1) が破れることから出る。証明は `rounds/R22/drafts/P3.md` の D-L6、`rounds/R22/verdicts/P3.json` で合格（確信度 0.96）。この $F$ は距離化可能で $M_1$ なので、非 $M_1$ の例ではない。",
+      "source": "R22-P3/D-L6"
+    },
+    {
+      "statement": "$C_k(\\mathbb P,\\mathbb R)$ の閉部分空間 $F_{[0,1]}=\\{f:\\forall x\\in\\mathbb P,\\ 0\\le f(x)\\le1\\}$ は $M_1$ 空間でない（`¬Proj.IsM1`）。",
+      "counterexample": "主張の否定に証明がある。$F_{[0,1]}$ は全ての点 $p$ で条件 $(S_p)$（$r=\\infty$、$g=p+(1-\\eta)(f-p)\\mathbf 1_{\\mathbb P\\setminus U}$）を満たすので、全ての点が単一 CP 開近傍基を持ち、$M_1$ 空間である。同じ議論で、空でない $\\{f:\\alpha\\le f\\le\\beta\\}$（$\\alpha,\\beta:\\mathbb P\\to[-\\infty,\\infty]$ は任意の関数）は全て $M_1$ である。",
+      "how_verified": "証明は候補 C-R22-09(2)（依存：C-R22-08、L-0151(1)）。元は `rounds/R22/drafts/P3.md` の D-L1・D-L2(2) で、`rounds/R22/verdicts/P3.json` で合格（確信度 0.94）。",
+      "source": "R22-P3/D-L1, D-L2"
+    },
+    {
+      "statement": "$C_k(\\mathbb P,\\mathbb R)$ の各元 $f$ に、整数値連続関数の空間 $C_k(\\mathbb P,\\mathbb Z)$ の空でないコンパクト集合 $\\Phi(f)$ を対応させる上半連続な写像 $\\Phi$（$O$ が開なら $\\{f:\\Phi(f)\\subseteq O\\}$ が開）で、全ての $f$、$g\\in\\Phi(f)$、$x\\in\\mathbb P$ について $|g(x)-f(x)|\\le1$ となるものが存在する。",
+      "counterexample": "存在しない。$\\Phi$ があるとすると、互いに入れ子の円筒 $[s_k]$（$a_k:=s_k{}^\\frown0^\\omega$）と、一様収束する $h^k\\to f$、$g^k\\in\\Phi(h^k)$ を、$i\\le k$ で $g^k(a_i)\\le0$、$g^k(a_{k+1})\\ge1$ となるように作れる。$(g^k)$ の集積点 $g\\in\\Phi(f)$ は、コンパクト集合 $\\{a_k\\}\\cup\\{\\lim a_k\\}$ 上で無限個の $g^k$ と一致するので、全ての $i$ で $g(a_i)\\le0$、かつある $k$ で $g(a_{k+1})\\ge1$ となり矛盾する。",
+      "how_verified": "証明の全文は `rounds/R22/drafts/P3.md` の D-L7。`rounds/R22/verdicts/P3.json` で合格（確信度 0.94）、横断検証でも証明を追って支持。偽と確定したのは一様誤差 1 以下の場合だけで、ほかの符号化の方法や、$C_k(\\mathbb P,\\mathbb R)$ が $M_0$ 空間の完全像かどうかについては何も言わない。",
+      "source": "R22-P3/D-L7"
+    },
+    {
+      "statement": "$M_3$ 空間 $X$ と開集合 $O$ で、$K_H(X)\\cap O$ が空でなく、かつ $O$ の閉集合で部分空間として距離化可能なものの可算和に含まれるものが存在する。",
+      "counterexample": "存在しない。$s\\in K_H(X)\\cap O$ があれば、部分空間 $O$ の閉集合 $C$ で、$s\\in C\\subseteq K_H(O)$ かつ $C$ の空でない開集合がどれも $F_\\sigma$-距離化可能でないものがとれる。一方、仮定より $C$ 自身が $F_\\sigma$-距離化可能になり、矛盾する。",
+      "how_verified": "証明は候補 C-R22-04(3)（依存：C-R22-03、L-0264(2) など）。元は `rounds/R22/drafts/P2.md` の D-L4 で、`rounds/R22/verdicts/P2.json` と `P2b.json` でどちらも合格（確信度 0.95）。",
+      "source": "R22-P2/D-L4"
+    },
+    {
+      "statement": "$M_1$ 空間で、単一 CP 開近傍基を持たない点を含むものが存在する。",
+      "counterexample": "存在しない。$M_1$ 空間の $\\sigma$-CP 開基の各層を、点 $p$ を含む元に制限し、閉包が減らない近傍 $E_n\\subseteq G(\\{p\\},n)$ で切ると、$p$ の単一 CP 開近傍基が得られる。",
+      "how_verified": "証明は候補 C-R22-07(1)（依存：C-R22-05、C-R22-06）。元は `rounds/R22/drafts/P2.md` の D-L5・D-L6 で、`rounds/R22/verdicts/P2.json` と `P2b.json` でどちらも合格（確信度 0.95）、横断検証でも証明を追って支持。",
+      "source": "R22-P2/D-L5, D-L6"
+    }
+  ]
+}

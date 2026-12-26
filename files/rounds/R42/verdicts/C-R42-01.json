@@ -1,0 +1,67 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため、C-R42-01 の主張 (a)〜(f) と証明を単独で照合。全項目が主張と一致している。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "証明のステップ 1（(a)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "部分空間開集合 $U = W \\cap 2^\\omega$（$W \\subseteq \\mathbb{P}$ 開）と $x \\in U$ に対して `[L-0039]`(1) から $x \\in [t]_{\\mathbb{P}} \\subseteq W$ をとる 1 行、および $\\{0, 1\\}^{<\\mathbb{N}} \\subseteq \\mathbb{N}^{<\\mathbb{N}}$ が可算（あるいは `[L-0039]`(1) の可算開基の部分族の制限像ゆえ可算）である旨の 1 行が省略されている。また座標射影 $\\pi_i : \\mathbb{P} \\to \\mathbb{N}$ の記号の 1 行説明も省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「任意の $2^\\omega$-開集合 $U = W \\cap 2^\\omega$（$W \\subseteq \\mathbb{P}$ 開）と $x \\in U$ に対し、`[L-0039]`(1) より $x \\in [t]_{\\mathbb{P}} \\subseteq W$ なる $t \\in \\mathbb{N}^{<\\mathbb{N}}$ が存在し、全 $i < |t|$ で $t(i) = x(i) \\in \\{0, 1\\}$ ゆえ $t \\in \\{0, 1\\}^{<\\mathbb{N}}$ かつ $x \\in [t] = [t]_{\\mathbb{P}} \\cap 2^\\omega \\subseteq U$；また $\\{0, 1\\}^{<\\mathbb{N}} \\subseteq \\mathbb{N}^{<\\mathbb{N}}$ は可算なので $\\{[s] : s \\in \\{0, 1\\}^{<\\mathbb{N}}\\}$ は $2^\\omega$ の可算開基である。各座標射影 $\\pi_i : \\mathbb{P} \\to \\mathbb{N}$ を用いると……」"
+    },
+    {
+      "location": "証明のステップ 2（(b)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`[L-0055]`(1)(3) を $\\Sigma = \\{0, 1\\}, X_\\Sigma = 2^\\omega$ で適用する際、離散空間 $\\mathbb{N}$ の可算直積 $\\mathbb{P}$ の部分空間としての $2^\\omega$ の位相が、離散空間 $\\{0, 1\\}$ の可算直積位相 $X_{\\{0, 1\\}}$ と一致することの 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「離散空間 $\\mathbb{N}$ の部分空間 $\\{0, 1\\}$ は離散なので、$2^\\omega \\subseteq \\mathbb{P}$ の部分空間位相は離散 $\\{0, 1\\}$ の可算直積位相 $X_{\\{0, 1\\}}$ に一致する。よって `[L-0055]`(1)(3)（$\\Sigma = \\{0, 1\\}$）より $K \\subseteq \\Gamma(K) \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ である。」"
+    },
+    {
+      "location": "証明のステップ 3（(c)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(1) 写像 $n \\mapsto s^\\frown 1^n{}^\\frown 0^\\omega$ の値が $z_{s^\\frown 1^n} \\in D \\cap [s] = D_s$ であることと、$n < m$ での座標 $|s| + n$ の値がそれぞれ $0, 1$ であることの明示；(2) $s \\subseteq v \\land u \\subseteq v \\implies z_v \\in D_s \\cap [u]$、および (a) の開基性・$[s]$ の閉性・$D_s \\subseteq [s]$ から $\\operatorname{cl}_{2^\\omega}(D_s) = [s]$ へつなぐ 1 行（ならびに $D_{\\langle\\rangle} = D \\cap [\\langle\\rangle] = D$）；(3) `[標準: Hausdorff 空間のコンパクト部分集合は閉]` の明記、の細かな 1 行補足が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$s^\\frown 1^n{}^\\frown 0^\\omega = z_{s^\\frown 1^n} \\in D \\cap [s] = D_s$ であり、$n < m$ のとき座標 $|s|+n$ で前者は $0$・後者は $1$ をとるため単射。……$D_{\\langle\\rangle} = D \\cap 2^\\omega = D$ である。……$s \\subseteq v$ かつ $u \\subseteq v$ より $z_v \\in D \\cap [s] \\cap [u] = D_s \\cap [u]$。よって (a) の開基性より $[s] \\subseteq \\operatorname{cl}_{2^\\omega}(D_s)$、逆に $D_s \\subseteq [s]$ と (a) の $[s]$ の閉性より $\\operatorname{cl}_{2^\\omega}(D_s) = [s]$（とくに $D_s$ は $[s]$ で稠密）。……(a) の Hausdorff 性よりコンパクト集合 $M$ は $2^\\omega$ で閉（`[標準: Hausdorff 空間のコンパクト部分集合は閉]`）ゆえ……」"
+    },
+    {
+      "location": "証明のステップ 4（(d)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$a < 0$ のとき $(-\\infty, -a) \\cup (a, \\infty) = \\mathbb{R}$（$-a > a$）となって $\\{g \\in Z_1 : |g(x)| > a\\} = Z_1$ に一致すること、および $g, f \\in C(2^\\omega, \\mathbb{R})$ に対し $cg, g + f \\in C(2^\\omega, \\mathbb{R})$ であって $m_c, \\tau_f : Z_1 \\to Z_1$ が well-defined であることの 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「……$\\{g \\in Z_1 : |g(x)| > a\\} = \\mathrm{ev}_x^{-1}((-\\infty, -a) \\cup (a, \\infty))$（$a < 0$ では $-a > a$ より $(-\\infty, -a) \\cup (a, \\infty) = \\mathbb{R}$、$a = 0$ では $\\mathbb{R} \\setminus \\{0\\}$）は $Z_1$ の開集合である。次に連続実数値関数のスカラー倍・和の連続性より $m_c, \\tau_f : Z_1 \\to Z_1$ は well-defined であり、$c > 0$ に対し……」"
+    },
+    {
+      "location": "証明のステップ 5（(e)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\eta_k \\ge \\frac{3}{2}$ には $2^{-(k+1)} \\le 2^{-1} = \\frac{1}{2}$ を、$k < k' \\implies \\eta_k < \\eta_{k'}$ には $2^{-(k'+1)} < 2^{-(k+1)}$（または $\\eta_k = \\theta_{k+1}$）を用いる旨の 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$0 < 2^{-(k+1)} < 2^{-k} \\le 1 = 2^0$ および $2^{-(k+1)} \\le 2^{-1} = \\frac{1}{2}$ より $\\theta_0 = 1$、$\\eta_0 = \\frac{3}{2}$、$1 \\le \\theta_k < \\eta_k < 2$、$\\eta_k \\ge \\frac{3}{2}$。また $k < k'$ なら $2^{-k'} < 2^{-k}$ かつ $2^{-(k'+1)} < 2^{-(k+1)}$ より $\\theta_k < \\theta_{k'}$ かつ $\\eta_k < \\eta_{k'}$ であり、$2^{-k} \\to 0$ より $\\theta_k \\to 2$。」"
+    },
+    {
+      "location": "証明のステップ 6（(f)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "空でない任意の $u \\in \\{0, 1\\}^{<\\mathbb{N}}$ が $u = s^\\frown j$（$|s| = |u| - 1$, $j \\in \\{0, 1\\}$）と一意に書けて $\\kappa_f, \\bar{\\kappa}_f$ が長さの再帰で well-defined であること、(F1) で $y_i^s \\in D_s \\subseteq 2^\\omega$ ゆえ (d) が適用できること、および (F4) の $|t| - |s|$ に関する帰納法の基底（$d = 0 \\implies s = t$）と帰納段階（$t = t'^\\frown j$, $s \\subseteq t'$）の 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「空でない $u \\in \\{0, 1\\}^{<\\mathbb{N}}$ は一意に $u = s^\\frown j$（$j \\in \\{0, 1\\}$）と書けるので $\\kappa_f, \\bar{\\kappa}_f$ は長さの再帰で well-defined。(F1)：各 $y_i^s \\in D_s \\subseteq 2^\\omega$ に (d) を適用すると……。……(F4)：……$|t| - |s| = 0$ なら $s = t$ で自明；$|t| - |s| = d + 1$ なら $t = t'^\\frown j$（$s \\subseteq t'$, $|t'| - |s| = d$）と書けて帰納法の仮定と $\\kappa_f(t') \\le \\kappa_f(t'^\\frown j)$, $\\bar{\\kappa}_f(t') \\le \\bar{\\kappa}_f(t'^\\frown j)$ より従う。」"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R42-01",
+      "verdict": "合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 4（(d)）の $a \\le 0$ における $\\{g \\in Z_1 : |g(x)| > a\\} = \\mathrm{ev}_x^{-1}((-\\infty, -a) \\cup (a, \\infty))$（$a < 0$ で両半直線が重なって $\\mathbb{R}$ になる点）、およびステップ 2（(b)）での `2^\\omega \\subseteq \\mathbb{P}` の部分空間位相と離散 `\\{0, 1\\}` の直積位相 `X_{\\{0,1\\}}` の同一視。",
+  "details": "verdict は規則 3 による\n\n### 1. 主張と前提の照合\n- 補題モードで `C-R42-01` の主張 (a)〜(f) と証明を単独検証した。主張の各項目はすべて数学的に正しく、反例は見つからない。\n- 記号 `$0^\\omega$`（定数 $0$ 列）、`$\\mathcal{K}(2^\\omega)$`（$2^\\omega$ のコンパクト部分集合全体）、`$s^\\frown j$`（長さ $1$ 列 $(j)$ との連接）は引用先の `[L-0048]`・`[L-0055]` および標準的記法に沿っている。\n- 依存補題 `L-0039`（非形式検証済み/形式検証済み）、`L-0048`（非形式検証済み/未着手）、`L-0055`（非形式検証済み/未着手）はいずれも台帳で使用可能な状態にあり、`notes-common.md` の使用禁止対象に含まれない。\n\n### 2. 依存補題の突き合わせ表\n| 証明箇所 | 引用 | 引用元の主張に書かれている内容 | 整合性 |\n|---|---|---|---|\n| ステップ 1（(a)） | `[L-0039]`(1) | 各 $[s]_{\\mathbb{P}}$ は $\\mathbb{P}$ で clopen、$\\{[s]_{\\mathbb{P}} : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は $\\mathbb{P}$ の可算開基 | 一致（部分空間開集合の展開と可算性の 1 行補足のみ `issues` に記載） |\n| ステップ 1（(a)） | `[L-0039]`(3) | $K \\subseteq \\mathbb{P}$ コンパクト $\\iff$ $K$ 閉かつ $\\exists b \\in \\mathbb{N}^{\\mathbb{N}},\\ K \\subseteq K_b := \\prod_{i \\in \\mathbb{N}} \\{0, \\dots, b(i)\\}$ | 一致（$b(i) := 1$ で $K_b = 2^\\omega$；部分集合のコンパクト性の定義により部分空間 $2^\\omega$ のコンパクト性に一致） |\n| ステップ 2（(b)） | `[L-0055]`(1)(3) | $\\Sigma \\in \\{\\{0, 1\\}, \\mathbb{N}\\}$ で $K \\subseteq \\Gamma(K)$ および $K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega) \\implies \\Gamma(K) \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ | 一致（部分空間位相と離散 $\\{0, 1\\}$ 直積位相の一致を 1 行補足として `issues` に記載） |\n| ステップ 4（(d)） | `[L-0048]` 冒頭定義 | $Z_1 = C_{\\mathcal{I}_{\\mathrm{ctbl}}}(2^\\omega, \\mathbb{R})$ の基本開近傍が $B(f; K, \\varepsilon)$（$K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega), \\varepsilon > 0$） | 一致 |\n\n### 3. 各仮定を外すと壊れる段\n- `選択公理（Classical.choice：全単射番号づけ d_i, y_i^s の選択）`：証明のステップ 3（(c) における可算無限集合 $D, D_s$ からの全単射番号づけの存在）およびステップ 6（(f) における各 $s$ ごとの番号づけの固定）で依存。外すとこの 2 箇所の存在主張の書き方がそのままでは通らなくなる（ただし $\\{0, 1\\}^{<\\mathbb{N}}$ が明示的に整列可能なため主張自体は ZF でも構成可能）。\n- `[標準: Cantor の対角線論法]`：証明のステップ 1（(a) の各 $[s]$ の非可算性）で使用。外すとステップ 1 の非可算性の結論およびそれを受けるステップ 3 の $D_s \\setminus M \\neq \\emptyset$ が壊れる（証明本体では対角線元 $y$ を直接構成済み）。\n\n### 4. ステップごとの検査と端点確認\n- **(a)**：$s = \\langle\\rangle$ で $z_{\\langle\\rangle} = 0^\\omega \\in 2^\\omega = [\\langle\\rangle] \\neq \\emptyset$、$[\\langle\\rangle] \\subseteq [t]$ も成立。$[s] \\cap [t] \\neq \\emptyset$ で $|s| \\le |t|$ のとき全 $i < |s|$ で $s(i) = x(i) = t(i)$ より $s \\subseteq t$ かつ $[t] \\subseteq [s]$（$|t| \\le |s|$ も対称）。$x \\neq y$ の最小差異座標 $i \\ge 0$ に対し $[x|_{i+1}] \\cap [y|_{i+1}] = \\emptyset$（$i = 0$ でも有効）。$2^\\omega = K_b$（$b \\equiv 1$）は $\\bigcap_{i \\in \\mathbb{N}} \\pi_i^{-1}(\\{0, 1\\})$ として閉かつ $K_b \\subseteq K_b$ よりコンパクト。$[s]$ の非可算性の背理法は $s = \\langle\\rangle$（$|s| = 0$）でも $y(n) = 1 - x_n(n) \\in \\{0, 1\\}$ が $x_n(n)$ と異なり有効。\n- **(b)**：$\\emptyset$ と $\\{x\\}$ は有限かつコンパクト。有限合併は $0$ 個（$\\emptyset$）を含め帰納法で閉じる。$K = \\emptyset$ では $T_\\emptyset = \\emptyset$、$[s] \\cap \\emptyset = \\emptyset$、$\\Gamma(\\emptyset) = \\emptyset \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ で全項目が成立。$s = \\langle\\rangle$ では $\\langle\\rangle \\in T_K \\iff K \\neq \\emptyset \\iff [\\langle\\rangle] \\cap K \\neq \\emptyset$。$s \\subseteq t = x|_m$ なら $|s| \\le m$ より $s = x|_{|s|} \\in T_K$。\n- **(c)**：$\\{0, 1\\}^{<\\mathbb{N}}$ の可算性から $D, D_s$ は高々可算。$n \\mapsto s^\\frown 1^n{}^\\frown 0^\\omega = z_{s^\\frown 1^n}$ は $D_s$ 値かつ $n = 0, m = 1$ や $s = \\langle\\rangle$ を含む全 $n < m$ で座標 $|s| + n$ が $0 \\neq 1$ ゆえ単射。稠密性で $s = \\langle\\rangle$ または $u = \\langle\\rangle$ でも $v = x|_{\\max(|s|, |u|)}$ が $s \\subseteq v \\land u \\subseteq v$ を満たし $z_v \\in D_s \\cap [u]$。$M = \\emptyset$ を含む $M \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ に対し $D_s \\subseteq M$ なら $[s] = \\operatorname{cl}_{2^\\omega}(D_s) \\subseteq M$ で (a) の非可算性に矛盾。\n- **(d)**：$\\{x\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$（(b)）より $\\mathrm{ev}_x$ は連続。$|g(x)| < a$ は $a \\le 0$ で $\\emptyset$、$a > 0$ で $\\mathrm{ev}_x^{-1}((-a, a))$；$|g(x)| > a$ は $a > 0$ で $\\mathrm{ev}_x^{-1}((-\\infty, -a) \\cup (a, \\infty))$、$a = 0$ で $\\mathrm{ev}_x^{-1}(\\mathbb{R} \\setminus \\{0\\})$、$a < 0$ で $\\mathrm{ev}_x^{-1}(\\mathbb{R}) = Z_1$、いずれも開。$m_c$（$c > 0$）と $\\tau_f$ は逆写像 $m_{1/c}, \\tau_{-f}$ を持つ全単射で、$K = \\emptyset$ を含め $|cg(x) - ch(x)| = c|g(x) - h(x)|$ および $|(g+f)(x) - (h+f)(x)| = |g(x) - h(x)|$ から基本開近傍の像・逆像等式がそのまま成立し、自己同相写像となる。\n- **(e)**：$\\theta_0 = 2 - 1 = 1$、$\\eta_0 = 2 - \\frac{1}{2} = \\frac{3}{2}$。全 $k \\in \\mathbb{N}$ で $0 < 2^{-(k+1)} < 2^{-k} \\le 1$ かつ $2^{-(k+1)} \\le \\frac{1}{2}$ より $1 = \\theta_0 \\le \\theta_k < \\eta_k < 2$、$\\eta_k \\ge \\frac{3}{2}$。$k < k'$ で $\\theta_k < \\theta_{k'}$ かつ $\\eta_k < \\eta_{k'}$。$\\lim_{k \\to \\infty} \\theta_k = 2 - 0 = 2$。\n- **(f)**：(F1) は $n = 0$ の空交わり $Z_1$ を含め有限交わりの可算和ゆえ開集合（(d)）。(F2) は $L_s^k$ の証人 $m$ と $N_s^k$ の証人 $n$ の三分法（$m < n$、$n < m$、$m = n$；$m = 0$ や $n = 0$ を含む）と (e) の $\\eta_k \\ge \\frac{3}{2} > \\frac{1}{2}$ で矛盾。(F3) は $k \\le k' \\implies \\eta_k \\le \\eta_{k'}$（$k = k'$ は等号）から $n = 0$ を含め直ちに従う。(F4) は定義より $\\kappa_f(s) \\le \\kappa_f(s^\\frown j) \\le \\kappa_f(s) + 1$・$\\bar{\\kappa}_f(s) \\le \\bar{\\kappa}_f(s^\\frown j) \\le \\bar{\\kappa}_f(s) + 1$ であり、$|t| - |s|$ の帰納法で単調性が従う。\n\n### 5. 判定の根拠\n重大・致命的な欠陥はなく、主張の文にも字義どおり誤った箇所はない。検出した 6 件はいずれも 1 行補足すれば解消する軽微な記述省略であり、書かれた段に反例がないため、規則 3 に従い `verdict: \"合格\"` とした。"
+}

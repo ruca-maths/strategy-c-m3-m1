@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0043",
+  "round": "R32",
+  "lemma_id": "L-0186",
+  "provisional_id": "C-R15-01",
+  "decl": "Proj.L0186",
+  "stmt": "Proj.L0186.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0186.lean",
+  "proof_file": "lean/Proj/Lemmas/L0186.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0186.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R32 形式トラック（(H15)＝L-0397 の依存鎖の下の段）。c20（1261）→ c03（1262）→ c04（1263、一致）→ 凍結 → c21（1264）→ check verified。"
+}

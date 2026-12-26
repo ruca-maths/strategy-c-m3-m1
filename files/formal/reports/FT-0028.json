@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0028",
+  "round": "R16",
+  "lemma_id": "L-0024",
+  "provisional_id": "C-R02-05",
+  "decl": "Proj.L0024",
+  "stmt": "Proj.L0024.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0024.lean",
+  "proof_file": "lean/Proj/Lemmas/L0024.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0024.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R16 形式トラック（FORMAL_SLOTS = 1）。M3 空間の集団正規性を形式化し、盲目逆翻訳（698）および忠実度判定（699：`一致`, confidence 0.98）後に主張ファイルを凍結した。8GB RAM 環境で leanchecker の OOM を回避するため、L-0013 の単調正規性作用素（および必要な L-0003/L-0007 部分）を private theorem Proj.L0024.aux_monotone_normal として自己完結化（依存モジュールは Proj.Defs / Proj.Statements.L0024 / Proj.Lemmas.L0024 の 3 本のみ）し、`check-ws.ps1 -Mode lemma -Ns Proj -Id L0024` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS）を取得。"
+}

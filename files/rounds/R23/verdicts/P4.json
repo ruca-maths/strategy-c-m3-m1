@@ -1,0 +1,18 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "目標 (T) は証明も反証もされていない。草稿はこれを「部分結果」と明記しており、主張のすり替えはない。D-L1〜D-L5 は (T) とは別の主張（同値な強い形、Baire の場合、σ-閉離散の場合、反例の位置の制約）で、各主張の仮定は明示されている。下の verdict は、草稿が実際に主張している D-L1〜D-L5 に対する判定であり、(T) が示されたという意味ではない。",
+  "verdict": "合格",
+  "confidence": 0.92,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "D-L1", "verdict": "合格", "confidence": 0.97},
+    {"id": "D-L2", "verdict": "合格", "confidence": 0.96},
+    {"id": "D-L3", "verdict": "合格", "confidence": 0.97},
+    {"id": "D-L4", "verdict": "合格", "confidence": 0.93},
+    {"id": "D-L5", "verdict": "合格", "confidence": 0.93}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L4 の (4)(5)。V(U) が開であることと、族 {V(U)} が CP であることを、C_z の入れ子・互素の性質から出す部分。場合分けをすべて確かめ、穴はなかった。",
+  "details": "台帳の L-0002, L-0005, L-0013, L-0024 は主張と証明を読み、仮定が満たされることを確かめた。L-0035 と L-0284 は台帳の主張と使い方を照合した（証明は再検証していない。どちらも非形式検証済み）。文献は前提に使われていない。\n\n- D-L1: $\\operatorname{cl}_X\\bigcup\\mathcal S\\subseteq\\operatorname{cl}_XS(Z,m)\\subseteq Z$ なので、$X$ での閉包は $Z$ での閉包に一致する。CP 性と π-基性はともに成り立つ。\n- D-L2: 極大互素族の和は稠密。$x\\in V$ では他の $V'$ の元が除けるので、和の族は $Z$ で CP。D-L1 の適用も正しい。$X=\\emptyset$ も問題ない。\n- D-L3: $\\{\\operatorname{int}N\\}$ は離散族の縮小。$F_r$ は閉で $U=\\bigcup_rF_r$。非第一類性から $\\operatorname{int}F_r\\ne\\emptyset$ で、離散性から $x\\in\\operatorname{int}N$ が出る。\n- D-L4: (0) では $E=\\operatorname{cl}U_n\\cup(D_n\\setminus\\operatorname{cl}V_n)$ が閉で $F$ と互いに素、和は $X$ を覆う。(1) の単調性の向きは正しい。(2) の (i)〜(iv) は成り立ち、共通部分は各段の互素性から有限。(4) では $x=p$ と $\\lambda(z)>\\lambda(x)$ の場合の $W'$ の条件 $x\\notin W'$, $z\\in W'$, $x\\in U$, $z\\notin U$ がそろう。$\\lambda(z)\\le\\lambda(x)$ の部分は有限個の離散閉族の和で閉。(5) では $x\\in C_z$, $z\\ne x$ から (ii) により $\\lambda(z)<\\lambda(x)$、(iv) により $C_x\\subseteq C_z$。空な部分族は自明。(6) は離散な台の上の CP 族の和で CP。\n- D-L5(1): $R=X\\setminus\\operatorname{cl}Z$ は空でなく、D-L3・D-L4 の対偶と Banach の範疇定理の議論で第一類になる。\n- D-L5(2): $G\\subseteq W=\\operatorname{int}\\operatorname{cl}G$ は稠密開。D-L3、D-L1 の順で $W$ が σ-CP π-基を持ち、L-0284(2) の仮定が満たされる。\n\n行き詰まりの節は、未証明の見立てを「見込み」「検証していない」と明記している。"
+}

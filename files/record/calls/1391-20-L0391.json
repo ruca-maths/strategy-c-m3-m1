@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0391",
+  "stmt": "Proj.L0391.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0391`\n\nThis file states `Proj.L0391.Stmt`, corresponding to ledger lemma `L-0391`.\n\nLet `X` be an `M₃` space (`X : Type`, per G0 decision) and `M ⊆ X` a closed set\n(possibly empty or all of `X`). Then there is a map `T` from open sets to open sets\nsuch that for all open `O, O'`:\n(a) `T O ⊆ O`;\n(b) `T O ∩ M = O ∩ M`;\n(c) `closure (T O) \\ M ⊆ O`;\n(d) `O ⊆ O'` implies `T O ⊆ T O'`.\n\nThe map `τ → τ` is encoded as a total function `T : Set X → Set X` that sends open\nsets to open sets; its values on non-open sets are unconstrained.\n\nLedger dependency: `Proj.L0013` (monotone normality of `M₃` spaces).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0391`: for a closed subset `M` of an `M₃` space `X : Type` there is a\nmonotone map `T` from open sets to open sets with `T O ⊆ O`, `T O ∩ M = O ∩ M` and\n`closure (T O) \\ M ⊆ O`. -/\nabbrev L0391.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ M : Set X, IsClosed M →\n      ∃ T : Set X → Set X,\n        (∀ O : Set X, IsOpen O →\n          IsOpen (T O) ∧\n          T O ⊆ O ∧\n          T O ∩ M = O ∩ M ∧\n          closure (T O) \\ M ⊆ O) ∧\n        (∀ O O' : Set X, IsOpen O → IsOpen O' → O ⊆ O' → T O ⊆ T O')\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` is a nonempty `M₃` space,\nand `M = univ` is a closed subset of it. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Nonempty X), IsM3 X ∧\n    ∃ M : Set X, IsClosed M ∧ M.Nonempty := by\n  let : TopologicalSpace Unit := ⊥\n  have : DiscreteTopology Unit := ⟨rfl⟩\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  exact ⟨Unit, inferInstance, inferInstance,\n    ⟨⟨fun _ => hcl _⟩, fun U _ => U,\n      fun U _ => ⟨fun _ => isOpen_discrete U, (Set.iUnion_const U).symm,\n        by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩,\n      fun _ _ _ _ h _ => h⟩,\n    Set.univ, hcl _, Set.univ_nonempty⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0391\nimport Proj.Lemmas.L0013\n\nnamespace Proj\n\n/-- Ledger `L-0391`. Depends on `Proj.L0013`. -/\ntheorem L0391 : L0391.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "X は M_3 空間（開集合系 τ）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X"
+    },
+    {
+      "informal": "M ⊆ X は閉集合（空、X を許す）",
+      "lean": "∀ M : Set X, IsClosed M（非空性などの仮定なし）"
+    },
+    {
+      "informal": "写像 T:τ→τ",
+      "lean": "∃ T : Set X → Set X と、開集合 O ごとの IsOpen (T O)（開でない集合での値は制約しない）"
+    },
+    {
+      "informal": "(a) T(O)⊆O",
+      "lean": "T O ⊆ O"
+    },
+    {
+      "informal": "(b) T(O)∩M=O∩M",
+      "lean": "T O ∩ M = O ∩ M"
+    },
+    {
+      "informal": "(c) cl T(O)∖M⊆O",
+      "lean": "closure (T O) \\ M ⊆ O"
+    },
+    {
+      "informal": "(d) O⊆O' なら T(O)⊆T(O')",
+      "lean": "∀ O O', IsOpen O → IsOpen O' → O ⊆ O' → T O ⊆ T O'"
+    },
+    {
+      "informal": "量化の順序：(X, M) ごとに 1 つの T が全ての O, O' で働く",
+      "lean": "∀ X M, ∃ T, ∀ O O'"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: T は M に依存してよく、O には依存しない"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: TopologicalSpace のみ。T1 は IsM3 に含まれる"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（Set のみ）"
+    },
+    {
+      "item": "部分写像 τ→τ の表現",
+      "result": "対処済み: 全域関数と開性の条件で表した。開集合上の写像は任意に全域へ延長できるので同値"
+    },
+    {
+      "item": "差集合と演算の結合",
+      "result": "対処済み: closure (T O) \\ M ⊆ O は (closure (T O) \\ M) ⊆ O と読まれる"
+    },
+    {
+      "item": "無限大・極限・漸近",
+      "result": "該当なし"
+    },
+    {
+      "item": "宇宙レベル",
+      "result": "対処済み: 既存の補題と同じく X : Type（G0 の決定）"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

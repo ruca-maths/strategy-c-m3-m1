@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0036",
+  "round": "R24",
+  "lemma_id": "L-0280",
+  "provisional_id": "C-R22-06",
+  "decl": "Proj.L0280",
+  "stmt": "Proj.L0280.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0280.lean",
+  "proof_file": "lean/Proj/Lemmas/L0280.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0280.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R24 形式トラック。M_3 で p を含む元を持つ σ-CP 開族があれば p は単一 CP 開近傍基を持つ。c20（967）→ 盲目逆翻訳 c03（969、注釈を除いたコードだけ）→ c04（970、一致 0.97）→ 凍結 → c21（971）→ check.ps1 -Mode lemma で verified。Proj.Lemmas.L0279 を import（6 モジュール、leanchecker 通過）。L-0007 は使わなかった。"
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張 (1)(2) の全項目（定義、(B1)(B2)(W)(S)、C_CP(X) の L-0188 定義、X=∅ の許容、各 B_x の単一 CP 開近傍基性、C_CP(X)=X、Proj.IsM1(X)、任意部分空間 Y の Proj.IsM1(Y)）と証明の内容は完全に一致している。主張中の括弧内補足や例示にも字義どおり成り立たない箇所はない。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 1（X = ∅ の端点）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "X = ∅ について、各 B_x が単一 CP 開近傍基であることが空に成り立つ点、および T1Space ∅・RegularSpace ∅・IsOpenBase ∅・IsClosurePreserving ∅（B := ⋃_r B_r = ∅）が空に成り立つ点が明示されていない（いずれも空に自明に成立）。",
+      "counterexample": null,
+      "suggested_fix": "「X = ∅ のとき各 B_x の条件・T_1 性・正則性・開基性・各 B_r = ∅ の CP 性はいずれも空に成り立ち、C_CP(∅) = ∅ かつ Proj.IsM1(∅) である」と 1 行補う。"
+    },
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「互いに素な開集合 V, V' ∈ τ で p ∈ V, x ∈ V' をとれば x ∉ cl_X(V)」の理由（V' が V と交わらない x の開近傍であること）と、「B_p ⊆ V より x ∉ cl_X(B_p)」の理由（閉包の単調性）、および B_p ∈ τ に (B1) を使うことが明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "それぞれ「V' が V と交わらない x の開近傍ゆえ」「閉包の単調性より」「(B1) より」と短く添える。"
+    },
+    {
+      "location": "ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "CP 性の逆包含（閉包の単調性による ⋃_{U ∈ S} cl_X(U) ⊆ cl_X(⋃ S)）、S ≠ ∅ の根拠（S = ∅ なら cl_X(∅) = ∅ で p の存在と矛盾）、および正則性から p ∈ V ⊆ cl_X(V) ⊆ O を得て (B2) と閉包単調性で p ∈ B_p ⊆ cl_X(B_p) ⊆ O かつ (B1) で B_p ∈ τ を得て B_p ∩ U_1 ≠ ∅ を導く途中手順が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 2 と同様に、逆包含・S = ∅ での矛盾・V の介在と (B1) による B_p ∈ τ および B_p ∩ (⋃ S) ≠ ∅ の理由を明記する。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「D ⊆ O ⊆ U ∩ W_{r, D} なる O ∈ C_{r, D} ⊆ B が存在する」の直後に、開基の結論である x ∈ O ⊆ U（x ∈ D ⊆ O ⊆ U ∩ W_{r, D} ⊆ U より）と、C_{r, D} ⊆ O_D が CP 性・開性を遺伝する理由、および B_r ⊆ τ が一言省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「x ∈ D ⊆ O ⊆ U ∩ W_{r, D} ⊆ U」と「CP 族の部分族は CP である」旨を明記する。"
+    },
+    {
+      "location": "ステップ 5",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "Y = ∅（および X = ∅）のときも (B1)(B2)(S) が空に成り立つことの確認が明示されていない（議論自体は空集合でも破綻しない）。また (B1) から y ∈ B_y, B_y ∈ τ を得て B_y ∩ Y ∈ τ_Y と y ∈ B_y ∩ Y が従う点も一言補うと明確。",
+      "counterexample": null,
+      "suggested_fix": "Y = ∅ は空に成り立つ旨を 1 語添え、B ∈ B_y に対し (B1) から y ∈ B ∩ Y ∈ τ_Y を明記する。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3 の O_F の CP 性証明：任意の閉集合 F に対して U(F, W) := ⋃{B : ∃ x ∈ F, B ∈ B_x ∧ B ⊆ W} からなる族 O_F := {U(F, W) : W ∈ τ, F ⊆ W} が (W) だけから CP になるという箇所。精査の結果、S ⊆ O_F と p ∈ cl_X(⋃ S) に対し全 U ∈ S で p ∉ cl_X(U) と仮定すると、任意の開近傍 O ∋ p に対し正則性と (B1)(B2) から p ∈ B_p ∈ τ かつ cl_X(B_p) ⊆ O なる B_p ∈ B_p をとれ、B_p ∩ U_1 ≠ ∅ よりある x ∈ F, B_x ∈ B_x (B_x ⊆ U_1) で B_p ∩ B_x ≠ ∅、B_x ⊆ U_1 より p ∉ cl_X(B_x) ゆえ (W) から x ∈ cl_X(B_p) ⊆ O、したがって p ∈ cl_X(F) = F となって任意の U_0 ∈ S で p ∈ F ⊆ U_0 ⊆ cl_X(U_0) と矛盾する。量化子順序・閉包の向き・F = ∅ の端点まで含め完全に成立することを確認した。",
+  "details": "## 1. 各仮定を外すと壊れる段\n- `$(X, \\tau)$ が Type 0 であること`: 未使用（非形式証明のどの段でも宇宙制限 `Type 0` は使用されておらず、任意の宇宙 `Type u` で同じ証明が成り立つ）。\n- `$(X, \\tau)$ が M_3 空間であること（T_1 性）`: ステップ 1（`[L-0002]` による $T_3$ 性の導出）が壊れ、ステップ 2（$\\{x\\}$ の閉性）、ステップ 4（`[L-0035]`・`[L-0025]`(b)・`Proj.IsM1(X)` の $T_1$ 要件）、ステップ 5（`[L-0005]`）が壊れる。\n- `$(X, \\tau)$ が M_3 空間であること（層化写像の存在）`: ステップ 1（`[L-0002]` による正則性）、ステップ 4（`[L-0035]` の $\\sigma$-離散閉ネットワーク・`[L-0025]`(b) の局所有限開拡大）、ステップ 5（`[L-0005]` の部分空間 $M_3$ 性）が壊れる（$T_3$ を残せばステップ 2・3 自体は保たれる）。\n- `(B1) の開性 ($B \\in \\tau$)`: ステップ 2（$\\mathcal{B}_x$ の開近傍基性および $p \\in B_p \\in \\tau$ から $B_p \\cap B \\neq \\emptyset$ を出す段）、ステップ 3（$U(F, W) \\in \\tau$ および $p \\in B_p \\in \\tau$ から $B_p \\cap U_1 \\neq \\emptyset$ を出す段）、ステップ 5（$\\mathcal{B}^Y_y \\subseteq \\tau_Y$）が壊れる。\n- `(B1) の点所属 ($x \\in B$)`: ステップ 2（$\\mathcal{B}_x$ の近傍基性および $p = x \\implies p \\in B \\subseteq \\operatorname{cl}_X(B)$、ならびに $p \\in B_p$）、ステップ 3（$p \\in B_p$ による $B_p$ の $p$-近傍性）、ステップ 5（$y \\in B \\cap Y$）が壊れる。\n- `(B2)（開近傍基性）`: ステップ 2（$\\mathcal{B}_x$ の開近傍基性と $B_p \\in \\mathcal{B}_p$ の取得）、ステップ 3（$F \\subseteq U(F, W)$ と $B_p \\in \\mathcal{B}_p$ の取得）、ステップ 5（$(Y, \\tau_Y)$ における (B2) の確認）が壊れる。\n- `(W)（弱い magnetic 条件）`: ステップ 2（$B_p \\cap B \\neq \\emptyset \\implies p \\in \\operatorname{cl}_X(B)$）およびステップ 3（$B_p \\cap B_x \\neq \\emptyset \\implies x \\in \\operatorname{cl}_X(B_p)$）が壊れる。\n- `(S)（強い magnetic 条件；(2)）`: ステップ 5 の部分空間への遺伝性（$(B_x \\cap Y) \\cap (B_y \\cap Y) \\neq \\emptyset \\implies x \\in B_y \\cap Y \\lor y \\in B_x \\cap Y$）が壊れる（(W) のみでは $\\operatorname{cl}_Y(B_y \\cap Y) = \\operatorname{cl}_X(B_y \\cap Y) \\cap Y \\subseteq \\operatorname{cl}_X(B_y) \\cap Y$ が逆包含を持たず遺伝しない）。なお (2) のうち $C_{\\mathrm{CP}}(X) = X$ と `Proj.IsM1(X)` は (W) だけでも成り立つ。\n\n## 2. 端の場合の検査\n- **空集合 $X = \\emptyset$**: ステップ 1 で処理。各 $\\mathcal{B}_x$ の条件は空に真、$C_{\\mathrm{CP}}(\\emptyset) = \\emptyset$、$\\mathcal{B}_r := \\emptyset$（$\\mathcal{B} := \\emptyset$）で `Proj.IsM1(∅)` も空に成立（`defs.lean` の `IsM1`・`IsOpenBase`・`IsSigmaClosurePreserving`・`IsClosurePreserving` と整合）。(2) で $X = \\emptyset$ なら $Y = \\emptyset$ のみで `Proj.IsM1(∅)` が成立。\n- **1 点空間 $X = \\{x_0\\}$**: ステップ 2 では任意の $\\mathcal{S} \\neq \\emptyset$ に対し $p = x_0$ の枝に入り (B1) で $p \\in B \\subseteq \\operatorname{cl}_X(B)$。ステップ 3 では $F = \\emptyset$ または $F = \\{x_0\\}$ でともに成立。ステップ 4 では $\\mathcal{N}_r \\subseteq \\{\\emptyset, \\{x_0\\}\\}$ に対し `L-0025`(b)・`L-0026`(a) が成立。ステップ 5 では $Y = \\emptyset, \\{x_0\\}$ でともに成立。\n- **孤立点**: $x$ が孤立点なら $\\{x\\} \\in \\tau$ ゆえ (B2) より $\\{x\\} \\in \\mathcal{B}_x$。ステップ 2（$p = x$ または $x \\notin \\operatorname{cl}_X(V)$）、ステップ 3（$p$ が孤立点なら $O = \\{p\\}$ で $B_p = \\{p\\}$ となり $x = p \\in F$ が直接出る）、ステップ 4・5 いずれも問題なし。\n- **空部分族 $\\mathcal{S} = \\emptyset$**: $\\operatorname{cl}_X(\\bigcup \\emptyset) = \\operatorname{cl}_X(\\emptyset) = \\emptyset = \\bigcup_{A \\in \\emptyset} \\operatorname{cl}_X(A)$ でステップ 2・3 とも成立（ステップ 3 の明示不足は軽微指摘に記載）。\n- **空の和 / $\\mathcal{N}_r = \\emptyset$ / $F = \\emptyset$ / $Y = \\emptyset$**: $\\mathcal{N}_r = \\emptyset$ では $\\mathcal{B}_r = \\emptyset$ が CP 開族（`L-0025`(b) も $A = \\emptyset$ を処理済み）。$F = \\emptyset$ では $U(\\emptyset, W) = \\emptyset$, $\\mathcal{O}_\\emptyset = \\{\\emptyset\\}$ で CP 開外開基となる（$D = \\emptyset \\in \\mathcal{N}_r$ でも $\\mathcal{C}_{r, \\emptyset} = \\{\\emptyset\\}$ で無害）。$Y = \\emptyset$ でも `L-0005` より $M_3(\\emptyset)$ かつ (B1)(B2)(S) が空に成立。\n- **量化子の順序と (W) の適用向き**: (W) は $\\forall x, y \\in X,\\ \\forall B_x \\in \\mathcal{B}_x,\\ \\forall B_y \\in \\mathcal{B}_y,\\ (B_x \\cap B_y \\neq \\emptyset \\implies x \\in \\operatorname{cl}_X(B_y) \\lor y \\in \\operatorname{cl}_X(B_x))$。ステップ 2 では $(p, x, B_p, B)$ に適用し $x \\notin \\operatorname{cl}_X(B_p)$ から $p \\in \\operatorname{cl}_X(B)$ を導く（一致）。ステップ 3 では $(p, x, B_p, B_x)$ に適用し $p \\notin \\operatorname{cl}_X(B_x)$ から $x \\in \\operatorname{cl}_X(B_p)$ を導く（一致）。$p = x$ の場合も矛盾なく成立する。ステップ 5 で (S) の帰結 $x \\in B_y \\lor y \\in B_x$ から $x \\in B_y \\cap Y \\lor y \\in B_x \\cap Y$ を出す際も $x, y \\in Y$ により一致。\n\n## 3. 依存補題・引用の突合表\n| 引用箇所 | 依存先（状態） | 証明が使う形 | 依存先の主張の文が実際に与える形 | 一致判定 |\n|---|---|---|---|---|\n| 主張 | `L-0188`（非形式検証済み/形式検証済み） | $C_{\\mathrm{CP}}(Z)$ の定義（単一 CP 開近傍基を持つ点の全体） | 任意の位相空間 $(Z, \\tau_Z)$ に対する $C_{\\mathrm{CP}}(Z) := \\{a \\in Z : a \\text{ は } Z \\text{ で単一 CP 開近傍基を持つ}\\}$ | 一致 |\n| ステップ 1 | `L-0002`（非形式検証済み/形式検証済み） | $M_3 \\implies T_3$（$T_1$ かつ正則） | $M_3$ 空間ならば $T_3$ 空間（$T_1$ 空間かつ正則空間） | 一致 |\n| ステップ 4 | `L-0035`（非形式検証済み/形式検証済み） | $M_3$ 空間の $\\sigma$-離散閉ネットワーク $\\mathcal{N} = \\bigcup_{r \\in \\mathbb{N}} \\mathcal{N}_r$（各 $D \\in \\mathcal{N}_r$ 閉、各 $z$ に高々 1 個の元としか交わらない開近傍 $O_z$、$\\forall p \\in U \\in \\tau, \\exists r, D \\in \\mathcal{N}_r, p \\in D \\subseteq U$） | 全く同じ定義と存在主張（`Proj.IsM3` 仮定） | 一致 |\n| ステップ 4 | `L-0025`(b)（非形式検証済み/形式検証済み） | $M_3$ 空間で添字集合 $A_r := \\mathcal{N}_r$ の添字付き局所有限族 $\\{D : D \\in \\mathcal{N}_r\\}$ に対し、$D \\subseteq W_{r, D} \\in \\tau$ を満たす添字付き局所有限開集合族 $\\{W_{r, D} : D \\in \\mathcal{N}_r\\}$ の存在 | 添字付き局所有限部分集合族 $\\{D_\\alpha : \\alpha \\in A\\}$ に対し局所有限開集合族 $\\{W_\\alpha : \\alpha \\in A\\}$ で $\\forall \\alpha, D_\\alpha \\subseteq W_\\alpha$ を与える（離散性 $\\le 1$ は有限性を満たし、$A_r = \\mathcal{N}_r$ の恒等添字で重複もない） | 一致 |\n| ステップ 4 | `L-0026`(a)（非形式検証済み/形式検証済み） | 位相空間 $X$ で添字付き局所有限族 $\\{W_{r, D} : D \\in \\mathcal{N}_r\\}$ と各 $D$ の CP 族 $\\mathcal{C}_{r, D}$（全元が $W_{r, D}$ の部分集合）から $\\mathcal{B}_r := \\bigcup_{D \\in \\mathcal{N}_r} \\mathcal{C}_{r, D}$ の CP 性 | 一般位相空間で添字付き局所有限部分集合族 $\\{W_\\alpha : \\alpha \\in A\\}$ と各 $\\alpha$ の CP 族 $\\mathcal{C}_\\alpha$（$\\forall C \\in \\mathcal{C}_\\alpha, C \\subseteq W_\\alpha$）から $\\bigcup_{\\alpha \\in A} \\mathcal{C}_\\alpha$ が CP（$\\mathcal{C}_{r, D}$ 同士の重複制約なし） | 一致 |\n| ステップ 5 | `L-0005`（非形式検証済み/形式検証済み） | $M_3$ 空間 $X$ の任意の部分空間 $(Y, \\tau_Y)$ が $M_3$ 空間であること | 全く同じ主張（$\\tau_Y := \\{U \\cap Y : U \\in \\tau\\}$） | 一致 |\n\n使用禁止補題（`L-0161`、`Q-0019`、非 $M_1$ 周囲での `L-0109(iii)`、`L-0246(1)`、`L-0252(2)`）の使用はない。外部文献の未検証引用もない。\n\n## 4. ステップごとの検査結果\n1. **ステップ 1**: $X = \\emptyset$ の端点処理と `L-0002` による $T_3$ 性の導出。論理的に正しい（空での細かい明示不足は軽微）。\n2. **ステップ 2**: 各 $\\mathcal{B}_x$ が開近傍基であり、(W) と $T_3$ 性から CP 族になることの証明。すべてのケース（$\\mathcal{S} = \\emptyset$, $p = x$, $p \\neq x$）を確認し、論理の欠陥なし。\n3. **ステップ 3**: 閉集合 $F$ の $\\mathcal{O}_F := \\{U(F, W) : W \\in \\tau, F \\subseteq W\\}$ が単一 CP 開外開基になることの証明。開性・$F \\subseteq U(F, W) \\subseteq W$・外開基性・CP 性（背理法で $p \\in \\operatorname{cl}_X(F) = F$ を導く）のすべてを自分で追試して確認。Arens 空間 $S_2$（(S) 型を持つ非距離化可能 $M_3$ 空間）でも具体的な閉集合で確認し、破綻なし。\n4. **ステップ 4**: `L-0035`・`L-0025`(b)・ステップ 3・`L-0026`(a) を組み合わせて $\\sigma$-CP 開基 $\\mathcal{B} = \\bigcup_r \\mathcal{B}_r$ を構成し、`Proj.IsM1(X)` を得る。`L-0025`(b) の添字付けの重複なし、`L-0026`(a) の $\\mathcal{C}_{r, D}$ 間の重複許容、$\\mathcal{N}_r = \\emptyset$ と $D = \\emptyset$ の場合、`U ∩ W_{r, D}` への外開基性適用による $x \\in O \\subseteq U$ と $O \\in \\mathcal{C}_{r, D}$ の同時取得をすべて確認。\n5. **ステップ 5**: (S) $\\implies$ (W)（$A \\subseteq \\operatorname{cl}_X(A)$）から (1) により $C_{\\mathrm{CP}}(X) = X$ かつ `Proj.IsM1(X)`。任意部分空間 $Y$ は `L-0005` で $M_3$（`Type 0` の部分型も `Type 0`）、制限族 $\\mathcal{B}^Y_y := \\{B \\cap Y : B \\in \\mathcal{B}_y\\}$ が (B1)(B2)(S) を満たすことを確認し (1) から `Proj.IsM1(Y)` を得る。完全に正しい。\n"
+}

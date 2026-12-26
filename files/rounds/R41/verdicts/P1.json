@@ -1,0 +1,108 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "草稿 P1 は冒頭・結論ともに「部分結果」であることを明記しており、R41 P1 の標的 P1-M（(a) 全 n で |S_n| ≤ 2 も (b) ⋃_n S_n が ℙ で全疎も満たさない互いに素な有限台制約閉線形部分空間 L ⊆ C_k(ℙ, ℝ) 全体について、¬Proj.IsM1(L) の反例が存在するか全例で Proj.IsM1(L) かを決着させること）の全体は未決着である。本草稿は部分クラス（I_3 有限の D-L1(2)、[s] ⊄ ↑_R C の D-L2(2)(a)、コンパクト K_0 ⊇ F_3 があり [s] ⊄ ↑_{R_2}(C ∪ K_0) の D-L2(2)(b)、全片 L_j が M_1 の可算 clopen 分割の D-L3）で Proj.IsM1(L) を示し、これらを外す 2 つの具体例（D-L4, D-L5）がともに M_1 であることを確認したにとどまる（未達であるため issues には入れない）。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.91,
+  "issues": [
+    {
+      "location": "[補題内] D-L2 のステップ 9（(3)(a) の例の非退化性の括弧書き）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "「$\\mathbf{1}_{[4]} \\in L$（$[4] \\cap \\bigcup_n S_n = \\emptyset$）より $L$ は非退化」とあるが、$[4] \\cap \\bigcup_n S_n = \\emptyset$ は誤りである。直前の文で $\\bigcup_n S_n$ は $\\mathbb{P}$ で稠密と示されており、実際 $u_n = \\langle 4 \\rangle$ のとき $4^\\frown 1^\\frown 0^\\omega, 4^\\frown 2^\\frown 0^\\omega, 4^\\frown 3^\\frown 0^\\omega \\in [4] \\cap S_n$ である。ただし主張 $\\mathbf{1}_{[4]} \\in L$ と非退化性自体は正しい。",
+      "counterexample": "$u_n = \\langle 4 \\rangle$ のとき $4^\\frown 1^\\frown 0^\\omega \\in [4] \\cap S_n \\subseteq [4] \\cap \\bigcup_m S_m$ であり、$[4] \\cap \\bigcup_m S_m \\neq \\emptyset$。",
+      "suggested_fix": "「（$[4] \\cap \\bigcup_n S_n = \\emptyset$）」を「（各 $S_n$ について、$|u_n| \\ge 1$ かつ $u_n(0) = 4$ なら $S_n \\subseteq [4]$ で重み和 $1 - 1/2 - 1/2 = 0$、それ以外なら $S_n \\cap [4] = \\emptyset$ で和は $0$。また $\\mathbf{1}_{\\mathbb{P}}$ と $\\mathbf{1}_{[4]}$ は相異なる非零元）」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L5 のステップ 2（h の連続性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$w \\notin V \\cup \\bigcup_{k : x_k \\in V} [0^\\frown 0^k{}^\\frown 1]$、$w(0) = 0$、$m_0 := \\min\\{i \\ge 1 : w(i) \\neq 0\\}$ の場合について「$[w|_{m_0+1}] \\setminus [0^\\frown 0^{m_0-1}{}^\\frown 1]$ 上で $0$」とだけ書かれているが、$x_{m_0-1} \\notin V$ かつ $w(m_0) = 1$ のときは $w \\in [0^\\frown 0^{m_0-1}{}^\\frown 1]$ となるため、この集合は $w$ の近傍にならない（空集合になる）。",
+      "counterexample": "$x_{m_0-1} \\notin V$ かつ $w = 0^{m_0}{}^\\frown 1^\\frown 0^\\omega$ のとき、$[w|_{m_0+1}] \\setminus [0^\\frown 0^{m_0-1}{}^\\frown 1] = \\emptyset$ であり $w$ を含まない。",
+      "suggested_fix": "「$m_0 := \\min\\{i \\ge 1 : w(i) \\neq 0\\}$ なら、$x_{m_0-1} \\in V$ のときは $w \\notin [0^\\frown 0^{m_0-1}{}^\\frown 1]$ より開近傍 $[w|_{m_0+1}] \\setminus [0^\\frown 0^{m_0-1}{}^\\frown 1]$ 上で $0$、$x_{m_0-1} \\notin V$ のときは開近傍 $[w|_{m_0+1}]$ 上で $0$」に差し替える（ステップ 8 と同様の場合分け）。"
+    },
+    {
+      "location": "[補題内] D-L3 のステップ 8（(2)(iii) の証明）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[D-L2]` ステップ 7 と同様に $\\Phi$ は $S_n$ 上定数」と、同じ草稿内の補題 `[D-L2]` の主張ではなく証明の内部の段（ステップ 7）を引用しており、2 行の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「任意の $x, y \\in S_n$ に対し $(x, y), (y, x) \\in R_j$ であり、$\\Phi \\in M_+(R_j) \\subseteq F_{R_j}$ かつ $\\Phi \\ge 0$ より $\\Phi(x) = |\\Phi(x)| \\ge |\\Phi(y)| = \\Phi(y)$ および $\\Phi(y) \\ge \\Phi(x)$、すなわち $\\Phi$ は $S_n$ 上定数ゆえ $S_n \\neq \\emptyset$ から $x_n \\in S_n$ をとれば $\\sum_{x \\in S_n} \\mu_n(x)(\\Phi f)(x) = \\Phi(x_n)\\sum_{x \\in S_n} \\mu_n(x) f(x) = 0$」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L5 の依存欄",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "依存欄に「ステップ 2 の $W_k$」と記載されているが、D-L5 のステップ 2 に $W_k$ は存在しない（D-L4 からのコピペ残り）。D-L5 で `Classical.choice` を本質的に使うのはステップ 6 の $U_n, V_n$ の選択である（ステップ 2 は単一の $V$ と単一の $x_m$ をとるだけ）。",
+      "counterexample": null,
+      "suggested_fix": "「`Classical.choice`：ステップ 2 の $W_k$ とステップ 6 の $U_n, V_n$ の選択」を「`Classical.choice`：ステップ 6 の $U_n, V_n$ の選択」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L5 のステップ 3（(3) の証明）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[D-L4]` ステップ 4 と全く同じ議論（$y_n \\to 0^\\omega$、$|h(x_n)| = |h(y_n)|$ for $h \\in F_R$、$D \\cap [p|_r]$ 無限）により $[2] \\subseteq \\uparrow_R \\{0^\\omega\\}$」と、`[D-L4]` の主張の文ではなく証明内部のステップ 4 を引用している。",
+      "counterexample": null,
+      "suggested_fix": "「`[D-L4]` ステップ 4 と全く同じ議論」を削り、「任意の $h \\in F_R$ に対し `[L-0468]`(c) より $|h| \\in M_+(R)$、$(x_n, y_n), (y_n, x_n) \\in R$ より $|h(x_n)| = |h(y_n)|$ であり、$y_n \\to 0^\\omega$ と $|h|$ の連続性より $|h(x_n)| \\to |h(0^\\omega)|$。任意の $p \\in [2]$ と $r \\ge 1$ に対し $D \\cap [p|_r] \\subseteq \\{x_n : n \\in \\mathbb{N}\\}$ は無限集合ゆえ $[p|_r]$ はいくらでも大きい $n$ の $x_n$ を含み、$|h|$ の連続性より $|h(p)| = |h(0^\\omega)|$。よって $[2] \\subseteq \\uparrow_R \\{0^\\omega\\}$」と自己完結に書く。"
+    },
+    {
+      "location": "[補題内] D-L3 のステップ 6（(2)(i) の証明）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[D-L1]` ステップ 11 と同様に」と同じ草稿内の補題の証明内部の段を引用している（内容自体は同文中に簡潔に書かれている）。",
+      "counterexample": null,
+      "suggested_fix": "「`[D-L1]` ステップ 11 と同様に」を削り、「$S_n = \\{x\\}$ なら $\\mu_n(x) \\neq 0$ より $f(x) = 0 \\cdot f(x)$ と同値、$S_n = \\{x, y\\}$（$x \\neq y$）なら $\\mu_n(x) \\neq 0$ より $f(x) = (-\\mu_n(y)/\\mu_n(x)) f(y)$ と同値なので」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L5 のステップ 5（場合 1 の証明）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[D-L2]` ステップ 12 と同様：」と同じ草稿内の補題の証明内部の段を引用している（内容自体は同文中に完全に書かれている）。",
+      "counterexample": null,
+      "suggested_fix": "「`[D-L2]` ステップ 12 と同様：」を削除する。"
+    },
+    {
+      "location": "[補題内] D-L2 のステップ 14（最後の性質）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$u = 0^r{}^\\frown w$（$w \\in T_{\\mathrm{nz}}$、$|w| \\ge 1$ かつ $w(0) = 4$ 等、すなわち $0^r{}^\\frown 4^\\frown w \\in A_0$）」で $u = 0^r{}^\\frown w$ と $0^r{}^\\frown 4^\\frown w$ の記法が食い違っており、さらに任意の $w \\in T_{\\mathrm{nz}}$（$w = \\langle\\rangle$ を含む）で $0^r{}^\\frown 4^\\frown w \\in A_0$ になる 1 行確認および $[0^{r+1}{}^\\frown 4] \\cap D = \\{0^{r+1}{}^\\frown 4^\\frown w^\\frown 0^\\omega : w \\in T_{\\mathrm{nz}}\\}$ の 1 行確認が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「さらに任意の $w \\in T_{\\mathrm{nz}}$ に対し $u := 0^r{}^\\frown 4^\\frown w$ は非空で末尾座標が非零（$w = \\langle\\rangle$ なら $4$、$w \\neq \\langle\\rangle$ なら $w(|w|-1)$）ゆえ $u \\in T_{\\mathrm{nz}} \\setminus \\{\\langle\\rangle\\}$、かつ最初の非零座標が $u(r) = 4 \\notin \\{1, 2, 3\\}$ ゆえ $u \\in A_0$ である。よってある $m$ で $u = v_m$ となり $0^{r+1}{}^\\frown 4^\\frown w^\\frown 0^\\omega = 0^\\frown v_m^\\frown 0^\\omega \\in S_{2m+1} \\cap [0^r] \\subseteq S_{2m+1} \\cap U_{j_0}$、したがって $S_{2m+1} \\subseteq U_{j_0}$。任意の $x = s^\\frown 0^\\omega \\in [0^{r+1}{}^\\frown 4] \\cap D$ は $|s| \\ge r + 2$ より $x = 0^{r+1}{}^\\frown 4^\\frown y$（$y \\in D$）と書けて `[D-L0]`(4) より $y = w^\\frown 0^\\omega$（$w \\in T_{\\mathrm{nz}}$）なので、$[0^{r+1}{}^\\frown 4] \\cap D \\subseteq \\bigcup_{S_n \\subseteq U_{j_0}} S_n$ である。」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L2 のステップ 12（$[0]$ での稠密性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$[0] \\cap \\bigcup_n S_n \\supseteq (D \\cap [0]) \\setminus K_0$ の根拠が省かれている（特に $\\langle 0 \\rangle \\notin T_{\\mathrm{nz}}$ であることから $|u| \\ge 2$ が導かれて $u = 0^\\frown v$ の $v$ が $v \\in T_{\\mathrm{nz}} \\setminus \\{\\langle\\rangle\\}$ になる確認が書かれていない）。",
+      "counterexample": null,
+      "suggested_fix": "次を 1〜2 行補う：「任意の $x \\in (D \\cap [0]) \\setminus K_0$ は $x \\neq 0^\\omega$ ゆえ `[D-L0]`(4) より $x = u^\\frown 0^\\omega$（$u \\in T_{\\mathrm{nz}} \\setminus \\{\\langle\\rangle\\}$）と書ける。$u(0) = 0$ と $u(|u|-1) \\neq 0$ より $|u| \\ge 2$ ゆえ $u = 0^\\frown v$ と書けば $v \\in T_{\\mathrm{nz}} \\setminus \\{\\langle\\rangle\\}$ であり、$x \\notin F_3$ より $\\forall k,\\ v \\notin \\{0^k{}^\\frown 1, 0^k{}^\\frown 2, 0^k{}^\\frown 3\\}$、すなわち $v \\in A_0$ なのである $k$ で $v = v_k$ かつ $x = 0^\\frown v_k^\\frown 0^\\omega \\in S_{2k+1} \\subseteq [0] \\cap \\bigcup_n S_n$。」"
+    },
+    {
+      "location": "[補題内] D-L1 のステップ 12（(3) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\{3^\\frown t_n^\\frown 0^\\omega : n \\in \\mathbb{N}\\} = D \\cap [3]$ について、$y \\in D \\cap [3]$ が $3^\\frown x$（$x \\in D$）の形になる 1 行確認が省かれている。また非退化性の確認で $\\mathbf{1}_{[3]\\cup[4]} \\neq \\mathbf{0}$（例：$3^\\frown 0^\\omega$ で値 $1$）の明記があるとより厳密である。",
+      "counterexample": null,
+      "suggested_fix": "「（`[D-L0]`(4) より $\\{t_n^\\frown 0^\\omega : n \\in \\mathbb{N}\\} = D$ であり、$y = s^\\frown 0^\\omega \\in D \\cap [3]$ は $s(0) = 3$ ゆえ $s = 3^\\frown s'$ すなわち $y = 3^\\frown (s'^\\frown 0^\\omega)$ となるため $\\{3^\\frown x : x \\in D\\} = D \\cap [3]$）」を補い、「$\\mathbf{1}_{[3]\\cup[4]}$（$3^\\frown 0^\\omega$ で値 $1$ をとり非零）」と添える。"
+    },
+    {
+      "location": "[補題内] D-L4 のステップ 1（(1) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\{x_n : n \\in \\mathbb{N}\\} = D \\cap [2]$ について、$y = s^\\frown 0^\\omega \\in D \\cap [2]$ が $2^\\frown x$（$x \\in D$）の形になる 1 行確認（$s(0)=2$ ゆえ $s = 2^\\frown s'$）が省かれている（D-L5 のステップ 1 も同様）。",
+      "counterexample": null,
+      "suggested_fix": "「（`[D-L0]`(4) および $y = s^\\frown 0^\\omega \\in D \\cap [2] \\implies s = 2^\\frown s'$ より）」と 1 行補う。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "D-L0", "verdict": "合格", "confidence": 0.97},
+    {"id": "D-L1", "verdict": "合格", "confidence": 0.94},
+    {"id": "D-L2", "verdict": "軽微な欠陥", "confidence": 0.92},
+    {"id": "D-L3", "verdict": "軽微な欠陥", "confidence": 0.93},
+    {"id": "D-L4", "verdict": "合格", "confidence": 0.94},
+    {"id": "D-L5", "verdict": "軽微な欠陥", "confidence": 0.92}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L5 のステップ 6〜8（非有界重み f(x_n) = (n+1)(f(y_n)-f(z_n)) で |g| ≤ |f| を保って連続調整し (S_L) を示す段）および D-L5 のステップ 2（h の連続性。後者で x_{m_0-1} ∉ V の場合の軽微な欠陥を発見）、ならびに D-L2 のステップ 9（[4] ∩ ⋃_n S_n = ∅ という誤った根拠）。",
+  "details": "## 検証概要\n- **対象**: `rounds/R41/drafts/P1_stripped.md`（R41 P1 草稿モード検証）。\n- **結論**: 標的 P1-M 自体は未達（`target_match: false`）であるが、草稿自身が「部分結果」と明記している。数学的な主結果 `D-L0`〜`D-L5` の主張はいずれも正しく、`重大`・`致命的` な欠陥や反例は見つからなかった。ただし、(1) `D-L2` ステップ 9 の誤った括弧書き根拠（`$[4] \\cap \\bigcup_n S_n = \\emptyset$`）、(2) `D-L5` ステップ 2 の連続性証明での場合分け漏れ（`$x_{m_0-1} \\notin V$` のとき近傍が空集合になり得る）、(3) 同じ草稿内の補題の証明内部のステップを引用している箇所（`D-L3` ステップ 6・8、`D-L5` ステップ 3・5）、(4) `D-L5` 依存欄のコピペ残り（`$W_k$`）、(5) `D-L2` ステップ 14 の記法食い違いおよび数箇所の 1 行確認漏れがあるため、全体の `verdict` は **軽微な欠陥** とした。\n\n## 台帳補題の引用照合表（`## 主張` 全文と突き合わせ）\n| 台帳補題 | 非形式/形式状態 | 草稿での使用箇所 | 主張の文に含まれるか | 判定 |\n|---|---|---|---|---|\n| `L-0005` | 非形式検証済み / 形式検証済み | 目標部（$L \\subseteq E$ の $M_3$ 性） | 含まれる（任意部分空間が $M_3$） | OK |\n| `L-0039` | 非形式検証済み / 形式検証済み | `D-L0`〜`D-L5`（(1) 可算開基・clopen 円筒、(3) コンパクト性特徴付け） | 含まれる | OK |\n| `L-0047` | 非形式検証済み / 未着手 | 目標部（$E = C_k(\\mathbb{P}, \\mathbb{R})$ が $M_3$） | (2) に含まれる | OK |\n| `L-0062` | 非形式検証済み / 未着手 | `D-L0`(1), `D-L3` ステップ 3・4, `D-L4` ステップ 8（$B_{\\mathbb{R}}(f; K, \\varepsilon)$ が基本開近傍系） | (1) に含まれる（$\\mathbb{P} \\neq \\emptyset$, $\\mathbb{R}$ 距離空間） | OK |\n| `L-0219` | 非形式検証済み / 未着手 | $C_{\\mathrm{CP}}$ の定義、`D-L3` ステップ 5, `D-L4` ステップ 9（(b) 可算直積保存） | (b) に含まれる（各因子が $M_3$ かつ $C_{\\mathrm{CP}}(X_j)=X_j$） | OK |\n| `L-0281` | 非形式検証済み / 未着手 | 目標部、`D-L3` ステップ 5, `D-L4` ステップ 5・9（$M_3$ で `IsM1` $\\iff C_{\\mathrm{CP}}=X$） | (1) に含まれる（いずれも $M_3$ を確認済み） | OK |\n| `L-0464` | 非形式検証済み / 未着手 | 目標部、`D-L1`〜`D-L5`（(1) $M_3$ と $\\mathbf{0} \\in C_{\\mathrm{CP}}$ 同値、(2) $(\\mathrm{S}_L) \\implies M_1$） | (1)(2) に含まれる | OK |\n| `L-0465` | 非形式検証済み / 未着手 | `D-L1` ステップ 1・8・11（(H) $\\implies (\\mathrm{S}_L) \\implies M_1$） | 含まれる | OK |\n| `L-0466` | 非形式検証済み / 未着手 | `D-L1` ステップ 11, `D-L3` ステップ 6, `D-L4` ステップ 5（(1) 2 点制約は (H)・$M_1$） | (1) に含まれる（$I$ 空・非可算可、$x_i=y_i$ 可） | OK |\n| `L-0467` | 非形式検証済み / 未着手 | 概略・残った主張のみ（(2)(a)(b) の否定） | 含まれる | OK |\n| `L-0468` | 非形式検証済み / 未着手 | `D-L2` ステップ 3（(f) 単調分離、$K'=\\emptyset$ 可）、`D-L4`・`D-L5` ステップ 3・4（(c) $g \\in F_R \\iff |g| \\in M_+$） | (c)(f) に含まれる | OK |\n\n※ `L-0340` は「行き詰まった箇所」の背景記述にのみ登場し、証明の前提には使われていない（`G_n` の記述は `L-0340` の主張と整合）。また `L-0047`〜`L-0468` の形式状態はいずれも「未着手」で、`L-0397` への推移依存はない。\n\n## 各補題のステップ検証メモ\n- **`D-L0`**: (1) `L-0062`(1) で $K=\\{x\\}$。(2) `L-0039`(1)(3) と $u^\\frown(b(|u|)+1)^\\frown 0^\\omega$（$u=\\langle\\rangle$ を含め $|u|$ 座標が $b(|u|)+1 > b(|u|)$）。(3) $s^\\frown 0^\\omega \\in [s]$、`[s]` 開ゆえ $W$ も $\\mathbb{P}$-開、`u^\\frown 0^\\omega \\in W \\cap D \\cap [s]$。(4) $T_{\\mathrm{nz}}$ の可算無限性・全単射性（$x=0^\\omega$ と $x \\neq 0^\\omega$ で分岐）を確認。(5) 同相による単一 CP 開近傍基の保存（$\\mathcal{S}=\\emptyset$ 含む）を確認。\n- **`D-L1`**: (1) $r=0$ 処理、$r \\ge 1$ で $F_+$ と $C_1'$ のコンパクト性、$P \\neq [s]$（$C_1' \\neq \\emptyset$ を $s^\\frown 0^\\omega \\in P$ から得る）、$h_c(p)=0, h_c(c) \\neq 0$ の存在、$C_1' = \\emptyset$ と $C_1' \\neq \\emptyset$ の分岐、`[L-0465]` の (H) 適用、$F \\setminus F_+$ と $F_+$ 上で $g=f$ ゆえ $g \\in L$、$C$ 上誤差 $< 2\\varepsilon/3 < \\varepsilon$ を全確認。(2) $I_2$ を `[L-0466]`(1) へ、有限 $I_3$ を (1) へ適用。(3) 互いに素性・稠密性・非退化性・`I_3={0}` を確認（ステップ 12 に `D ∩ [3]` の 1 行確認漏れあり）。\n- **`D-L2`**: (1) $K'=C' \\cup K_0$（空集合可）に `[L-0468]`(f) を適用し $\\Phi \\cdot f \\in L$ と $(\\mathrm{S}_L)$ の全条件を確認。(2)(a)(b) ともに $\\Phi$ の $S_n$ 上定数性（$I_3$ は $K_0$ 上 $\\Phi=1$）を確認。(3)(a) 互いに素性・稠密性・ステップ 10 の $[t']=[t^\\frown 4]$ による $\\Phi = \\mathbf{1}_{\\mathbb{P}\\setminus[t']} \\in M_+(R)$ は完全に正しい。ただしステップ 9 の「$[4] \\cap \\bigcup_n S_n = \\emptyset$」は誤り（`issues` 1 件目）。(3)(b) $A_0$ 無限性（$4^\\frown T_{\\mathrm{nz}} \\subseteq A_0$）、互いに素性、$K_0$ のコンパクト性（$w(0)=0, m=\\min\\{i \\ge 1 : w(i) \\neq 0\\}$ で $S_{2(m-1)}$ のみ交わり得る）、$[s]$ の 4 場合尽くしによる $[s] \\not\\subseteq \\uparrow_{R_2}(C \\cup K_0)$、最後の分割の性質（$r$ 以降の $S_{2k}$ と $0^r{}^\\frown 4^\\frown w$ による $S_{2m+1}$）を確認（ステップ 12・14 に軽微な省略・記法不整合）。\n- **`D-L3`**: (1) $U_j=\\emptyset$ の場合（$L_j=\\{\\mathbf{0}\\}$）を含め $\\Psi, \\Omega$ の全単射・連続性（`[L-0062]`(1) と $K$ の有限部分被覆 $J$）・`[L-0219]`(b)・`[D-L0]`(5) を確認。(2)(i) 添字集合 $(\\mathbb{P}\\setminus U_j) \\sqcup I_{2,j}$ で `[L-0466]`(1) 適用、(ii) $[s] \\cap U_j = \\emptyset$ なら剛で矛盾・全疎とコンパクトの差が非空開、(iii)(iv) `[D-L2]`(1) 適用を確認（ステップ 6・8 の証明内部引用を指摘）。\n- **`D-L4`**: (1)〜(5) の全段を検算。特に (2) の $U$ の clopen 性と $h \\in L$・$\\|h\\|_{C_s}=0 < 1 \\le \\|h\\|_{[2]}$、(3) の $f=\\mathbf{1}_{[0]\\cup[2]}, C=\\{0^\\omega\\}, \\varepsilon=1/2$ による $(\\mathrm{S}_L)$ の否定、(4) の $[2] \\subseteq \\uparrow_R \\{0^\\omega\\}$ と `[D-L1]`(2)・`[D-L2]`(2)(a)(b)・`[D-L3]`(2)(i)(ii) の否定、(5) の 4 因子直積同相 $\\Theta, \\Xi$ の相互逆・連続性（$F_K \\subseteq \\{0,\\dots,b_K(1)\\}$）・ダミー因子 $X_j=\\{\\mathbf{0}\\}$ ($j \\ge 4$) を用いた `[L-0219]`(b) 適用を確認。\n- **`D-L5`**: (1) 互いに素性・非退化性を確認。(2) $N+1 > \\max(1, M_s)$ による非剛性は成立するが、$h$ の連続性の $w(0)=0$ 分岐で $x_{m_0-1} \\notin V$ の場合分けが抜けている（`issues` 2 件目）。(3) `[2] ⊆ ↑_R {0^ω}` 等は成立（`[D-L4]` ステップ 4 引用を指摘）。(4) 場合 1（$Z_0$ のコンパクト性）・場合 2（$f(y_n)f(z_n) \\le 0$、正かつ $|f(y_n)| \\ge |f(z_n)|$、正かつ $|f(z_n)| > |f(y_n)|$ の 3 場合で $|g_n-f| \\le 2M/(n+1)$、$\\alpha_n,\\beta_n \\in [0,1]$、$\\alpha_n f(y_n) = \\beta_n f(z_n)$）および $w=0^\\omega$ での連続性（$r \\ge K+1$ で $n+1 \\ge r \\ge K+1$）を全て検算し、完全に正しいことを確認。"
+}

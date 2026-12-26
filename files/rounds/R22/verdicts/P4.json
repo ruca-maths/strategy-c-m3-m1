@@ -1,0 +1,17 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "標的 (T)「$A_H(Y)=\\emptyset\\Rightarrow R_Y(Y)=\\emptyset$」は証明も反証もされていない。草稿は (T) を正しい形で書き、「部分結果」と明示しているので、主張のすり替えではない（そのため「主張不一致」とはしない）。証明されたのは (T) の必要条件 (D-L4(3)) と、$T(Y)$ の点では漏出が避けられないという条件付きの説明 (D-L4(2)) である。判定「合格」は草稿が実際に主張している D-L1〜D-L4 に対するもので、(T) に対するものではない。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "D-L1", "verdict": "合格", "confidence": 0.97},
+    {"id": "D-L2", "verdict": "合格", "confidence": 0.96},
+    {"id": "D-L3", "verdict": "合格", "confidence": 0.95},
+    {"id": "D-L4", "verdict": "合格", "confidence": 0.95}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L2 のステップ 4〜6（$\\mathfrak d$ 未満の族から、$O$ によらない一つの $g$ を選ぶところ）。量化子の順序を確かめ、正しいと判断した。",
+  "details": "## 引用の確認\n引用された台帳の補題は全て「非形式検証済み」で、使用禁止の含意（L-0151(1)・L-0192(1)・L-0224(3) の逆向き、L-0161、Q-0019、L-0109(iii)）は使われていない。引用箇所の仮定は満たされている。\n- L-0188(1)：$X$ は $T_3$、$p\\in\\operatorname{int}_X(W)$。\n- L-0189(1)：$A=Y=W$ は $X$ の開集合。\n- L-0216：$M_1$ の仮定が要るが、適用先は $I_W(W)$ から $M_1$ と分かっている $W$ である。\n- L-0274(3)：$Z$ は $M_2$、$Z\\setminus F$ は孤立点のみ、$\\mathcal B$ は $F$ の全点の局所開基、という仮定が D-L4(2) の主張に全て入っている。\n- L-0179(3)・L-0184(1)：使われた包含は原文どおり。\n\n## D-L1\n- $\\bigcap_k\\operatorname{cl}(G_k)=\\{p\\}$ と $A_k$ の互いに素性は正しい。\n- (b)：有限個の境界 $\\operatorname{cl}(G_i)\\setminus G_i$ は疎閉なので、空でない開集合 $U$ から $y$ がとれる。$y\\in G_{k_0}\\setminus G_j$ なので最大の $i$（$k_0\\le i<j$）があり、$y\\in A_i$。\n- (c)：$x=p$ ではステップ 7 により全ての元の閉包が $p$ を含む。$x\\ne p$ では有限個の $k$ に落ち、各 $k$ での和は一つの CP 族 $\\mathcal B'_{g(k)}$ の部分族の和なので、$x\\in\\operatorname{cl}(B)$、$B\\subseteq O\\cap A_k$ となる $O\\in\\mathcal S$ がある。$e=\\emptyset$ なら $x$ は閉包に入らず矛盾するので問題ない。\n\n## D-L2（支配数の議論）\n- 順序は「$\\mathcal B$、$(A_k)$、$\\mathcal P$ を固定 → $\\psi_P$ を定義 → $h$、$g$ を選ぶ → $O$ を任意にとる」で、$g$ は $O$ に依存しない。\n- $S_P$ は無限なので $k^P$ が定まり、$\\pi$-基なので $\\mu_P(k)$ は有限。\n- $|\\{\\psi_P\\}|<\\mathfrak d$ より支配的でなく、その否定は「ある $h$ が全ての $P$ で無限個の $k$ について $h(k)>\\psi_P(k)$」である。\n- $g$ は非減少で $k^P\\ge k$ なので $g(k^P)\\ge h(k)>\\mu_P(k^P)$ となり、$H_{g(k^P)}(P\\cap A_{k^P})\\neq\\emptyset$。\n- 層の有限和 $\\mathcal B_0\\cup\\dots\\cup\\mathcal B_n$ は CP で、可算個の層を一度にまとめてはいない。\n- $\\pi_{\\mathrm{cl}}(p,W)\\le\\pi_{\\mathrm{cl}}(p,X)$ も正しい。\n\n## D-L3・D-L4\n- D-L3(1) は対偶の議論で、開近傍 $W$ の $M_1$ 性だけを使う。(2) の同値は $R_X(X)=\\operatorname{cl}(K_H(X))$ と L-0184(1) から従う。\n- D-L4(1) の `¬Proj.IsM1(Y)` は $T(Y)\\ne\\emptyset$ を使っており、$A_H(Y)=\\emptyset$ だけからの結論ではない。(3) は (T) を仮定した条件文として正しい。\n\n## 小さな例\n- 1 点・離散：$p$ は孤立点で、別扱いされている。\n- $\\mathbb R$：$\\pi_{\\mathrm{cl}}\\le\\aleph_0$ で $A_H=\\mathbb R$ となり、整合する。\n- 可算扇・$S_2$：可算 $M_3$ なので $Z_0=X$、$A_H=X$。$\\pi_{\\mathrm{cl}}\\ge\\mathfrak d$ の点があっても D-L2 は何も主張しないので矛盾しない。\n\n## 補題以外の主張\n- 行き詰まり 1：$g$ を使う主張が真なら、D-L1(c) と孤立点の自明な証人から L-0217 の命題 (ii) が従う。正しい。\n- 行き詰まり 2：$\\sigma$-CP $\\pi$-基が常にあれば、D-L2 を $W=X$ で使って結論が出る。正しい。\n- 探索の記録：$\\{Q\\cap G\\}$ の CP 性、$N_n$ が全て疎な場合の $\\pi$-基、$\\mathbb Q$ の例（$N=\\mathbb Q$）を確かめた。いずれも正しい。\n- 探索の記録 3 項目めの「D-L2 ステップ5」は、$S_P$ の無限性を使うステップ 4 を指すのが正確だが、証明には影響しない。\n\n## 成果の範囲\n$T(Y)\\ne\\emptyset$ かつ $A_H(Y)=\\emptyset$ となる $Y$ の存在は示されていない（草稿も明記）。D-L4 を採録するときは、条件付きの主張であることを保つこと。"
+}

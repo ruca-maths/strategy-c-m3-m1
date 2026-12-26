@@ -1,0 +1,132 @@
+# 草稿 R34-P3
+
+## 結果の分類
+部分結果（**中間主張 P3-M**：一般の稠密 $T$ の場合も $T = I$（孤立点稠密）の場合も**真**であり、より強い形で完全証明した。**最終標的 $\Psi_{\mathfrak{S}}$**：**未達**）
+
+## 目標（明示形）と SPEC との関係
+1. **最終標的 $\Psi_{\mathfrak{S}}$（未達）**：
+   `Type 0` の空間全体について、$\mathfrak{S}$ を clopen 開基を持つ距離空間（`Type 0`）への連続単射を持つ $M_3$ 空間全体とする。
+   $$\forall Y \in \mathfrak{S},\quad \operatorname{cl}_Y I_Y = Y \implies \mathrm{IsM1}(Y)$$
+   （ここで $I_Y := \{d \in Y : \{d\} \in \tau_Y\}$）。または反例 $Y \in \mathfrak{S} \land \operatorname{cl}_Y I_Y = Y \land \neg \mathrm{IsM1}(Y)$。
+   - **SPEC との関係**：`[L-0409]` により $\Psi_{\mathfrak{S}}$ は命題 $\Psi$（孤立点稠密な全 `Type 0` $M_3$ 空間は $M_1$）と同値。さらに `[L-0400]`(2)（注：非形式検証済み・LLM 検証のみ・形式未着手・文献既知定理の書き起こしで主定理の証明ではない）の下で、SPEC §1 の主定理 $\Phi$（全 `Type 0` $M_3$ 空間は $M_1$）と同値。本草稿では $\Psi_{\mathfrak{S}}$ は未達である。
+
+2. **中間主張 P3-M（真偽判定；達成・真）**：
+   位相空間 $(Y, \tau)$ と部分集合 $T \subseteq Y$ に対し、閉集合 $F \subseteq Y$ の性質 $\mathsf{P}_T(F)$ を `[L-0424]` の定義で定める：閉集合からなる単一 CP 族 $\mathcal{C} \subseteq \mathcal{P}(Y)$（任意の部分族 $\mathcal{S} \subseteq \mathcal{C}$ に対し $\operatorname{cl}_Y \bigcup \mathcal{S} = \bigcup_{C \in \mathcal{S}} \operatorname{cl}_Y C$）が存在して、
+   - (i) 全ての $C \in \mathcal{C}$ で $F \subseteq C = \operatorname{cl}_Y(C \cap T)$、
+   - (ii) $F \subseteq U \in \tau$ を満たす任意の開集合 $U$ に対し $C \subseteq U$ となる $C \in \mathcal{C}$ が存在する。
+
+   - **P3-M（一般の稠密 $T$）**：全ての `Type 0` の $M_3$ 空間 $Y$、全ての稠密部分集合 $T \subseteq Y$、全ての閉集合列 $(K_n)_{n \in \mathbb{N}}$ に対し、$K := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉かつ全 $n \in \mathbb{N}$ で $\mathsf{P}_T(K_n)$ ならば $\mathsf{P}_T(K)$。→ **真（証明済み：`[D-L1]`）**。
+     実際には $T$ の稠密性・非空性や `Type 0` を仮定せず、さらに $K := \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n)$（和の閉包）に対して成り立つ（`[D-L1]`）。また局所有限族・$\sigma$-局所有限族の和の閉包に対しても成り立つ（`[D-L2]`）。
+   - **P3-M（孤立点稠密・$T = I$ の特別ケース）**：孤立点全体 $I$ が稠密な全ての `Type 0` の $M_3$ 空間 $Y$ と全ての閉集合列 $(K_n)_{n \in \mathbb{N}}$ に対し、$K := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉かつ全 $n \in \mathbb{N}$ で $\mathsf{P}_I(K_n)$ ならば $\mathsf{P}_I(K)$。→ **真（証明済み：`[D-L1]` の特殊ケース）**。
+   - **SPEC との関係**：P3-M は $\Psi_{\mathfrak{S}}$ からの帰結や同値ではなく、`[L-0414]`・`[L-0415]`・`[L-0416]`・`[L-0424]` を結び付けて $\mathsf{P}_T$ の構造的閉性と `[L-0416](5)` のタイル障害 $K_\lambda$ の制約（`[D-L3]`）を与える中間補題である。
+
+## 概略（5〜10行）
+P3-M は、一般の $T \subseteq Y$（稠密性も不要）と任意の宇宙の $M_3$ 空間 $Y$ で**真**であり、さらに「和が閉」を「和の閉包」に強めた形でも成り立つ（`[D-L1]`）。証明は `[L-0007]` の閉層化写像 $G$ を用い、各 $n \in \mathbb{N}$ の証人 $\mathcal{D}_n$ を $\mathcal{C}_n := \{D \in \mathcal{D}_n : D \subseteq G(K_n, n)\}$ に制限して $\mathcal{C} := \{K \cup \bigcup_{n \in \mathbb{N}} c_n : (c_n) \in \prod_{n \in \mathbb{N}} \mathcal{C}_n\}$ を構成するものである。部分族 $\mathcal{S} \subseteq \mathcal{C}$ の和の閉包の点 $x$ が $x \in K$ なら自明、$x \notin K$ なら $x \notin \operatorname{cl}_Y G(K, N)$ なる $N$ をとると、$n \ge N$ の項は単調性より全て $G(K, N)$ に吸収され、有限個の $n < N$ における各 $\mathcal{C}_n$ の閉 CP 性から $x \in \bigcup \mathcal{S}$ が従う（これは `[L-0414]` 段 4 と `[L-0424]` 段 6〜8 の統一的一般化である）。同様の議論と `[L-0025]`(b) から局所有限族・$\sigma$-局所有限族に対する閉性（`[D-L2]`）も得られる。これらを `[L-0415]`・`[L-0013]`・`[L-0416]`(5)・`[L-0411]` と組み合わせると、$\mathsf{P}_I$・$\mathsf{P}_{A_H}$ が閉集合 $L \subseteq K$（$K \setminus L \subseteq A_H(Y)$）から $K$ へ伝播すること、およびタイル障害 $K_\lambda$ の不可分性（`[D-L3]`）が従う。一方、最終標的 $\Psi_{\mathfrak{S}}$ は本草稿では未達である。
+
+（注：`notes-12.md` #1 に対する確認：P3-M は本草稿で調べた台帳補題の範囲で $\Psi_{\mathfrak{S}}$ との同値関係は見つからず、直接 `[D-L1]` として証明された。）
+
+## 補題と証明
+
+### D-L1（P3-M の強化版：可算閉集合列の和の閉包に対する $\mathsf{P}_T$ の閉性）
+- **主張**：$(Y, \tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙、特に `Type 0`；$Y = \emptyset$ を許す）、$T \subseteq Y$ を任意の部分集合（$T = \emptyset$ および稠密でない場合を許す）とする。閉集合 $F \subseteq Y$ に対する性質 $\mathsf{P}_T(F)$ を `[L-0424]` の定義とする（閉集合からなる単一 CP 族 $\mathcal{C} \subseteq \mathcal{P}(Y)$ で、(i) 全ての $C \in \mathcal{C}$ で $F \subseteq C = \operatorname{cl}_Y(C \cap T)$、(ii) 任意の $U \in \tau$（$F \subseteq U$）に対し $C \subseteq U$ となる $C \in \mathcal{C}$ が存在する、を満たすものが存在する）。$(K_n)_{n \in \mathbb{N}}$ を $Y$ の閉集合列（$K_n = \emptyset$ を許す）とし、全ての $n \in \mathbb{N}$ で $\mathsf{P}_T(K_n)$ が成り立つとする。$K := \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n)$ とおく。このとき $\mathsf{P}_T(K)$ が成り立つ。とくに、$K_0 := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉集合であるならば $\mathsf{P}_T(K_0)$ が成り立つ。
+- **依存**：`[L-0007]`、`[L-0424]`（定義のみ）
+- **証明**：
+  1. （端点 $Y = \emptyset$）$Y = \emptyset$ のとき $K = \emptyset$ であり、単元族 $\mathcal{C} := \{\emptyset\}$ が閉集合からなる単一 CP 族（部分族は $\emptyset$ と $\{\emptyset\}$ のみでいずれも等式が成立）で、(i) $\emptyset \subseteq \emptyset = \operatorname{cl}_\emptyset(\emptyset \cap T)$、(ii) 唯一の開集合 $U = \emptyset$ に $\emptyset \subseteq \emptyset$ を満たすので $\mathsf{P}_T(\emptyset)$ が成り立つ。以下 $Y \neq \emptyset$ とする（なお以下の段 2〜9 は $Y = \emptyset$ でもそのまま成立する）。
+  2. （閉層化写像の取得）`[L-0007]` より、各閉集合 $F \subseteq Y$ と $n \in \mathbb{N}$ に開集合 $G(F, n) \in \tau$ を対応させる写像 $G$ であって、(1) $F \subseteq G(F, n+1) \subseteq G(F, n)$、(2) 閉集合 $F_1 \subseteq F_2$ に対し全 $n \in \mathbb{N}$ で $G(F_1, n) \subseteq G(F_2, n)$、(3) 閉集合 $F$ に対し $F = \bigcap_{n \in \mathbb{N}} \operatorname{cl}_Y G(F, n)$、を満たすものを固定する。
+  3. （各 $n$ の証人の制限）各 $n \in \mathbb{N}$ に対し $\mathsf{P}_T(K_n)$ の証人 $\mathcal{D}_n \subseteq \mathcal{P}(Y)$ を 1 つ選び（可算選択公理）、
+     $$\mathcal{C}_n := \{D \in \mathcal{D}_n : D \subseteq G(K_n, n)\}$$
+     とおく。次が成り立つ：
+     - (3a) 全ての $D \in \mathcal{C}_n$ は $Y$ の閉集合であり、$K_n \subseteq D = \operatorname{cl}_Y(D \cap T)$ かつ $D \subseteq G(K_n, n)$ を満たす（$\mathcal{C}_n \subseteq \mathcal{D}_n$ と定義による）。
+     - (3b) $\mathcal{C}_n$ は単一 CP 族である（任意の部分族 $\mathcal{S}' \subseteq \mathcal{C}_n$ は $\mathcal{S}' \subseteq \mathcal{D}_n$ なので、$\mathcal{D}_n$ の CP 性より $\operatorname{cl}_Y \bigcup \mathcal{S}' = \bigcup_{D \in \mathcal{S}'} \operatorname{cl}_Y D$）。
+     - (3c) 任意の $U \in \tau$（$K_n \subseteq U$）に対し $D \subseteq U$ となる $D \in \mathcal{C}_n$ が存在する（`[L-0007]`(1) より $G(K_n, n) \in \tau$ かつ $K_n \subseteq G(K_n, n)$ なので $U \cap G(K_n, n) \in \tau$ かつ $K_n \subseteq U \cap G(K_n, n)$。よって $\mathcal{D}_n$ の (ii) より $D \subseteq U \cap G(K_n, n)$ なる $D \in \mathcal{D}_n$ があり、定義より $D \in \mathcal{C}_n$ かつ $D \subseteq U$）。
+     - (3d) $\mathcal{C}_n \neq \emptyset$（(3c) を $U := Y \in \tau$ に適用する）。
+  4. （族 $\mathcal{C}$ の定義）$K = \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n)$ は $Y$ の閉集合である。(3d) と可算選択公理より $\prod_{n \in \mathbb{N}} \mathcal{C}_n \neq \emptyset$ である。各 $c = (c_n)_{n \in \mathbb{N}} \in \prod_{n \in \mathbb{N}} \mathcal{C}_n$ に対し
+     $$C(c) := K \cup \bigcup_{n \in \mathbb{N}} c_n$$
+     とおき、$\mathcal{C} := \{C(c) : c \in \prod_{n \in \mathbb{N}} \mathcal{C}_n\} \subseteq \mathcal{P}(Y)$ と定める。
+  5. （任意の部分族の和の閉性）$\mathcal{S} \subseteq \mathcal{C}$ を任意の部分族とする。$\bigcup \mathcal{S}$ が $Y$ で閉であることを示す。
+     - $\mathcal{S} = \emptyset$ のとき：$\bigcup \mathcal{S} = \emptyset$ は $Y$ で閉である。
+     - $\mathcal{S} \neq \emptyset$ のとき：$\bigcup \mathcal{S} \subseteq \operatorname{cl}_Y(\bigcup \mathcal{S})$ は常に成り立つので、逆包含を示す。任意の $x \in \operatorname{cl}_Y(\bigcup \mathcal{S})$ をとる。
+       - 場合 1（$x \in K$）：$\mathcal{S} \neq \emptyset$ よりある $S_0 = C(c) \in \mathcal{S}$ が存在し、定義より $x \in K \subseteq C(c) = S_0 \subseteq \bigcup \mathcal{S}$。
+       - 場合 2（$x \notin K$）：$K$ は閉集合なので `[L-0007]`(3) より $x \notin \operatorname{cl}_Y G(K, N)$ を満たす $N \in \mathbb{N}$ が存在する。各 $S \in \mathcal{S}$ に対し $S = C(c^{(S)})$ となる $c^{(S)} \in \prod_{n \in \mathbb{N}} \mathcal{C}_n$ を 1 つ選ぶ（選択公理）。任意の $S \in \mathcal{S}$ と任意の $n \in \mathbb{N}$ で $n \ge N$ ならば、$K_n \subseteq \bigcup_{m \in \mathbb{N}} K_m \subseteq K$ はともに閉集合なので、(3a)・`[L-0007]`(2)・`[L-0007]`(1)（$n - N$ に関する帰納法）より
+         $$c^{(S)}_n \subseteq G(K_n, n) \subseteq G(K, n) \subseteq G(K, N)$$
+         が成り立つ。したがって（$N = 0$ のときは $\bigcup_{n < 0}$ を空集合とみなして）
+         $$\bigcup \mathcal{S} = \bigcup_{S \in \mathcal{S}} \left(K \cup \bigcup_{n \in \mathbb{N}} c^{(S)}_n\right) \subseteq K \cup \left(\bigcup_{n < N} \bigcup_{S \in \mathcal{S}} c^{(S)}_n\right) \cup G(K, N)$$
+         が成り立つ。実際、任意の $y \in \bigcup \mathcal{S}$ に対し $y \in S = K \cup \bigcup_{n \in \mathbb{N}} c^{(S)}_n$ となる $S \in \mathcal{S}$ をとれば、$y \in K$、または $n < N$ なる $n$ で $y \in c^{(S)}_n$、または $n \ge N$ なる $n$ で $y \in c^{(S)}_n \subseteq G(K, N)$ のいずれかとなる。両辺の閉包をとり、`[標準: 閉包の単調性・有限和（空和を含む）との交換]` および $K$ の閉性より
+         $$x \in \operatorname{cl}_Y(\bigcup \mathcal{S}) \subseteq K \cup \left(\bigcup_{n < N} \operatorname{cl}_Y\left(\bigcup_{S \in \mathcal{S}} c^{(S)}_n\right)\right) \cup \operatorname{cl}_Y G(K, N).$$
+         $x \notin K$ かつ $x \notin \operatorname{cl}_Y G(K, N)$ であるから、ある $n \in \mathbb{N}$ with $n < N$（特に $N \ge 1$）が存在して
+         $$x \in \operatorname{cl}_Y\left(\bigcup_{S \in \mathcal{S}} c^{(S)}_n\right).$$
+         この $n$ を固定し、$\mathcal{T}_n := \{c^{(S)}_n : S \in \mathcal{S}\} \subseteq \mathcal{C}_n$ とおく。$\bigcup \mathcal{T}_n = \bigcup_{S \in \mathcal{S}} c^{(S)}_n$ であり、(3a)(3b) より
+         $$x \in \operatorname{cl}_Y(\bigcup \mathcal{T}_n) = \bigcup_{D \in \mathcal{T}_n} \operatorname{cl}_Y D = \bigcup_{D \in \mathcal{T}_n} D.$$
+         したがってある $S \in \mathcal{S}$ が存在して $x \in c^{(S)}_n \subseteq C(c^{(S)}) = S \subseteq \bigcup \mathcal{S}$。
+     - 以上より $\operatorname{cl}_Y(\bigcup \mathcal{S}) = \bigcup \mathcal{S}$、すなわち $\bigcup \mathcal{S}$ は $Y$ で閉である。
+  6. （閉集合からなる単一 CP 族性）任意の $C \in \mathcal{C}$ に対し段 5 を単元部分族 $\mathcal{S} := \{C\}$ に適用すると、$C = \bigcup \{C\}$ は $Y$ で閉集合である（$\operatorname{cl}_Y C = C$）。したがって任意の部分族 $\mathcal{S} \subseteq \mathcal{C}$ に対し段 5 より
+     $$\operatorname{cl}_Y(\bigcup \mathcal{S}) = \bigcup \mathcal{S} = \bigcup_{C \in \mathcal{S}} C = \bigcup_{C \in \mathcal{S}} \operatorname{cl}_Y C.$$
+     よって $\mathcal{C}$ は閉集合からなる単一 CP 族である。
+  7. （条件 (i)）$C = C(c) = K \cup \bigcup_{n \in \mathbb{N}} c_n \in \mathcal{C}$ を任意にとる。$K \subseteq C$ は定義による。段 6 より $C$ は閉なので $C \cap T \subseteq C$ から $\operatorname{cl}_Y(C \cap T) \subseteq \operatorname{cl}_Y C = C$。逆に、各 $n \in \mathbb{N}$ に対し $c_n \subseteq C$ より $c_n \cap T \subseteq C \cap T$ なので、(3a) と閉包の単調性より $c_n = \operatorname{cl}_Y(c_n \cap T) \subseteq \operatorname{cl}_Y(C \cap T)$。よって $\bigcup_{n \in \mathbb{N}} c_n \subseteq \operatorname{cl}_Y(C \cap T)$。さらに各 $n \in \mathbb{N}$ で $K_n \subseteq c_n$（(3a)）なので $\bigcup_{n \in \mathbb{N}} K_n \subseteq \bigcup_{n \in \mathbb{N}} c_n \subseteq \operatorname{cl}_Y(C \cap T)$ であり、$\operatorname{cl}_Y(C \cap T)$ が閉であることから $K = \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n) \subseteq \operatorname{cl}_Y(C \cap T)$。以上より $C = K \cup \bigcup_{n \in \mathbb{N}} c_n \subseteq \operatorname{cl}_Y(C \cap T)$。したがって $K \subseteq C = \operatorname{cl}_Y(C \cap T)$。
+  8. （条件 (ii)）$U \in \tau$ で $K \subseteq U$ を任意にとる。全ての $n \in \mathbb{N}$ で $K_n \subseteq \bigcup_{m \in \mathbb{N}} K_m \subseteq K \subseteq U$ であるから、(3c) と可算選択公理により各 $n \in \mathbb{N}$ に対し $c_n \subseteq U$ を満たす $c_n \in \mathcal{C}_n$ を選ぶ。$c := (c_n)_{n \in \mathbb{N}} \in \prod_{n \in \mathbb{N}} \mathcal{C}_n$ とおけば $C(c) = K \cup \bigcup_{n \in \mathbb{N}} c_n \in \mathcal{C}$ かつ $C(c) \subseteq U$。
+  9. （とくに、の主張）$K_0 := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉集合のとき $K = \operatorname{cl}_Y K_0 = K_0$ なので、段 1〜8 より $\mathsf{P}_T(K_0)$ が成り立つ。∎
+
+### D-L2（局所有限族・$\sigma$-局所有限族に対する $\mathsf{P}_T$ の閉性）
+- **主張**：$(Y, \tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙；$Y = \emptyset$ を許す）、$T \subseteq Y$ を任意の部分集合（$T = \emptyset$ および稠密でない場合を許す）とする。$\mathsf{P}_T$ は `[L-0424]` の定義とする。
+  - (1) $\{F_\alpha : \alpha \in A\}$（$A = \emptyset$ を許す）を $Y$ における添字付けられた局所有限な閉集合族（各 $F_\alpha$ は閉集合であり、任意の $z \in Y$ に対し $\{\alpha \in A : P_z \cap F_\alpha \neq \emptyset\}$ が有限となる開近傍 $P_z \in \tau$ が存在）とし、全ての $\alpha \in A$ で $\mathsf{P}_T(F_\alpha)$ が成り立つとする。このとき $F := \bigcup_{\alpha \in A} F_\alpha$ は $Y$ で閉集合であり、$\mathsf{P}_T(F)$ が成り立つ。
+  - (2) 各 $n \in \mathbb{N}$ に対し $\{F_{n, \alpha} : \alpha \in A_n\}$（$A_n = \emptyset$ を許す）を $Y$ における添字付けられた局所有限な閉集合族とし、全ての $n \in \mathbb{N}$ と全ての $\alpha \in A_n$ で $\mathsf{P}_T(F_{n, \alpha})$ が成り立つとする。$K := \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} \bigcup_{\alpha \in A_n} F_{n, \alpha})$ とおくと $\mathsf{P}_T(K)$ が成り立つ。とくに $\bigcup_{n \in \mathbb{N}} \bigcup_{\alpha \in A_n} F_{n, \alpha}$ が $Y$ で閉ならば、それが $\mathsf{P}_T$ を満たす。
+- **依存**：`[L-0025]`(b)、`[L-0424]`（定義のみ）、`[D-L1]`
+- **証明**：
+  1. （(1) の端点 $A = \emptyset$ または $Y = \emptyset$）このとき $F = \emptyset$ は閉集合であり、`[D-L1]` 段 1 と同じく単元族 $\mathcal{C} := \{\emptyset\}$ が $\mathsf{P}_T(\emptyset)$ の証人となる。以下 $A \neq \emptyset$ かつ $Y \neq \emptyset$ とする。
+  2. （局所有限開拡大と $F$ の閉性）`[L-0025]`(b) を $\{F_\alpha : \alpha \in A\}$ に適用し、各 $\alpha \in A$ で $F_\alpha \subseteq W_\alpha \in \tau$ を満たす局所有限な開集合族 $\{W_\alpha : \alpha \in A\}$ を得る。$F$ は閉集合である：実際、$x \in \operatorname{cl}_Y F$ とし、$J_x := \{\alpha \in A : P_x \cap W_\alpha \neq \emptyset\}$ が有限となる $x$ の開近傍 $P_x \in \tau$ をとると、$F_\alpha \subseteq W_\alpha$ より $P_x \cap F = P_x \cap \bigcup_{\alpha \in J_x} F_\alpha \subseteq \bigcup_{\alpha \in J_x} F_\alpha$。任意の開近傍 $O \ni x$ に対し $O \cap P_x$ も $x$ の開近傍ゆえ $F$ と交わるので $x \in \operatorname{cl}_Y(P_x \cap F) \subseteq \operatorname{cl}_Y(\bigcup_{\alpha \in J_x} F_\alpha) = \bigcup_{\alpha \in J_x} F_\alpha \subseteq F$（有限個の閉集合の和は閉；$J_x = \emptyset$ なら空集合で矛盾）。
+  3. （制限族と $\mathcal{C}$ の定義）各 $\alpha \in A$ に対し $\mathsf{P}_T(F_\alpha)$ の証人 $\mathcal{D}_\alpha$ を 1 つ選び（選択公理）、$\mathcal{C}_\alpha := \{D \in \mathcal{D}_\alpha : D \subseteq W_\alpha\}$ とおく。`[D-L1]` 段 3 と全く同様に（$G(K_n, n)$ の代わりに開集合 $W_\alpha \supseteq F_\alpha$ を用いて）、$\mathcal{C}_\alpha$ は空でない閉集合の単一 CP 族であり、全 $D \in \mathcal{C}_\alpha$ が $F_\alpha \subseteq D = \operatorname{cl}_Y(D \cap T) \subseteq W_\alpha$ を満たし、任意の $U \in \tau$（$F_\alpha \subseteq U$）に対し $D \subseteq U$ なる $D \in \mathcal{C}_\alpha$ が存在する。選択公理より $\prod_{\alpha \in A} \mathcal{C}_\alpha \neq \emptyset$。各 $c = (c_\alpha)_{\alpha \in A} \in \prod_{\alpha \in A} \mathcal{C}_\alpha$ に対し $C(c) := \bigcup_{\alpha \in A} c_\alpha$ とおき、$\mathcal{C} := \{C(c) : c \in \prod_{\alpha \in A} \mathcal{C}_\alpha\}$ と定める。
+  4. （任意の部分族の和の閉性と CP 性）$\mathcal{S} \subseteq \mathcal{C}$ とする。$\mathcal{S} = \emptyset$ なら $\bigcup \mathcal{S} = \emptyset$ は閉。$\mathcal{S} \neq \emptyset$ とし、$x \in \operatorname{cl}_Y(\bigcup \mathcal{S})$ をとる。各 $S \in \mathcal{S}$ に対し $S = C(c^{(S)})$ なる $c^{(S)} \in \prod_{\alpha \in A} \mathcal{C}_\alpha$ を 1 つ選ぶ（選択公理）。段 2 の $P_x, J_x$ をとる。$y \in P_x \cap \bigcup \mathcal{S}$ ならば、ある $S \in \mathcal{S}$ と $\alpha \in A$ で $y \in P_x \cap c^{(S)}_\alpha \subseteq P_x \cap W_\alpha$ ゆえ $\alpha \in J_x$、よって $P_x \cap \bigcup \mathcal{S} \subseteq \bigcup_{\alpha \in J_x} \bigcup_{S \in \mathcal{S}} c^{(S)}_\alpha$。段 2 と同様に $x \in \operatorname{cl}_Y(P_x \cap \bigcup \mathcal{S})$ なので、閉包と有限和の交換より
+     $$x \in \operatorname{cl}_Y\left(\bigcup_{\alpha \in J_x} \bigcup_{S \in \mathcal{S}} c^{(S)}_\alpha\right) = \bigcup_{\alpha \in J_x} \operatorname{cl}_Y\left(\bigcup_{S \in \mathcal{S}} c^{(S)}_\alpha\right).$$
+     よってある $\alpha \in J_x$（特に $J_x \neq \emptyset$）で $x \in \operatorname{cl}_Y(\bigcup_{S \in \mathcal{S}} c^{(S)}_\alpha)$。$\mathcal{T}_\alpha := \{c^{(S)}_\alpha : S \in \mathcal{S}\} \subseteq \mathcal{C}_\alpha$ に $\mathcal{C}_\alpha$ の閉 CP 性を適用すると、ある $S \in \mathcal{S}$ で $x \in c^{(S)}_\alpha \subseteq C(c^{(S)}) = S \subseteq \bigcup \mathcal{S}$。よって $\bigcup \mathcal{S}$ は閉。単元部分族に適用して各 $C \in \mathcal{C}$ は閉であり、したがって $\mathcal{C}$ は閉集合からなる単一 CP 族である。
+  5. （(i)(ii)）$C = C(c) = \bigcup_{\alpha \in A} c_\alpha \in \mathcal{C}$ に対し $F = \bigcup_{\alpha \in A} F_\alpha \subseteq C$、閉性より $\operatorname{cl}_Y(C \cap T) \subseteq C$、また各 $\alpha \in A$ で $c_\alpha = \operatorname{cl}_Y(c_\alpha \cap T) \subseteq \operatorname{cl}_Y(C \cap T)$ より $C \subseteq \operatorname{cl}_Y(C \cap T)$、よって (i)。$U \in \tau$（$F \subseteq U$）に対し各 $\alpha \in A$ で $F_\alpha \subseteq U$ ゆえ $c_\alpha \subseteq U$ なる $c_\alpha \in \mathcal{C}_\alpha$ を選べば（選択公理）$C(c) \in \mathcal{C}$ かつ $C(c) \subseteq U$、よって (ii)。これで (1) が示された。
+  6. （(2)）各 $n \in \mathbb{N}$ に対し $K_n := \bigcup_{\alpha \in A_n} F_{n, \alpha}$ とおくと、(1) より各 $K_n$ は閉集合で $\mathsf{P}_T(K_n)$ を満たす。よって `[D-L1]` を $(K_n)_{n \in \mathbb{N}}$ に適用すれば $K = \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n) = \operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} \bigcup_{\alpha \in A_n} F_{n, \alpha})$ が $\mathsf{P}_T(K)$ を満たす（和が閉のときは $K$ がその和に一致する）。∎
+
+### D-L3（`[L-0415]` および `[L-0416](5)` のタイル障害 $K_\lambda$ への適用）
+- **主張**：$(Y, \tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙；$Y = \emptyset$ を許す）とし、孤立点の全体 $I := \{d \in Y : \{d\} \in \tau\}$ が $Y$ で稠密（$\operatorname{cl}_Y I = Y$）であるとする。$A_H(Y), K_H(Y), E_{\neg\mathrm{CP}}(Y)$ は `[L-0188]` の定義、$\mathrm{(P^{\mathrm{cl}}_1)}, \mathrm{(P^*_1)}, \mathrm{(P^*_\sigma)}, \mathrm{(P^{A_H}_1)}$ は `[L-0414]` の定義とする。
+  - (1) $K, L \subseteq Y$ を閉集合とし、$L \subseteq K$ かつ $K \setminus L \subseteq A_H(Y)$ とする。このとき、
+    $$\mathrm{(P^{\mathrm{cl}}_1)}(L) \implies \mathrm{(P^{\mathrm{cl}}_1)}(K), \qquad \mathrm{(P^{A_H}_1)}(L) \implies \mathrm{(P^{A_H}_1)}(K).$$
+  - (2) 任意の閉集合 $K \subseteq Y$ に対し $K^* := \operatorname{cl}_Y(K \cap K_H(Y))$ とおくと、$K^*$ は $K \cap \operatorname{cl}_Y K_H(Y)$ の閉部分集合であり、
+    $$\mathrm{(P^{\mathrm{cl}}_1)}(K^*) \implies \mathrm{(P^{\mathrm{cl}}_1)}(K), \qquad \mathrm{(P^{A_H}_1)}(K^*) \implies \mathrm{(P^{A_H}_1)}(K).$$
+  - (3) `[L-0416]` の設定（$p \in M := Y \setminus I$、単一 CP 閉近傍基 $\mathcal{B}$、写像 $S$、タイルデータ $(\Lambda, n, F_\lambda, V_\lambda)$、$M_0$、$p$ の開近傍 $U$ に対する $N_U$）で、$p \in E_{\neg\mathrm{CP}}(Y)$（とくに $p \in K_H(Y)$）とし、`[L-0416]`(5) が与える $\lambda \in \Lambda$ と空でない閉集合 $K_\lambda := F_\lambda \cap N_U \subseteq M_0 \cap \operatorname{cl}_Y K_H(Y)$ を考える。このとき次が成り立つ。
+    - (3a) $Y$ の閉集合列 $(F_m)_{m \in \mathbb{N}}$ が $K_\lambda = \operatorname{cl}_Y(\bigcup_{m \in \mathbb{N}} F_m)$ を満たすならば、ある $m \in \mathbb{N}$ が存在して、$F_m$ は $\mathrm{(P^{A_H}_1)}(F_m), \mathrm{(P^{\mathrm{cl}}_1)}(F_m), \mathrm{(P^*_1)}(F_m), \mathrm{(P^*_\sigma)}(F_m)$ のいずれも満たさず、かつ $F_m \cap K_H(Y) \neq \emptyset$ である。
+    - (3b) $K_\lambda^* := \operatorname{cl}_Y(K_\lambda \cap K_H(Y))$ は $K_\lambda$（したがって $M_0 \cap \operatorname{cl}_Y K_H(Y)$）の空でない閉部分集合であり、$\mathrm{(P^{A_H}_1)}(K_\lambda^*), \mathrm{(P^{\mathrm{cl}}_1)}(K_\lambda^*), \mathrm{(P^*_1)}(K_\lambda^*), \mathrm{(P^*_\sigma)}(K_\lambda^*)$ のいずれも満たさない。
+    - (3c) ある点 $q \in K_\lambda \cap A_H(Y)$ と clopen 集合の減少列 $B_0 = Y \supseteq B_1 \supseteq B_2 \supseteq \cdots$（$\bigcap_{m \in \mathbb{N}} B_m = \{q\}$）が存在するとき、$A_m := B_m \setminus B_{m+1}$（$m \in \mathbb{N}$）とおくと、ある $m \in \mathbb{N}$ が存在して閉集合 $K_\lambda \cap A_m$ が $\mathrm{(P^{A_H}_1)}, \mathrm{(P^{\mathrm{cl}}_1)}, \mathrm{(P^*_1)}, \mathrm{(P^*_\sigma)}$ のいずれも満たさない。（とくに $Y$ が `Type 0` で clopen 開基を持つ距離空間（`Type 0`）への連続単射を持つときは、`[L-0411]` と `[L-0416]`(1)(5b) より任意の $q \in K_\lambda \cap A_H(Y)$ に対してこのような $(B_m)$ が存在する。）
+- **依存**：`[L-0002]`、`[L-0013]`、`[L-0188]`、`[L-0411]`、`[L-0414]`、`[L-0415]`、`[L-0416]`、`[L-0424]`(3)、`[D-L1]`
+- **証明**：
+  1. （(1)）$L$ は閉集合なので $Y \setminus L \in \tau$。`[L-0013]` より $Y$ は完全正規（全ての開集合が $F_\sigma$）であるから、$Y$ の閉集合列 $(H_m)_{m \in \mathbb{N}}$ が存在して $Y \setminus L = \bigcup_{m \in \mathbb{N}} H_m$。$K_0 := L$、および各 $m \in \mathbb{N}$ に対し $K_{m+1} := K \cap H_m$ とおく。各 $K_k$（$k \in \mathbb{N}$）は閉集合であり、$\bigcup_{k \in \mathbb{N}} K_k = K$ である：包含 $\subseteq$ は $L \subseteq K$ と $K \cap H_m \subseteq K$ による；逆に $x \in K$ に対し、$x \in L$ なら $x \in K_0$、$x \notin L$ なら $x \in Y \setminus L = \bigcup_{m \in \mathbb{N}} H_m$ ゆえある $m \in \mathbb{N}$ で $x \in K \cap H_m = K_{m+1}$。各 $m \in \mathbb{N}$ で $K_{m+1} \subseteq K \cap (Y \setminus L) = K \setminus L \subseteq A_H(Y)$ かつ $K_{m+1}$ は閉集合であるから、`[L-0415]` より $\mathrm{(P^{\mathrm{cl}}_1)}(K_{m+1})$ および $\mathrm{(P^{A_H}_1)}(K_{m+1})$ が成り立つ。`[L-0424]`(3) より $\mathrm{(P^{\mathrm{cl}}_1)}$ は $\mathsf{P}_I$、$\mathrm{(P^{A_H}_1)}$ は $\mathsf{P}_{A_H(Y)}$ と一致する。よって $\mathrm{(P^{\mathrm{cl}}_1)}(L)$（resp. $\mathrm{(P^{A_H}_1)}(L)$）を仮定すれば全 $k \in \mathbb{N}$ で $\mathsf{P}_I(K_k)$（resp. $\mathsf{P}_{A_H(Y)}(K_k)$）が成り立ち、$K = \bigcup_{k \in \mathbb{N}} K_k$ は閉集合なので `[D-L1]` より $\mathsf{P}_I(K)$（resp. $\mathsf{P}_{A_H(Y)}(K)$）、すなわち $\mathrm{(P^{\mathrm{cl}}_1)}(K)$（resp. $\mathrm{(P^{A_H}_1)}(K)$）が成り立つ。
+  2. （(2)）$K$ は閉で $K \cap K_H(Y) \subseteq K$ なので $K^* = \operatorname{cl}_Y(K \cap K_H(Y)) \subseteq K$。また $K \cap K_H(Y) \subseteq K_H(Y)$ より $K^* \subseteq \operatorname{cl}_Y K_H(Y)$。よって $K^*$ は $K \cap \operatorname{cl}_Y K_H(Y)$ に含まれる閉集合である。任意の $x \in K \setminus K^*$ に対し、$x \notin K \cap K_H(Y)$ かつ $x \in K$ より $x \notin K_H(Y) = Y \setminus A_H(Y)$（`[L-0188]`）、すなわち $x \in A_H(Y)$。よって $K \setminus K^* \subseteq A_H(Y)$ であり、(1) を $L := K^*$ に適用して結論を得る。
+  3. （(3a)）もし全ての $m \in \mathbb{N}$ で $\mathrm{(P^{A_H}_1)}(F_m)$（＝ $\mathsf{P}_{A_H(Y)}(F_m)$）が成り立つならば、`[D-L1]`（$T := A_H(Y)$）より $\mathsf{P}_{A_H(Y)}(K_\lambda)$ すなわち $\mathrm{(P^{A_H}_1)}(K_\lambda)$ が成り立ち、`[L-0416]`(5c) に矛盾する。よってある $m \in \mathbb{N}$ で $\mathrm{(P^{A_H}_1)}(F_m)$ は成り立たない。`[L-0414]`(1) より $\mathrm{(P^{\mathrm{cl}}_1)}(F_m), \mathrm{(P^*_1)}(F_m), \mathrm{(P^*_\sigma)}(F_m)$ も成り立たず、`[L-0415]` の対偶より $F_m \not\subseteq A_H(Y)$ すなわち $F_m \cap K_H(Y) \neq \emptyset$。
+  4. （(3b)）`[L-0416]`(5d) より $K_\lambda \cap K_H(Y) \neq \emptyset$ なので $K_\lambda^*$ は空でない閉集合であり、`[L-0416]`(5b) と $K_\lambda \cap K_H(Y) \subseteq K_\lambda$ より $K_\lambda^* \subseteq K_\lambda \subseteq M_0 \cap \operatorname{cl}_Y K_H(Y)$。(2) の対偶と `[L-0416]`(5c) より $\mathrm{(P^{A_H}_1)}(K_\lambda^*)$ は成り立たず、`[L-0414]`(1) より $\mathrm{(P^{\mathrm{cl}}_1)}(K_\lambda^*), \mathrm{(P^*_1)}(K_\lambda^*), \mathrm{(P^*_\sigma)}(K_\lambda^*)$ も成り立たない。
+  5. （(3c)）`[L-0002]` の $T_1$ 性より $\{q\}$ は閉集合であり、各 $A_m = B_m \cap (Y \setminus B_{m+1})$ は clopen 集合（とくに閉集合）なので $K_\lambda \cap A_m$ も閉集合である。さらに $K_\lambda = \{q\} \cup \bigcup_{m \in \mathbb{N}} (K_\lambda \cap A_m)$ である：包含 $\supseteq$ は $q \in K_\lambda$ による；逆に $x \in K_\lambda$ で $x \neq q$ ならば、$\bigcap_{m \in \mathbb{N}} B_m = \{q\}$ より $\{m \in \mathbb{N} : x \notin B_m\}$ は非空で最小元 $m_0$ を持ち、$B_0 = Y \ni x$ より $m_0 \ge 1$ であり、最小性より $x \in B_{m_0 - 1} \setminus B_{m_0} = A_{m_0 - 1}$、よって $x \in K_\lambda \cap A_{m_0 - 1}$。$q \in A_H(Y)$ と `[L-0414]`(3c)(1) より $\mathrm{(P^{A_H}_1)}(\{q\})$ が成り立つ。もし全ての $m \in \mathbb{N}$ で $\mathrm{(P^{A_H}_1)}(K_\lambda \cap A_m)$ が成り立つならば、`[D-L1]`（$T := A_H(Y)$、$K_0 := \{q\}$、$K_{m+1} := K_\lambda \cap A_m$）より $\mathrm{(P^{A_H}_1)}(K_\lambda)$ が成り立ち、`[L-0416]`(5c) に矛盾する。よってある $m \in \mathbb{N}$ で $\mathrm{(P^{A_H}_1)}(K_\lambda \cap A_m)$ は成り立たず、`[L-0414]`(1) より残りの 3 条件も成り立たない。括弧内の付記については、`[L-0416]`(1)(5b) より $q \in K_\lambda \subseteq M_0 \subseteq M = Y \setminus I$ なので、`[L-0411]` より条件を満たす clopen 減少列 $(B_m)$ が存在する。∎
+
+## 目標の証明（または反例）
+
+1. **中間主張 P3-M（一般の稠密 $T$ の場合）— 達成（真）**：
+   `Type 0` の $M_3$ 空間 $Y$、稠密部分集合 $T \subseteq Y$、閉集合列 $(K_n)_{n \in \mathbb{N}}$ が「$K := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉、かつ全 $n \in \mathbb{N}$ で $\mathsf{P}_T(K_n)$」を満たすならば、`[D-L1]`（最後の主張）より $\mathsf{P}_T(K)$ が成り立つ。（`[D-L1]` はさらに $T$ の稠密性と `Type 0` を外し、$K$ を $\operatorname{cl}_Y(\bigcup_{n \in \mathbb{N}} K_n)$ に緩めた形でも成立する。）
+   - （検算例：$Y = \mathbb{R}$、$T = \mathbb{Q}$、$K_0 = \{0\}$、$K_{n+1} = \{1/(n+1)\}$ のとき、$K = \{0\} \cup \{1/(n+1) : n \in \mathbb{N}\}$ は閉であり、`[D-L1]` は $G(K_n, n) = \{y \in \mathbb{R} : d(y, K_n) < 1/(n+1)\}$ を用いた制限族の直積和 $\mathcal{C}$ により $\mathsf{P}_{\mathbb{Q}}(K)$ の証人を与える。具体的には $\mathcal{D}_n := \{[x_n - 1/k, x_n + 1/k] : k \ge 1\}$（$x_n$ は $K_n$ の唯一点）とすれば、$\mathcal{C}_n = \{[x_n - 1/k, x_n + 1/k] : k > n + 1\}$ となり、任意の部分族 $\mathcal{S} \subseteq \mathcal{C}$ の和の閉包の点 $x \notin K$ は $\delta := d(x, K) > 0$ より $1/(N+1) < \delta$ なる $N$ をとると有限個の $n < N$ での最小の $k$（正整数の最小値ゆえ達成される）に吸収されて $x \in \bigcup \mathcal{S}$ となる。）
+
+2. **中間主張 P3-M（孤立点稠密・$T = I$ の特別ケース）— 達成（真）**：
+   孤立点全体 $I$ が稠密な `Type 0` の $M_3$ 空間 $Y$ で $T := I$ として `[D-L1]` を適用すれば、$K := \bigcup_{n \in \mathbb{N}} K_n$ が $Y$ で閉かつ全 $n \in \mathbb{N}$ で $\mathsf{P}_I(K_n)$ ならば $\mathsf{P}_I(K)$ が成り立つ。（したがって P3-M の $T = I$ の場合からは主定理の反例は得られない。）
+
+3. **副産物（タイル障害 $K_\lambda$ との結合）**：
+   `[D-L2]`（局所有限・$\sigma$-局所有限和の閉包）および `[D-L3]`（`[L-0415]` による $K \setminus L \subseteq A_H(Y)$ からの $\mathsf{P}_I$・$\mathsf{P}_{A_H}$ 伝播、`[L-0416]`(5) のタイル障害 $K_\lambda$ の可算閉和・$K_\lambda^* := \operatorname{cl}_Y(K_\lambda \cap K_H(Y))$・$A_H(Y)$ の点の clopen 分解に対する不可分性）が得られた。
+
+4. **最終標的 $\Psi_{\mathfrak{S}}$ — 未達**：
+   `[D-L1]`〜`[D-L3]` は $\mathsf{P}_T$ の閉性とタイル障害 $K_\lambda$ の制約を与えるが、$\Psi_{\mathfrak{S}}$（孤立点稠密な $Y \in \mathfrak{S}$ が全て $M_1$ であること、またはその反例）の証明には至っていない。
+
+## 行き詰まった箇所（あれば）
+- **$\Psi_{\mathfrak{S}}$ の未達箇所**：`[D-L3]` により、もし孤立点稠密な $Y \in \mathfrak{S}$ が $M_1$ でなければ、`[L-0416]`(5) の各タイル障害 $K_\lambda$ は、任意の可算閉被覆の閉包 $K_\lambda = \operatorname{cl}_Y(\bigcup_{m \in \mathbb{N}} F_m)$ において少なくとも 1 つの $F_m$ で $\mathsf{P}_{A_H}$ と $\mathsf{P}_I$ を破り、さらに $K_\lambda^* = \operatorname{cl}_Y(K_\lambda \cap K_H(Y))$ も、また $q \in K_\lambda \cap A_H(Y)$ の周りの clopen 殻のどれか 1 つ $K_\lambda \cap A_m$ も $\mathsf{P}_{A_H}$ と $\mathsf{P}_I$ を破る。しかし、これらの性質から矛盾（または具体反例）を導くには至っていない。
+- 特に未解決の自己完結した問い：「孤立点全体 $I$ が稠密な `Type 0` の $M_3$ 空間 $Y \in \mathfrak{S}$ において、空でない閉集合 $K \subseteq M_0 \cap \operatorname{cl}_Y K_H(Y)$ が $\neg \mathsf{P}_{A_H}(K)$（かつ $K = \operatorname{cl}_Y(K \cap K_H(Y))$）を満たすことはあり得るか。あるいは `[L-0416]`(5) の $K_\lambda$ について、全ての $K_\lambda$ が $\mathsf{P}_{A_H}$ を満たすことを示す（または破る空間を構成する）には、どのような追加構造が使えるか。」
+
+## 探索の記録（短く）
+- 最初は $Y = \mathbb{R}, T = \mathbb{Q}$ で P3-M の反例が出る可能性も念頭に置き、`[a, b]`（$a < x < b$）の族が CP でないことを確認したが、単調減少鎖に直したうえで $G(K_n, n)$ で制限すると、すべての $n \ge N$ が一様に $G(K, N)$ に吸い込まれることが分かり、直ちに肯定証明（`[D-L1]`）が得られた。
+- なお、`[D-L1]` は $K = \bigcup_n K_n$ が閉の仮定を $K = \operatorname{cl}_Y(\bigcup_n K_n)$ に緩められることも確認した（`C(c)` に $K$ を明示的に含めるだけで、`K_n ⊆ c_n = cl_Y(c_n ∩ T)` から閉包をとって `K ⊆ cl_Y(C(c) ∩ T)` が従う）。
+- `[L-0415]` 自体も、`[L-0186]` と `[L-0024]`・`[L-0414]`(3c) と `[D-L2]`(2) から別証明できることに気づいたが、既存の `[L-0415]` が非形式検証済みなので本草稿では再証明せず直接引用した。
+- 一方、閉 CP 族 $\mathcal{F}$ に対する $\mathsf{P}_T(\bigcup \mathcal{F})$ の閉性はこの草稿の方法では示せなかった（止まった段：`[D-L2]` の局所有限開拡大 `[L-0025]`(b) に相当する展開が使えない）。
+
+## 形式化メモ
+- `[D-L1]` と `[D-L2]` はともに非常に短く自己完結しており、Lean 4 + Mathlib で即座に形式化しやすい。
+- 依存する既形式検証済み補題は `[L-0007]`（`[D-L1]`）と `[L-0025]`（`[D-L2]`）、`[L-0013]`（`[D-L3]`(1)）、`[L-0002]`（`[D-L3]`(3c)）で、中核の `[D-L1]` は `[L-0007]` しか使わない。
+- 必要な Mathlib 概念：`TopologicalSpace`, `IsClosed`, `IsOpen`, `closure`, `sUnion`, `iUnion`, `biUnion`, `IsClosed.closure_eq`, `closure_mono`, `closure_union`, `closure_empty`, `Finset.range`, `Set.pi` / `∀ n, {D // D ∈ 𝒞 n}`（`Classical.choice` を用いて `c^{(S)}` と `c_n` を選ぶ）。
+- 宇宙多相：`[D-L1]`・`[D-L2]` は `Type 0` に限定せず任意の宇宙 `Type u` でそのまま形式化できる。
+- `[D-L1]` の $\mathcal{C}$ の定義は、添字集合を `Π n : ℕ, {D // D ∈ 𝒞_n}` としてその像 `Set.range C` とすると、`𝒮 ⊆ 𝒞` に対して `Classical.choose` で `c^{(S)}` を引く部分が最小限で済む。

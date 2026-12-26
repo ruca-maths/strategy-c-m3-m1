@@ -1,0 +1,57 @@
+{
+  "mode": "lemma",
+  "verdict": "形式版が強い",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "条件 2 の σ-離散性（(3c) の添字付き離散性と共通分解 ℱseq）",
+      "intended": "𝒱 := {V(F) : F ∈ ℱ*} は X の σ-離散な開被覆である（集合族としての 𝒱 が何らかの離散開族の可算和であればよい）。",
+      "lean": "ℱstar = ⋃ k, ℱseq k を与える同一の ℱseq に対して、各 k : ℕ と各 z : X に対し z ∈ O なる開集合 O が存在し、Set.Subsingleton {F ∈ ℱseq k | (O ∩ V F).Nonempty}（ℱseq k に沿った添字付き離散性）。",
+      "direction": "強い",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:50-54"
+    },
+    {
+      "element": "写像 V の型と未拘束領域",
+      "intended": "写像 V : ℱ* → τ（定義域は ℱ*、値域は開集合族）。",
+      "lean": "全域関数 V : Set X → Set X と ∀ F ∈ ℱstar, IsOpen (V F)（F ∉ ℱstar での値は一切拘束・使用されない）。",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:47,49"
+    },
+    {
+      "element": "位相空間 X の宇宙レベル",
+      "intended": "一般の M₃ 空間 (X, τ)（宇宙レベルの明示なし）。",
+      "lean": "∀ (X : Type) [TopologicalSpace X]（G0 決定に従い宇宙レベル 0 に固定。X = ∅ は許容）。",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:45"
+    },
+    {
+      "element": "条件 1・2 の冗長な連言（閉集合性と (3b) の離散性）",
+      "intended": "各 F ∈ ℱ* は閉集合かつ各 ℱ_k* は離散閉族。",
+      "lean": "(∀ F ∈ ℱstar, IsClosed F) は (3a)+(3b) から導出可能で、(3b) の離散性は (3c) と F ⊆ V F から導出可能。",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:48,52"
+    },
+    {
+      "element": "ℬ の空集合許容と CP 閉族の表現",
+      "intended": "閉集合からなる閉包保存（CP）族（各 B ∈ ℬ は閉、任意の ℬ' ⊆ ℬ で cl(⋃ℬ') = ⋃_{B∈ℬ'} cl(B) = ⋃ℬ'）。",
+      "lean": "∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →（ℬ = ∅ 可）。",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:46"
+    },
+    {
+      "element": "条件 2 の強点有限性と被覆性",
+      "intended": "𝒱 は X の点有限開被覆であり、F ⊆ V(F) かつ ∀ x ∈ X, {F ∈ ℱ* : x ∈ V(F)} は有限集合。",
+      "lean": "⋃₀ ℱstar = Set.univ ∧ (∀ F ∈ ℱstar, F ⊆ V F) ∧ (∀ x : X, {F ∈ ℱstar | x ∈ V F}.Finite)（ここから ⋃₀ (V '' ℱstar) = Set.univ と {U ∈ V '' ℱstar | x ∈ U}.Finite が従う）。",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0050.lean:55-57"
+    }
+  ],
+  "suggested_fix": "修正は不要です。証明（ledger/proofs/L-0050.md 段 13–14）は L-0024 により実際に ℱ_{n,m}* に沿った添字付き離散開縮小族 V を構成して強点有限性を導いており、Lean 版は意図した証明と正確に噛み合っています。そのまま承認して形式証明へ進んで問題ありません。",
+  "recommended_candidate": null,
+  "equivalence_lemmas": [],
+  "human_attention": [
+    "条件 (3c) は組 (ℱstar, V) に対する述語としては意図した文面（集合族 V '' ℱstar の σ-離散性）より真に強い（共通分解 ℱseq の要求、および F ⊆ V F と併せた各層 ℱseq k 上での V の単射性）。ただし、証明の段 13–14 はまさにこの添字付き離散性を L-0024 から直接得ており、さらに仮定 IsM3 X のもとでは L-0024 を使って意図した主張から Lean 版も導出できるため、全称命題としての偽化リスクは極めて低い。",
+    "X : Type は G0 決定どおり宇宙 0 に固定されている（Proj.L0023.Stmt, Proj.L0024.Stmt と同じ扱い）。Type 1 以上の空間に適用する場合は宇宙多相化が必要になる。"
+  ],
+  "explanation": "## 判定根拠（モード: lemma / 判定: 形式版が強い / 確信度: 0.95）\n\n`ledger/proofs/L-0050.md`、`lean/Proj/Statements/L0050.lean`、`lean/Proj/Defs.lean`、`lean/Proj/Statements/L0023.lean`、`lean/Proj/Statements/L0024.lean`、および盲目逆翻訳 `record/calls/1239-03-L0050.md` を直接照合した。\n\n### 1. 空間 `X` と閉 CP 族 `ℬ`\n- `X : Type`（宇宙 0、`X = ∅` 可）と `IsM3 X` は G0 決定および `L0023.Stmt`・`L0024.Stmt` と一貫している。\n- `ℬ : Set (Set X)` に `∀ B ∈ ℬ, IsClosed B` と `IsClosurePreserving ℬ`（`∀ ℬ' ⊆ ℬ, closure (⋃₀ ℬ') = ⋃ B ∈ ℬ', closure B`）を課しており、`ℬ = ∅` を含めて意図した定義と完全一致する（`closure B = B` より `⋃ B ∈ ℬ', closure B = ⋃₀ ℬ'`）。\n\n### 2. `V : Set X → Set X` の同値性\n- `V` が `ℱstar` の外で未拘束・不使用である点は、古典論理の下で `V : ℱ* → τ` と完全に同値である（`∀ F ∈ ℱstar, IsOpen (V F)` により制限でき、逆に `ℱstar` 外を `∅` で延長できる）。\n- `V` は `k` に依存せず、異なる `k` で `ℱseq k` が重複しうるが、その場合も同一の `V F` が対応し、強点有限性も `ℱstar` の相異なる集合 `F` の個数に関する有限性である。\n\n### 3. 条件 2 の `(3c)`（最大の論点：`形式版が強い` と判定する理由）\n- Lean の `(3c)` は、`ℱstar = ⋃ k, ℱseq k` を与える**同一の** `ℱseq` に対し、各 `k : ℕ`・`z : X` について開近傍 `O ∋ z` で `Set.Subsingleton {F ∈ ℱseq k | (O ∩ V F).Nonempty}` を要求する。\n- **Lean 版 ⇒ 自然言語版**: `𝒱seq k := V '' ℱseq k` とおけば `V '' ℱstar = ⋃ k, 𝒱seq k` であり、`F₁, F₂ ∈ ℱseq k` が `(O ∩ V Fᵢ).Nonempty` なら `(3c)` より `F₁ = F₂`、したがって `V F₁ = V F₂` となり `𝒱seq k` は離散開族になる。よって `𝒱 := V '' ℱstar` の `σ`-離散性が従う。\n- **組 `(ℱstar, V)` に対する述語としての厳密な強さ**: 自然言語の文面「`𝒱 := {V(F) : F ∈ ℱ*}` は `X` の `σ`-離散な開被覆」だけでは、`ℱseq` と同じ添字分解であることや、同じ層 `ℱseq k` 内で `F₁ ≠ F₂` なのに `V F₁ = V F₂` が起きないことは要求されていない。一方 Lean 版では `(3c)` と `F ⊆ V F` を合わせると、各 `ℱseq k` 上で `V F₁ = V F₂` ならば（`(V F₁).Nonempty` のときは共通点 `z ∈ V F₁` の開近傍から `F₁ = F₂`、`V F₁ = ∅` のときは `Fᵢ ⊆ V Fᵢ = ∅` から `F₁ = ∅ = F₂`）必ず `F₁ = F₂` となり、`V` の単射性が強制される。したがって、**固定された組 `(ℱstar, V)` に対する条件としては Lean 版が真に強い**。\n- **証明との整合性と全称命題としての安全性**: `ledger/proofs/L-0050.md` の段 13 では `L-0024`（`Proj.L0024.Stmt`：添字付き離散閉族の添字付き離散開縮小）を各 `ℱ_{n,m}*` に適用しており、段 14 では「各 `(n, m)` で `x ∈ V(F')` となる `F' ∈ ℱ_{n,m}*` は高々 1 個」と添字付き離散性そのものを使っている。さらに、仮定 `IsM3 X` のもとでは自然言語版を満たす任意の `(ℱstar, V)` から `ℱseq k := ℱ_k* \\ ⋃_{j < k} ℱ_j*`（互いに素な離散閉族列）を作って `L-0024` を適用して `V` を `V' F ⊆ V F` へ縮小すれば Lean 版の組 `(ℱstar, V')` も得られる（強点有限性と条件 3 の `V' F ∩ B = ∅` も単調に保たれる）。よって Lean 版だけが偽になる危険は実質的にない。\n- 以上より、文面上の厳密な論理関係（固定 `(ℱstar, V)` での `(3c)` の強さ）を正直に反映して判定を **`形式版が強い`** とした。\n\n### 4. 強点有限性・条件 3・端点\n- 強点有限性 `∀ x : X, {F ∈ ℱstar | x ∈ V F}.Finite` は自然言語の括弧書きと完全一致し、像を取ることで `V '' ℱstar` の点有限性を含意する。\n- 条件 3 `∀ F ∈ ℱstar, ∀ B ∈ ℬ, ((F ∩ B).Nonempty → F ⊆ B) ∧ (F ∩ B = ∅ → V F ∩ B = ∅)` は量化子順序・含意・空集合条件を含めて完全一致（`F ⊆ B` のとき `V F ⊆ B` は不要という点も一致）。\n- 端点（`X = ∅`、`X` が 1 点空間、`ℬ = ∅ / {∅} / {Set.univ}`、`∅ ∈ ℱstar`）で両者は整合的に同じ真偽を与える（`X = ∅` では `ℱstar = ∅`, `ℱseq _ = ∅`, `V _ = ∅` で真）。\n- 盲目逆翻訳（`1239-03-L0050.md`）の指摘（宇宙 0、`V` の未拘束領域、`(3c)` の強さ、`ℱseq` の重複許容、冗長連言、端点挙動）ともすべて整合した。"
+}

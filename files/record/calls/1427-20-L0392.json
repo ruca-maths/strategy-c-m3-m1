@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0392",
+  "stmt": "Proj.L0392.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0392`\n\nThis file states `Proj.L0392.Stmt`, corresponding to ledger lemma `L-0392`.\n\nLet `X` be an `M₃` space (`X : Type`, per G0 decision; `X = ∅` allowed),\n`M ⊆ X` a closed subset (`M = ∅` and `M = X` allowed), and `ℬ` a\nclosure-preserving family of closed subsets of `X` (`ℬ = ∅` allowed).\nThen there is an assignment `𝒲 : Set X → Set (Set X)` associating to each\n`B ∈ ℬ` a family `𝒲 B` of closed subsets of `X` (values of `𝒲 B` for `B ∉ ℬ`\nare unconstrained) such that:\n- (i) `⋃ B ∈ ℬ, 𝒲 B` is closure-preserving in `X`;\n- (ii) for all `B ∈ ℬ` and `W ∈ 𝒲 B`, `B ⊆ W`, `W ∩ M = B ∩ M`, and\n  `B \\ M ⊆ interior W` (with `interior` taken in `X`);\n- (iii) for all `B ∈ ℬ` and every open set `U ⊆ X \\ M` with `B \\ M ⊆ U`,\n  there exists `W ∈ 𝒲 B` with `W \\ M ⊆ U`;\n- (iv) for all `B ∈ ℬ`, `𝒲 B` is nonempty, `{W \\ M : W ∈ 𝒲 B}` is a closed\n  neighborhood base of `B \\ M` in the subspace `X \\ M` (`↥Mᶜ`, encoded via\n  preimages along `Subtype.val : ↥Mᶜ → X` since `x.val ∉ M` for all `x : ↥Mᶜ`),\n  and `{W ∩ M : W ∈ 𝒲 B} = {B ∩ M}`.\n\nLedger dependencies (to be used in the proof file): `Proj.L0007`, `Proj.L0013`,\n`Proj.L0024`, `Proj.L0050` (which already imports `L0007`, `L0013`, `L0024`),\n`Proj.L0270`, `Proj.L0390`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0392`: given a closed set `M` and a closure-preserving family `ℬ`\nof closed sets in an `M₃` space `X : Type`, each `B ∈ ℬ` can be assigned a\nnonempty family `𝒲 B` of closed sets in `X` satisfying (i)–(iv). -/\nabbrev L0392.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ M : Set X, IsClosed M →\n      ∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →\n        ∃ 𝒲 : Set X → Set (Set X),\n          (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, IsClosed W) ∧\n          IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B) ∧\n          (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B,\n            B ⊆ W ∧ W ∩ M = B ∩ M ∧ B \\ M ⊆ interior W) ∧\n          (∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → U ⊆ Mᶜ → B \\ M ⊆ U →\n            ∃ W ∈ 𝒲 B, W \\ M ⊆ U) ∧\n          (∀ B ∈ ℬ,\n            (𝒲 B).Nonempty ∧\n            (∀ W ∈ 𝒲 B, IsClosed ((Subtype.val : ↥Mᶜ → X) ⁻¹' W)) ∧\n            (∀ W ∈ 𝒲 B,\n              (Subtype.val : ↥Mᶜ → X) ⁻¹' B ⊆ interior ((Subtype.val : ↥Mᶜ → X) ⁻¹' W)) ∧\n            (∀ U : Set ↥Mᶜ, IsOpen U → (Subtype.val : ↥Mᶜ → X) ⁻¹' B ⊆ U →\n              ∃ W ∈ 𝒲 B, (Subtype.val : ↥Mᶜ → X) ⁻¹' W ⊆ U) ∧\n            (fun W => W ∩ M) '' 𝒲 B = {B ∩ M})\n\n/-- Nonvacuity witness: the discrete space `Bool` is `M₃`, `M = {true}` is a\nnonempty proper closed subset, and `ℬ = {Set.univ}` is a nonempty\nclosure-preserving family of closed sets with both `B ∩ M` and `B \\ M` nonempty. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (M : Set X) (ℬ : Set (Set X)),\n    IsM3 X ∧ IsClosed M ∧ M.Nonempty ∧ Mᶜ.Nonempty ∧\n    ℬ.Nonempty ∧ (∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ ∧\n    ∃ B ∈ ℬ, (B ∩ M).Nonempty ∧ (B \\ M).Nonempty := by\n  let : TopologicalSpace Bool := ⊥\n  have hcl : ∀ s : Set Bool, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Bool, inferInstance, {true}, {Set.univ}, ?_, hcl _,\n    Set.singleton_nonempty true, ⟨false, by simp⟩,\n    Set.singleton_nonempty _, ?_, ?_,\n    Set.univ, rfl, ⟨true, by simp⟩, ⟨false, by simp⟩⟩\n  · refine ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩\n    intro U hU\n    exact ⟨fun _ => hU, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · rintro B rfl\n    exact hcl _\n  · intro 𝒜' h\n    rcases Set.subset_singleton_iff_eq.mp h with rfl | rfl <;>\n      simp\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0392\nimport Proj.Lemmas.L0050\nimport Proj.Lemmas.L0270\nimport Proj.Lemmas.L0390\n\n/-!\n# Proof of Lemma `L-0392`\n\nFormalizes ledger lemma `L-0392`\n(depends on: `Proj.L0007`, `Proj.L0013`, `Proj.L0024`, `Proj.L0050`, `Proj.L0270`, `Proj.L0390`;\nnote `Proj.Lemmas.L0050` transitively imports `Proj.Lemmas.L0007`, `Proj.Lemmas.L0013`, and\n`Proj.Lemmas.L0024`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0392`. Depends on `Proj.L0007`, `Proj.L0013`, `Proj.L0024`, `Proj.L0050`,\n`Proj.L0270`, `Proj.L0390`. -/\ntheorem L0392 : L0392.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {"informal": "CP 族（任意の部分族の和の閉包が各元の閉包の和に等しい族）", "lean": "Proj.IsClosurePreserving"},
+    {"informal": "X を M_3 空間（G0 決定 Type 0）", "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →"},
+    {"informal": "M ⊆ X を閉集合（空、X を許す）", "lean": "∀ M : Set X, IsClosed M →"},
+    {"informal": "ℬ を X の閉集合からなる CP 族（空族を許す）", "lean": "∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →"},
+    {"informal": "各 B ∈ ℬ に閉集合の族 𝒲(B) が対応", "lean": "∃ 𝒲 : Set X → Set (Set X), (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, IsClosed W) ∧ ..."},
+    {"informal": "(i) ⋃_{B ∈ ℬ} 𝒲(B) は CP", "lean": "IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B)"},
+    {"informal": "(ii) 全ての W ∈ 𝒲(B) で B ⊆ W、W ∩ M = B ∩ M、B \\ M ⊆ int_X W", "lean": "∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, B ⊆ W ∧ W ∩ M = B ∩ M ∧ B \\ M ⊆ interior W"},
+    {"informal": "(iii) 開集合 U ⊆ X \\ M が B \\ M を含むならば W \\ M ⊆ U となる W ∈ 𝒲(B) がある", "lean": "∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → U ⊆ Mᶜ → B \\ M ⊆ U → ∃ W ∈ 𝒲 B, W \\ M ⊆ U"},
+    {"informal": "(iv-a) 各 B ∈ ℬ で 𝒲(B) ≠ ∅", "lean": "(𝒲 B).Nonempty"},
+    {"informal": "(iv-b) {W \\ M : W ∈ 𝒲(B)} は部分空間 X \\ M における B \\ M の閉近傍基", "lean": "(∀ W ∈ 𝒲 B, IsClosed ((Subtype.val : ↥Mᶜ → X) ⁻¹' W)) ∧ (∀ W ∈ 𝒲 B, (Subtype.val : ↥Mᶜ → X) ⁻¹' B ⊆ interior ((Subtype.val : ↥Mᶜ → X) ⁻¹' W)) ∧ (∀ U : Set ↥Mᶜ, IsOpen U → (Subtype.val : ↥Mᶜ → X) ⁻¹' B ⊆ U → ∃ W ∈ 𝒲 B, (Subtype.val : ↥Mᶜ → X) ⁻¹' W ⊆ U)"},
+    {"informal": "(iv-c) {W ∩ M : W ∈ 𝒲(B)} = {B ∩ M}", "lean": "(fun W => W ∩ M) '' 𝒲 B = {B ∩ M}"}
+  ],
+  "pitfalls": [
+    {"item": "自然数の減算", "result": "該当なし"},
+    {"item": "ゼロ除算", "result": "該当なし"},
+    {"item": "Finset.range の範囲", "result": "該当なし"},
+    {"item": "型強制の位置", "result": "対処済み: (Subtype.val : ↥Mᶜ → X) ⁻¹' W と明示し、interior・IsClosed が部分空間 ↥Mᶜ の位相で解釈されることを明確化。x : ↥Mᶜ に対し x.val ∉ M より Subtype.val ⁻¹' (W \\ M) = Subtype.val ⁻¹' W が成立"},
+    {"item": "量化子の順序", "result": "対処済み: ∃ 𝒲 は X, M, ℬ の後、(i)〜(iv) の外側で一括して束縛し、U や W の量化は各項目内で B ∈ ℬ に従属"},
+    {"item": "暗黙の型クラス仮定", "result": "対処済み: [TopologicalSpace X] のみ。↥Mᶜ の部分空間位相は標準の instTopologicalSpaceSubtype から自動導出され、X = ∅ や M = X（↥Mᶜ が空）でも仮定不要"},
+    {"item": "Set と Finset", "result": "対処済み: すべて Set X / Set (Set X) / Set ↥Mᶜ で記述し、有限性制約は課していない"},
+    {"item": "無限大の扱い", "result": "該当なし"},
+    {"item": "極限や漸近の表現", "result": "該当なし"},
+    {"item": "開集合 U ⊆ X \\ M の解釈", "result": "対処済み: M が閉なので Mᶜ は X で開であり、(iii) の IsOpen U ∧ U ⊆ Mᶜ は部分空間 X \\ M における開集合と同値。(iv) では Set ↥Mᶜ 上の IsOpen U を直接用いた"},
+    {"item": "B ∉ ℬ における 𝒲 B の値", "result": "対処済み: すべての条件を B ∈ ℬ に制限し、B ∉ ℬ 上の値は無制約（↥ℬ → Set (Set X) と同値）とした"},
+    {"item": "空ケース（X = ∅, M = ∅, M = X, ℬ = ∅, B ⊆ M）", "result": "対処済み: いずれの空ケースも除外せず許容。M = X や B ⊆ M でも 𝒲 B = {B} で全条件が成立"}
+  ],
+  "nonvacuity": "示した（離散空間 Bool、M = {true}、ℬ = {Set.univ} で X, M, Mᶜ, ℬ, B ∩ M, B \\ M がすべて非空となる witness を example で証明）",
+  "compile": "ok（scratch ファイル test_L0392.lean を .agents/skills/solve/scripts/lake.ps1 env lean で検査し exit code 0。その際 75 行目の未使用 simp 引数 IsClosed.closure_eq (hcl _) の warning が 1 件出たため、返却する stmt_file では Lean の Hint 通りに simp へ整理済み。整理後の再コンパイルは未実施。proof_file は L0392.Stmt ファイル未配置のため未コンパイル）",
+  "return_reason": null
+}

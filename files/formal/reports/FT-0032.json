@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0032",
+  "round": "R20",
+  "lemma_id": "L-0232",
+  "provisional_id": "C-R19-01",
+  "decl": "Proj.L0232",
+  "stmt": "Proj.L0232.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0232.lean",
+  "proof_file": "lean/Proj/Lemmas/L0232.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0232.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R20 形式トラック（FORMAL_SLOTS = 1）。M₃ 空間の閉単一 CP 族 𝒞 に対する境界和閉包 cl_X(∂(𝒞)) の第一類性（Baire 仮定なし・3 端点許容）および Baire 下での疎閉性・補集合稠密開性を形式化。c20（837、Empty/Unit/Option ℕ の 3 証人つき）、盲目逆翻訳 c03（838）、忠実度判定 c04（839：`一致`, confidence 0.98）後に主張ファイルを凍結。初回 c21（840、`import Proj.Lemmas.L0035`）はビルド・statement_match・axioms PASS だが 13 モジュール目の leanchecker で 8GB RAM 枯渇により fail。FT-0031 と同様に `Proj.Statements.L0232`＋`Mathlib.SetTheory.Cardinal.Order` の最小 2 import へ切り替え L-0002/0003/0007/0023/0035 を private インライン化（c21 841、2 反復）したところ、`check-ws.ps1 -Mode lemma -Ns Proj -Id L0232` が 3 モジュール・1m22s で全 6 項目 PASS **`verified`**（公理 `propext`, `Classical.choice`, `Quot.sound`）を取得。"
+}

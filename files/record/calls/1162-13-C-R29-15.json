@@ -1,0 +1,35 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の段 1〜5 は主張 (1)〜(4) をそのまま示している。仮定の追加、量化子の入れ替え、定数の変更はない。(1) の「したがって」、(3) の括弧内も字義どおり成り立つ。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "依存の欄と主張 (4)",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "主張 (4) は [C-R29-12] の σ-mosaical の定義を直接使うが、「依存」の欄に C-R29-12 がない（「未確認の前提」の欄にはある）。数学的な内容には影響しない。",
+      "counterexample": null,
+      "suggested_fix": "依存に C-R29-12 を加える。"
+    },
+    {
+      "location": "段 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "K_b の内部が空であることと、⋃K_b=ℙ であることを、[C-R29-14] の主張ではなくその証明の段 4、5 から引いている。主張だけからは直接読めないので、次のとおり自分で補って確かめた。K_b は閉集合の積なので閉。任意の u に対し y:=u⌢(b(|u|)+1)⌢0^ω は [u] に属し K_b に属さないので、内部は空。x に対し b(i)=max_{j≤i}x(j) とすれば b∈𝔹、x∈K_b（この候補の段 4 にも同じ構成がある）。",
+      "counterexample": null,
+      "suggested_fix": "段 5 に「u⌢(b(|u|)+1)⌢0^ω∈[u]∖K_b なので内部は空。和が ℙ であることは段 4 の b による」と書けば、他の候補の証明の中身を引かずに済む。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "C-R29-15", "verdict": "前提つき合格", "confidence": 0.95 }
+  ],
+  "unverified_premises": [
+    "C-R29-12（同じラウンドの候補。定義と、C-R29-13 を通じて (1) を使う。証明は読んでいない）",
+    "C-R29-13（同じラウンドの候補。証明を読み、C-R29-12(1) を認めれば正しいことを確かめたが、候補としては未登録）",
+    "C-R29-14（同じラウンドの候補。使うのは (1)、(2) と証明の段 4、5 の事実だけで、その部分は確かめた。(3)〜(5) は使わない）"
+  ],
+  "most_suspicious_step": "段 1 と段 2。[L-0268] の主張ではなく証明の内部（段 7〜9、E、段 25）を使うので、E が個々の b と任意の f について成り立ち、b の族や CP 性に依存していないことが要点になる。[L-0268] の証明の全文で確かめ、問題はなかった。",
+  "details": "## 段ごとの検査\n\n**段 1。** [L-0268] の証明の全文を読んだ。段 7 の $V_s$ は有限個の開集合の共通部分で $f\\in V_s$。段 8 の帰納法で $\\kappa_g(s_i)\\le\\bar\\kappa_f(s_i)$（F2、F3 を確認）。段 9 で $s\\in T_b$ なら $V_s\\cap W_b=\\emptyset$。よって $f\\notin\\operatorname{cl}W_b$。逆向きの E（段 15〜23）は、固定した 1 つの $b$ と任意の $f\\in X$ についての議論で、仮定は $T_b\\cap\\mathrm{Bad}(f)=\\emptyset$ だけである。(D1)（段 10〜13）、(α)(β) の場合分け、$g=(1-\\eta)f\\mathbf 1_{\\mathbb P\\setminus U}$ の評価、$\\kappa_g\\ge\\bar\\kappa_f$ の帰納法、(W1)(W2) をやり直して確かめた。同値は正しい。\n\n**段 2。** 段 25 の (∗) は (D2)（段 14）から従う。[L-0267]（形式検証済み）の結論は「有限の $F\\subseteq A$ で、全ての $b\\in\\mathbb B$ について $T_b\\cap A\\ne\\emptyset\\Rightarrow T_b\\cap F\\ne\\emptyset$」で、使い方と一致する。逆は $F_f\\subseteq\\mathrm{Bad}(f)$ による。値は $F_f$ だけで決まり、可算集合の有限部分集合は可算個なので、値は高々可算個。\n\n**段 3。** $\\eta_k\\ge\\tfrac32>1\\ge g_x>0$ なので、どの $s,k$ でも $g_x\\notin N_s^k$、$\\bar\\kappa_{g_x}(s)=|s|$。$\\theta_{|s|}\\ge1$ で、$\\mathrm{Bad}$ は狭義の不等号なので空。別の方法でも確かめた：$0<\\eta<1$ なら $(1-\\eta)g_x\\in B(\\mathbf 0;K_b,1)\\subseteq W_b$ で、$\\eta\\to0$ で $g_x$ に一様収束するので $g_x\\in\\operatorname{cl}W_b$。後半の $g_x\\notin W_b\\iff x\\in K_b$ も確かめた：$g_x\\ge\\tfrac12$ なので $g_x\\notin L_s^k$、$\\kappa_{g_x}\\equiv0$、閾値は 1 で、$g_x(y)=1\\iff y=x$。\n\n**段 4。** $b$ は非減少で $x\\in K_b$。$x'(m)=b(m)+1>b(m)$ なので $x'\\notin K_b$、$x'|_m=x|_m$。$[x|_m]$ は $x$ の基本近傍系をなし、(2) より写像の値は $\\{b:x\\in K_b\\}$ なので、括弧内も正しい。\n\n**段 5。** (2) より $\\Phi^{-1}(\\operatorname{cl}W_b\\setminus W_b)=K_b$。$K_b$ は閉で内部が空なので境界は $K_b$。異なる $b$ が同じ集合 $\\operatorname{cl}W_b\\setminus W_b$ を与えても、逆像が同じなので和は変わらない（実際には $b\\ne b'$ なら $K_b\\ne K_{b'}$ で、重複は起きない）。σ-mosaical なら [C-R29-13] より $\\mathbb P$ が痩せていることになり、Baire の範疇定理（$\\mathbb P$ は空でない完備距離化可能空間）に反する。[C-R29-13] は元が開であることを仮定しないので、$\\operatorname{cl}W_b\\setminus W_b$ に使える。\n\n## 端の場合と攻撃\n- $F_f=\\emptyset$：右辺は $\\mathbb B$ 全体で、$\\mathrm{Bad}(f)=\\emptyset$ の場合と合う（$g_x$ がその例）。\n- $f\\equiv\\tfrac32$、$f\\equiv3$：$\\langle\\rangle\\in\\mathrm{Bad}(f)$ で、$\\langle\\rangle\\in T_b$ が全ての $b$ で成り立つので、どの $\\operatorname{cl}W_b$ にも入らない。$f\\equiv3$ は $W_b\\subseteq B(\\mathbf 0;K_b,2)$ と、$f\\equiv\\tfrac32$ は近くの $g$ で $\\kappa_g(\\langle\\rangle)=0$、$|g(z_{\\langle\\rangle})|<1$ が必要なことと合う。\n- $m=0$：$x'(0)=b(0)+1$ で成り立つ。\n- $b\\equiv0$：$K_b=\\{0^\\omega\\}$ は閉で内部が空。\n- (1) と (4) は矛盾しない。型の値が可算個でも、等位集合が $F_\\sigma$ とは限らないので、[C-R29-12](2) は使えない。\n\n## 仮定を外すとどこが壊れるか\n- 「具体的な空間と族」のほかに仮定はない。\n- $b$ が非減少であること：段 2（[L-0267] の適用）が壊れる。段 4、5 は、作る $b$ が非減少なのでそのまま成り立つ。\n- $\\mathbb P$ が Baire 空間であること（標準の事実）：段 5 で使う。\n- 未使用の仮定：なし。\n\n## 前提の扱い\nC-R29-13 と、C-R29-14 の使う部分の証明は読んで確かめた。C-R29-12 の証明は読んでいない（使う向きの (1) は、$C_k:=\\bigcup\\mathcal F_k$ とおけば、離散な閉集合族の和が閉で、各点の近傍が高々 1 個の元としか交わらないことから出る）。候補を前提とするので、判定は「前提つき合格」とした。"
+}

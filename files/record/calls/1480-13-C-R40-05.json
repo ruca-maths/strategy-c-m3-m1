@@ -1,0 +1,25 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は (a)〜(f) の各主張をそのまま扱っている。仮定の追加、量化子の入れ替え、定数の変更はない。$\\mathbb P=\\mathbb N^{\\mathbb N}$ という特定の空間は使っておらず、議論は任意の位相空間 $\\mathbb P$ で成り立つ。これは主張を強める方向なので問題ない。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.86,
+  "issues": [
+    {
+      "location": "ステップ 5（(e) の閉性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「点の評価は $E$ 上連続 [L-0062](1)」としているが、L-0062(1) の主張の文にあるのは、コンパクト開位相と一様収束位相（コンパクト集合上）が一致することだけで、評価写像の連続性は書かれていない。検証者のほうで補った。$K=\\{x\\}$（非空コンパクト集合）をとると $B(f;\\{x\\},\\varepsilon)=\\{g:|g(x)-f(x)|<\\varepsilon\\}$ が $f$ の開近傍になるので、$\\mathrm{ev}_x$ は連続である。準開基 $M(\\{x\\},U)=\\mathrm{ev}_x^{-1}(U)$ から直接出すこともできる。こうして補えば結論は正しい。書き足し 1 行で済み、書かれた段に反例はないので「軽微」とした。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 5 の該当文を次で差し替える：「各 $x\\in\\mathbb P$ に対し $\\mathrm{ev}_x:f\\mapsto f(x)$ は $E$ 上連続である（$\\mathrm{ev}_x^{-1}(U)=M(\\{x\\},U)$ はコンパクト開位相の準開基の元。あるいは [L-0062](1) で $K=\\{x\\}$ とした近傍 $B(f;\\{x\\},\\varepsilon)$ による）。よって $f\\mapsto|f(x)|-|f(y)|$ は連続で、$F_R$ は閉集合の共通部分として閉である。」"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R40-05", "verdict": "軽微な欠陥", "confidence": 0.86}
+  ],
+  "unverified_premises": [
+    "[標準: tube lemma]（$C'$ がコンパクトなら射影 $\\pi_1:\\mathbb P\\times C'\\to\\mathbb P$ は閉写像）。分離公理なしで成り立つ標準的事実で、検証者が自分で証明を確かめた"
+  ],
+  "most_suspicious_step": "ステップ 5 の評価写像の連続性の根拠（L-0062(1) の主張の文には直接書かれていない）。数学的には正しい。",
+  "details": "## 主張の照合\n(a)〜(f) を主張の文どおりに確かめた。同じラウンドの候補は使っていない。\n\n## ステップごとの検査\n- **(a)** 反射性と推移性は実数の $\\ge$ から出る。$R\\subseteq{\\succeq}$ は $F_R$ の定義から直ちに従う。閉性について：$f\\in F_R\\subseteq E$ は連続なので、$(x,y)\\mapsto|f(x)|-|f(y)|$ は $\\mathbb P\\times\\mathbb P$ 上で連続である。閉集合の任意個の共通部分は閉なので、${\\succeq}$ は閉。$F_R\\ni\\mathbf 0$ なので添字集合は空でないが、空であっても結論は変わらない。正しい。\n- **(b)** $x\\in\\uparrow C'\\iff\\exists a\\in C',(x,a)\\in{\\succeq}\\iff x\\in\\pi_1({\\succeq}\\cap(\\mathbb P\\times C'))$。${\\succeq}\\cap(\\mathbb P\\times C')$ は $\\mathbb P\\times C'$ の中で閉。tube lemma により、$C'$ がコンパクトなら $\\pi_1:\\mathbb P\\times C'\\to\\mathbb P$ は閉写像である（Hausdorff 性は不要）。$C'=\\emptyset$ の場合も正しい。\n- **(c)** $|g|$ は連続で非負であり、$||g|(x)|=|g(x)|$。したがって $|g|\\in F_R\\iff g\\in F_R$ で、$|g|\\ge0$ は常に成り立つ。正しい。\n- **(d)** $\\varphi\\in M_+$ なら $\\varphi\\ge0$ なので、$|\\varphi(x)|\\ge|\\varphi(y)|$ は $\\varphi(x)\\ge\\varphi(y)$ と同値になる。有限個の $\\max$・$\\min$ は単調性、連続性、非負性を保つ。$\\tau\\circ\\varphi$ は連続かつ非負で、$\\tau$ が非減少なので $\\tau(\\varphi(x))\\ge\\tau(\\varphi(y))$。非負の定数関数は明らかに $M_+$ に入る。正しい。\n- **(e)** $\\mathbf 0\\in F_R$ は正しい。閉性は評価写像の連続性に依存し、そこを補った（issues 参照）。$R=\\emptyset$ なら $F_R=E$ で、これも閉。\n- **(f)** 端の場合：$J=\\emptyset$ なら $\\Phi=1$ でよい（条件は $C'$ 上で $1$ だけ）。$J\\ne\\emptyset$ かつ $C'=\\emptyset$ なら $\\Phi=0$ でよい。主要な場合：$p_s\\notin\\uparrow C'$ から、全ての $c\\in C'$ について $p_s\\not\\succeq c$ であり、$f_c\\in F_R$ で $|f_c(p_s)|<|f_c(c)|$ となるものが存在する（量化子の順序は正しい）。$a_c<b_c$ がとれ、$a_c>|f_c(p_s)|\\ge0$。$\\tau_c$ は連続、非減少で値は $[0,1]$。$\\psi_c(p_s)=\\tau_c(|f_c(p_s)|)=0$ である（$t<a_c$ なので）。$O_c$ は開集合で $c$ を含み、その上で $(t-a_c)/(b_c-a_c)>1$ なので $\\psi_c=1$。(c) より $|f_c|\\in M_+$、(d) より $\\psi_c\\in M_+$。$C'$ が空でないので有限部分被覆の $r\\ge1$。$\\varphi_s=\\max_i\\psi_{c_i}$ は $p_s$ で $0$ をとり、$C'$ の各点はある $O_{c_i}$ に入るので、そこで $\\max=1$（全ての値が $\\le1$ だから）。$J$ は有限かつ空でないので、$\\Phi=\\min_s\\varphi_s\\in M_+$ であり、性質も正しい。\n\n## 引用の突き合わせ表\n| 使う箇所 | 使う形 | 根拠の主張の文 | 判定 |\n|---|---|---|---|\n| (b) で (a) | ${\\succeq}$ は $\\mathbb P\\times\\mathbb P$ の閉集合 | (a) の主張の文 | 一致 |\n| (f) ステップ 7 で (c) | $|f_c|\\in M_+$ | (c) の主張の文（$\\Rightarrow$ の向き） | 一致 |\n| (f) ステップ 7〜9 で (d) | $\\tau_c\\circ\\varphi$、有限個の max と min、定数 $0$ と $1$ が $M_+$ に入る | (d) の主張の文 | 一致 |\n| (e) で L-0062(1) | 評価写像 $\\mathrm{ev}_x$ の連続性 | 主張の文は位相の一致だけ。$K=\\{x\\}$ で 1 行導出が要る | 補足が必要（issues） |\n| (b) で tube lemma | 射影 $\\mathbb P\\times C'\\to\\mathbb P$ が閉写像 | 標準的事実 | 一致 |\n\nL-0062 の仮定（$X=\\mathbb P$ は非空の位相空間、$M=\\mathbb R$ は距離空間）は満たされている。\n\n## 各仮定を外したとき\n- 「$R$ は任意の関係」：制約のない仮定なので、外す対象がない（どの段も $R$ の性質を使わない）。\n- 「$\\mathbb P=\\mathbb N^{\\mathbb N}$」：未使用（任意の位相空間で成り立つ）。\n- 「$E$ はコンパクト開位相」：(e) の閉性（評価写像の連続性）だけで使う。外すと (e) が壊れる。\n- 「$C'$ はコンパクト」（(b)・(f)）：(b) の tube lemma と、(f) ステップ 8 の有限部分被覆で使う。外すと両方が壊れる。\n- 「$J$ は有限」（(f)）：ステップ 9 の $\\min$ が有限個であることで使う。外すと $\\Phi$ の連続性と、$M_+$ に入ることが壊れる。\n\n## 攻撃\n$R=\\emptyset$（$F_R=E$、${\\succeq}$ は $|f(x)|\\ge|f(y)|$ が全ての $f$ で成り立つことなので $x=y$ の場合に限る。$\\mathbb P$ は Tychonoff なので）や、$C'$ が 1 点の場合で確かめた。いずれも矛盾はなかった。"
+}

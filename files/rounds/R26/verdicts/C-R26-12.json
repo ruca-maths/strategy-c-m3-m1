@@ -1,0 +1,14 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の 1〜4 は主張 (1)(2)(3) をそのまま示している。仮定の追加、量化子の入れ替え、結論の弱化はない。",
+  "verdict": "合格",
+  "confidence": 0.96,
+  "issues": [],
+  "lemma_verdicts": [{"id": "C-R26-12", "verdict": "合格", "confidence": 0.96}],
+  "unverified_premises": [
+    "C-R26-11（同じラウンドの候補。別に検証中で、依頼の指示により成り立つと仮定した。C-R26-11 が不合格なら本補題は使えない。下の details に、使う部分の略式の再導出を記した）"
+  ],
+  "most_suspicious_step": "ステップ 3：L-0266(1) を K_H(X)∩O=O に適用する箇所。仮定（X が M_3、O が開、K_H(X)∩O が σ-離散）はすべて満たされ、結論 O=∅ が出るので問題はない。",
+  "details": "**依存の状態**：L-0188、L-0266、L-0281 は、候補ファイルの記載と ledger/proofs の各ファイルのどちらでも「非形式検証済み」で、主張は引用と一致する。L-0266 と L-0281 の依存一覧に本補題や C-R26-11 はなく、循環はない。本補題の証明の本文と直接の依存に、使用禁止の L-0161、Q-0019、L-0109(iii) と、使わない指定の L-0246(1)、L-0252(2) は現れない。L-0266 などの証明の中身は再検証していない（台帳の状態に従った）。\n\n**前置き**：離散部分空間の部分集合は離散なので、$S'\\subseteq\\bigcup_nL_n$ なら $S'=\\bigcup_n(S'\\cap L_n)$ は $\\sigma$-離散。高々可算個の $\\sigma$-離散集合の和も $\\sigma$-離散。どちらも正しい。\n\n**C-R26-11 の使う部分の確認**：$g(n,x)$ が $x$ の開近傍で $n$ について減少し、閉集合 $A\\not\\ni y$ に対しある $m$ で $y\\notin\\operatorname{cl}\\bigcup_{a\\in A}g(m,a)$ となること（L-0266 の証明の (F2) に L-0007 として引用）を使う。$z\\in\\Omega_n\\cap g(n,y)$、$z\\ne y$ は $\\Omega_n$ の定義に反するので、$g(n,y)\\cap\\Omega_n=\\{y\\}$（$y\\in\\Omega_n$）で $\\Omega_n$ は離散。$y\\notin\\bigcup_n\\Omega_n$ なら各 $n$ で $x_n\\ne y$、$y\\in g(n,x_n)$ となる点がとれる。開集合 $V\\ni y$ に対し $A=X\\setminus V$ とし上の $m$ をとると、$n\\ge m$ で $x_n\\in A$ なら $y\\in g(n,x_n)\\subseteq g(m,x_n)$ となり矛盾するので $x_n\\in V$。よって $x_n\\to y$ で $y\\in T_s(X)$。したがって $X\\setminus T_s(X)$ は $\\sigma$-離散である。\n\n**ステップ 1**：L-0281(1) は $M_3$ 空間 $X$ についての同値で、仮定は満たされる。$K_H(X)=\\emptyset$ より $A_H(X)=X\\supseteq T_s(X)$。\n\n**ステップ 2**：$S=X\\setminus T_s(X)$ は $\\sigma$-離散、$X\\setminus S=T_s(X)\\subseteq A_H(X)$。L-0266(2) の仮定そのもの。\n\n**ステップ 3**：$O$ は離散集合の可算和 2 つの和で $\\sigma$-離散。$A_H(X)=\\emptyset$ より $K_H(X)\\cap O=O$。L-0266(1) より $O=\\emptyset$。対偶は正しい。単元集合は離散なので高々可算集合は $\\sigma$-離散で、「非可算」も従う。\n\n**ステップ 4**：点列の値域 $C$ は高々可算なので閉、$y\\notin C$。$X\\setminus C$ は $y$ の開近傍で点列の項を含まず、収束に反する。よって $T_s(X)=\\emptyset$ で、(1) の ⇐ が使える。点列が有限個の値しかとらない場合も同じ議論で成り立つ。\n\n**端点**：$X=\\emptyset$ では $T_s=A_H=K_H=\\emptyset$ で (1)(3) は L-0266(2) により成り立ち、(2) は空でない開集合がなく空に真。離散空間では $T_s(X)=\\emptyset$ で (1)(3) と整合する。$X$ が空でない離散空間なら $\\{\\{a\\}\\}$ が $a\\in A_H(X)$ を示すので (2) の仮定は成り立たず、整合する。距離空間（$\\mathbb R$ など）では第一可算性より $A_H(X)=X$ で (1) と整合する。反例は見つからなかった。"
+}

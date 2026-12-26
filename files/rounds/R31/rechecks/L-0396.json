@@ -1,0 +1,75 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明された結論 (i)（正則閉性と CP 性）、(ii)（B⊆int W）、(iii)（B の開近傍 U に対する W⊆U の存在）は、仮定の追加や量化子の変更なく主張と完全に一致している。主張中の括弧書き（性質 (P) の定義、空の項を許す分割、正則閉の定義）もすべて [L-0370] および本文と整合し、字義どおり成り立つ。",
+  "verdict": "合格",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "手順 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「全ての元が B⊆int W を満たし、B の閉近傍基となるものがある」の「全ての元」は、W(1) の元ではなく各 B に対応する W(B;1) の元を指す。また「閉近傍基」は [L-0392](iii)(iv)（M=∅）から得られる X 全体での閉近傍基（特に開集合 U⊇B に対し W₁⊆U となる W₁∈W(B;1) の存在）であり、手順 9 ではその形で使われる。",
+      "counterexample": null,
+      "suggested_fix": "「各 B∈B の族 W(B;1) で、W(1):=⋃_B W(B;1) が閉 CP 族、各 B と全ての W∈W(B;1) が B⊆int W を満たし、W(B;1) が B の閉近傍基（特に B を含む任意の開集合 U に対し W⊆U となる元を含む）となるものがある」と明記する。"
+    },
+    {
+      "location": "手順 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "n≥2 のとき M∖X₁ = X_{≤n}∖X_{≤n-1} = X(n) となる理由（{X(t)} が互いに素な分割であること）が書かれていない。また n=1 のとき X₁=X_{≤0}=∅ が [L-0395] で許容されることの明示もない。いずれも仮定と [L-0395] の主張から直ちに従う。",
+      "counterexample": null,
+      "suggested_fix": "分割の互いに素性より X_{≤n}∖X_{≤n-1}=X(n) であり、n=1 のとき X₁=∅ は [L-0395] で許容されると一言添える。"
+    },
+    {
+      "location": "手順 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "T_i(X∖W_{i+1}) の定義可能性に必要な「W_{i+1} が閉集合（よって X∖W_{i+1} が開集合）であること」、および手順 4・5・8 で暗黙に使われる「任意の δ∈Δ(B) と任意の m≥1 で W_m∈W(m) であること」が書かれていない。手順 1・2 から帰納的に直ちに従う（W₁∈W(B;1)⊆W(1)、W_m∈W(m)⇒W_{m+1}∈W(W_m;m+1)⊆W(m+1)）。",
+      "counterexample": null,
+      "suggested_fix": "帰納的に全ての m≥1 で W_m∈W(m)（特に閉集合、よって X∖W_{i+1} は開集合）であることを一言補う。"
+    },
+    {
+      "location": "手順 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "m≥i+2 での帰納法において、(1) 基底 m=i+2 では m-1=i+1 の場合（m≤i+1 のケース）を使うこと、(2) i≥1 かつ m≥i+2 より m≥3（よって m-2≥1 で n=m-1≥2 となり (β) と (C_m) が適用可能）、(3) 1≤i≤m-2 より T_i(X∖W_{i+1})⊆cl T_i(X∖W_{i+1})⊆K_m であること、(4) 「T_i(O)⊆O」が [L-0391](a) であること、が明示されていない。また (α) を繰り返し使うことも補って確認した。手順 5・8 で使う W(δ)∩T_i(X∖W_{i+1})=∅ も m についての和から直ちに従う。",
+      "counterexample": null,
+      "suggested_fix": "上記 (1)–(4) と W(δ)∩T_i(X∖W_{i+1})=∅ の導出を 1 行添える。"
+    },
+    {
+      "location": "手順 5・手順 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "手順 5 で p∈X(n) となる n≥1 が存在すること（分割性）、p∈X_{≤n}∖W_{n+1} となること（X(n)⊆X_{≤n} と W_{n+1}⊆W(δ)）、および T_n(X∖W_{n+1}) が開集合であること（[L-0391] の T_n:τ→τ）が省略されている。手順 6 でも x∈X(n) の存在と、m≥n+2 のとき (β) の W_k∩X_{≤k-2}=W_{k-1}∩X_{≤k-2}（k=m,…,n+2）の両辺に X_{≤n}（⊆X_{≤k-2}）を交わらせて繰り返すこと、および W_{n+1}⊆W(δ) より cl int W_{n+1}⊆cl int W(δ) が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "それぞれ 1 句ずつ理由を添える。"
+    },
+    {
+      "location": "手順 8",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次が省略されているが、補って問題なく従う。(1) 閉集合からなる族が CP であることと任意の部分族の和が閉であることが同値であること（手順 5 の閉性による）。(2) 任意の部分族を {W(δ^α)}_α（δ^α∈Δ(B_α)）と添字付けること（選択）。(3) p∈X(n)⊆X_{≤n} と W* の閉性・W*⊆S から [L-0391](b) により p∈T_n(X∖W*)∈τ が得られること。(4) 「単調性」が [L-0391](d) を X∖W*⊆X∖W^α_{n+1} に適用したものであること。(5) 空の部分族（S=∅）でも閉性（空集合は閉）が成り立つこと。",
+      "counterexample": null,
+      "suggested_fix": "[L-0391](b)(d) と閉性同値、および空部分族の扱いを一言補う。"
+    },
+    {
+      "location": "手順 9・手順 10",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次が省略されているが、補って問題なく従う。(1) m=2 の (δ)（n=1, O=U）は W₁∖X_{≤0}=W₁⊆U より適用でき W₂=W₂∖X_{≤0}⊆U を得る。(2) m≥3 で K_m は W₂,…,W_{m-1} のみで定まる有限個の閉集合の和なので閉集合で、W_m には依存しない。(3) x∈W_{m-1}∖X_{≤m-2} は W_{m-1}⊆U より U に属するので、x∈O=U∖K_m には x∉K_m を示せばよい。(4) i≤m-2 より X_{≤i}⊆X_{≤m-2}（よって x∉X_{≤i}）、i≤m-3 より X_{≤m-3}⊆X_{≤m-2}（よって x∉X_{≤m-3}）かつ cl T_i(X∖W_{i+1})⊆K_{m-1}。(5) 手順 10 で W_m∖X_{≤m-2}⊆U∖K_m から (C_m): W_m∩K_m∖X_{≤m-2}=∅ と W_m∖X_{≤m-2}⊆U が出ること、および W_m∩X_{≤m-2}=W_{m-1}∩X_{≤m-2}⊆W_{m-1}⊆U と合わせて W_m⊆U となること。(6) 従属選択を有限許容列 (W₁,…,W_k) の 1 項延長に適用すること。(7) 「とくに W(B)≠∅」は U=X に (iii) を適用して得ること。なお i≤m-3 の場合で x∉W_{i+1} は不要だが論理に誤りはない。",
+      "counterexample": null,
+      "suggested_fix": "上記 (1)–(7) の理由を簡潔に補足する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "L-0396",
+      "verdict": "合格",
+      "confidence": 0.94
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "手順 9・10（(iii) の再帰的構成）：K_m が既選択の W₂,…,W_{m-1} のみで定まり循環がないこと、および m=3 の基底ケース（(C₂) は空）と m≥4 の一般ケース（i=m-2 で [L-0391](c)、i≤m-3 で (C_{m-1}) に帰着）の両方で W_{m-1}∖X_{≤m-2}⊆U∖K_m が成り立つこと、さらに (β) と合わせて W_m⊆U が保たれることを重点的に攻撃したが、穴は見つからなかった。",
+  "details": "## 検証の詳細（L-0396・独立再検証）\n\n### (1) 依存先の引用 1 箇所ごとの突合表\n\n※依存補題 `[L-0370]`, `[L-0391]`, `[L-0392]`, `[L-0395]` の状態は `ledger/proofs/L-xxxx.md` で確認し、すべて「非形式検証済み」（未検証の前提: なし；ただし L-0392/L-0395 の記録判定は「前提つき合格」）であることを確かめた。\n\n| 引用箇所 | 依存先 | 後の段が使う形 | 依存先の主張の文が実際に与えているか | 判定 |\n|---|---|---|---|---|\n| 主張 | `[L-0370]` | 性質 (P) の定義（全開集合 $O\\subseteq X$・全 $p\\in\\operatorname{cl}O\\setminus O$ に対し閉 CP 族 $\\mathcal B_0$ が存在し、全開近傍 $U\\ni p$ に $p\\in B\\subseteq U$ なる元があり、全元が $B=\\operatorname{cl}(B\\cap O)$） | 与えている（L-0370 の定義と字義一致。L-0395 の (P) も同じ定義）。 | 一致 |\n| 手順 1 | `[L-0392]`（$M=\\emptyset$） | 各 $B\\in\\mathcal B$ に閉集合族 $\\mathcal W(B;1)$ が対応し、(a) $\\mathcal W(1):=\\bigcup_B\\mathcal W(B;1)$ が閉 CP 族、(b) 各 $B$ と全 $W\\in\\mathcal W(B;1)$ で $B\\subseteq\\operatorname{int}W$（手順 7）、(c) $X$ 全体で $B$ の閉近傍基（特に全開集合 $U\\supseteq B$ に $W_1\\subseteq U$ なる $W_1\\in\\mathcal W(B;1)$ が存在、手順 9）。 | 仮定 $X$ は $M_3$、$M=\\emptyset$ 閉、$\\mathcal B$ 閉 CP 族（空族許容）を満たす。(i)＋各元が閉⇒(a)。(ii) with $M=\\emptyset$⇒(b)。(iii)(iv) with $M=\\emptyset$⇒(c)（$X\\setminus M=X$、$B\\setminus M=B$）。 | 一致 |\n| 手順 2 | `[L-0395]`（$M=X_{\\le n}$, $X_1=X_{\\le n-1}$, 族 $\\mathcal W(n)$） | 各 $W\\in\\mathcal W(n)$ に閉集合族 $\\mathcal W(W;n+1)$ が対応し、(a) $\\mathcal W(n+1):=\\bigcup_W\\mathcal W(W;n+1)$ が閉 CP 族（次段・手順 8）、(b) 全 $W'\\in\\mathcal W(W;n+1)$ で (α) $W\\subseteq W'$（手順 4,6）、(β) $W'\\cap X_{\\le n-1}=W\\cap X_{\\le n-1}$（手順 4,6,10）、(γ) $W'\\cap X(n)\\subseteq\\operatorname{cl}\\operatorname{int}W'$（手順 6、$X$ 全体の $\\operatorname{cl},\\operatorname{int}$）、(c) 全開集合 $O\\supseteq W\\setminus X_{\\le n-1}$ に $W'\\setminus X_{\\le n-1}\\subseteq O$ なる $W'\\in\\mathcal W(W;n+1)$ が存在（手順 9,10）。 | 仮定 $X$ は (P) を持つ $M_3$、$X_1\\subseteq M$ 閉（$n=1$ の $X_1=\\emptyset$ は明示許容）、$M\\setminus X_1=X(n)\\subseteq\\operatorname{cl}(X\\setminus X_{\\le n})$、$\\mathcal W(n)$ 閉 CP 族を満たす。(i)＋各元閉⇒(a)。(ii)⇒(α)(β) と $\\operatorname{cl}(\\operatorname{int}W')\\cap X(n)=W'\\cap X(n)$⇒(γ)。(iii)⇒(c)。全称/存在の順序・周囲空間 $X$ も一致。 | 一致 |\n| 手順 3 | `[L-0391]`（$M=X_{\\le i}$） | 各 $i\\ge 1$ に対し写像 $T_i:\\tau\\to\\tau$ が存在し、開集合 $X\\setminus W_{i+1}\\in\\tau$ に適用して $X$ での閉包 $\\operatorname{cl}T_i(X\\setminus W_{i+1})$ をとれる。 | 仮定 $X$ は $M_3$、$X_{\\le i}$ 閉（空・$X$ 許容）を満たす。主張は $T_i:\\tau\\to\\tau$ の存在を与える。$W_{i+1}\\in\\mathcal W(i+1)$ は閉ゆえ $X\\setminus W_{i+1}\\in\\tau$。 | 一致 |\n| 手順 4 | `[L-0391](a)`（「$T_i(O)\\subseteq O$」） | $O=X\\setminus W_{i+1}\\in\\tau$ に対し $T_i(X\\setminus W_{i+1})\\subseteq X\\setminus W_{i+1}$。 | 全 $O\\in\\tau$ で $T_i(O)\\subseteq O$ を与える。 | 一致 |\n| 手順 5 | `[L-0391](b)`＋開性 | $O=X\\setminus W_{n+1}\\in\\tau$ と $p\\in X_{\\le n}\\setminus W_{n+1}$ から $p\\in T_n(X\\setminus W_{n+1})$ かつこれが $X$ で開集合。 | 全 $O\\in\\tau$ で $T_n(O)\\in\\tau$ かつ $T_n(O)\\cap X_{\\le n}=O\\cap X_{\\le n}$ を与える。 | 一致 |\n| 手順 8 | `[L-0391](b)`（暗黙）・開性・`[L-0391](d)`（「単調性」） | $O=X\\setminus W^*\\in\\tau$（$W^*$ 閉）と $p\\in X_{\\le n}\\setminus W^*$ から $p\\in T_n(X\\setminus W^*)\\in\\tau$。さらに各 $\\alpha$ で $X\\setminus W^*\\subseteq X\\setminus W^\\alpha_{n+1}\\in\\tau$ から $T_n(X\\setminus W^*)\\subseteq T_n(X\\setminus W^\\alpha_{n+1})$。 | 全 $O,O'\\in\\tau$ で $T_n(O)\\in\\tau$、(b) $T_n(O)\\cap X_{\\le n}=O\\cap X_{\\le n}$、(d) $O\\subseteq O'\\Rightarrow T_n(O)\\subseteq T_n(O')$ を与える。 | 一致 |\n| 手順 9 | `[L-0391](c)` | $1\\le i\\le m-2$、$O=X\\setminus W_{i+1}\\in\\tau$、$x\\in\\operatorname{cl}T_i(X\\setminus W_{i+1})$ かつ $x\\notin X_{\\le i}$ から $x\\in X\\setminus W_{i+1}$（$x\\notin W_{i+1}$）。 | 全 $O\\in\\tau$ で $\\operatorname{cl}T_i(O)\\setminus X_{\\le i}\\subseteq O$（閉包は $X$ 全体）を与える。 | 一致 |\n\n### (2) 各仮定を外すとどの段が壊れるか（1 行ずつ）\n\n- **$X$ は $M_3$ 空間**: 手順 1（`[L-0392]`）、手順 2（`[L-0395]`）、手順 3（`[L-0391]`）の適用がすべて壊れる。\n- **$X$ は性質 (P) を持つ**: 手順 2（`[L-0395]` の適用、特に (γ)）が壊れる（手順 1・手順 3 自体は (P) を直接使わない）。\n- **$\\{X(n)\\}_{n\\ge 1}$ が $X$ を覆うこと（$X=\\bigcup_{n\\ge 1}X(n)$）**: 手順 5（$p\\notin W(\\delta)$ に対し $p\\in X(n)$ をとる段）、手順 6（$x\\in W(\\delta)$ に対し $x\\in X(n)$ をとる段）、手順 8（$p\\notin S$ に対し $p\\in X(n)$ をとる段）が壊れる。\n- **$\\{X(n)\\}_{n\\ge 1}$ が互いに素であること（分割性）**: 手順 2 の $X_{\\le n}\\setminus X_{\\le n-1}=X(n)$ が壊れ、`[L-0395]` の仮定確認と手順 6 で使う (γ) の適用対象（$X(n)$）が崩れる。\n- **各 $n\\ge 1$ で $X_{\\le n}$ が閉集合であること**: 手順 2（`[L-0395]` の $X_1\\subseteq M$ が閉集合という仮定）と手順 3（`[L-0391]` の $M=X_{\\le i}$ が閉集合という仮定）が壊れる。\n- **各 $n\\ge 1$ で $X(n)\\subseteq\\operatorname{cl}(X\\setminus X_{\\le n})$**: 手順 2（`[L-0395]` の仮定 $M\\setminus X_1\\subseteq\\operatorname{cl}(X\\setminus M)$）が壊れる。\n- **$\\mathcal B$ が閉集合からなる族であること**: 手順 1（`[L-0392]` の仮定「$\\mathcal B$ は閉集合の CP 族」）が壊れる。\n- **$\\mathcal B$ が CP 族であること**: 手順 1（`[L-0392]` の仮定「$\\mathcal B$ は閉集合の CP 族」）が壊れる。\n\n### (3) 端のケースと攻撃テスト\n\n- **$X=\\emptyset$**: $\\mathcal B=\\emptyset$ なら空に真。$\\mathcal B=\\{\\emptyset\\}$ なら $W_m=\\emptyset$ で $W(\\delta)=\\emptyset$ が正則閉・CP・(ii)(iii) をすべて満たす。\n- **$\\mathcal B=\\emptyset$**: $\\bigcup_{B\\in\\emptyset}\\mathcal W(B)=\\emptyset$ は CP かつ全元が正則閉、(ii)(iii) は空に真。\n- **$B=\\emptyset\\in\\mathcal B$, $U=\\emptyset$**: `[L-0392](iii)` より $W_1=\\emptyset$ がとれ、以下 $W_m=\\emptyset$ が (δ) と (C$_m$) を満たして選べ、$W(\\delta)=\\emptyset\\subseteq\\emptyset$。\n- **空の項 $X(k)=\\emptyset$ がある場合**: $X_{\\le k}=X_{\\le k-1}$、$M\\setminus X_1=\\emptyset\\subseteq\\operatorname{cl}(X\\setminus X_{\\le k})$、手順 2 の (γ) は空に真、`[L-0391]` は $M=\\emptyset$ を許容するので $k=1$ でも問題なし。\n- **重複する元**: 異なる $B_1,B_2$ の $\\mathcal W(B_1;1),\\mathcal W(B_2;1)$ が同じ $W$ を含んでも、$\\mathcal W(W;2)$ は集合 $W$ ごとに一意に定まり手順 3 の定義は well-defined。手順 8 の $W^*=\\bigcup_\\alpha W^\\alpha_{n+1}$ も集合族としての和なので重複は無害。\n- **手順 9・10 の小さな $m$**: $m=1$（手順 1）、$m=2$（(δ) with $n=1, X_{\\le 0}=\\emptyset$）、$m=3$（$K_3=\\operatorname{cl}T_1(X\\setminus W_2)$、$i=1=m-2$ のみで `[L-0391](c)` により $x\\notin W_2$ となり $x\\in W_2$ と矛盾）、$m=4$（$K_4=\\operatorname{cl}T_1(X\\setminus W_2)\\cup\\operatorname{cl}T_2(X\\setminus W_3)$、$i=2$ は `[L-0391](c)` で $x\\notin W_3$ に矛盾、$i=1$ は $x\\in K_3\\cap W_3\\setminus X_{\\le 1}$ で (C$_3$) に矛盾）。すべて完全に成立する。\n- **手順 4 の $m=i+2$**: $i\\ge 1$ より $m\\ge 3$。$x\\in W_{i+2}\\cap T_i(X\\setminus W_{i+1})$ とすると、$x\\in X_{\\le i}$ なら (β)（$n=i+1$）より $x\\in W_{i+1}$ で $T_i(X\\setminus W_{i+1})\\subseteq X\\setminus W_{i+1}$ に矛盾、$x\\notin X_{\\le i}$ なら $x\\in\\operatorname{cl}T_i(X\\setminus W_{i+1})\\subseteq K_{i+2}$ より $x\\in W_{i+2}\\cap K_{i+2}\\setminus X_{\\le i}$ となり (C$_{i+2}$) に矛盾。\n\n※以上の細部補足は `issues` に「軽微」としてすべて記録した。証明の論理に欠陥はなく、主張と完全に一致するため `verdict: \"合格\"` とする。ただし依存補題 L-0392・L-0395 の内部証明までは本再検証の範囲外（台帳で「非形式検証済み」）のため確信度は `0.94` とした。"
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "空間の宇宙レベル",
+      "intended": "位相空間 X（宇宙レベルの指定なし）",
+      "lean": "X : Type（宇宙 0 のみ）。HasPropertyP の定義自体は Type* で宇宙多相",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0297.lean:38-39（定義は 26 行）"
+    },
+    {
+      "element": "「正則空間」が T1 を含むか",
+      "intended": "正則空間（主張の中に T1 の指定はない）",
+      "lean": "Mathlib の RegularSpace（T1 を仮定しない）。意図側が T3 を指す場合は、Lean 版のほうが強い",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0297.lean:39"
+    }
+  ],
+  "suggested_fix": "修正は不要です。L-0297 を Type 以外の宇宙の空間に適用する予定がある場合に限り、主張を宇宙多相にすることを検討してください（現在の主張は凍結ファイルなので、ここでは変更しません）。",
+  "human_attention": [
+    "X : Type への制限は、Lean ファイルの注記では G0 の決定によるものとされています。SPEC.md と Problem.lean は読んでいないので、この決定は未確認です。この判定はその注記を前提にしています。",
+    "逆翻訳は、正則性の仮定がなくても結論が成り立つ可能性を指摘しています。これは Lean の主張の忠実さには影響しません（意図した主張も正則性を仮定しています）。指摘の当否は Lean で確かめていません。"
+  ],
+  "explanation": "### 要素ごとの比較\n\n| 要素 | 意図した主張 | Lean | 結果 |\n|---|---|---|---|\n| CP の定義 | 任意の部分族 S で cl ⋃S = ⋃_{S∈S} cl S | `IsClosurePreserving`：∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A | 同じ |\n| (P) の量化の順序 | 全ての開 O と全ての p ∈ cl O ∖ O に対し、族 B が存在する | ∀ O, IsOpen O → ∀ p ∈ closure O \\ O, ∃ ℬ（ℬ は (O,p) に依存してよい） | 同じ |\n| 族の条件 | 閉集合からなる CP 族 | 各 B が閉で、IsClosurePreserving ℬ | 同じ |\n| p での条件 | 任意の開近傍 U に対し p ∈ B ⊆ U となる B がある | ∀ U, IsOpen U → p ∈ U → ∃ B ∈ ℬ, p ∈ B ∧ B ⊆ U | 同じ |\n| 全ての元の条件 | B = cl(B ∩ O) | ∀ B ∈ ℬ, B = closure (B ∩ O) | 同じ |\n| 仮定 | X は (P) を持つ正則空間 | RegularSpace X と HasPropertyP X | 同じ |\n| Y の条件 | 開、または Y = cl W（W は開） | IsOpen Y ∨ ∃ W, IsOpen W ∧ Y = closure W（closure は X でのもの） | 同じ |\n| 結論 | 部分空間 Y が (P) を持つ | HasPropertyP ↥Y。部分空間位相が入り、O、閉包、閉性、U はすべて Y でのもの | 同じ |\n\n### 端点と退化した場合\n\n- X = ∅ または Y = ∅：点 p がないので、(P) は両者とも空虚に真です。∅ は開なので、Y の条件も満たします。\n- Y = X：開集合なので対象に含まれ、結論は仮定そのものです。\n- O が開かつ閉（∅ と全体を含む）：cl O ∖ O = ∅ なので、両者とも何も要求しません。\n- p ∈ cl O ∖ O があるとき：U を全体集合にとると ℬ は空にできません。これは両者で同じです。ℬ に ∅ が入ることは、両者とも許されます（∅ = cl(∅ ∩ O)）。\n\n### 残る点\n\n- 宇宙レベル：形式上は Type に限った主張です。これはプロジェクトの取り決めとされているので、その範囲で一致と判定しました。全ての宇宙を意図するなら、Lean 版はその範囲では弱くなります。\n- 正則性：Defs.lean の IsM1 が T1Space と RegularSpace を別々に課していることから、このプロジェクトでは RegularSpace は T1 を含まない正則性を指します。\n- 逆翻訳の定義と主張の読みは、コードを直接読んだ結果と一致しました。\n- Lean のビルドと check.ps1 は実行していません。この判定は主張の意味の比較だけで、証明や非空虚性の例が通ることは確かめていません。"
+}

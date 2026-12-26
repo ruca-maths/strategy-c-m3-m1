@@ -1,0 +1,19 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "空間の宇宙レベル",
+      "intended": "任意の位相空間 (X, τ)（宇宙の指定なし）。ただし SPEC §10 の G0 決定（A2）で X : Type に固定",
+      "lean": "∀ (X : Type) [TopologicalSpace X]",
+      "direction": "無関係",
+      "lean_ref": "L0009.lean 22行"
+    }
+  ],
+  "suggested_fix": "不要。",
+  "human_attention": [
+    "Lean 版は X : Type（Type 0）のみを扱う。G0 決定どおりなので一致と判定したが、宇宙多相の主張として引用することはできない。"
+  ],
+  "explanation": "### 要素ごとの比較\n\n| 要素 | 意図した主張 | Lean | 比較 |\n|---|---|---|---|\n| 対象 | 位相空間 X、族 Q ⊆ P(X) | `X : Type`、`[TopologicalSpace X]`、`𝒬 : Set (Set X)` | 同じ（宇宙は G0 決定どおり） |\n| 仮定1 | すべての Q ∈ Q が Q = cl(int Q) | `∀ Q ∈ 𝒬, Q = closure (interior Q)` | 同じ。閉性はこの等式から従うので、別の仮定は不要 |\n| 仮定2 | Q は閉包保存族 | `IsClosurePreserving 𝒬`（Defs.lean 15–16行） | 任意の部分族（空・非可算を含む）について cl(⋃A') = ⋃ cl A。SPEC §2.2 と同じ |\n| 族 A | {int Q : Q ∈ Q} | `interior '' 𝒬` | 同じ（集合としての像。重複は両者とも同一視される） |\n| 結論1 | A は開集合からなる | `∀ A ∈ interior '' 𝒬, IsOpen A` | 同じ |\n| 結論2 | A は閉包保存 | `IsClosurePreserving (interior '' 𝒬)` | 同じ |\n| 量化子の順序 | 任意の X, τ, Q について、仮定ならば結論 | 同じ | 追加の仮定（分離公理など）はなく、定数もない |\n\n### 端点・退化ケース\n\n- 𝒬 = ∅: 仮定は空虚に真。像は空で、結論も真。両者一致。\n- X が空型: 成り立つ。両者一致。\n- ∅ ∈ 𝒬: ∅ は正則閉で許される。int ∅ = ∅ が像に入る。両者一致。\n- 仮定は充足可能。L0009.lean 28–38行の example は、一点離散空間の {univ} で非空虚性を示す形になっている（このファイルのコンパイルは、この判定では実行していない）。\n\n### 逆翻訳との照合\n\n逆翻訳（1205-03-L0009.md）の内容は、Lean コードを直接読んだ結果と一致する。\n\nこの判定は主張の意味の一致についてのもので、補題の証明や形式検証の状態については何も述べない。"
+}

@@ -1,0 +1,31 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の段 1〜4 が (1)、段 5 が (2)、段 6 が (3) を、主張のとおりの仮定と量化子で示している。仮定の追加や定数の変更はない。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [
+    {
+      "location": "段 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(G1) は隣り合う n と n+1 の包含だけを述べているが、証明は ν(i) ≥ N から G(K,ν(i)) ⊆ G(K,N) を直接引いている。n についての帰納法（ν(i)-N 回の繰り返し）を補って確かめた。結論に影響はない。",
+      "counterexample": null,
+      "suggested_fix": "「(G1) を ν(i)-N 回繰り返して」と書く。"
+    },
+    {
+      "location": "段 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "{ν<m} = ⋃_{k<m} F_k の確認が書かれていない。F_k ⊆ I（⋃F_k = I による）と、ν(i)<m と「ある k<m で i∈F_k」の同値（最小値の定義による）を補って確かめた。m=0 では両辺とも空集合である。",
+      "counterexample": null,
+      "suggested_fix": "「F_k ⊆ I であり、ν(i)<m は、ある k<m で i∈F_k となることと同値」と一行添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "C-R29-02", "verdict": "合格", "confidence": 0.98 }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "段 4（B ごとに異なる添字 ν(i) を、1 つの N と 1 つの集合 G(K,N) で一様に抑えるところ）。B⊆K と (G2)、(G1) の繰り返し、i∉V_N から正しく従う。",
+  "details": "## 依存の確認\n- [L-0007]（非形式検証済み・形式検証済み）：(1)(2)(3) が、G(F,n) の開性と (G1)(G2)(G3) をそのまま含む。証明の全文も読み、(1)〜(3) の部分を確かめた。仮定は $M_3$ だけで、本補題の (3) の仮定と一致する。\n- [L-0022]（非形式検証済み・形式は未着手）：使うのは (2) だけ。同補題の (1) の文と (2) の証明から、「σ-閉離散」は全体空間で閉な離散集合の可算和の意味であり、本証明の使い方と合う。\n- さらに、[L-0022] によらない確認もした。$I$ は開なので $M$ は閉で、(G3) と $M\\subseteq G(M,k)\\subseteq\\operatorname{cl}G(M,k)$ より $M=\\bigcap_kG(M,k)$。よって $F_k:=Y\\setminus G(M,k)$ は $I$ に含まれる閉集合で、$\\bigcup_kF_k=I$。各 $F_k$ は孤立点だけからなるので離散である。したがって段 6 の分解の存在は [L-0007] だけからも従う。\n- 同じラウンドの候補は使われていない。\n\n## 各段の確認\n1. 空族では $\\bigcup T(B)=\\emptyset$、$K=\\emptyset$ で、左辺も空。補集合の各点に、和と交わらない開近傍を作れば (1) が従う。\n2. $z\\in I$ なら $\\{z\\}$ は開で、$z\\notin\\bigcup T(B)$ なので交わらない。$z\\notin K$ はここでは不要。\n3. $z\\in M$ なら、$z\\notin K=\\bigcap_n\\operatorname{cl}G(K,n)$ より $N$ がとれる（$K=\\emptyset$ でも (G3) が使える）。$V_N$ は仮定で閉、$V_N\\subseteq I$ なので $z\\notin V_N$。$V$ は 2 つの閉集合の和の補集合で開、$z$ を含む。\n4. $i\\in V\\cap T(B)$ なら $i\\in I\\setminus V_N$ なので $\\nu(i)\\ge N$。$i\\in G(B,\\nu(i))\\subseteq G(K,\\nu(i))\\subseteq G(K,N)\\subseteq\\operatorname{cl}G(K,N)$ となり $i\\in V$ に反する。$N=0$ でも成り立つ（$V_0=\\emptyset$）。$N$ は $B$ と $i$ によらないので、量化子の順序に問題はない。\n5. CP の定義は任意の部分族に及ぶので、$\\bigcup\\mathcal B'$ は閉。(1) と $M\\cap I=\\emptyset$ から $M\\cap\\operatorname{cl}\\bigcup_{\\mathcal B'}T(B)\\subseteq\\bigcup\\mathcal B'$。$\\mathcal B'=\\emptyset$ でも成り立つ。\n6. 最小値は $\\bigcup F_k=I$ により存在する。$\\{\\nu<m\\}=\\bigcup_{k<m}F_k$ は有限和で閉。\n\n## 端の場合\n- $I=\\emptyset$：$T(B)$ は全て空、$\\nu$ は空写像で、(1)〜(3) は成り立つ。\n- $M=\\emptyset$（離散空間）：段 3、4 は不要。(2) の左辺は空。\n- $Y=\\emptyset$、1 点空間：上の 2 つに含まれる。\n- $\\emptyset\\in\\mathcal B$：$T(\\emptyset)$ は空とは限らないが、段 4 は $B=\\emptyset\\subseteq K$ でもそのまま通る。\n\n## 各仮定を外すとどこが壊れるか\n以下で $S=\\{y_j\\}\\cup\\{\\infty\\}$ は収束列、$G_0(F,n)$ は、$\\infty\\in F$ なら $F\\cup\\{y_i:i\\ge n\\}$、そうでなければ $F$ とする。\n- $\\{\\nu<m\\}$ が閉：段 3（$V$ の開性）。$Y=S$、$\\nu\\equiv0$、$G(F,0)=Y$、$G(F,n)=G_0(F,n)$（$n\\ge1$）、$\\mathcal B=\\{\\emptyset\\}$ で (1) が偽になる。\n- $K$ が閉：段 3。$Y=S$、$G=G_0$、$\\mathcal B=\\{\\{y_j\\}:j\\}$ で $\\infty$ が左辺だけに入る。\n- (G1) の減少性：段 4。$Y=S$、$\\nu(y_j)=j$ とし、偶数 $n$ で $G(F,n)=Y$、奇数 $n$ で $G_0(F,n)$ とすると、$\\mathcal B=\\{\\emptyset\\}$ で (1) が偽になる。\n- (G1) の $F\\subseteq G(F,n+1)$：(1)(2) の証明では未使用（(3) では [L-0007] から出る）。\n- $G(F,n)$ が開であること：(1)(2) の証明では未使用。\n- (G2)：段 4。$Y=\\{k_j\\}\\oplus S$（$\\{k_j\\}$ は離散）、$\\nu(k_j)=0$、$\\nu(y_j)=j$、$G$ は $G_0$ を $G(\\{k_j\\},n)=\\{k_j,y_j\\}$（$n\\le j$）だけ変えたものとし、$\\mathcal B=\\{\\{k_j\\}:j\\}$ とすると (1) が偽になる。\n- (G3)：段 3（$N$ の存在）。$Y=S$、$\\nu(y_j)=j$、$G\\equiv Y$、$\\mathcal B=\\{\\emptyset\\}$ で (1) が偽になる。\n- $\\mathcal B$ の元が閉：$G(B,n)$ の定義と段 4 の (G2)、段 5 の $\\operatorname{cl}B=B$ で使う。\n- (2) の CP 性：段 5。上の $\\mathcal B=\\{\\{y_j\\}:j\\}$ で (2) が偽になる。\n- (3) の $M_3$ 性：段 6（[L-0007] と [L-0022] の仮定）。(1)(2) では未使用で、主張もそう述べている。\n\n主張の文に、例示や括弧内の特別な場合で成り立たないものはない（「空族を許す」は段 1 で確認した）。"
+}

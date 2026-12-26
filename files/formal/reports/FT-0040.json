@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0040",
+  "round": "R29",
+  "lemma_id": "L-0349",
+  "provisional_id": "C-R27-51",
+  "decl": "Proj.L0349",
+  "stmt": "Proj.L0349.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0349.lean",
+  "proof_file": "lean/Proj/Lemmas/L0349.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0349.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R28〜R29 形式トラック。c20（1112）→ c03（1113）→ c04（1114、一致）→ 凍結（R29）→ c21（1131）→ check verified（1回目）。L-0280 と L-0279 の証明は private 補題として取り込んだ。"
+}

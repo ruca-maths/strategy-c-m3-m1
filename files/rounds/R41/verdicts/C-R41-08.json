@@ -1,0 +1,101 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モード。主張 (a)(b)(c) および (a)(b) の各括弧書き特殊ケース（Y_2 自身が F_σ-距離化可能、Y_2 が高々可算）のいずれも、証明が示す結論 Proj.IsM1(X) と完全に一致している。仮定の追加・量化子の入れ替えはない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "主張 (a)",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「F_σ-距離化可能」という語の定義が主張の文中に明記されておらず、依存先 [L-0362] の定義に暗黙に依拠している（証明ステップ 1 では展開されている）。",
+      "counterexample": null,
+      "suggested_fix": "主張 (a) の「F_σ-距離化可能」を「F_σ-距離化可能（[L-0362] の定義：閉集合の可算和で各々が部分空間位相で距離化可能、空集合を許す）」に差し替える。"
+    },
+    {
+      "location": "主張 (a)",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「（$J_0$ は有限、空を許す）」の「空を許す」が $J_0$ のみか $J, J_1$ も含むかやや曖昧である（[L-0362] では $J_0, J_1, J$ のいずれも空を許しており、高々可算性から $J, J_1$ が空でも主張自体は真）。",
+      "counterexample": null,
+      "suggested_fix": "「（$J_0$ は有限、空を許す）」を「（$J_0$ は有限；$J_0, J_1, J$ は空を許す）」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$Y_2$ 自身が $F_\\sigma$-距離化可能な場合について、標準写像 $y \\mapsto (0 \\mapsto y) : Y_2 \\to \\prod_{j \\in \\{0\\}} W_j$ が同相（したがって位相埋め込み、$Y_2 = \\emptyset$ のときの空写像も含む）であることの 1 行記述が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$W_0 = Y_2$ でこれに当たる」を「$W_0 = Y_2$ とおき、標準同相 $y \\mapsto (0 \\mapsto y) : Y_2 \\to \\prod_{j \\in \\{0\\}} W_j$（$Y_2 = \\emptyset$ のときは空写像）で埋め込めばこれに当たる」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "離散距離 $d(a,b)=0\\ (a=b),\\ 1\\ (a \\neq b)$ の距離公理（特に三角不等式）の確認と、半径 $1/2$ の開球が $\\{a\\}$ であることから任意の部分集合が開（和集合）となり離散位相に一致することの 1 行記述が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「離散位相を誘導する。」の前に「三角不等式は $a \\neq c$ なら $a \\neq b$ または $b \\neq c$ より右辺 $\\ge 1 = d(a,c)$ から成り立ち、各単元集合が開ゆえ任意の部分集合が開となって」を 1 行挿入する。"
+    },
+    {
+      "location": "証明 ステップ 2（高々可算の特殊ケース）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[L-0002]` より各 $D_m$ は閉かつ 1 点離散集合である」と書かれているが、`[L-0002]` の主張は $T_3$ 性（すなわち $T_1$ 性かつ正則性）であり、1 点集合の閉性は $T_1$ 性の定義から従うものの、1 点離散性自体は任意の位相空間で自明であり `[L-0002]` から導かれる性質ではない。また $Y_2 = \\emptyset$ の場合に空集合が閉かつ離散であること、および $Y_2$ が有限非空の場合でも全射 $\\mathbb{N} \\to Y_2$ が存在することの確認が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「全 $D_m := \\emptyset$（空集合は閉離散）、$Y_2 \\neq \\emptyset$ のときは（有限なら末尾を固定して）全射 $m \\mapsto y_m : \\mathbb{N} \\to Y_2$ をとって $D_m := \\{y_m\\}$ とおけば、`[L-0002]` の $T_1$ 性より各 $D_m$ は閉であり、1 点集合なので部分空間位相で自明に離散である。」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 3（非孤立点が 0 個の場合）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "非孤立点が 0 個なら全単元集合が開ゆえ任意の部分集合が和として開となり離散空間であること（$Y_2 = \\emptyset$ でも空真）、および $D_0 := Y_2$ と $D_m := \\emptyset\\ (m \\ge 1)$ がいずれも閉離散で和が $Y_2$ であることの 1 行記述が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「非孤立点が 0 個なら全 $y \\in Y_2$ で $\\{y\\} \\in \\tau_2$（$Y_2 = \\emptyset$ も空真）より任意の部分集合が開で $Y_2$ は離散空間ゆえ、$D_0 := Y_2$（閉かつ離散）、$D_m := \\emptyset$（閉離散、$m \\ge 1$）とおけば和が $Y_2$ となり (b) に帰着する。」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 3a",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\mathcal{N}'_r := \\{D \\in \\mathcal{N}_r : p \\notin D\\}$ の包含 $\\mathcal{N}'_r \\subseteq \\mathcal{N}_r$ から $|\\{D \\in \\mathcal{N}'_r : O_z \\cap D \\neq \\emptyset\\}| \\le 1$ が従うこと、ちょうど 1 個 $D_0 \\in \\mathcal{N}'_r$ と交わるとき $O_z \\cap D_r = O_z \\cap D_0$ より $(O_z \\setminus D_0) \\cap D_r = \\emptyset$ かつ $D_0 \\subseteq D_r$ と $z \\notin D_r$ より $z \\notin D_0$ であること、および $\\mathcal{N}'_r = \\emptyset$ の場合 $D_r = \\emptyset$ で前者に当たることの 1 行補足が省略されている（なお $\\mathcal{N}'_r$ を 3 の冒頭で定義すると見通しがよい）。",
+      "counterexample": null,
+      "suggested_fix": "「$\\mathcal{N}'_r := \\{D \\in \\mathcal{N}_r : p \\notin D\\} \\subseteq \\mathcal{N}_r$ なので $O_z$ は $\\mathcal{N}'_r$ の元を高々 1 個としか交わらない。0 個なら（$\\mathcal{N}'_r = \\emptyset$ を含め）$O_z \\cap D_r = \\emptyset$；ちょうど 1 個 $D_0 \\in \\mathcal{N}'_r$ なら $D_0 \\subseteq D_r$ と $z \\notin D_r$ より $z \\notin D_0$、$D_0$ は閉ゆえ $O_z \\setminus D_0$ は $z$ の開近傍で、$O_z \\cap D_r = O_z \\cap D_0$ より $D_r$ と交わらない。」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 3b",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$z \\in D_r$ から $z \\neq p$ を得る理由（$p \\notin D$ なるある $D \\in \\mathcal{N}_r$ が $z \\in D$ を満たす）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「任意の $z \\in D_r$ は $p \\notin D$ なるある $D \\in \\mathcal{N}_r$ に属するので $z \\neq p$ ゆえ $\\{z\\} \\in \\tau_2$、よって $\\{z\\} = \\{z\\} \\cap D_r$ が $D_r$ で開。」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 3c",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「$\\{p\\}$ は `[L-0002]` より閉かつ 1 点離散集合」とあるが、ステップ 2 と同様に `[L-0002]` の主張から直接従うのは $T_1$ 性による閉性であり、1 点離散性は任意の位相空間で自明である。",
+      "counterexample": null,
+      "suggested_fix": "「$\\{p\\}$ は `[L-0002]` の $T_1$ 性より閉であり、1 点集合なので部分空間位相で自明に離散である。」に差し替える。"
+    },
+    {
+      "location": "証明 ステップ 3 末尾",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$D'_0 := \\{p\\}, D'_{r+1} := D_r$ の各々が閉離散（空を許す）であり、3d と $p \\in D'_0$・$D_r \\subseteq Y_2$ より $\\bigcup_{m \\in \\mathbb{N}} D'_m = Y_2$ となることの 1 行確認が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「よって $D'_0 := \\{p\\}, D'_{r+1} := D_r$ は 3a–3c より各々閉離散（空を許す）で、3d より $Y_2 = \\bigcup_{m \\in \\mathbb{N}} D'_m$ となり (b) に帰着する。」に差し替える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R41-08",
+      "verdict": "前提つき合格",
+      "confidence": 0.94
+    }
+  ],
+  "unverified_premises": [
+    "C-R41-02"
+  ],
+  "most_suspicious_step": "ステップ 3a（$D_r = \\bigcup \\{D \\in \\mathcal{N}_r : p \\notin D\\}$ の閉性）。局所的に高々 1 個の閉集合 $D_0 \\in \\mathcal{N}'_r$ としか交わらない開近傍 $O_z$ をとって $O_z \\setminus D_0$ を作る議論は、$\\mathcal{N}_r$ の離散性と $D_0$ の閉性から完全に正しく、$z = p$ や $D_0$ が非単元集合の場合、$\\mathcal{N}'_r = \\emptyset$ の場合にも反例なく成立する。",
+  "details": "verdict は規則 3 による\n\n### 規則判定の根拠\n- 規則 1：severity が「重大」または「致命的」の issue はない（全ステップに反例がなく数学的に成立）。\n- 規則 2：主張の文に字義どおり誤っている部分はない。「$F_\\sigma$-距離化可能」は主張文中に展開されていないが、依存欄の `[L-0362]` の主張文で明示的に定義され、証明ステップ 1 でも展開されており、1 行の括弧書き追加で済む軽微な明示不足とした。\n- 規則 3：主張は正しく、issue はすべて「証明か主張に 1 行足せば済み、書かれた段に反例がない」軽微なもののみ。同ラウンド候補 `C-R41-02` を成立と仮定して確認したため、verdict は **「前提つき合格」**、`unverified_premises` は `[\"C-R41-02\"]`。\n\n### 引用と主張の突き合わせ表\n| 引用箇所 | 使用している性質 | 引用先の主張に明記されているか | 判定 |\n|---|---|---|---|\n| ステップ 1 `[L-0362]`(1) | $J = J_0 \\sqcup J_1$ 高々可算・$J_0$ 有限（空可）、$j \\in J_0$ で $W_j$ が $F_\\sigma$-距離化可能、$j \\in J_1$ で距離化可能（パラコンパクト性不問）、$Y_2$ が $\\prod_{j\\in J} W_j$ に埋め込み可 $\\implies Y_2$ が $F_\\sigma$-距離化可能（閉かつ距離化可能な部分空間 $T_m$ の可算和、空可） | `L-0362` 主張（`ledger/proofs/L-0362.md` でも全文一致を確認）にそのまま明記 | 一致 |\n| ステップ 1 `[C-R41-02]` | $(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$ が `Proj.IsM3`（空可）、$Y_1$ が局所閉 Fréchet–Urysohn の可算和（空可）、$Y_2$ が局所閉かつ第一可算または距離化可能の可算和（空可） $\\implies$ 任意の部分空間 $X \\subseteq Y_1 \\times Y_2$（空可）が `Proj.IsM1(X)` | `C-R41-02` 主張にそのまま明記（距離化可能のみで十分） | 一致（同ラウンド候補につき仮定） |\n| ステップ 2・3c `[L-0002]` | $M_3$ 空間で単元集合が閉かつ 1 点離散 | `L-0002` 主張は「$T_3$ 空間（すなわち $T_1$ 空間かつ正則空間）」。$T_1$ 性から単元集合の閉性は直ちに従うが、1 点離散性は自明な事実で `[L-0002]` に書かれていない | 軽微な記述修正（issue 5, 9） |\n| ステップ 3 `[L-0035]` | $M_3$ 空間 $(Y_2, \\tau_2)$ は $\\sigma$-離散な閉ネットワーク $\\mathcal{N} = \\bigcup_{r \\in \\mathbb{N}} \\mathcal{N}_r$（各 $D \\in \\mathcal{N}_r$ は閉、各 $z \\in Y_2$ に $|\\{D \\in \\mathcal{N}_r : O_z \\cap D \\neq \\emptyset\\}| \\le 1$ なる開近傍 $O_z$、各 $q \\in U \\in \\tau_2$ に $q \\in D \\subseteq U$ なる $r, D$）を持つ | `L-0035` 主張（`ledger/proofs/L-0035.md` でも全文一致を確認）にそのまま明記 | 一致 |\n\n※ 使用禁止補題（`L-0161`, `Q-0019`, 非 $M_1$ の `L-0109(iii)`, `L-0246(1)`, `L-0252(2)`）は不使用。`[L-0397]` は `[C-R41-02]` → `[L-0459]` → `[L-0458](c)` → `[L-0397]` の推移依存として仮定欄の注記に明記されている（非形式検証済み・LLM 検証のみ・形式未着手・文献で既知の定理の書き起こし）。\n\n### 各仮定を外すとどの段が壊れるか\n- `$(Y_1, \\tau_1) \\in \\mathrm{Type\\ 0}$` / `Proj.IsM3(Y_1)`：ステップ 1 の `[C-R41-02]` の適用が壊れる。\n- `$(Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$` / `Proj.IsM3(Y_2)`：ステップ 1 の `[C-R41-02]`、ステップ 2（高々可算特殊ケース）の `[L-0002]`、ステップ 3 の `[L-0035]` および 3c の `[L-0002]` の適用が壊れる（なお `[L-0362]`(1) 自体は $Y_2$ の $M_3$ 性を使わない）。\n- `$Y_1 = \\bigcup_{k \\in \\mathbb{N}} S_k$`（局所閉・Fréchet–Urysohn・空可）：ステップ 1 の `[C-R41-02]` の適用が壊れる。\n- (a) の「$J$ が高々可算」または「$J_0$ が有限」：ステップ 1 の `[L-0362]`(1) の適用が壊れる。\n- (a) の「$j \\in J_0$ で $W_j$ が $F_\\sigma$-距離化可能、$j \\in J_1$ で距離化可能」：ステップ 1 の `[L-0362]`(1) の適用が壊れる。\n- (a) の「$Y_2$ が $\\prod_{j \\in J} W_j$ に位相埋め込み可能」：ステップ 1 の `[L-0362]`(1) の適用が壊れる。\n- (b) の「$D_m$ が閉」：ステップ 2 で $Y_2$ が $F_\\sigma$-距離化可能（閉集合の可算和）となる段が壊れる。\n- (b) の「$D_m$ が離散」：ステップ 2 で離散距離が部分空間位相を誘導する（距離化可能となる）段が壊れる。\n- (b) の「高々可算個の和（$\\mathbb{N}$ 添字）」：ステップ 2 で $Y_2$ が $F_\\sigma$-距離化可能（可算和）となる段が壊れる。\n- (c) の「非孤立点が高々 1 個」：ステップ 3b（$z \\in D_r \\implies z \\neq p \\implies \\{z\\} \\in \\tau_2$）と 3d（$z \\in Y_2 \\setminus \\{p\\} \\implies \\{z\\} \\in \\tau_2$）が壊れる（本証明は非孤立点 $p$ の一意性を使用。なお数学的には有限個でも同様の議論で $\\sigma$-閉離散になるが本主張の証明自体はその形では書かれていない）。\n- `$X \\subseteq Y_1 \\times Y_2$`（部分空間位相）：ステップ 1 の `[C-R41-02]` の結論 `Proj.IsM1(X)` の前提が壊れる。\n\n### 端の場合の確認\n- **$Y_1 = \\emptyset$**：$S_k = \\emptyset$ は閉かつ開ゆえ局所閉・空真に Fréchet–Urysohn。$X \\subseteq \\emptyset$ より $X = \\emptyset$。`[C-R41-02]` が空空間を許すため成立。\n- **$Y_2 = \\emptyset$**：\n  - (a)：空写像で任意の積空間へ埋め込み可（$J = \\emptyset$ でも 1 点空間への空写像）。`[L-0362]`(1) が $T_m = \\emptyset$ を許すため $F_\\sigma$-距離化可能となり、`[C-R41-02]` で $X = \\emptyset$ に成立。\n  - (b)：全 $D_m = \\emptyset$。空距離が離散位相を誘導し、`[L-0362]`(1) → `[C-R41-02]` に帰着。高々可算の特殊ケースでも $Y_2 = \\emptyset$ を明示的に分岐処理している。\n  - (c)：非孤立点は 0 個（空真に全点孤立）。離散空間として $D_0 = \\emptyset, D_m = \\emptyset$ で (b) に帰着。\n- **$X = \\emptyset$**：`[C-R41-02]` が $X = \\emptyset$ を許すため成立。\n- **$|Y_2| = 1$（1 点空間）**：非孤立点は 0 個（$\\{y\\} = Y_2 \\in \\tau_2$）なので (c) では 0 個の枝に入り、(b) では $D_m = \\{y\\}$、(a) では $J = \\emptyset$（1 点空間）にも埋め込み可。全て成立。\n- **空族・空集合 in (a)**：$J = \\emptyset$ なら $\\prod_{j \\in \\emptyset} W_j$ は 1 点空間で $|Y_2| \\le 1$；$J_0 = \\emptyset$ や $J_1 = \\emptyset$ や一部 $W_j = \\emptyset$（この場合 $Y_2 = \\emptyset$）も `[L-0362]`(1) が明示的に許容しており成立。\n- **空集合・空族 in (c)**：$\\mathcal{N}'_r = \\emptyset$ なら $D_r = \\emptyset$（閉離散）。3a でどの $O_z$ も $\\mathcal{N}'_r$ の元と交わらず $O_z \\cap D_r = \\emptyset$。$\\emptyset \\in \\mathcal{N}'_r$ でも $O_z \\cap \\emptyset = \\emptyset$ より問題なし。$z = p$ のときは $p \\notin D_r$ ゆえ $p \\in Y_2 \\setminus D_r$ であり、3a の議論（$D_0$ と交わる場合も $p \\notin D_0$ より $O_p \\setminus D_0$ が $p$ の開近傍）がそのまま働く。\n- **$D_0 \\in \\mathcal{N}'_r$ が非単元集合の場合（3a）**：$D_0$ は閉かつ $z \\notin D_0$ なので $O_z \\setminus D_0$ は $z$ の開近傍であり、$O_z \\cap D_r = O_z \\cap D_0$ より $D_r$ と交わらない。\n- **有限非空 $Y_2$（(b) 特殊ケース）**：$m < |Y_2|$ で要素を列挙し $m \\ge |Y_2|$ で固定元を返せば全射 $\\mathbb{N} \\to Y_2$ が存在する。\n- **具体例テスト**：\n  - 収束列 $\\{0\\} \\cup \\{1/n : n \\ge 1\\}$（$p = 0$）および Fréchet–Urysohn ファン $(\\mathbb{N} \\times \\kappa) \\cup \\{\\infty\\}$（$p = \\infty$）では、ステップ 3 の構成が各 $D_r$ を閉離散に分解し、$Y_2 = \\{p\\} \\cup \\bigcup_r D_r$ となる。\n  - 非可算離散空間の一点コンパクト化（および一点 Lindelöf 化）は $\\sigma$-閉離散でないが、そもそも $M_3$ 空間ではないため反例にならない。\n- **量化子の順序**：3a の $\\forall r\\ \\forall z \\notin D_r\\ \\exists O_z \\in \\tau_2$、3d の $\\forall z \\neq p\\ \\exists r, D$ はいずれも `[L-0035]` の主張の量化子の順序と一致している。"
+}

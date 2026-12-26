@@ -1,0 +1,57 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R33-01",
+      "source": "R33-P1/D-L1, D-L2",
+      "statement": "位相空間は `Type 0` のものとする。$K_H(Z)$ は [L-0188] の定義による。「空間 $Z$ が型 $\\mathfrak B$」とは、高々可算個の空間 $W_j$ があり、各 $W_j$ が部分空間として距離化可能な閉集合の可算和（空集合を許す。$W_j$ に分離公理は課さない）で、$Z$ が $\\prod_jW_j$ に位相埋め込みできることをいう。$Y$ を $M_3$ 空間（`SPEC.md` §2.6、空を許す）とし、$K:=\\operatorname{cl}_YK_H(Y)$ に部分空間位相を入れる。このとき次が成り立つ。(1) 部分空間 $K$ の空でない開集合 $V$ は、どれも $M_1$ 空間でなく、型 $\\mathfrak B$ でもない。(2) $K$ が型 $\\mathfrak B$ ならば、$K_H(Y)=\\emptyset$ であり、$Y$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "Y は M_3 空間（空を許す）",
+        "(2) では部分空間 cl_Y K_H(Y) が型 𝔅"
+      ],
+      "depends_on": ["L-0002", "L-0005", "L-0188", "L-0272", "L-0281", "L-0423"],
+      "proof": "1. [L-0272](1) より $\\operatorname{cl}_K(K_H(K))=K$。\n2. $V$ を $K$ の空でない開集合とする。1 より $V\\cap K_H(K)\\ne\\emptyset$。\n3. $K$ は $M_3$ 空間 $Y$ の部分空間なので $M_3$ であり [L-0005]、したがって $T_3$ である [L-0002]。[L-0188](3) を空間 $K$ と開集合 $V$ に適用して、$K_H(V)=K_H(K)\\cap V\\ne\\emptyset$。\n4. $V$ は $M_3$ 空間 [L-0005] で $K_H(V)\\ne\\emptyset$ なので、[L-0281](1) より $M_1$ でない。\n5. $V$ が型 $\\mathfrak B$ なら、[L-0423](1) より $M_1$ となり 4 に反する。よって $V$ は型 $\\mathfrak B$ でない。(1) が示された。\n6. (2)：$K\\ne\\emptyset$ なら、(1) を $V:=K$ に使って $K$ は型 $\\mathfrak B$ でなく、仮定に反する。よって $K=\\emptyset$ で、$K_H(Y)\\subseteq K$ より $K_H(Y)=\\emptyset$。[L-0281](1) より $Y$ は $M_1$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0423",
+        "relation": "より強い",
+        "proposal": "(2) は [L-0423](1) を含む（Y が型 𝔅 なら閉部分空間 K も型 𝔅）。内容は [L-0272](1) と [L-0423](1) の直接の系で新しい手法はないので、統合せず系として登録し、反例の必要条件（cl K_H(Y) はどこでも型 𝔅 でない）として使う。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["Topology.IsEmbedding", "TopologicalSpace.MetrizableSpace", "closure", "IsOpen"],
+        "difficulty": "S",
+        "split": "[L-0188]、[L-0272](1)、[L-0281](1)、[L-0423](1) の主張が Lean で使える状態なら短い合成になる。[L-0423](1) と [L-0272] の形式化が先に必要。"
+      }
+    },
+    {
+      "provisional_id": "C-R33-02",
+      "source": "R33-P2/D-L1, D-L2, D-L3",
+      "statement": "位相空間は `Type 0` のものとする。「空間 $Z$ が型 $\\mathfrak B$」とは、高々可算個の空間 $W_j$ があり、各 $W_j$ が部分空間として距離化可能な閉集合の可算和（空集合を許す。$W_j$ に分離公理は課さない）で、$Z$ が $\\prod_jW_j$ に位相埋め込みできることをいう。$X$ を $M_3$ 空間（`SPEC.md` §2.6、空を許す）とする。(1) $k\\ge0$、$Z_1,\\dots,Z_k$ は $X$ の閉集合で部分空間として型 $\\mathfrak B$、$M_n$（$n\\in\\mathbb N$）は $X$ の閉集合で部分空間として距離化可能（空を許す）とし、$X=\\bigcup_{i\\le k}Z_i\\cup\\bigcup_nM_n$ とする。$Z_i$ の交わり方に条件はない。このとき $X$ は型 $\\mathfrak B$ であり、$M_1$ 空間である。(2) $X=\\bigcup_{n\\in\\mathbb N}F_n$ で、各 $F_n$ は閉かつ型 $\\mathfrak B$、有限個を除く $F_n$ は距離化可能な閉部分空間の可算和であるとする。このとき $X$ は型 $\\mathfrak B$ であり、$M_1$ 空間である。",
+      "hypotheses": [
+        "X は M_3 空間",
+        "(1) X は、型 𝔅 の閉集合有限個と距離化可能な閉集合の可算個の和",
+        "(2) X は型 𝔅 の閉集合 F_n の可算和で、有限個を除く F_n は距離化可能な閉部分空間の可算和"
+      ],
+      "depends_on": ["L-0146", "L-0419", "L-0423"],
+      "proof": "(1) を示す。$X$ の位相を $\\tau$ とする。\n1. 型 $\\mathfrak B$ の定義から埋め込み $h_i:Z_i\\to\\prod_{j\\ge1}W_{ij}$ がある（添字が足りなければ 1 点空間の因子を足す。空の $Z_i$ は除く）。$pr_{ij}:=\\pi_j\\circ h_i$（$\\pi_j$ は射影）は $Z_i$ 上連続である。$W_{ij}=\\bigcup_{l\\in\\mathbb N}W_{ijl}$ で、各 $W_{ijl}$ は閉かつ距離化可能とする。\n2. $I\\subseteq\\{1,\\dots,k\\}$ に対し $S_I:=\\bigcap_{i\\in I}Z_i$（$S_\\emptyset:=X$）、$S_I^+:=\\bigcup_{I'\\supsetneq I}S_{I'}$、$Q_I:=S_I\\setminus S_I^+$ とおく。$S_I,S_I^+$ は閉である。$Q_I=\\{x:\\{i:x\\in Z_i\\}=I\\}$ なので $\\{Q_I\\}_I$ は $X$ の分割である。\n3. [L-0146] より $X$ には閉集合からなる $\\sigma$-CP 準基がある（準基は、$x\\in O\\in\\tau$ ならある元 $D$ で $x\\in\\operatorname{int}D\\subseteq D\\subseteq O$ の意味）。これと有限個の閉集合 $S_I^+$（残りは $\\emptyset$）に [L-0419] を適用して、$\\tau\\times\\tau$-連続な距離 $e$ で全ての $S_I^+$ が $e$-閉となるものを得る。$f_I:=\\min(1,e(\\cdot,S_I^+))$（$S_I^+=\\emptyset$ なら $f_I\\equiv1$）とおくと、$f_I$ は $e$-連続で $f_I^{-1}(0)=S_I^+$。\n4. $\\mathbf N=(N_1,\\dots,N_k)\\in\\mathbb N_{\\ge1}^k$（$k=0$ なら空の組 1 個）を固定する。$I\\ne\\emptyset$ では、$\\rho_I$ を、$Q_I$ 上の写像 $\\mathrm{id}:Q_I\\to(X,e)$ と $pr_{ij}|_{Q_I}$（$i\\in I$、$j\\le N_i$）の始位相とする。$\\rho_\\emptyset:=\\tau|_{Q_\\emptyset}$ とする。いずれも $\\rho_I\\subseteq\\tau|_{Q_I}$。$\\sigma_{\\mathbf N}:=\\{H\\in\\tau:\\text{全ての }I\\text{ で }H\\cap Q_I\\in\\rho_I\\}$ は $\\tau$ より粗い位相である（和と有限交叉は $\\cap Q_I$ と交換する）。以下 $\\sigma:=\\sigma_{\\mathbf N}$。\n5. $e$-開集合は $\\tau$-開で、各 $Q_I$ への跡は $\\rho_I$ に属するので $\\sigma$-開である。とくに $f_I$ は $(X,\\sigma)$ 上連続。\n6. $i\\le k$、$G\\subseteq Z_i$ を $pr_{i1},\\dots,pr_{iN_i}$ の始位相で開な集合とし、$H_i(G):=X\\setminus(Z_i\\setminus G)$ とおく。$H_i(G)$ は $\\sigma$-開である。実際、$Z_i\\setminus G$ は閉集合 $Z_i$ の閉部分集合なので $H_i(G)\\in\\tau$。$i\\in I$ なら $Q_I\\subseteq Z_i$ より $H_i(G)\\cap Q_I=Q_I\\cap G\\in\\rho_I$。$i\\notin I$ なら $Q_I\\cap Z_i=\\emptyset$ より $H_i(G)\\cap Q_I=Q_I$。\n7. （生成）$p\\in O\\in\\tau$、$I_p:=\\{i:p\\in Z_i\\}$ とする。$i\\in I_p$ では、$h_i$ が埋め込みで積の基本開集合は有限個の座標で決まるので、ある $N_i\\ge1$ と 6 の形の $G_i$ で $p\\in G_i\\subseteq O\\cap Z_i$。$i\\notin I_p$ では $N_i:=1$、$G_i:=\\emptyset$。$V:=O\\cap\\bigcap_{i\\le k}H_i(G_i)$ は $\\tau$-開で $p\\in V\\subseteq O$。$I\\ne\\emptyset$ なら $V\\cap Q_I=O\\cap Q_I\\cap\\bigcap_{i\\in I}H_i(G_i)=Q_I\\cap\\bigcap_{i\\in I}G_i\\in\\rho_I$（$i\\notin I$ の $H_i(G_i)$ は $Q_I$ を含み、$G_i\\subseteq O$）。$V\\cap Q_\\emptyset=O\\cap Q_\\emptyset\\in\\rho_\\emptyset$。よって $V\\in\\sigma_{\\mathbf N}$。\n8. （片）次の可算個の集合を考える。(A) $I\\ne\\emptyset$、$s\\in\\mathbb N$、$\\lambda=(\\lambda_{ij})_{i\\in I,\\,j\\le N_i}$ に対し $T:=\\{x\\in S_I:f_I(x)\\ge2^{-s},\\ pr_{ij}x\\in W_{ij\\lambda_{ij}}\\ (i\\in I,\\ j\\le N_i)\\}$。(B) $s,n\\in\\mathbb N$ に対し $T:=\\{x\\in M_n:f_\\emptyset(x)\\ge2^{-s}\\}$。$f_I>0$ より (A) では $T\\subseteq Q_I$、(B) では $T\\subseteq Q_\\emptyset$。\n9. 片は $X$ を覆う。$x\\in Q_I$ なら $f_I(x)>0$。$I\\ne\\emptyset$ なら適当な $\\lambda,s$ がある。$I=\\emptyset$ なら $x$ はどの $Z_i$ にも属さないので、ある $M_n$ に属する。\n10. (A) の片は $\\sigma$-閉。$E_i:=\\{x\\in Z_i:pr_{ij}x\\in W_{ij\\lambda_{ij}}\\ (j\\le N_i)\\}$ とおくと、$Z_i\\setminus E_i=\\bigcup_{j\\le N_i}pr_{ij}^{-1}(W_{ij}\\setminus W_{ij\\lambda_{ij}})$ は 6 の形の開集合なので $X\\setminus E_i=H_i(Z_i\\setminus E_i)\\in\\sigma$。$T=\\bigcap_{i\\in I}E_i\\cap\\{f_I\\ge2^{-s}\\}$ は 5 と合わせて $\\sigma$-閉。\n11. (B) の片は $\\sigma$-閉。$T$ は $\\tau$-閉なので $X\\setminus T\\in\\tau$。$J\\ne\\emptyset$ なら $(X\\setminus T)\\cap Q_J=Q_J$、$J=\\emptyset$ なら $\\rho_\\emptyset=\\tau|_{Q_\\emptyset}$。よって $X\\setminus T\\in\\sigma$。\n12. (B) の片は $(X,\\sigma)$ の部分空間として距離化可能。$O\\in\\tau$ に対し $O\\setminus\\bigcup_iZ_i$ は $\\sigma$-開（$\\tau$-開で、$J\\ne\\emptyset$ の $Q_J$ への跡は空）。$T\\cap\\bigcup_iZ_i=\\emptyset$ なので $\\sigma|_T=\\tau|_T$、$T\\subseteq M_n$ だから距離化可能。\n13. (A) の片では $\\sigma|_T=\\rho_I|_T$。包含 $\\subseteq$ は $T\\subseteq Q_I$ と $\\sigma$ の定義による。逆について、$\\rho_I$ の部分基のうち $e$-開集合の跡は 5 より $\\sigma$-開の跡である。$G=pr_{ij}^{-1}(G')$（$G'\\subseteq W_{ij}$ 開、$i\\in I$、$j\\le N_i$）は、$H_i(G)\\in\\sigma$（6）かつ $T\\subseteq Z_i$ より $H_i(G)\\cap T=G\\cap T$。\n14. $\\rho_I|_T$ は写像 $T\\to(T,e)\\times\\prod_{i\\in I,\\,j\\le N_i}W_{ij\\lambda_{ij}}$、$x\\mapsto(x,(pr_{ij}x))$ の始位相である。この写像は単射で、行き先は距離化可能空間の有限積なので、$(T,\\rho_I|_T)$ は距離化可能。以上より $(X,\\sigma_{\\mathbf N})$ は距離化可能な閉部分空間の可算和である。\n15. 対角写像 $\\Delta:X\\to\\prod_{\\mathbf N}(X,\\sigma_{\\mathbf N})$ を考える。添字集合は空でなく高々可算である。$\\sigma_{\\mathbf N}\\subseteq\\tau$ より $\\Delta$ は連続な単射である。$p\\in O\\in\\tau$ に対し 7 の $\\mathbf N,V$ を取ると、第 $\\mathbf N$ 座標が $V$ に入る開集合の $\\Delta$ による逆像は $V$ で $p\\in V\\subseteq O$。よって $\\Delta$ は埋め込みで、$X$ は型 $\\mathfrak B$。\n16. 因子は 14 の条件を満たすので、[L-0423](1) より $X$ は $M_1$。(1) が示された。\n17. (2)：例外の有限個の $F_n$ を $Z_i$ とする。残りの各 $F_n$ は、$F_n$ の中で閉な距離化可能集合の可算和で、$F_n$ が $X$ で閉なのでそれらは $X$ で閉である。これら全体を並べて $M_m$ とし、(1) を適用する。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0423",
+        "relation": "より強い",
+        "proposal": "[L-0423](1)（k=1、M_n=∅）と [L-0264](2)（k=0）の共通の拡張。[L-0423] はこの証明が使うので残し、別の補題として登録する。有限個の閉 M_1 部分空間の和が M_1 であることは [L-0357] で既知なので、新しいのは結論「型 𝔅」と可算個の距離化可能な片である。型 𝔅 の閉集合が可算無限個の一般の場合は含まない。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["TopologicalSpace.induced", "Topology.IsEmbedding", "Topology.IsEmbedding.metrizableSpace", "TopologicalSpace.MetrizableSpace", "Metric.infDist", "Finset (Fin k)"],
+        "difficulty": "M",
+        "split": "(a)「τ より粗い距離位相で全ての S_I^+ が閉となるものがある」を仮定にし、X が型 𝔅 であること（手順 1〜15）。M_3 を使わずに形式化できる。(b) M_3 ではその距離があること（[L-0146]、[L-0419]）。(c) [L-0423](1) で M_1。σ_N は TopologicalSpace X の構造体として直接定義し、型同義語を使う。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "arXiv:1809.03763 の原稿の Construction 1 について、「列に課された条件（L201–270）を満たすどの選び方でも $\\bigcup_nS_n$ は $[0,1)$ の有理数の全体になる」という主張は偽である（偽なのはこの「どの選び方でも」という形だけである。全体になる選び方があること、原稿が誤りであること、主定理の真偽については何も言わない）。",
+      "counterexample": "$\\frac17$ が $\\bigcup_nS_n$ に入らない選び方がある。$\\frac17$ を含む隙間 $(d,d^+)$（$d\\in S_t$）を追い、$d$ の子の列の第 1 項 $f$ が $\\frac17$ より大きいとき、第 2 項 $s$ を $(d,\\frac17)$ に取り、以後の項も $s$ の下に取る。新しい隙間は $(s,f)\\ni\\frac17$ となる。他の点の子の列は、互いに素な別の隙間の中にあるので $\\frac17$ を含まない。前提とする読み：有理数の番号づけは $0,\\frac12,\\frac13,\\frac23,\\dots$（分母順。$\\frac23$ より後の順は原稿に明記がなく、読みの一つ）。",
+      "how_verified": "単独の検証で手計算により確認した（R33-P3/D-L7、合格、確信度 0.93）。$t=0,\\dots,6$ の第 1 項は順に $\\frac12,\\frac13,\\frac14,\\frac15,\\frac{2}{11},\\frac16,\\frac{4}{25}$ で全て $\\frac17$ より大きい。$t=6$ の後は $d^+=\\frac4{25}$、$d^+-\\frac17=\\frac3{175}>2^{-7}$。$t\\ge7$ の第 1 項は $f\\ge d^+-2^{-(t+1)}$ を満たし、$d^+$ の総減少は $\\sum_{t\\ge7}2^{-(t+1)}=2^{-7}$ 以下なので、帰納法で常に $f>\\frac17$。形式検証はしていない。",
+      "source": "R33-P3"
+    }
+  ]
+}

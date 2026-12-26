@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0046",
+  "round": "R35",
+  "lemma_id": "L-0427",
+  "provisional_id": "C-R34-02",
+  "decl": "Proj.L0427",
+  "stmt": "Proj.L0427.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0427.lean",
+  "proof_file": "lean/Proj/Lemmas/L0427.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0427.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R35 形式トラック（計画の割り込み優先、P3 の最終標的の前提）。c20（1336）→ c03（1338）→ c04（1340、一致 0.96）→ 凍結 → c21（1341）→ check verified（55 frozen hashes PASS、kernel replay PASS、標準 3 公理のみ）。依存は private 補題として自己完結化。"
+}

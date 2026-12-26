@@ -1,0 +1,64 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定（空でない Baire M_3 空間 (U, \\tau_U) で A_H(U), K_H(U) がともに U で稠密かつ内部空）および主張 (1), (2)(i)-(iv), (2a), (2b), (2c), (3) は、証明のステップ 1–3 と過不足なく一致している。主張のすり替え、量化子の変更、追加の仮定の混入はない。なお依存補題 [L-0002], [L-0005], [L-0027], [L-0146], [L-0157], [L-0184], [L-0188], [L-0212], [L-0216], [L-0218], [L-0226], [L-0232], [L-0243], [L-0244] はすべて台帳で「非形式検証済み」であり、一方向制約（[L-0151](1)・[L-0192](1)・[L-0224](3) の逆向き禁止、[L-0161]・Q-0019 不使用）および [L-0109](iii) の非 M_1 誤用への違反はない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "主張の仮定部の括弧書き（[L-0212](1) への言及）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「とくに `[L-0212]`(1) の非 $M_1$ 空間で $U := \\operatorname{int}_X(\\operatorname{cl}_X(K_H(X))) \\neq \\emptyset$ が Baire の場合」と記されているが、`[L-0212]` は非 $M_1$ 性に加えてクラス (B) の仮定 $\\operatorname{cl}_X(A_H(X)) = X$ を要する。「`[L-0212]`(1) の」という指示によって暗にクラス (B) を指しているが、明示した方が誤解を避けられる。",
+      "counterexample": null,
+      "suggested_fix": "「とくに `[L-0212]`(1) のクラス (B) 非 $M_1$ 空間（$\\operatorname{cl}_X(A_H(X)) = X$）で $U := \\operatorname{int}_X(\\operatorname{cl}_X(K_H(X))) \\neq \\emptyset$ が Baire の場合」と明記する。"
+    },
+    {
+      "location": "証明ステップ 2 の (ii)・(iii)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(iii) と (ii) で「$K_H(W) = \\emptyset$ となり (iv) に矛盾」と書かれているが、正しくはステップ 2 冒頭で確立した $K_H(W) \\neq \\emptyset$ に矛盾する（(iv) の帰結自体との矛盾ではない）。また (ii) の括弧書き「高々可算・有限空間を含む」については、各単元集合が離散であることから $\\sigma$-離散となる 1 行の理由があるとより親切である。",
+      "counterexample": null,
+      "suggested_fix": "「$K_H(W) = \\emptyset$ となり $K_H(W) \\neq \\emptyset$ に矛盾」と表記を整え、高々可算・有限空間が単元集合の可算和として $\\sigma$-離散であることを 1 行補足する。"
+    },
+    {
+      "location": "証明ステップ 2 の (i)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の 3 箇所がやや圧縮されている。(a) $(V \\cap L) \\cap (C \\setminus S)$ が $L$-開である根拠：$C \\setminus S$ は $C$-開ゆえある $G \\in \\tau_K$ で $C \\setminus S = C \\cap G$ と書け、$V \\cap L \\subseteq C$ より $(V \\cap L) \\cap (C \\setminus S) = (V \\cap G) \\cap L \\in \\tau_L$ となること。(b) $W$ の列閉集合 $S$ について $S \\cap C$ が $C$-列閉であること（包含写像 $C \\hookrightarrow W$ の連続性）。(c) 局所コンパクト $M_3$ が第一可算であること（$x \\in V \\in \\tau_K$ で $C := \\operatorname{cl}_K(V)$ がコンパクトゆえ `[L-0005]`・`[L-0157]`(1) より $C$ で $x$ が可算開近傍基 $\\{B_n\\}$ を持ち、$\\{B_n \\cap V\\}$ が $K$ での可算開近傍基になること）。",
+      "counterexample": null,
+      "suggested_fix": "それぞれ 1 行ずつの補足を付記する。"
+    },
+    {
+      "location": "証明ステップ 3 の (2c) および unverified_premises",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "依存補題 `[L-0244]` は台帳上で「前提つき合格」（Cantor 空間 $2^{\\mathbb{N}}$ のコンパクト性・非可算性［ただし (2a) 用で本補題では不使用］および標準事実：距離空間の $T_3$ 性、離散族・局所有限族の CP 性、$\\sigma$-コンパクト $\\implies$ Lindelöf、コンパクト空間の閉離散部分集合の有限性、$C_{\\mathrm{CP}}$ の同相不変性、部分空間位相の推移性、選択公理）であるが、本候補の `unverified_premises` 欄には `[L-0244]` の未検証前提が明記されていない。また (2c) の `[L-0243]`(2) は添字付き局所有限族 $\\{K_{k,\\alpha} : \\alpha \\in I_k\\}$ であり、その値域である集合族 $\\{K_{k,\\alpha} : \\alpha \\in I_k\\}$ も $U$-局所有限ゆえ単一 CP 閉族になる点、および `[L-0244]`(1a) でも $K_H(U) \\subseteq F$ 閉と稠密性より $F = U$ となる点の明示があるとより厳密である。",
+      "counterexample": null,
+      "suggested_fix": "`unverified_premises` に `[L-0244]` 経由の標準事実（および ZFC の選択公理）を追記し、(2c) で添字付き局所有限族から集合族の局所有限性への言及と `[L-0244]`(1a) での $F = U$ の確認を 1 行添える。"
+    },
+    {
+      "location": "主張 (3) の括弧書き",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「ゆえに (2a) を層点有限閉被覆へ一般化することはできない」は、本補題の仮定を満たす空でない空間 $U$ が存在する場合には (2a) の層点有限版が真に反証されること（あるいは $T_1$ 性だけから層点有限版を導くことができないこと）を意味する。もし仮定を満たす $U$ が存在しなければ空に真となるため、含意の解釈にわずかな幅がある。",
+      "counterexample": null,
+      "suggested_fix": "「ゆえに仮定を満たす $U$ が存在する限り、(2a) の単一 CP 条件を点有限（あるいは層点有限）へ弱めることはできない」と表現を整える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R20-08",
+      "verdict": "前提つき合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [
+    "ZFC の選択公理（可算選択：ステップ 2(i) の第一可算空間で列閉⇒閉、および Fréchet–Urysohn・可算個の有限集合の和の可算性、ならびに依存補題経由）",
+    "依存台帳補題 [L-0218](b4)（台帳判定: 前提つき合格）が前提とする標準事実：Urysohn の補題、Weierstrass の M 判定法、|(0, 1)| = 2^{\\aleph_0}",
+    "依存台帳補題 [L-0244]（台帳判定: 前提つき合格）が前提とする標準事実：距離空間の T_3 性、離散族・局所有限族の CP 性、σ-コンパクト⇒Lindelöf、コンパクト空間の閉離散部分集合の有限性、C_{CP} の同相不変性、部分空間位相の推移性（なお [L-0244](2a) の Cantor 空間 2^\\mathbb{N} のコンパクト性・非可算性は本補題の (2c) では不使用）",
+    "依存台帳補題 [L-0157](1) が前提とする実数の完備性および選択公理"
+  ],
+  "most_suspicious_step": "ステップ 2(i) における「開部分空間 (W, \\tau_W) が k-空間であること」の証明（特に (V \\cap L) \\cap (C \\setminus S) = V \\cap (L \\setminus E) の L-開性）およびステップ 3(2c) における [L-0243](1)–(3) と [L-0244](1a)(1b)(2b) の仮定照合。いずれも詳細に展開して検査した結果、論理的に成立することを確認した。",
+  "details": "## 検証詳細\n\n### 1. 依存補題の状態と一方向制約の確認\n- `depends_on` の全 14 補題（`L-0002`, `L-0005`, `L-0027`, `L-0146`, `L-0157`, `L-0184`, `L-0188`, `L-0212`, `L-0216`, `L-0218`, `L-0226`, `L-0232`, `L-0243`, `L-0244`）はすべて `ledger/ledger.jsonl` 上で `非形式検証済み`（うち `L-0002`, `L-0005`, `L-0027`, `L-0146`, `L-0216` は `形式検証済み`）。`L-0218` および `L-0244` は検証判定「前提つき合格」である。\n- 本文中で引用されている補題と `depends_on` は完全に一致している。\n- `[L-0151](1)`・`[L-0192](1)`・`[L-0224](3)` の逆向き使用、`[L-0161]`・`Q-0019` の使用、`[L-0109](iii)` の非 $M_1$ 誤用はいずれも見られない（依存先 `[L-0243]` の `[L-0151](1)` 使用も順方向のみであり、`[L-0244]` の `L-0243.md` / `L-0244.md` 確認でも問題なし）。\n\n### 2. ステップ 1（(1) の証明）の検証\n- 各 $F_n := \\bigcup \\mathcal{K}_n$ の閉性：$\\mathcal{K}_n$ は $U$-閉集合の単一 CP 族（3 端点 $\\emptyset$, $\\{\\emptyset\\}$ を許容）なので $\\operatorname{cl}_U(F_n) = \\bigcup_{K \\in \\mathcal{K}_n} \\operatorname{cl}_U(K) = F_n$。端点含め成立。\n- 開部分空間 $(O, \\tau_O)$ の Baire 性：$O \\in \\tau_U$ より $D_j \\in \\tau_O \\implies D_j \\in \\tau_U$、よって $\\widetilde{D}_j := D_j \\cup (U \\setminus \\operatorname{cl}_U(O)) \\in \\tau_U$。任意の非空 $G \\in \\tau_U$ に対し、$G \\cap O \\neq \\emptyset$ なら $D_j$ の $O$-稠密性より $G \\cap O \\cap D_j \\neq \\emptyset$、$G \\cap O = \\emptyset$ なら $G$ の開性より $G \\cap \\operatorname{cl}_U(O) = \\emptyset$ すなわち $G \\subseteq U \\setminus \\operatorname{cl}_U(O) \\subseteq \\widetilde{D}_j$ ゆえ $G \\cap \\widetilde{D}_j = G \\neq \\emptyset$。よって $\\widetilde{D}_j$ は $U$-稠密開。$U$ の Baire 性より $\\bigcap_j \\widetilde{D}_j$ は $U$-稠密。任意の非空 $R \\in \\tau_O$ は非空 $U$-開かつ $R \\subseteq O \\subseteq \\operatorname{cl}_U(O)$ なので $R \\cap \\widetilde{D}_j = R \\cap D_j$、したがって $R \\cap \\bigcap_j D_j = R \\cap \\bigcap_j \\widetilde{D}_j \\neq \\emptyset$。`[L-0232]` の Baire 定義と完全一致。\n- ある $n_0$ で $V := \\operatorname{int}_U(O \\cap F_{n_0}) \\neq \\emptyset$：全 $n$ で空なら各 $O \\setminus F_n \\in \\tau_O$ は $O$-稠密（もし非空 $R \\in \\tau_O$ が $R \\cap (O \\setminus F_n) = \\emptyset$ なら $R \\subseteq O \\cap F_n$ かつ $R \\in \\tau_U$ より $R \\subseteq \\operatorname{int}_U(O \\cap F_n) = \\emptyset$ で矛盾）、しかも $\\bigcap_n (O \\setminus F_n) = O \\setminus \\bigcup_n F_n = O \\setminus U = \\emptyset$ となり $O \\neq \\emptyset$ の Baire 性に矛盾。\n- `[L-0232]`(2) の適用：$(U, \\tau_U)$ は Baire $M_3$ 空間で $\\mathcal{K}_{n_0}$ は閉集合の単一 CP 族（3 端点許容）なので仮定を完全に満たす。よって $\\operatorname{cl}_U(\\partial(\\mathcal{K}_{n_0}))$ は $U$-疎閉（補集合は $U$-稠密開）。非空 $V \\in \\tau_U$ に対し $V_1 := V \\setminus \\operatorname{cl}_U(\\partial(\\mathcal{K}_{n_0})) \\neq \\emptyset$。\n- $x \\in V_1$ をとると $x \\in O \\cap F_{n_0}$ より $x \\in K_0$ なる $K_0 \\in \\mathcal{K}_{n_0}$ が存在（よって $\\mathcal{K}_{n_0}$ は非空・非 $\\{\\emptyset\\}$）。$x \\notin \\partial(\\mathcal{K}_{n_0}) = \\bigcup_{K \\in \\mathcal{K}_{n_0}} (K \\setminus \\operatorname{int}_U(K))$ より $x \\in \\operatorname{int}_U(K_0)$、したがって $x \\in O \\cap \\operatorname{int}_U(K_0) \\subseteq O \\cap W_{P2}(\\mathcal{K})$。$W_{P2}(\\mathcal{K}) \\in \\tau_U$ は $U$-稠密。\n\n### 3. ステップ 2（(2) の証明）の検証\n- 共通準備：$W := \\operatorname{int}_U(K) \\neq \\emptyset$ は $U$-開かつ $K$-開であり、部分空間位相の推移性より $W$ 上の $U$ 誘導位相と $K$ 誘導位相は一致する。`[L-0005]`・`[L-0002]` より $U, K, W$ は $M_3$ かつ $T_3$（よって $T_2$）。`[L-0188]`(3) より $A_H(W) = A_H(U) \\cap W$、$K_H(W) = K_H(U) \\cap W$。$W$ は非空 $U$-開で $A_H(U), K_H(U)$ は $U$-稠密ゆえ $A_H(W), K_H(W)$ はともに非空かつ $W$-稠密。\n- **(iv)**：$K_H(K) = \\emptyset$ なら $K$ が $T_3$ かつ $W \\in \\tau_K$ より `[L-0188]`(3) から $K_H(W) = K_H(K) \\cap W = \\emptyset$ となり $K_H(W) \\neq \\emptyset$ に矛盾。括弧書き（$A_H(K) = K$、とくに `[L-0184]`(1) より $C_{\\mathrm{CP}}(K) = K$）も正しい。\n- **(iii)**：$K$ が $M_1$ かつ $|K_H(K)| < 2^{\\aleph_0}$ なら、`[L-0027]`（$M_1$ 空間の開部分空間は $M_1$）より $W$ は $M_1$、`[L-0188]`(3) より $K_H(W) = K_H(K) \\cap W \\subseteq K_H(K)$ ゆえ $|K_H(W)| < 2^{\\aleph_0}$、`[L-0218]`(b4) より $K_H(W) = \\emptyset$ となり $K_H(W) \\neq \\emptyset$ に矛盾（文面「(iv) に矛盾」は軽微な表記揺れ）。0 次元 $M_1$ は `[L-0216]` より $K_H(K) = \\emptyset$、$|K| < 2^{\\aleph_0}$ は $|K_H(K)| \\le |K| < 2^{\\aleph_0}$ で含まれる。\n- **(ii)**：$K$ が $\\sigma$-離散（$K = \\bigcup_n D_n$）なら $W = \\bigcup_n (D_n \\cap W)$ も $\\sigma$-離散、かつ `[L-0005]` より $M_3$。`[L-0226]`(3) より $C_{\\mathrm{CP}}(W) = W$、`[L-0184]`(1) より $A_H(W) = W$ すなわち $K_H(W) = \\emptyset$ で $K_H(W) \\neq \\emptyset$ に矛盾。高々可算・有限空間は単元集合の可算和として $\\sigma$-離散。\n- **(i)**：\n  - 開部分空間 $W$ の $k$-空間性：$W$ は $T_2$。($\\Rightarrow$) は部分空間位相の定義より自明。($\\Leftarrow$) $S \\subseteq W$ が全コンパクト $C \\subseteq W$ で $S \\cap C$ を $C$-閉にするとする。$E := (K \\setminus W) \\cup S$ とおき、任意コンパクト $L \\subseteq K$ と $x \\in L \\setminus E$ をとる。$K \\setminus W \\subseteq E$ より $x \\in W$。$K$ の正則性と $W \\in \\tau_K$ より $V \\in \\tau_K$ で $x \\in V \\subseteq \\operatorname{cl}_K(V) \\subseteq W$。$C := L \\cap \\operatorname{cl}_K(V)$ はコンパクト $L$ の閉部分集合ゆえコンパクトかつ $C \\subseteq W$（部分空間位相の推移性より $W$ でコンパクト）。仮定より $S \\cap C$ は $C$-閉なので $C \\setminus S = C \\cap G$ なる $G \\in \\tau_K$ が存在。$V \\cap L \\subseteq C$ および $V \\cap E = V \\cap S$ より $(V \\cap L) \\cap (C \\setminus S) = (V \\cap L) \\setminus S = (V \\cap L) \\setminus E = V \\cap (L \\setminus E)$。同時に $(V \\cap L) \\cap (C \\cap G) = (V \\cap G) \\cap L \\in \\tau_L$。これは $x$ を含み $E \\cap L$ と素な $L$-開集合。よって $E \\cap L$ は $L$-閉。$K$ の $k$-空間性より $E$ は $K$-閉、したがって $S = E \\cap W$ は $W$-閉。完全に正しい。\n  - 列閉集合 $S \\subseteq W$ の閉性：任意コンパクト $C \\subseteq W$ に対し、`[L-0005]` より $C$ はコンパクト $M_3$、`[L-0157]`(1) 前半より $C$ は第二可算（よって第一可算）。包含写像 $C \\hookrightarrow W$ の連続性より $S \\cap C$ は $C$-列閉であり、可算選択を用いて第一可算性から $S \\cap C$ は $C$-閉（$C = \\emptyset$ でも自明）。$W$ の $k$-空間性より $S$ は $W$-閉。\n  - `[L-0184]`(4) より $A_H(W)$ は $W$-列閉ゆえ $W$-閉、$W$-稠密性より $A_H(W) = W$ となり $K_H(W) = \\emptyset$ で $K_H(W) \\neq \\emptyset$ に矛盾。\n  - 括弧書きの包含関係（$K \\subseteq U$ は $M_3 \\implies T_2$）：逐次 $\\implies$ $k$-空間（収束列とその極限 $\\{x_n\\} \\cup \\{x\\}$ がコンパクトであることより）、Fréchet–Urysohn $\\implies$ 逐次、第一可算 $\\implies$ Fréchet–Urysohn（可算選択）、第二可算 $\\implies$ 第一可算、コンパクト $M_3 \\implies$ $k$-空間（$C = K$ をとる）、局所コンパクト $M_3 \\implies$ 第一可算（$x \\in V \\in \\tau_K$ で $\\operatorname{cl}_K(V)$ コンパクトに `[L-0005]`・`[L-0157]`(1) を適用し可算開近傍基を $V$ と交わる）、$\\sigma$-局所有限開基 $\\implies$ 第一可算（各層の $x$ を含む元が有限個の可算和）。すべて成立。\n\n### 4. ステップ 3（(2a)(2b)(2c)(3) の証明）の検証\n- **(2a)**：$U \\neq \\emptyset$ なので (1)（$O := U$）より $W_{P2}(\\mathcal{K}) \\neq \\emptyset$、すなわち $\\operatorname{int}_U(K_0) \\neq \\emptyset$（特に $K_0 \\neq \\emptyset$）なる $K_0 \\in \\bigcup_n \\mathcal{K}_n$ が存在し (2) に矛盾。$U$-局所有限（および $U$-離散）閉族が単一 CP 閉族であることも正しい（各点の局所有限開近傍で有限個に絞り、有限和と閉包の交換を用いる）。\n- **(2b)**：閉 $\\sigma$-CP 準基 $\\mathcal{Q}$ の存在は `[L-0146]` より従い、$\\operatorname{int}_U(Q) \\neq \\emptyset$ なる $Q \\in \\mathcal{Q}$ への (2) の直接適用で正しい。\n- **(2c)**：\n  - `[L-0243]`(1)–(3)：$K_H(U) \\subseteq F$ 閉と $K_H(U)$ の稠密性より $F = U$。各層 $\\{K_{k,\\alpha} : \\alpha \\in I_k\\}$ は添字付き $U$-局所有限ゆえ集合族としても $U$-局所有限（したがって単一 CP）閉族で $U$ を覆い、各非空元は `[L-0005]` より $M_3$ かつ $\\sigma$-局所有限開基を持つため (i) を満たし (2a) に矛盾。\n  - `[L-0244]`(1a)：同様に $F = U$ となり、層ごとに $U$-局所有限（単一 CP）な局所コンパクト $U$-閉（`[L-0005]` より $M_3$）族の可算和で $U$ を覆うため、各非空元が (i) を満たし (2a) に矛盾。\n  - `[L-0244]`(1b)(2b)：仮定が満たされれば各結論より $C_{\\mathrm{CP}}(U) = U$、`[L-0184]`(1) より $A_H(U) = U$ すなわち $K_H(U) = \\emptyset$ となり、$K_H(U) \\neq \\emptyset$（$U \\neq \\emptyset$ と稠密性より）に矛盾。\n- **(3)**：$T_1$ 性より各 $\\{y\\}$ は閉、各点 $y \\in Y$ を含む元は $\\{y\\}$ の 1 個のみで点有限かつ被覆（$Y = \\emptyset$ では空族で空に成立）。1 点空間 $\\{y\\}$ は有限離散 $T_1$ ゆえ (i) $k$-空間、(ii) $\\sigma$-離散、(iii) $M_1$ かつ $|K_H(\\{y\\})| = 0 < 2^{\\aleph_0}$、(iv) $K_H(\\{y\\}) = \\emptyset$ をすべて満たす。\n\n### 5. 判定理由\n証明の全ステップに論理的な誤り・反例・主張の不一致はなく、軽微な表記・補足の省略にとどまる。ただし `[L-0218]`(b4)（および `[L-0244]`）が台帳上で「前提つき合格」であり、Urysohn の補題・Weierstrass の M 判定法・$|(0,1)| = 2^{\\aleph_0}$ 等の標準事実および選択公理を未検証前提として引き継いでいるため、最上位判定は **前提つき合格**（confidence: 0.95）とする。"
+}

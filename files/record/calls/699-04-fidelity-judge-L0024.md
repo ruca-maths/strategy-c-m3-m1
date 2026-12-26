@@ -1,0 +1,13 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [],
+  "suggested_fix": "",
+  "human_attention": [
+    "G0 決定のとおり X と A はいずれも Type（宇宙レベル 0）に固定されている。より高い宇宙の空間・添字型には直接は適用されない。",
+    "Proj.IsM3（Defs.lean）では S U n の n に関する単調性は直接要求されていないが、有限和 S'(U, n) = ⋃_{k ≤ n} S(U, k) を取れば閉包が有限和と交換するため標準的な定義と同値である。",
+    "結論は U α ⊆ W α を要求しており closure (U α) ⊆ W α は要求していない（意図した主張とも一致）。なお離散性は添字 α ∈ A に関する Set.Subsingleton で表されており、異なる添字で同じ非空集合を持つ族は仮定・結論の双方で排除される。"
+  ],
+  "explanation": "## 要素ごとの照合結果\n\n`lean/Proj/Statements/L0024.lean`（26–36行）、`lean/Proj/Defs.lean`（43–50行）、および逆翻訳 `record/calls/698-03-back-translator-L0024.md` を確認した結果、意図した主張と `Proj.L0024.Stmt` は意味的に完全に一致している。\n\n| 要素 | 意図した主張 | Lean 版（`L0024.lean` / `Defs.lean`） | 判定 |\n|---|---|---|---|\n| 対象・宇宙 | `X : Type`、位相空間 $(X, \\tau)$、`A : Type` | `∀ (X : Type) [TopologicalSpace X]`、`∀ (A : Type)`（27–28行） | 一致 |\n| $M_3$ 条件 | $X$ は $M_3$ 空間 | `IsM3 X`（`Defs.lean` 43–50行：`T1Space X` および開集合に対する単調な層化写像 $S : \\mathcal{P}(X) \\to \\mathbb{N} \\to \\mathcal{P}(X)$ で各 $S(U,n)$ が開、$U = \\bigcup_n S(U,n) = \\bigcup_n \\overline{S(U,n)}$） | 一致 |\n| 族の型 | 添字付けられた族 $\\{F_\\alpha\\}, \\{W_\\alpha\\}$ | `(F W : A → Set X)`（28行） | 一致 |\n| 仮定1（閉性） | 各 $F_\\alpha$ は閉集合 | `∀ α : A, IsClosed (F α)`（29行） | 一致 |\n| 仮定2（$F$ の離散性） | 任意の $z \\in X$ に開近傍 $O_z$ が存在し $|\\{\\alpha : O_z \\cap F_\\alpha \\neq \\emptyset\\}| \\le 1$ | `∀ z : X, ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ {α : A | (O ∩ F α).Nonempty}.Subsingleton`（30行） | 一致 |\n| 仮定3（開性） | 各 $W_\\alpha$ は開集合 | `∀ α : A, IsOpen (W α)`（31行） | 一致 |\n| 仮定4（包含） | 各 $\\alpha$ で $F_\\alpha \\subseteq W_\\alpha$ | `∀ α : A, F α ⊆ W α`（32行） | 一致 |\n| 結論（$U$ の存在・開性・離散性・包含） | 添字付けられた離散開集合族 $\\{U_\\alpha\\}$ が存在し、すべての $\\alpha$ で $F_\\alpha \\subseteq U_\\alpha \\subseteq W_\\alpha$ | `∃ U : A → Set X, (∀ α, IsOpen (U α)) ∧ (∀ z, ∃ O', IsOpen O' ∧ z ∈ O' ∧ {α | (O' ∩ U α).Nonempty}.Subsingleton) ∧ (∀ α, F α ⊆ U α ∧ U α ⊆ W α)`（33–36行） | 一致 |\n\n## 量化子・細部・端点の確認\n\n- **量化子の順序**：`∀ X, [TopologicalSpace X], IsM3 X → ∀ A F W, (仮定1〜4) → ∃ U, (結論)` の順であり、結論側の `O'` は仮定側の `O` から独立して量化されている。\n- **添字付き離散性**：`Set.Subsingleton` は集合の要素数が高々 1 であることを表し、対象集合が `{α : A | (O ∩ F α).Nonempty}` であるため「異なる集合の個数」ではなく「添字 $\\alpha$ の濃度 $\\le 1$」を正確に表現している。非空集合の重複添字は排除され、空集合の重複添字は許容される点で意図した主張と一致する。\n- **端点・退化ケース**：\n  - $X = \\emptyset$：`IsM3 X` は成立し、$U_\\alpha = \\emptyset$ で結論は両者とも真。\n  - $A = \\emptyset$：仮定は $O = X$ で空虚・自明に成立し、結論も唯一の写像 $U$ で両者とも真。\n  - 全 $\\alpha$ で $F_\\alpha = \\emptyset$：仮定2は $O = X$ で成立し、$U_\\alpha = \\emptyset$ で両者とも真。\n  - $X$ が一点空間：仮定2により $F_\\alpha = X$ なる添字は高々 1 つであり、両者とも真（`L0024.lean` 40–56行に非空虚性の証人あり）。\n- **逆翻訳との照合**：`record/calls/698-03-back-translator-L0024.md` の記述も Lean コードの直接読解と矛盾せず、意図しない強弱のずれや見落としは確認されなかった。"
+}

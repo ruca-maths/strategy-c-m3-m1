@@ -1,0 +1,27 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "分割の添字の開始点",
+      "intended": "$\\{X(n)\\}_{n \\ge 1}$（1-indexed）",
+      "lean": "`Xseq : ℕ → Set X`（0-indexed）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0396.lean:L44-L48"
+    },
+    {
+      "element": "割り当て $\\mathcal W$ の定義域",
+      "intended": "各 $B \\in \\mathcal B$ に族 $\\mathcal W(B)$ が対応（定義域 $\\mathcal B$）",
+      "lean": "`∃ 𝒲 : Set X → Set (Set X)`（`B ∉ ℬ` 上の値は無制約）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0396.lean:L52-L57"
+    }
+  ],
+  "suggested_fix": "修正は不要です。",
+  "human_attention": [
+    "`Aux.L0393.HasPropP`（`lean/Proj/Statements/L0393.lean:L47-L54`）は意図文に展開された性質 (P) の定義と完全に一致しています。台帳 `[L-0370]` の元の記述とも一致することのみ念のため確認してください。",
+    "`closure (⋃ t ≤ n, Xseq t)ᶜ` は `closure ((⋃ t ≤ n, Xseq t)ᶜ)` としてパースされることを `L0396.lean:L192-L207` の nonvacuity witness の証明コードと照合して確認しました。"
+  ],
+  "explanation": "意図した主張と `Proj.L0396.Stmt`（`lean/Proj/Statements/L0396.lean:L41-L57`）、および参照定義 `Proj.IsClosurePreserving`、`Proj.IsM3`（`lean/Proj/Defs.lean:L15-L16, L43-L50`）、`Proj.Aux.L0393.HasPropP`（`lean/Proj/Statements/L0393.lean:L47-L54`）を要素ごとに直接照合しました。\n\n1. **空間と宇宙**：G0 決定の `Type 0` に対応し `∀ (X : Type) [TopologicalSpace X]`。\n2. **基本定義**：`IsClosurePreserving` は任意の部分族 `𝒜' ⊆ 𝒜` に対し `closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A` で一致。`IsM3` は `T1Space` と単調な開集合列 `S U n` による `U = ⋃ n, S U n = ⋃ n, closure (S U n)` で、層状空間（$M_3$ 空間）の標準定義および凍結 `SPEC §2.6` と一致。`Aux.L0393.HasPropP` は、全ての開集合 `O` と `p ∈ closure O \\ O` に対し、閉集合の CP 族 `ℬ₀` で `p` の任意の開近傍 `U` に `p ∈ B ⊆ U` となる `B ∈ ℬ₀` があり、全元が `B = closure (B ∩ O)` を満たすものの存在であり、意図の性質 (P) と完全に一致。\n3. **分割 `Xseq` の仮定**：`0`-indexed（`ℕ`）と `1`-indexed（`n ≥ 1`）は $n \\mapsto n + 1$ で同値。`(⋃ n : ℕ, Xseq n) = Set.univ` と `Pairwise (fun i j => Disjoint (Xseq i) (Xseq j))` が空の項を許す分割を表し、`∀ n : ℕ, IsClosed (⋃ t ≤ n, Xseq t)` が $X_{\\le n}$ の閉性を表す。`∀ n : ℕ, Xseq n ⊆ closure (⋃ t ≤ n, Xseq t)ᶜ` は補集合をとってから閉包をとる式であり、`X(n) ⊆ cl(X \\ X_{\\le n})` と一致（`L0396.lean:L192-L207` の証明の型構成でも裏付けられている）。\n4. **族 `ℬ`**：`∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ → ...` で閉集合の CP 族と一致。\n5. **結論 `𝒲`**：`∃ 𝒲 : Set X → Set (Set X)` は `B ∈ ℬ` 上の値しか参照されないため、$\\mathcal B$ 上の対応の存在と同値（`B ∉ ℬ` 上は空集合などを割り当てればよい）。(i) `∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, W = closure (interior W)` は `⋃ B ∈ ℬ, 𝒲 B` の全元が正則閉であることと同値（正則閉は閉集合を含む）かつ `IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B)`、(ii) `∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, B ⊆ interior W`、(iii) `∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → B ⊆ U → ∃ W ∈ 𝒲 B, W ⊆ U` のいずれも意図と一致。\n6. **端点・退化ケース**：`X = ∅`、`ℬ = ∅`、`∅ ∈ ℬ`（この場合 `U = ∅` に対し `W = ∅` を要求し、`∅ = closure (interior ∅)` かつ `∅ ⊆ interior ∅` で整合）、`Xseq i = ∅` のいずれにおいても意図と Lean 版は同じ真偽を与える。\n\n以上より、意味的な差異はなく「一致」と判定します。"
+}

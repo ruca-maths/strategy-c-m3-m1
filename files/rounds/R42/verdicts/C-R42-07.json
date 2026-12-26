@@ -1,0 +1,73 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため目標は補題 C-R42-07 自身の主張。証明は C-R42-01・C-R42-18 を仮定すれば主張の全項目（C_CP(Z_1) = Z_1、Proj.IsM1(Z_1)、および [L-0048](2) と合わせた Z_1 の性質）をそのまま示しており一致する。",
+  "verdict": "前提つき合格",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "仮定欄",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「ZFC の選択公理（Classical.choice、[C-R42-01]〜[C-R42-06] 経由）」とあるが、依存欄は L-0048, L-0188, L-0281, C-R42-01, C-R42-18 であり、[C-R42-02]〜[C-R42-06] は依存欄にも渡された ledger 抜粋にもなく、実際に選択公理を使う [C-R42-18]（および [L-0048]、[L-0281] 経由の [L-0151] 等）が経由先に挙げられていない。",
+      "counterexample": null,
+      "suggested_fix": "仮定欄を「- ZFC の選択公理（Classical.choice、[C-R42-01](c)・[C-R42-18]・[L-0048]・[L-0281] 経由）」に差し替える。"
+    },
+    {
+      "location": "主張の文（Z_1 の定義）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "主張文中で $\\mathcal{K}(2^\\omega)$（コンパクト部分集合全体）の意味と、基本開近傍 $B(f; K, \\varepsilon)$ におけるパラメータの範囲（$f \\in C(2^\\omega, \\mathbb{R})$, $K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$, $\\varepsilon > 0$）が省略されている（[L-0048] 冒頭および [C-R42-01] には明記されており、数学的な意味は一意に定まる）。",
+      "counterexample": null,
+      "suggested_fix": "主張の括弧書きを「$2^\\omega := \\{0, 1\\}^{\\mathbb{N}}$、$\\mathcal{K}(2^\\omega)$ は $2^\\omega$ のコンパクト部分集合全体、$\\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega) := \\{K \\in \\mathcal{K}(2^\\omega) : K \\text{ は高々可算}\\}$、基本開近傍 $B(f; K, \\varepsilon) := \\{g \\in C(2^\\omega, \\mathbb{R}) : \\forall x \\in K,\\ |g(x) - f(x)| < \\varepsilon\\}$（$K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$, $\\varepsilon > 0$）」に差し替える。"
+    },
+    {
+      "location": "ステップ 1",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "[C-R42-01](c) は各 $s \\in \\{0, 1\\}^{<\\mathbb{N}}$ に対する全単射 $y^s : \\mathbb{N} \\to D_s$ の存在を与えるため、全 $s$ について 1 組同時に固定する操作で選択公理を用いること、および [C-R42-18](1) の前提である「[標準: 実数の Archimedes 性]」と $\\mathbf{0}$（恒等的に $0$ の定数関数）の定義が明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 1 末尾に「（全 $s$ にわたる族 $(y^s)_s$ の同時選択には Classical.choice を用い、[C-R42-18](1) では [標準: 実数の Archimedes 性] と $\\mathbf{0} \\in Z_1$ を恒等的に $0$ の定数関数とする規約を用いる）」を 1 行補う。"
+    },
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「開性・所属・細分性・任意合併と閉包の交換をすべて保存する」と圧縮されているが、細分性で $\\tau_f^{-1}(O) \\in \\tau_{Z_1}$ と $\\mathbf{0} \\in \\tau_f^{-1}(O)$ を用いる段、CP 性で任意の部分族 $\\mathcal{S} \\subseteq \\tau_f(\\mathcal{U})$ に対し $\\mathcal{S}' := \\{U \\in \\mathcal{U} : \\tau_f(U) \\in \\mathcal{S}\\}$ と引き戻し $\\mathcal{S} = \\emptyset$ の端ケースと $\\overline{\\tau_f(A)} = \\tau_f(\\overline{A})$ を適用する段、$f + U = \\tau_f(U)$ の加法可換性、および $C_{\\mathrm{CP}}(Z_1) \\subseteq Z_1$ が自明である旨が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 2 の第 2〜3 文を「$\\tau_f$ は同相写像なので、各 $U \\in \\mathcal{U}$ で $f + U = \\tau_f(U) \\in \\tau_{Z_1}$ かつ $f = \\tau_f(\\mathbf{0}) \\in \\tau_f(U)$。また $f \\in O \\in \\tau_{Z_1}$ なら $\\mathbf{0} \\in \\tau_f^{-1}(O) \\in \\tau_{Z_1}$ よりある $U \\in \\mathcal{U}$ で $U \\subseteq \\tau_f^{-1}(O)$ すなわち $\\tau_f(U) \\subseteq O$。さらに任意の部分族 $\\mathcal{S} \\subseteq \\tau_f(\\mathcal{U})$ に対し $\\mathcal{S}' := \\{U \\in \\mathcal{U} : \\tau_f(U) \\in \\mathcal{S}\\} \\subseteq \\mathcal{U}$ とおけば（$\\mathcal{S} = \\emptyset$ でも成り立ち）、同相写像の順像と任意合併・閉包の交換および $\\mathcal{U}$ の CP 性より $\\overline{\\bigcup \\mathcal{S}} = \\overline{\\tau_f(\\bigcup \\mathcal{S}')} = \\tau_f(\\overline{\\bigcup \\mathcal{S}'}) = \\tau_f(\\bigcup_{U \\in \\mathcal{S}'} \\overline{U}) = \\bigcup_{U \\in \\mathcal{S}'} \\overline{\\tau_f(U)} = \\bigcup_{V \\in \\mathcal{S}} \\overline{V}$。よって $\\tau_f(\\mathcal{U})$ は $f$ における単一 CP 開近傍基であり、$C_{\\mathrm{CP}}(Z_1) = Z_1$（包含 $\\subseteq$ は定義より自明）が成り立つ。」に差し替える。"
+    },
+    {
+      "location": "ステップ 2（[L-0188] の引用）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "渡された [L-0188] の主張抜粋（および台帳本文 L-0188.md の主張文）には $C_{\\mathrm{CP}}(Z) := \\{a \\in Z : a \\text{ は } Z \\text{ で単一 CP 開近傍基を持つ}\\}$ とだけ書かれており、「単一 CP 開近傍基」の 4 条件（開性・点所属・細分性・CP 性）の展開式自体は明示されていない（[C-R42-18](1) の括弧書きと [L-0188] 証明ステップ 5 の置き換え説明により一致することは確認できる）。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 2 末尾に「（ここで単一 CP 開近傍基は [C-R42-18](1) の 4 条件であり、[L-0188] 証明ステップ 5 の定義と一致する）」と 1 行補う。"
+    },
+    {
+      "location": "ステップ 3（括弧書きの [L-0151](1) 言及）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "代替手段として「[L-0281](1) の代わりに [L-0151](1) を用いても同一の結論が得られる」と書かれているが、[L-0151] は依存欄にも渡された ledger 抜粋にもない（台帳本文 ledger/proofs/L-0151.md を確認したところ内容自体は正しい）。",
+      "counterexample": null,
+      "suggested_fix": "括弧書き「（なお [L-0281](1) の代わりに [L-0151](1) を用いても同一の結論が得られる）」を削除するか、依存欄に L-0151 を追加する。"
+    },
+    {
+      "location": "ステップ 3 末尾（非依存主張）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「以上はいずれも [L-0397]・[L-0423]・原論文未読文献に依存しない。」と主張しているが、渡された資料だけでは C-R42-01・C-R42-18 の証明と依存先、および L-0281 の依存先（L-0178, L-0179, L-0184, L-0192, L-0280 等）における推移的依存を確認できない（直接依存には L-0397・L-0423 が含まれないことのみ確認可能）。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 3 末尾を「直接引用した主張（[L-0048](2)・[L-0188]・[L-0281](1)・[C-R42-01]・[C-R42-18]）には [L-0397]・[L-0423] は含まれない（推移的依存は各補題の監査に従う）。」に差し替える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R42-01",
+    "C-R42-18",
+    "C-R42-07 ステップ 3 末尾の推移的非依存主張（C-R42-01・C-R42-18 および L-0281 の依存先 L-0178, L-0179, L-0184, L-0192, L-0280 に [L-0397]・[L-0423]・原論文未読文献が含まれないかは渡された資料から未確認）"
+  ],
+  "most_suspicious_step": "ステップ 2 の「平行移動 τ_f は開性・所属・細分性・任意合併と閉包の交換をすべて保存する」（具体展開の省略、および [L-0188] 側の単一 CP 開近傍基の展開が抜粋・主張文に明示されていない点）、ならびに仮定欄の「[C-R42-01]〜[C-R42-06] 経由」と依存欄の不整合。",
+  "details": "verdict は規則 3 による（同じラウンドの候補 C-R42-01, C-R42-18 を成立と仮定したため「前提つき合格」）。\n\n### 1. 全体評価\n- 数学的本体は完全に正しく、反例や重大・致命的な欠陥はない（規則 1 に非該当）。\n- 主張文の $\\mathcal{K}(2^\\omega)$ と $B(f; K, \\varepsilon)$ の範囲省略や仮定欄の経由先注記の不整合は、いずれも台帳（`[L-0048]` 冒頭）と依存欄への 1 行修正で解消する軽微な問題であり、書かれた段に反例はない。\n- ステップ 2 の自己同相写像による単一 CP 開近傍基の保存も 1〜2 行の標準展開で補える（規則 4 に非該当）。\n- 同じラウンドの候補 `[C-R42-01]`・`[C-R42-18]` を成立と仮定して検証したため、`notes-13.md` の規則 3 および「その他の規則」に従い `verdict` は **前提つき合格** とし、`unverified_premises` に両候補を記載した。\n- なお `lean/Proj/Defs.lean` および台帳本文 `ledger/proofs/L-0048.md`、`L-0188.md`、`L-0281.md`、`L-0151.md` を参照して主張・定義の整合を確認した（元の草稿は参照していない）。\n\n### 2. 各仮定・依存を外すと壊れる段\n- 仮定 `ZFC の選択公理（Classical.choice）`: 外すと、ステップ 1 の全 $s \\in \\{0,1\\}^{<\\mathbb{N}}$ にわたる全単射族 $(y^s)_s$ の同時選択と `[C-R42-18]`(1) 内の表示選択（さらに `[L-0048]` および `[L-0281]` 経由の `[L-0151]`(1) 内の選択）が壊れる。なお括弧書きにある `[C-R42-02]〜[C-R42-06]` はこの補題では直接未使用。\n- 依存 `[L-0048]`(2): 外すと、ステップ 3 の $Z_1$ の `Proj.IsM3`・非可算・非 $\\sigma$-離散・全点非第一可算・$T_3$ 性および主張の $Z_1$ の定義参照が壊れ、`[L-0281]`(1) の仮定 `Proj.IsM3` が確認できなくなる。\n- 依存 `[L-0188]`: 外すと、ステップ 2 および主張の $C_{\\mathrm{CP}}(Z_1)$ の定義が失われる。\n- 依存 `[L-0281]`(1): 外すと、ステップ 3 の $C_{\\mathrm{CP}}(Z_1) = Z_1 \\implies \\mathrm{Proj.IsM1}(Z_1)$ が壊れる（ただし台帳の `[L-0151]`(1) で代替可能）。\n- 依存 `[C-R42-01]`(c): 外すと、ステップ 1 の全単射番号づけ $i \\mapsto d_i$ および各 $s$ の $i \\mapsto y_i^s$ の存在保証が壊れ、`[C-R42-18]`(1) が適用できない。\n- 依存 `[C-R42-01]`(d): 外すと、ステップ 2 の平行移動 $\\tau_f : g \\mapsto g + f$ が $Z_1$ の自己同相写像であることの根拠が壊れる。\n- 依存 `[C-R42-18]`(1): 外すと、ステップ 1 の $\\mathbf{0} \\in Z_1$ における単一 CP 開近傍基 $\\mathcal{U}$ の存在が壊れ、ステップ 2 全体が成り立たない。\n- `[C-R42-18]`(2): 未使用。\n- `[L-0151]`(1)（ステップ 3 の括弧書き言及のみ）: 主線の論証では未使用（代替手段の注記）。\n\n### 3. 端ケース検査\n- 空空間 $Z_1 = \\emptyset$: 定数関数 $\\mathbf{0} \\in Z_1$ が存在するため $Z_1 \\neq \\emptyset$。\n- $f = \\mathbf{0}$: $\\tau_{\\mathbf{0}} = \\mathrm{id}_{Z_1}$ であり $\\tau_{\\mathbf{0}}(\\mathcal{U}) = \\mathcal{U}$ となって成立。\n- 空の族 $\\mathcal{U} = \\emptyset$: $\\mathbf{0} \\in Z_1 \\in \\tau_{Z_1}$ を細分する $U \\in \\mathcal{U}$ が存在するため $\\mathcal{U} \\neq \\emptyset$。\n- 空部分族 $\\mathcal{S} = \\emptyset \\subseteq \\tau_f(\\mathcal{U})$: $\\overline{\\bigcup \\emptyset} = \\overline{\\emptyset} = \\emptyset = \\bigcup_{V \\in \\emptyset} \\overline{V}$ より CP 性は成立（証明文で明示されていないため issue に計上）。\n- 各 $V \\in \\tau_f(\\mathcal{U})$ の非空性: $f = \\tau_f(\\mathbf{0}) \\in V$ ゆえ非空。\n- $K = \\emptyset$: $B(f; \\emptyset, \\varepsilon) = Z_1$ であり、$\\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ が $\\emptyset$ を含むか否かにかかわらず $Z_1$ の位相は同一。本補題は $B(f; K, \\varepsilon)$ の具体形を直接使わない。\n- 空列 $s = \\langle\\rangle$: `[C-R42-01]`(c) は $D = D_{\\langle\\rangle}$ を含む全 $s \\in \\{0,1\\}^{<\\mathbb{N}}$ について可算無限性を与えている。\n- 孤立点: `[L-0048]`(2) より全点非第一可算のため孤立点は存在しない。\n- 量化子の順序: `[C-R42-18]`(1) が $\\exists \\mathcal{U}$ を $\\forall f \\in Z_1$ の外で 1 つ与え、ステップ 2 が $\\forall f \\in Z_1$ に対して $\\tau_f(\\mathcal{U})$ を構成する。`[L-0188]` の $C_{\\mathrm{CP}}(Z_1)$ の定義は点ごとに存在を要求するため順序は正当。\n- 0 個の最大値／割り算: 本補題の証明には現れない。\n\n### 4. ステップ 2 の独立検証計算\n$\\tau_f : Z_1 \\to Z_1$, $\\tau_f(g) := g + f$ は `[C-R42-01]`(d) より自己同相写像である。$\\mathbb{R}$ 加法の可換性より各 $U \\in \\mathcal{U}$ について $\\tau_f(U) = \\{g + f : g \\in U\\} = \\{f + g : g \\in U\\} = f + U$。$\n(1) 開性: $U \\in \\tau_{Z_1}$ かつ $\\tau_f$ は開写像（連続全単射の逆 $\\tau_f^{-1}$ による逆像）ゆえ $\\tau_f(U) \\in \\tau_{Z_1}$。\n(2) 所属: $\\mathbf{0} \\in U$ より $f = \\mathbf{0} + f = \\tau_f(\\mathbf{0}) \\in \\tau_f(U)$。\n(3) 細分性: $O \\in \\tau_{Z_1}$, $f \\in O$ なら $\\tau_f$ の連続性より $\\tau_f^{-1}(O) \\in \\tau_{Z_1}$ かつ $\\mathbf{0} \\in \\tau_f^{-1}(O)$。$\\mathcal{U}$ の細分性からある $U \\in \\mathcal{U}$ で $U \\subseteq \\tau_f^{-1}(O)$、ゆえに $\\tau_f(U) \\subseteq O$。\n(4) CP 性: $\\mathcal{S} \\subseteq \\tau_f(\\mathcal{U})$ に対し $\\mathcal{S}' := \\{U \\in \\mathcal{U} : \\tau_f(U) \\in \\mathcal{S}\\} \\subseteq \\mathcal{U}$ とおくと $\\mathcal{S} = \\{\\tau_f(U) : U \\in \\mathcal{S}'\\}$。順像は任意合併と閉包（同相のため $\\overline{\\tau_f(A)} = \\tau_f(\\overline{A})$）を保存し、$\\mathcal{U}$ は CP なので $\\overline{\\bigcup_{V \\in \\mathcal{S}} V} = \\overline{\\tau_f(\\bigcup_{U \\in \\mathcal{S}'} U)} = \\tau_f(\\overline{\\bigcup_{U \\in \\mathcal{S}'} U}) = \\tau_f(\\bigcup_{U \\in \\mathcal{S}'} \\overline{U}) = \\bigcup_{U \\in \\mathcal{S}'} \\tau_f(\\overline{U}) = \\bigcup_{U \\in \\mathcal{S}'} \\overline{\\tau_f(U)} = \\bigcup_{V \\in \\mathcal{S}} \\overline{V}$。$\\mathcal{S} = \\emptyset$ でも両辺とも $\\emptyset$ で一致する。\n\n### 5. 引用の突き合わせ表\n| 引用箇所 | 引用先 | 証明が使っている形 | 相手の主張文が与えている形 | 判定 |\n|---|---|---|---|---|\n| ステップ 1 | `[C-R42-01]`(c) | 全単射 $i \\mapsto d_i : \\mathbb{N} \\to D$ および各 $s$ に対する全単射 $i \\mapsto y_i^s : \\mathbb{N} \\to D_s$ の存在 | 同一の記述あり（全 $s$ の同時選択は Classical.choice 経由） | 一致（同時選択の注記不足は軽微 issue） |\n| ステップ 1 | `[C-R42-18]`(1) | $\\mathbf{0} \\in Z_1$ における単一 CP 開近傍基 $\\mathcal{U} \\subseteq \\tau_{Z_1}$ の存在 | 同一（4 条件の括弧書き展開あり）。前提に Classical.choice と実数の Archimedes 性あり | 一致（前提候補のため `unverified_premises` に記載） |\n| ステップ 2 | `[C-R42-01]`(d) | 平行移動 $\\tau_f : g \\mapsto g + f$ が $Z_1$ の自己同相写像 | 同一の記述あり | 一致 |\n| ステップ 2 | `[L-0188]` | $C_{\\mathrm{CP}}(Z_1) = \\{f \\in Z_1 : f \\text{ は単一 CP 開近傍基を持つ}\\}$ の定義（4 条件が `[C-R42-18]`(1) と一致） | 主張文は用語のみ（4 条件は証明ステップ 5 で読み取り可） | 一部省略（軽微 issue 5 に計上） |\n| ステップ 3 | `[L-0048]`(2) | $Z_1$ は `Proj.IsM3` を満たす非可算・非 $\\sigma$-離散・全点非第一可算の $T_3$ 空間 | 同一（`Z_1` の定義は台帳 `L-0048.md` 冒頭に明記） | 一致 |\n| ステップ 3 | `[L-0281]`(1) | `Proj.IsM3(X)` に対し `Proj.IsM1(X)` $\\iff C_{\\mathrm{CP}}(X) = X$ | 同一（$X = \\emptyset$ も許し、`C_CP` は `[L-0188]`、`IsM1` は `SPEC.md` §2.4） | 一致 |\n| ステップ 3（括弧書き） | `[L-0151]`(1) | 全点が CP 開近傍基を持つ $M_3$ 空間は `Proj.IsM1` | 依存欄・抜粋になし（台帳 `L-0151.md` では一致確認） | 依存欄外言及（軽微 issue 6 に計上） |\n| ステップ 3 末尾 | `[L-0397]`・`[L-0423]`・原論文未読文献 | いずれにも依存しない | 直接引用にはなし。推移的依存は渡された資料からは未確認 | 未確認（軽微 issue 7・`unverified_premises` に計上） |\n\n### 6. 形式定義照合\n- `lean/Proj/Defs.lean` の `Proj.IsM1`（`T1Space X ∧ RegularSpace X ∧ ∃ ℬ, IsOpenBase ℬ ∧ IsSigmaClosurePreserving ℬ`）および `Proj.IsM3` は `SPEC.md` §2.4・§2.6 と一致しており、主張文の参照は正確。"
+}

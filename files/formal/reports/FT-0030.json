@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0030",
+  "round": "R18",
+  "lemma_id": "L-0216",
+  "provisional_id": "C-R17-01",
+  "decl": "Proj.L0216",
+  "stmt": "Proj.L0216.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0216.lean",
+  "proof_file": "lean/Proj/Lemmas/L0216.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0216.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R18 形式トラック（FORMAL_SLOTS = 1）。M₁ における Z₀(X) ⊆ C_CP(X) ⊆ A_H(X)（Z₀ ∩ E_¬CP = Z₀ ∩ K_H = ∅、0 次元 M₁ での C_CP = A_H = X、および可算 M₃ での C_CP = A_H = X を含む）を形式化した。盲目逆翻訳（762）および忠実度判定（763：`一致`, confidence 0.95）後に主張ファイルを凍結。8GB RAM 環境で leanchecker の省メモリ性を確保するため、Proj.Defs のみを import する自己完結 3 モジュール構成（Proj.Defs / Proj.Statements.L0216 / Proj.Lemmas.L0216）とし、L-0002 / L-0003 / L-0006 / L-0007 / L-0013 / L-0020 / L-0021 を private theorem としてインライン化。c21（764、2 反復）で sorry なく証明完了し、`check-ws.ps1 -Mode lemma -Ns Proj -Id L0216` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS、1m32s）を取得。"
+}

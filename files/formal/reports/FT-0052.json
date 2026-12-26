@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0052",
+  "round": "R41",
+  "lemma_id": "L-0395",
+  "provisional_id": "C-R30-06",
+  "decl": "Proj.L0395",
+  "stmt": "Proj.L0395.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0395.lean",
+  "proof_file": "lean/Proj/Lemmas/L0395.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0395.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R41 形式トラック。c20（1522）→ c03（1523）→ c04（1524、一致 0.95）→ 凍結 → c21（1525、3 反復・sorry 0）→ check-ws.ps1 1 回目で verified（標準 3 公理のみ）。Proj.Lemmas.L0394 のみを import し、L-0004/L-0005/L-0297（開部分空間・正則性不要）/L-0007/L-0013/L-0391 の必要部分を private 補題としてインライン化（Proj 閉包 7。全依存 import 時の 23 を回避、8GB RAM 方針）。(H15)＝L-0397 鎖の次段完了。"
+}

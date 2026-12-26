@@ -1,0 +1,9 @@
+{
+  "status": "完了",
+  "lean_file": "c:\\strategy-c\\m3-m1\\lean\\Proj\\Lemmas\\L0393.lean",
+  "remaining_sorry": 0,
+  "depends_on_unproved": [],
+  "obstacle": null,
+  "iterations_used": 4,
+  "notes": "Proj.L0393 : Proj.L0393.Stmt の完全な自己完結証明を c:\\strategy-c\\m3-m1\\lean\\Proj\\Lemmas\\L0393.lean に作成しました（1624行・90267バイト。長大で JSON 文字列に埋め込むとトークン上限による切り詰め・エスケープ破損の恐れがあるため lean_file には保存済み絶対パスを記載しています）。import は Proj.Statements.L0393, Mathlib.SetTheory.Cardinal.Order, Mathlib.Data.Nat.Pairing のみで Proj 閉包サイズは 3（L0393, Statements.L0393, Defs）。import Proj.Lemmas.* は一切使用せず、L-0007, L-0013, L-0024, L-0186, L-0390, L-0392 および必要な補助（L-0002, L-0003, L-0023, L-0035, L-0146 の V 構成, L-0270 の閉近傍基部分）をすべて private 宣言としてインライン化しました（L-0050 は L-0186 と共通の aux_adapted_cover で代替）。検証結果: (1) powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/solve/scripts/lake.ps1 build Proj.Lemmas.L0393 が exit code 0（2094 jobs, 4.0s, エラー 0 件, sorry 警告 0 件。既存の Mathlib module 警告および longDeclaration/longLine のスタイル警告のみ）。(2) lake.ps1 env lean --stdin による example : Proj.L0393.Stmt := Proj.L0393 および #print axioms Proj.L0393 が exit code 0、公理は [propext, Classical.choice, Quot.sound] のみ。(3) sorry, admit, axiom, native_decide, implemented_by, extern, #eval, run_cmd, initialize の出現 0 件。凍結ファイルは未編集。"
+}

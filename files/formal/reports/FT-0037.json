@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0037",
+  "round": "R25",
+  "lemma_id": "L-0286",
+  "provisional_id": "C-R22-12",
+  "decl": "Proj.L0286",
+  "stmt": "Proj.L0286.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0286.lean",
+  "proof_file": "lean/Proj/Lemmas/L0286.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0286.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R25 形式トラック。c20（1019）→ c03（1020）→ c04（1021、一致）→ 凍結 → c21（1022）→ check はメモリ確保の失敗で leanchecker が 2 回 fail → c21（1023）で依存を private 補題に取り込み、Proj の閉包を 10 から 4 に減らして verified。8GB の PC では Proj の閉包 10 でも失敗するので、依存は取り込む。"
+}

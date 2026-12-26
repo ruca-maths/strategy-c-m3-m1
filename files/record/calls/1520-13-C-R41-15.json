@@ -1,0 +1,72 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードで C-R41-15 の主張・仮定・依存・証明を元の文脈から切り離して単独検証した。主張 (1)〜(4) と証明の各段は一致している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "証明ステップ 9",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[C-R41-18]`(1) または (2) から $p \\in A_H(Y)$」は字義どおりには `[C-R41-18]`(2)（全層高さ高々 1 を仮定）を指してしまう。実際に必要なのは `[C-R41-18]`(1) または本補題 C-R41-15 の (2) である。",
+      "counterexample": null,
+      "suggested_fix": "`[C-R41-18]`(1) または本補題の (2) から $p \\in A_H(Y)$。"
+    },
+    {
+      "location": "依存欄",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "依存欄に `L-0184` が記載されているが、主張・証明のいずれの段からも参照されていない（高々可算な開近傍基から $p \\in A_H(Y)$ を導く段は `C-R41-18`(1) が直接担っている）。",
+      "counterexample": null,
+      "suggested_fix": "L-0002, L-0188, L-0281, L-0332, L-0414, L-0450, C-R41-05, C-R41-18"
+    },
+    {
+      "location": "主張冒頭および証明ステップ 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "ステップ 5 末尾の等式 $Y \\setminus (F_n \\setminus C_{n, r}) = W_n \\cup C_{n, r}$ は `[C-R41-05]`(1) の $Y = F_n \\sqcup W_n$（ゆえに $Y \\setminus F_n = W_n$）を用いているが引用が省略されている（主張冒頭の $T(p) = \\mathbb{N} \\setminus S(p)$ も同様）。また主張冒頭では記号 $[p]_n$ が `[C-R41-05]` の $[x]$ および `[C-R41-18]`(2) の $[x]_n$ から暗黙に継承されている。",
+      "counterexample": null,
+      "suggested_fix": "主張冒頭「`[C-R41-05]` の記号 $P_n^{\\max}, P_n^{\\min}, W_n, F_n$ を用い」に「（同値類は $[x]_n := q_n(x)$ と書く。`[C-R41-05]`(1) より $Y = F_n \\sqcup W_n$）」を添え、ステップ 5 末尾を「$= W_n \\cup C_{n, r}$（`[C-R41-05]`(1) より $Y \\setminus F_n = W_n$）。」とする。"
+    },
+    {
+      "location": "証明ステップ 6",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "ステップ 5 で $C_{n, r}, V_{n, r}$ を定めたのは $n \\in T_0$ のみだが、ステップ 6 の $\\mathcal{E}_{n, r}$ の定義文に「各 $n \\in T_0, r \\in \\mathbb{N}$ に対し」の範囲指定が省略されている（直後の $\\widetilde{\\mathcal{E}}_m$ の定義で $n \\in T_0$ の場合のみ $\\mathcal{E}_{n, r}$ を参照するため実質的な支障はない）。",
+      "counterexample": null,
+      "suggested_fix": "各 $n \\in T_0, r \\in \\mathbb{N}$ に対し $\\mathcal{E}_{n, r} := \\{\\operatorname{int}_Y(Q) \\cap V_{n, r} \\cap I : Q \\in \\mathcal{Q}_n,\\ p \\in \\operatorname{int}_Y(Q),\\ Q \\subseteq U_0,\\ C_{n, r} \\subseteq \\operatorname{int}_Y(Q)\\}$ とし、"
+    },
+    {
+      "location": "証明ステップ 7（場合 A・場合 B）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`Classical.choice` で各 $E \\in \\mathcal{S}$ に $Q_E \\in \\mathcal{Q}_n$ を選ぶ際、満たすべき定義条件（$E = \\operatorname{int}_Y(Q_E) \\cap V_{n, r} \\cap I$ および $C_{n, r} \\subseteq \\operatorname{int}_Y(Q_E)$）の明記が省略されている。また場合 B の「$(G \\cap b) \\cap V_{n, r}$ は非空開ゆえ $I$ と交わり $G \\cap E_0 \\neq \\emptyset$」では $b \\subseteq \\operatorname{int}_Y(Q_{E_0})$ による包含 $G \\cap b \\cap V_{n, r} \\cap I \\subseteq G \\cap E_0$ の 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "`Classical.choice` で各 $E \\in \\mathcal{S}$ に $E = \\operatorname{int}_Y(Q_E) \\cap V_{n, r} \\cap I$ かつ $C_{n, r} \\subseteq \\operatorname{int}_Y(Q_E)$ を満たす $Q_E \\in \\mathcal{Q}_n$ を選ぶ。……（場合 B）$(G \\cap b) \\cap V_{n, r}$ は非空開ゆえ $I$ と交わり、$b \\subseteq \\operatorname{int}_Y(Q_{E_0})$ より $G \\cap b \\cap V_{n, r} \\cap I \\subseteq G \\cap E_0$ なので $G \\cap E_0 \\neq \\emptyset$、"
+    },
+    {
+      "location": "証明ステップ 8（(3a)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\mathcal{B}_n$ が非空である理由（$p \\in a_n \\in \\tau_{a_n}$ を細分する元が存在する）、全射 $r \\mapsto C_{n, r}$ の取得に `Classical.choice` を用いる点、および $a_n$ 有限のとき $\\{p\\} = a_n \\setminus (a_n \\setminus \\{p\\}) \\in \\tau_{a_n}$ より $\\{\\{p\\}\\}$ が高々可算な開近傍基となる点が簡略化されている。",
+      "counterexample": null,
+      "suggested_fix": "高々可算な開近傍基 $\\mathcal{B}_n$ は $p \\in a_n \\in \\tau_{a_n}$ より非空ゆえ（`Classical.choice` により）全射 $r \\mapsto C_{n, r}$（$\\mathbb{N} \\to \\mathcal{B}_n$）がとれ、……（$a_n$ 有限なら `[L-0002]` の $T_1$ 性より $a_n \\setminus \\{p\\}$ が閉で $\\{p\\} \\in \\tau_{a_n}$、ゆえに $p$ は $a_n$ の孤立点で $\\{\\{p\\}\\}$ が高々可算な開近傍基）。"
+    },
+    {
+      "location": "証明ステップ 9（(4) 前半・後半）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$p \\in I$ の段で $\\{\\{p\\}\\}$ が高々可算な開近傍基である旨の再掲が省略されている。また (4) 後半の「(1) の $(U_0, T_0 := T(p))$ と (3a) から従う」は、$p \\in Y \\setminus I$ が $Y$ で高々可算な開近傍基を持つ場合は第 1 選言を使い、持たない場合に (1) と (3a) を使うという場合分けの明記が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "$p \\in I$ なら $\\{\\{p\\}\\}$ が高々可算な開近傍基ゆえ `[C-R41-18]`(1) より $p \\in A_H(Y)$。……後半は、各 $p \\in Y \\setminus I$ が $Y$ で高々可算な開近傍基を持たない場合に (1) の $U_0$ と $T_0 := T(p)$ をとれば (1b) から (2)(i) が、各 $n \\in T(p)$ の $a_n = [p]_n \\in P_n^{\\min}$ に対する仮定と (3a) から (2)(ii) が得られるので、前半の (4) より従う。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R41-05",
+    "C-R41-18"
+  ],
+  "most_suspicious_step": "ステップ 7(c)（$\\mathcal{E}_{n, r}$ の単一 CP 性の検証）：$x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{S})$ から $x \\in \\operatorname{cl}_Y(V_{n, r}) \\subseteq W_n \\cup C_{n, r}$ を得て、場合 A（$x \\in C_{n, r}$）と場合 B（$x \\in W_n$）に分ける段。$x \\in \\operatorname{cl}_Y(V_{n, r}) \\setminus V_{n, r}$ でも $G \\cap \\operatorname{int}_Y(Q_{E_0})$（場合 A）や $G \\cap b$（場合 B）が $x$ の開近傍であるため $V_{n, r}$ と非空で交わり、開集合の交わりとして稠密集合 $I$ と交わることを確認した。",
+  "details": "verdict は規則 3 による\n\n### 判定理由（`notes-13.md` 規則 1〜5）\n- 規則 1：severity が「重大」「致命的」の issue はない。\n- 規則 2：主張・仮定の文に字義どおり誤っている部分はない。記号 $[p]_n$ は依存先の `[C-R41-18]`(2) で定義されており、`[C-R41-05]` の $[x]$ の層 $n$ 版として明確だが、主張冒頭に 1 行添えることを軽微な issue に挙げた。\n- 規則 3：主張は正しく、見つけた issue はすべて証明・依存欄・冒頭の 1 行修正で解消できる（書かれた段に反例はない）。同ラウンド候補 `C-R41-05`・`C-R41-18` の成立を仮定したため、verdict は **「前提つき合格」**、`unverified_premises` は `[\"C-R41-05\", \"C-R41-18\"]` とした。\n\n### 依存補題・引用の突合\n- `L-0002`（非形式検証済み/形式検証済み）：$M_3 \\implies T_3$（$T_1$ かつ正則）。Step 4（$U_0 \\setminus \\{q\\}$ の開性）、Step 5（閉集合 $K_{n,r}$ と点 $p$ の分離）、Step 7（$\\{p\\}$ の閉性）、Step 8（有限 $a_n$ で $a_n \\setminus \\{p\\}$ の閉性）で使用。仮定（$M_3$）充足。\n- `L-0184`（非形式検証済み/未着手）：**未使用**（削除推奨）。\n- `L-0188`（非形式検証済み/形式検証済み）：$A_H(Z), K_H(Z)$ 等の定義。主張 (2) で参照。\n- `L-0281`（非形式検証済み/未着手）：(1) $M_3$ 空間（$X=\\emptyset$ を許す）で $K_H(X)=\\emptyset \\iff \\mathrm{Proj.IsM1}(X)$。Step 9 で使用。仮定充足。\n- `L-0332`（非形式検証済み/未着手）：(b) 可分 $M_3$ 空間（$Y=\\emptyset$ を許す）は閉集合の可算ネットワークを持つ。Step 1 で使用。$I$ が高々可算かつ稠密なので仮定充足。\n- `L-0414`（非形式検証済み/未着手）：(1) $\\mathrm{P^*_\\sigma}(K) \\iff \\mathrm{P^*_1}(K)$、(3c) $\\mathrm{P^*_1}(\\{p\\}) \\iff p \\in A_H(Y)$。Step 7 で閉集合 $K=\\{p\\}$ に適用。仮定（$M_3$、$I$ 稠密、$K$ 閉）充足。\n- `L-0450`（非形式検証済み/未着手）：`Type 0` で可算ネットワークを持つ空間の単一閉 CP 族 $\\mathcal{Q}_n$ から原子集合 $P_n$ と (5) の半順序 $(P_n, \\le_n)$。主張・Step 1 で使用。仮定充足。\n- `C-R41-05`（同ラウンド候補・前提つき合格の前提）：(1) $Y=F_n \\sqcup W_n$（主張冒頭の $T(p)=\\mathbb{N}\\setminus S(p)$ と Step 5 の $Y\\setminus F_n=W_n$）、(2) $b\\in P_n^{\\max}$ は開（Step 2, Step 7 場合 B）、(3) $a_n$ と $F_n\\setminus a_n$ は閉（Step 5）、(4) $x\\in Q \\implies [x]\\subseteq Q$ および $x\\in W\\cap Q \\implies [x]\\subseteq \\operatorname{int}_Y(Q)$（Step 3, Step 7 場合 B）。仮定（`Type 0`、可算ネットワーク、単一閉 CP 族、高さ $\\le 2$）充足。\n- `C-R41-18`（同ラウンド候補・前提つき合格済み）：(1) $M_3$ 空間で高々可算な開近傍基を持つ点 $p$ は $p \\in A_H(Y)$。Step 9 で使用（Step 9 の「(2)」は本補題の (2) の誤記）。仮定充足。\n- 禁止項目（`L-0161`, `Q-0019`, 非 $M_1$ での `L-0109`(iii), `L-0246`(1), `L-0252`(2)）および `[L-0397]`, `[L-0423]` の直接・直接的引用先依存はいずれもなし（`L-0281, L-0332, L-0414, L-0450` の依存欄にも `L-0397, L-0423` は含まれないことをヘッダで確認した）。\n\n### 各仮定を外すとどの段が壊れるか\n- `$(Y, \\tau_Y)$ が Type 0`：`L-0450` および `C-R41-05` の前提が崩れ、Step 1 の適用（$(P_n, \\le_n)$ と分解）が壊れる。\n- `$(Y, \\tau_Y)$ が M_3 空間`：Step 1（`L-0332`(b)）、Step 4/5/7/8（`L-0002` の $T_1$・正則性）、Step 7（`L-0414`）、Step 9（`C-R41-18`(1) と `L-0281`(1)）が壊れる。\n- `$I = \\mathrm{Iso}(Y)$ が高々可算`：可分性が崩れ、Step 1 の `L-0332`(b) による可算ネットワーク取得が壊れる。\n- `$I = \\mathrm{Iso}(Y)$ が Y で稠密`：Step 7 の `L-0414` の前提、Step 7(a) の $p \\in \\operatorname{cl}_Y(E)$、および Step 7(c) 場合 A・B の $I$ との交わり判定が壊れる。\n- `$\\mathcal{Q} = \\bigcup_n \\mathcal{Q}_n$ が閉集合の \\sigma-CP 準基`：閉性や単一 CP 層性を外すと Step 1（`L-0450`, `C-R41-05`）と Step 7(c) 場合 B の $\\bigcup_{E \\in \\mathcal{S}} Q_E$ の閉性が壊れ、準基性を外すと Step 3 の (1b) および Step 4 の (1c) が壊れる。\n- `全 n で (P_n, \\le_n) が高さ高々 2`：Step 1 の `C-R41-05` の前提が崩れ、$W_n$ 原子の開性（Step 2, Step 7(c) 場合 B）と $a_n, F_n \\setminus a_n$ の閉性（Step 5）が壊れる。\n- `選択公理（Classical.choice）`：Step 5 の $(V_{n,r}, G_{n,r})$ 選択、Step 7(c) の $Q_E$ 選択、Step 8(3a) の全射 $r \\mapsto C_{n,r}$、および `L-0450`・`C-R41-18` の適用が壊れる。\n- `（(1)）p が高々可算な開近傍基を持たない`：Step 2 で $\\mathcal{U}_S$ が開近傍基でないと結論できず、(1a) の $U_0$ 存在が壊れる。\n- `（(2)(i)）U_0 内の任意開近傍を T_0 層で細分できる`：Step 7(b) の細分性が壊れる。\n- `（(2)(ii)）条件 (\\dagger_{n,p})`：Step 5〜6 の $V_{n,r}, \\mathcal{E}_{n,r}$ 構成、Step 7(b) の細分性、および Step 7(c) 場合 A の $x \\in C_{n,r} \\subseteq \\operatorname{int}_Y(Q_{E_0})$ が壊れる。\n- `（(4) 前半）全 p \\in Y \\setminus I での選言仮定`：Step 9 の $K_H(Y)=\\emptyset$ が導けず `Proj.IsM1(Y)` が壊れる。\n- `（(4) 後半）全 n, a \\in P_n^{\\min} で (a, \\tau_a) が第一可算または有限`：Step 9 後半での (3a) 適用が壊れる。\n\n### ステップごとの検査と端の場合\n- Step 1：可分 $M_3$ より `L-0332`(b) で閉可算ネットワークが得られ、`L-0450`・`C-R41-05` が各 $\\mathcal{Q}_n$ に適用できる。$Y=\\emptyset$ でも成立。\n- Step 2：$p \\in I$ なら $\\{\\{p\\}\\}$ がサイズ 1 の開近傍基なので対偶より $p \\in Y \\setminus I$。$n \\in S(p)$ なら $[p]_n \\in P_n^{\\max}$ は `C-R41-05`(2) で開かつ $p$ を含み、$S(p) \\subseteq \\mathbb{N}$ より $\\mathcal{U}_S$ は高々可算。よって開近傍基でなく、ある $U_0 \\in \\tau_Y$（$p \\in U_0$）で全 $n \\in S(p)$ に対し $[p]_n \\not\\subseteq U_0$。**$S(p)=\\emptyset$** では $\\mathcal{U}_S=\\emptyset$ で $U_0:=Y$ が成立（(1a) 空虚に真）。**$\\mathcal{Q}_n=\\emptyset$（高さ 1）** では $Y \\neq \\emptyset$ なら $[p]_n=Y$ で $n \\in S(p)$ となり、$U_0 \\subsetneq Y$ となるだけで矛盾しない。\n- Step 3：$p \\in U \\subseteq U_0$（$U \\in \\tau_Y$）に準基性を適用して $p \\in \\operatorname{int}_Y(Q) \\subseteq Q \\subseteq U$（$Q \\in \\mathcal{Q}_n$）。`C-R41-05`(4) より $[p]_n \\subseteq Q \\subseteq U_0$ なので (1a) から $n \\notin S(p)$、すなわち $n \\in T(p)$。**$S(p)=\\emptyset$** でも $T(p)=\\mathbb{N}$ で成立。\n- Step 4：$U=U_0$ に (1b) を適用して **$T(p) \\neq \\emptyset$** を得る（(1) の仮定下では **$T(p)=\\emptyset$** は起こらない）。$q \\in Y \\setminus \\{p\\}$ に対し `L-0002`（$T_1$）より $U_0 \\setminus \\{q\\} \\in \\tau_Y$ が $p$ を含み $\\subseteq U_0$、よって (1b) と `C-R41-05`(4) から $q \\notin [p]_n$ なる $n \\in T(p)$ を得る。全 $n \\in T(p)$ で $p \\in [p]_n$ かつ $T(p)\\neq\\emptyset$ なので $\\bigcap_{n \\in T(p)} [p]_n = \\{p\\}$。\n- Step 5：$n \\in T_0 \\subseteq T(p)$ より $a_n = [p]_n \\in P_n^{\\min}$ かつ $p \\in a_n \\subseteq F_n$。$C_{n,r} = O_{n,r} \\cap a_n$（$O_{n,r} \\in \\tau_Y$）に対し集合等式 $(F_n \\setminus a_n) \\cup ((Y \\setminus O_{n,r}) \\cap a_n) = F_n \\setminus C_{n,r}$ は $a_n \\subseteq F_n$ から直接成立する。`C-R41-05`(3) より $a_n$ と $F_n \\setminus a_n$ が閉、$(Y \\setminus O_{n,r}) \\cap a_n$ も閉ゆえ $K_{n,r}$ は閉。$p \\in C_{n,r}$ より $p \\notin K_{n,r}$。**$K_{n,r} = \\emptyset$** では $V_{n,r}=Y, G_{n,r}=\\emptyset$ として $\\operatorname{cl}_Y(V_{n,r}) = Y = W_n \\cup F_n = W_n \\cup C_{n,r}$ が成立。一般には `L-0002` の正則性と `Classical.choice` で互いに素な $V_{n,r}, G_{n,r} \\in \\tau_Y$ を選び、$\\operatorname{cl}_Y(V_{n,r}) \\subseteq Y \\setminus G_{n,r} \\subseteq Y \\setminus (F_n \\setminus C_{n,r}) = (Y \\setminus F_n) \\cup C_{n,r} = W_n \\cup C_{n,r}$。\n- Step 6：全単射 $\\psi: \\mathbb{N} \\to \\mathbb{N} \\times \\mathbb{N}$ による再添字化は標準的。各 $\\widetilde{\\mathcal{E}}_m \\subseteq \\mathcal{P}(I)$。**$n \\notin T_0$** または **$\\mathcal{E}_{n,r}=\\emptyset$** では空族で問題なし。\n- Step 7：`L-0414` を閉集合 $K=\\{p\\}$（`L-0002` の $T_1$ 性）に適用。(a) $p \\in G \\cap \\operatorname{int}_Y(Q) \\cap V_{n,r}$ は非空開ゆえ稠密な $I$ と交わり、$G \\cap E \\neq \\emptyset$。(b) $p \\in U \\cap U_0 \\subseteq U_0$ に (i)(ii) を適用して $E \\in \\mathcal{E}_{n,r}$ かつ $E \\subseteq \\operatorname{int}_Y(Q) \\subseteq Q \\subseteq U$ を得る（なお **$T_0 = \\emptyset$** は (i) を $U=U_0$ に適用して矛盾するので (2) の仮定は $T_0 \\neq \\emptyset$ を含意し、仮に空なら (2) は空虚に真）。(c) **$n \\notin T_0$** または **$\\mathcal{S}=\\emptyset$** では $\\operatorname{cl}_Y(\\emptyset)=\\emptyset$ で自明。非空 $\\mathcal{S} \\subseteq \\mathcal{E}_{n,r}$ と $x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{S})$ に対し、$x \\in \\operatorname{cl}_Y(V_{n,r}) \\subseteq W_n \\cup C_{n,r}$。場合 A（$x \\in C_{n,r}$）：任意の $E_0 \\in \\mathcal{S}$ をとると $x \\in \\operatorname{int}_Y(Q_{E_0})$。任意の開近傍 $G \\ni x$ で $G \\cap \\operatorname{int}_Y(Q_{E_0})$ は $x$ の開近傍ゆえ $V_{n,r}$ と交わり、開集合 $(G \\cap \\operatorname{int}_Y(Q_{E_0})) \\cap V_{n,r}$ は非空なので $I$ と交わる。すなわち $G \\cap E_0 \\neq \\emptyset$ ゆえ $x \\in \\operatorname{cl}_Y(E_0)$。場合 B（$x \\in W_n$）：$\\bigcup \\mathcal{S} \\subseteq \\bigcup_{E \\in \\mathcal{S}} Q_E$ は $\\mathcal{Q}_n$ の閉単一 CP 性より閉ゆえ $x \\in Q_{E_0}$ なる $E_0 \\in \\mathcal{S}$ が存在。`C-R41-05`(2)(4) より $b=[x]_n \\in P_n^{\\max}$ は $x \\in b \\in \\tau_Y$ かつ $b \\subseteq \\operatorname{int}_Y(Q_{E_0})$。任意の開近傍 $G \\ni x$ で $(G \\cap b) \\cap V_{n,r}$ は非空開ゆえ $I$ と交わり、$b \\subseteq \\operatorname{int}_Y(Q_{E_0})$ より $G \\cap E_0 \\neq \\emptyset$ ゆえ $x \\in \\operatorname{cl}_Y(E_0)$。逆包含は単調性より自明。よって $\\mathrm{P^*_\\sigma}(\\{p\\})$ が成り立ち、`L-0414`(1)(3c) から $p \\in A_H(Y)$。\n- Step 8：(3a) 非空な高々可算開近傍基 $\\mathcal{B}_n$ の全射列挙で条件 $(\\dagger_{n,p})$ を確認。$a_n=\\{p\\}$・有限・孤立点・第一可算のいずれも包含関係は正しい。(3b) 定数列 $C_{n,r}:=a_n$ で自明（条件を満たす $Q$ が無い場合も空虚に真）。\n- Step 9：**$Y=\\emptyset$** では $K_H(Y)=\\emptyset$ が空虚に成立し `L-0281`(1) より `Proj.IsM1(Y)`。**全層高さ $\\le 1$** では全 $n$ で $P_n^{\\min}=\\emptyset, T(p)=\\emptyset$ なので (1c) の対偶より全点が可算開近傍基を持ち、(4) 後半の仮定も空虚に満たされ `Proj.IsM1(Y)`。一般には $p \\in I$ は `C-R41-18`(1)、$p \\in Y \\setminus I$ は `C-R41-18`(1) または本補題の (2) から $p \\in A_H(Y)$、よって $K_H(Y)=\\emptyset$ となり `L-0281`(1) から `Proj.IsM1(Y)`。後半は、可算開近傍基を持たない $p \\in Y \\setminus I$ に (1) と $T_0:=T(p)$ と (3a) を適用すれば前半へ帰着する。"
+}

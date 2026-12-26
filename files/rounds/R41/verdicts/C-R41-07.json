@@ -1,0 +1,67 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードで C-R41-07 の主張 1〜5 のすべてを個別に検証した。主張 1〜5 はすべて真であり、書かれた証明の論理は本質的に正しい（反例なし・重大な穴なし）。[L-0219] の定義参照（閉包保存性）が依存欄・仮定欄から漏れている点、標準記法 s^\\frown 0^\\omega 等の明示省略、および各段の 1 行補足が挙げられるが、いずれも 1 行修正で解消する軽微なものである。",
+  "verdict": "合格",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "主張・仮定・依存欄（[L-0219] の定義参照と CP の意味）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "主張は C_{\\mathrm{CP}}(X) を [L-0219] の定義（単一の閉包保存開近傍基を持つ点の全体）としており、証明 5 は閉包保存性（\\operatorname{cl}(\\bigcup \\mathcal{S}) = \\bigcup_{V \\in \\mathcal{S}} \\operatorname{cl}(V)）を用いている。しかし (a) L-0219 は ## 依存 に記載されておらず、## 仮定 は「[L-0039] と [L-0062] の記号と結論のみを用いる」と記している（定理本体ではなく定義参照のみである点は区別が必要）、(b) [L-0219] の主張の文自体は「単一 CP 開族」と略記しており「CP ＝ 閉包保存（任意部分族の和の閉包が各元の閉包の和に等しい）」という定義式は [L-0219] の主張文には書かれていない（[L-0397] の主張文には書かれているが標準定義である）。",
+      "counterexample": null,
+      "suggested_fix": "## 依存 に「L-0219（定義参照のみ）」を追加し、## 仮定 を「[L-0039] と [L-0062] の記号と結論、および [L-0219] の C_{\\mathrm{CP}} の定義（閉包保存性＝任意部分族 \\mathcal{S} に対し \\operatorname{cl}(\\bigcup \\mathcal{S}) = \\bigcup_{U \\in \\mathcal{S}} \\operatorname{cl}(U)）のみを用いる。」に差し替える。"
+    },
+    {
+      "location": "主張・証明 2・3・4（連接記法と長さ 1 の列の記法）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "s^\\frown 0^\\omega、u^\\frown (b(|u|)+1)^\\frown 0^\\omega、\\langle k \\rangle は Baire 空間論で標準的かつ一意な記法だが、C-R41-07 本文および [L-0039] の主張文に明示的な定義がない。",
+      "counterexample": null,
+      "suggested_fix": "主張の冒頭に「ここで s^\\frown 0^\\omega は i < |s| で s(i)、i \\ge |s| で 0 をとる列（同様に u^\\frown a^\\frown 0^\\omega は i < |u| で u(i)、i = |u| で a、i > |u| で 0 をとる列）、\\langle k \\rangle \\in \\mathbb{N}^1 は長さ 1 の列 (k) を表す。」の 1 行を追加する。"
+    },
+    {
+      "location": "証明 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "[L-0062](1) を適用するための仮定確認（\\mathbb{P} \\neq \\emptyset（例：0^\\omega \\in \\mathbb{P}）、\\mathbb{R} は通常距離 d(a,b) = |a-b| を持つ距離空間、一点集合 \\{x\\} は非空コンパクト）と、\\mathrm{ev}_x の連続性への最終 1 行（f(x) を含む任意の開集合 U \\subseteq \\mathbb{R} に対し (f(x)-\\varepsilon, f(x)+\\varepsilon) \\subseteq U なる \\varepsilon > 0 をとれば B_{\\mathbb{R}}(f; \\{x\\}, \\varepsilon) \\subseteq \\mathrm{ev}_x^{-1}(U)）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "証明 1 を「\\mathbb{P} \\neq \\emptyset（0^\\omega \\in \\mathbb{P}）、\\mathbb{R} は通常距離 d(a,b)=|a-b| の距離空間、\\{x\\} は非空コンパクトなので [L-0062](1) より、任意の f \\in E と f(x) \\in U なる開集合 U \\subseteq \\mathbb{R} に対し (f(x)-\\varepsilon, f(x)+\\varepsilon) \\subseteq U なる \\varepsilon > 0 をとれば、f の開近傍 B_{\\mathbb{R}}(f; \\{x\\}, \\varepsilon) = \\{g \\in E : |f(x) - g(x)| < \\varepsilon\\} は \\mathrm{ev}_x^{-1}(U) に含まれる。よって \\mathrm{ev}_x は連続である。」に差し替える。"
+    },
+    {
+      "location": "証明 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "\\operatorname{int} K \\neq \\emptyset から [u] \\subseteq K を得る際に、点 x \\in \\operatorname{int} K を取って開集合 \\operatorname{int} K に開基性を適用し x \\in [u] \\subseteq \\operatorname{int} K \\subseteq K を得る 1 行が圧縮されている。",
+      "counterexample": null,
+      "suggested_fix": "「仮に \\operatorname{int} K \\neq \\emptyset なら x \\in \\operatorname{int} K をとり、\\operatorname{int} K が開なので [L-0039](1) より x \\in [u] \\subseteq \\operatorname{int} K \\subseteq K なる u \\in \\mathbb{N}^{<\\mathbb{N}} があり、」に差し替える。"
+    },
+    {
+      "location": "証明 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) 各 \\mathbb{N}^k の可算性（k=0 は単元集合、k \\ge 1 は可算集合の有限積）と可算和の可算性、(b) T_{\\mathrm{nz}} \\subseteq \\mathbb{N}^{<\\mathbb{N}} より \\psi(T_{\\mathrm{nz}}) \\subseteq D であること、(c) 全射性で m := \\max\\{i \\in \\mathbb{N} : x(i) \\neq 0\\} が存在する理由（x \\neq 0^\\omega より非空、x = s^\\frown 0^\\omega により i \\ge |s| で x(i) = 0 ゆえ上界あり／有限）、および単射性で u \\in T_{\\mathrm{nz}} \\setminus \\{\\langle\\rangle\\} から |u|-1 = \\max\\{i : x(i) \\neq 0\\} となる 1 行（x(|u|-1) = u(|u|-1) \\neq 0 かつ i \\ge |u| で x(i) = 0）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「各 \\mathbb{N}^k（k=0 は単元集合、k \\ge 1 は可算集合の有限積）は可算ゆえ可算和 \\mathbb{N}^{<\\mathbb{N}} は可算であり、… T_{\\mathrm{nz}} \\subseteq \\mathbb{N}^{<\\mathbb{N}} より \\psi(T_{\\mathrm{nz}}) \\subseteq D。全射性：x = s^\\frown 0^\\omega \\in D が 0^\\omega なら \\psi(\\langle\\rangle) = x；x \\neq 0^\\omega なら \\{i \\in \\mathbb{N} : x(i) \\neq 0\\} は非空かつ i \\ge |s| で x(i)=0 ゆえ有限（上界あり）だから最大元 m が存在し、u := (x(0), \\dots, x(m)) \\in T_{\\mathrm{nz}}（|u|=m+1 \\ge 1, u(m)=x(m)\\neq 0）が \\psi(u)=x を満たす。単射性：… u, v \\neq \\langle\\rangle なら x(|u|-1)=u(|u|-1)\\neq 0 かつ i \\ge |u| で x(i)=0 より |u|-1 = \\max\\{i : x(i) \\neq 0\\} であり、同様に |v|-1 とも一致する。」に差し替える。"
+    },
+    {
+      "location": "証明 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) \\mathcal{V} が h(a) の開近傍基となる理由（各 h(U) は開かつ h(a) を含み、開 O \\ni h(a) に対し U \\subseteq h^{-1}(O) なる U \\in \\mathcal{U} で h(U) \\subseteq O）、(b) \\bigcup \\mathcal{S} = h(\\bigcup \\mathcal{A}) かつ \\{h(U) : U \\in \\mathcal{A}\\} = \\mathcal{S}、および像が任意和と可換である段 h(\\bigcup_{U \\in \\mathcal{A}} \\operatorname{cl}_X(U)) = \\bigcup_{U \\in \\mathcal{A}} \\operatorname{cl}_Y(h(U))、(c) h^{-1}(C_{\\mathrm{CP}}(Y)) \\subseteq C_{\\mathrm{CP}}(X) の両辺に h を施して C_{\\mathrm{CP}}(Y) \\subseteq h(C_{\\mathrm{CP}}(X)) を得る段、(d) 括弧書きの C_{\\mathrm{CP}}(X)=X \\iff C_{\\mathrm{CP}}(Y)=Y が h の全単射性（h(X)=Y）から従う 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「h は同相ゆえ各 h(U) は開かつ h(a) \\in h(U) であり、任意の開 O \\ni h(a) に対し h^{-1}(O) は開で a \\in h^{-1}(O) なので U \\subseteq h^{-1}(O) なる U \\in \\mathcal{U} をとれば h(U) \\subseteq O、したがって \\mathcal{V} は h(a) の開近傍基である。定義より \\bigcup \\mathcal{S} = h(\\bigcup \\mathcal{A}) かつ \\{h(U) : U \\in \\mathcal{A}\\} = \\mathcal{S} ゆえ、同相性（像が閉包および任意和と可換）と \\mathcal{U} の CP 性から \\operatorname{cl}_Y(\\bigcup \\mathcal{S}) = h(\\operatorname{cl}_X(\\bigcup \\mathcal{A})) = h(\\bigcup_{U \\in \\mathcal{A}} \\operatorname{cl}_X(U)) = \\bigcup_{U \\in \\mathcal{A}} \\operatorname{cl}_Y(h(U)) = \\bigcup_{V \\in \\mathcal{S}} \\operatorname{cl}_Y(V)。h^{-1} にも適用して h^{-1}(C_{\\mathrm{CP}}(Y)) \\subseteq C_{\\mathrm{CP}}(X)、両辺に h を施して C_{\\mathrm{CP}}(Y) = h(h^{-1}(C_{\\mathrm{CP}}(Y))) \\subseteq h(C_{\\mathrm{CP}}(X)) を得る。さらに全単射 h により h(X)=Y なので C_{\\mathrm{CP}}(X)=X \\iff h(C_{\\mathrm{CP}}(X))=h(X) \\iff C_{\\mathrm{CP}}(Y)=Y。」に差し替える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R41-07",
+      "verdict": "合格",
+      "confidence": 0.94
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "主張 5 における単一 CP 開族の定義参照（[L-0219] が依存欄に未記載かつ閉包保存性の式が [L-0219] の主張文で略記されている点）、および証明 4 の m := \\max\\{i \\in \\mathbb{N} : x(i) \\neq 0\\} の存在根拠（非空かつ有限性）。いずれも確認の結果、完全に成り立つ。",
+  "details": "verdict は規則 3 による\n\n### 規則の当てはめ\n- 規則 1: `重大` / `致命的` な issue はない（主張 1〜5 はすべて真で、反例も本質的な穴もない）。\n- 規則 2: `s^\\frown 0^\\omega`、`u^\\frown (b(|u|)+1)^\\frown 0^\\omega`、`\\langle k \\rangle` および「閉包保存」は数学的に標準的かつ一意な記法・用語であり、主張 1〜5 に字義どおり偽となる部分はない。`[L-0219]` の依存欄漏れも定義参照に関する 1 行修正で解消する。\n- 規則 3: 主張の文は正しく、検出された issue はすべて「証明または依存欄に 1 行足せば済み、書かれた段に反例がない」ものである。また同一ラウンドの未検証候補を仮定していない（参照台帳補題は `L-0039`［非形式検証済み／形式検証済み］、`L-0062`［非形式検証済み／未着手］、定義参照先 `L-0219`［非形式検証済み／未着手］）。よって verdict は「合格」。\n\n### 引用の突き合わせ表\n| 引用箇所 | 引用先 | 使った性質 | 主張の文に含まれるか |\n|---|---|---|---|\n| 主張: $C_{\\mathrm{CP}}(X)$ の定義 | `[L-0219]` | 単一の閉包保存開近傍基を持つ点の全体（$\\operatorname{cl}(\\bigcup \\mathcal{S})=\\bigcup_{V \\in \\mathcal{S}} \\operatorname{cl}(V)$） | 一部不足: `[L-0219]` の主張は「単一 CP 開族」と略記し、閉包保存の等式自体は明記していない（かつ `## 依存` に未記載）。`issues[0]` 参照 |\n| 証明 1 | `[L-0062]`(1) | 非空コンパクト $K=\\{x\\}$ に対する $B_{\\mathbb{R}}(f; \\{x\\}, \\varepsilon)=\\{g \\in E : |g(x)-f(x)|<\\varepsilon\\}$ が $f$ の開近傍 | 含まれる（`基本開近傍系` と明記） |\n| 証明 2（閉性・上界） | `[L-0039]`(3) | コンパクト $K \\subseteq \\mathbb{P}$ は閉かつ $\\exists b \\in \\mathbb{N}^{\\mathbb{N}},\\ K \\subseteq K_b$ | 含まれる |\n| 証明 2（開基） | `[L-0039]`(1) | $\\{[u] : u \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は $\\mathbb{P}$ の開基 | 含まれる |\n| 証明 3（開性・開基） | `[L-0039]`(1) | $[s]$ は clopen（開）、$\\{[u]\\}$ は開基 | 含まれる |\n| 証明 4（記号） | `[L-0039]` | $\\mathbb{N}^{<\\mathbb{N}} = \\bigcup_{k \\in \\mathbb{N}} \\mathbb{N}^k$、$\\langle\\rangle$、$|s|$ | 含まれる |\n\nなお `[L-0397]` および `[L-0423]` の結論は一切使用されていない。\n\n### 各仮定を外すとどの段が壊れるか\n- `[L-0039]` の記号と結論: 外すと、主張 2 の閉性・上界 $K_b$・円筒 $[u] \\subseteq K$ の存在、主張 3 の $[s]$ の開性・円筒 $[u] \\subseteq W$ の存在、主張 4 の $\\mathbb{N}^{<\\mathbb{N}} = \\bigcup_{k \\in \\mathbb{N}} \\mathbb{N}^k$ および記号定義が根拠を失い壊れる（主張 1・5 は影響しない）。\n- `[L-0062]` の記号と結論: 外すと、証明 1 の $B_{\\mathbb{R}}(f; \\{x\\}, \\varepsilon)$ が $f$ の開近傍である根拠が失われ壊れる（ただしコンパクト開位相の準開基 $M(\\{x\\}, U)$ から直接証明可能で、主張 2〜5 は影響しない）。\n- 「`[L-0397]` および `[L-0423]` には依存しない」: 未使用（非依存の制約条件）。\n- $\\mathbb{P} \\neq \\emptyset$（暗黙、$0^\\omega \\in \\mathbb{P}$）: 外すと `[L-0062]` の適用仮定「非空」が満たされず証明 1 が適用不能になる。\n- $\\mathbb{R}$ が通常距離 $d(a,b)=|a-b|$ を持つ距離空間であること（暗黙）: 外すと証明 1 の `[L-0062]`(1) の距離球 $B_{\\mathbb{R}}(f; \\{x\\}, \\varepsilon)$ が定義・適用できず壊れる。\n- $\\mathbb{P}$ が離散 $\\mathbb{N}$ の可算直積位相であること: 外すと `[L-0039]` が適用できず主張 2・3 が壊れる（例：密着位相なら $K=\\mathbb{P}$ はコンパクトだが $\\operatorname{int} K = \\mathbb{P} \\neq \\emptyset$）。\n- $E = C_k(\\mathbb{P}, \\mathbb{R})$ がコンパクト開位相であること: 外すと証明 1 の $\\mathrm{ev}_x$ の連続性が壊れる（例：$E$ が密着位相なら定数でない評価写像は不連続）。\n- 主張 2 で $K$ がコンパクトであること: 外すと主張 2 が壊れる（例：$K=[0]$ は開かつ閉で $\\operatorname{int} K = [0] \\neq \\emptyset$；$K=D$ は非閉）。\n- 主張 4 の $T_{\\mathrm{nz}}$ における末尾非零条件 $u(|u|-1) \\neq 0$: 外すと $\\psi$ の単射性が壊れる（例：$\\psi(\\langle\\rangle) = 0^\\omega = \\psi(\\langle 0 \\rangle)$）。\n- 主張 4 の $T_{\\mathrm{nz}}$ が $\\langle\\rangle$ を含むこと: 外すと $\\psi$ の全射性が壊れる（$0^\\omega \\in D$ が像に入らない）。\n- 主張 5 で $h : X \\to Y$ が同相写像であること: 連続全単射だけでは開写像性および $h(\\operatorname{cl}_X(A))=\\operatorname{cl}_Y(h(A))$ が失われ、証明 5 の $\\mathcal{V}$ の開近傍基性と CP 保存の段が壊れる（非全射なら $h(X)=Y$ も壊れる）。\n\n### 端の場合の確認\n- 空集合 $\\emptyset$:\n  - 主張 1: $\\mathbb{P} \\neq \\emptyset$（$0^\\omega \\in \\mathbb{P}$）、$E \\neq \\emptyset$（定数関数）、開集合 $U=\\emptyset$ については $\\mathrm{ev}_x^{-1}(\\emptyset)=\\emptyset$ が開。\n  - 主張 2: $K=\\emptyset$ は閉集合かつ $\\operatorname{int} \\emptyset = \\emptyset$（背理法の仮定 $\\operatorname{int} K \\neq \\emptyset$ は偽なので直ちに成立）。\n  - 主張 3: 非空開部分集合 $W$ のみに量化しているため $W=\\emptyset$ は対象外。\n  - 主張 5: $X = Y = \\emptyset$ のとき $C_{\\mathrm{CP}}(\\emptyset) = \\emptyset$ であり $h(\\emptyset)=\\emptyset$、かつ $C_{\\mathrm{CP}}(X)=X \\iff C_{\\mathrm{CP}}(Y)=Y$（真 $\\iff$ 真）が成立。$X \\neq \\emptyset$ で $C_{\\mathrm{CP}}(X)=\\emptyset$ のときも両包含が成立（$h^{-1}$ への適用から $C_{\\mathrm{CP}}(Y)=\\emptyset$）。\n- 空族 $\\mathcal{S} = \\emptyset$:\n  - 主張 5: $\\mathcal{A} = \\emptyset$ となり、$\\operatorname{cl}_Y(\\bigcup \\emptyset) = \\operatorname{cl}_Y(\\emptyset) = \\emptyset = h(\\emptyset) = h(\\operatorname{cl}_X(\\emptyset)) = h(\\bigcup_{U \\in \\emptyset} \\operatorname{cl}_X(U)) = \\bigcup_{V \\in \\emptyset} \\operatorname{cl}_Y(V)$ が成立。また $a \\in X$ のとき開集合 $X \\ni a$ を含む $U \\in \\mathcal{U}$ があるため $\\mathcal{U} \\neq \\emptyset$。\n- 空列 $\\langle\\rangle$:\n  - 主張 2: $u = \\langle\\rangle$ のとき $|u|=0$、$[\\langle\\rangle]=\\mathbb{P}$、$y = (b(0)+1, 0, 0, \\dots) \\in [\\langle\\rangle]$ の第 $0$ 座標は $b(0)+1 > b(0)$ ゆえ $y \\notin K_b$。\n  - 主張 3: $s = \\langle\\rangle$ のとき $\\langle\\rangle^\\frown 0^\\omega = 0^\\omega \\in [\\langle\\rangle] = \\mathbb{P}$ で非空、$W = \\mathbb{P}$ なら $u = \\langle\\rangle$ でも $0^\\omega \\in [\\langle\\rangle] \\cap D = W \\cap (D \\cap [\\langle\\rangle])$。\n  - 主張 4: $\\langle\\rangle \\in T_{\\mathrm{nz}}$、$\\psi(\\langle\\rangle)=0^\\omega$、$s=\\langle\\rangle$ から得られる $x=0^\\omega$ は全射性・単射性の双方の $x=0^\\omega$ ケースで処理される。\n- $0^\\omega$ および末尾ゼロ列:\n  - 主張 1: $x = 0^\\omega$ も通常通り成立。\n  - 主張 3: $s = (0,0)$ 等でも $s^\\frown 0^\\omega = 0^\\omega \\in [s]$。\n  - 主張 4: $x = 0^\\omega$ では $u = v = \\langle\\rangle$（$|u| \\ge 1$ かつ $u(|u|-1) \\neq 0$ なら $x(|u|-1) \\neq 0$ で矛盾）；$x = (0, 3, 0, 0, \\dots) = (0, 3, 0, 0)^\\frown 0^\\omega$ のように末尾にゼロを持つ $s$ から作った $x \\neq 0^\\omega$ では $m = 1$、$u = (0, 3) \\in T_{\\mathrm{nz}}$、$\\psi(u)=x$。\n- 1 点集合・長さ 1 の列・孤立点・境界値 $b(|u|)=0$:\n  - 主張 1: $K = \\{x\\}$ は 1 点コンパクト集合。\n  - 主張 2: $b(|u|) = 0$ でも $b(|u|) + 1 = 1 \\notin \\{0\\}$。\n  - 主張 4: $\\langle 0 \\rangle$ は $|u|=1, u(0)=0$ ゆえ $T_{\\mathrm{nz}}$ に含まれず、$\\langle k \\rangle$（$k \\ge 1$）はすべて互いに相異なり $T_{\\mathrm{nz}}$ に含まれる。また $x = (k, 0, 0, \\dots)$（$k \\ge 1$）では $m=0$、$u=(k)$、$|u|=1$ で $|u|-1=0=m$。\n  - 主張 5: $a$ が孤立点なら $\\mathcal{U} = \\{\\{a\\}\\}$ に対し $\\mathcal{V} = \\{\\{h(a)\\}\\}$ が $h(a)$ の単一 CP 開近傍基となる。"
+}

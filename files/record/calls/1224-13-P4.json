@@ -1,0 +1,82 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "本来の標的は E := C_k(\\mathbb{P}, \\mathbb{R}) において 0 の \\sigma-mosaical 開近傍基が存在しないこと（またはその構成）を無条件で示すことであった。草稿は「部分結果」と明記して未達を正直に報告しており、標的そのものではなく部分結果 D-L1（連続路に沿う脱出閾値の高々可算性）、D-L2（超距離・連続写像 \\Phi_{s,q,m}・コンパクト集合の境界・Baire 性）、D-L3（\\mathcal{T}_{\\mathrm{fin}} および \\mathcal{T}_{\\mathrm{int}} の任意の部分族は \\sigma-mosaical な 0-近傍基にならない）、D-L4（非痩な \\bigcup \\mathcal{K} と任意関数 r に対する {B(0; K, r(K))} は \\sigma-mosaical でない）を示している。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "D-L2 のステップ 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "\\rho が \\mathbb{P} の積位相を誘導することの確認として、\\{y : \\rho(x, y) < 2^{-r}\\} = [x|_{r+1}] と任意の \\varepsilon > 0 に 2^{-r} < \\varepsilon なる r がとれることのみを挙げている。これにより \\rho-開集合が積位相の開集合であることは出るが、逆向き（積位相の基本円筒 [s] \\ni x が \\rho-開球を含むこと）が明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "逆向きとして、任意の s \\in \\mathbb{N}^{<\\mathbb{N}} と x \\in [s] に対し \\{y \\in \\mathbb{P} : \\rho(x, y) < 2^{-|s|}\\} = [x|_{|s|+1}] \\subseteq [s] が成り立つこと（[L-0039](1) より \\{[s]\\} が積位相の開基なので積開集合は \\rho-開）を一行補う。"
+    },
+    {
+      "location": "D-L3 の共通準備（冒頭）およびステップ 6",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "b_j := \\inf\\{t \\in [0, \\infty) : t \\notin O_j\\} に対して [0, b_j) \\subseteq O_j かつ b_j < \\infty \\implies b_j \\notin O_j を得るために [D-L1](1)(2) を X = \\mathbb{R}, p = 0, \\mathcal{U} = \\{O_j\\}, \\gamma = \\mathrm{id}_{[0,\\infty)} に適用しているが、(a) \\gamma の終域は X = \\mathbb{R} であるべきなので \\mathrm{id}_{[0,\\infty)} ではなく包含写像 \\iota : [0,\\infty) \\hookrightarrow \\mathbb{R} と書くべきであり、(b) [D-L1] の主張の仮定「\\mathcal{U} が \\sigma-mosaical である」ことを \\{O_j\\} について確認していない。",
+      "counterexample": null,
+      "suggested_fix": "\\iota : [0, \\infty) \\hookrightarrow \\mathbb{R} と書き、\\mathbb{R} の開集合 O_j は F_\\sigma かつ \\tau_{\\{O_j\\}} の値が高々 2 個（等位集合 O_j と閉集合 \\mathbb{R} \\setminus O_j はともに F_\\sigma）なので [L-0378](2) より \\{O_j\\} は mosaical である旨を添える（または [D-L1] を経由せず直接 2 行で示す）。"
+    },
+    {
+      "location": "D-L3 の導入部（Q の可算性の段）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「[L-0039](1) より \\mathbb{N}^{<\\mathbb{N}} は可算なので」としているが、[L-0039](1) の主張文が明言しているのは「\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\} は \\mathbb{P} の可算開基をなす」であり、\\mathbb{N}^{<\\mathbb{N}} 自身の可算性は [L-0039](1) の証明の中にのみ書かれている。",
+      "counterexample": null,
+      "suggested_fix": "s \\mapsto [s] の単射性（または \\mathbb{N}^{<\\mathbb{N}} = \\bigcup_{n \\in \\mathbb{N}} \\mathbb{N}^n が可算集合の可算和であること）を一行補う。"
+    },
+    {
+      "location": "D-L4 のステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "\\gamma_{\\langle\\rangle}(t) := t \\cdot \\mathbf{1}_{\\mathbb{P}} の連続性を [D-L3] の証明内部の定義・議論に委ねている（[D-L3] の主張文には \\gamma_s が現れない）。また [D-L1](3) を適用する際に必要な「各 B(\\mathbf{0}; K, r(K)) が \\mathbf{0} の開近傍である」（[L-0047](2)）ことへの明示的言及が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "B(\\mathbf{0}; K, r(K)) が \\mathbf{0} の開近傍であること（[L-0047](2)）と、|t' - t| < \\varepsilon \\implies \\gamma_{\\langle\\rangle}(t') \\in B(\\gamma_{\\langle\\rangle}(t); K, \\varepsilon) による連続性を自己完結に一行書く。"
+    },
+    {
+      "location": "行き詰まった箇所 1（p.134、定理本体外のテスト例 U_b）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "K_b = \\prod_i \\{0, \\dots, b(i)\\} 上の直積一様測度 \\mu_b に対して、x \\in K_b における \\Phi_{\\langle\\rangle, t, 1}(x) = t g_x^{(1)} の U_b からの脱出閾値 t = (1 + h_b(x))^{-1}（h_b(x) = (\\int_{K_b} |g_x^{(1)}|^2 d\\mu_b)^{1/2}）が「b と x の双方に連続に依存する」と述べられている。しかし、x, x' \\in K_b に対し各座標で x(i) と x'(i) を入れ替える全単射 \\pi : K_b \\to K_b は超距離 \\rho と直積一様測度 \\mu_b の両方を保つため、実際には h_b(x) は x \\in K_b に依存しない定数である（b には実際に非自明に依存する）。D-L1〜D-L4 の主張・証明には影響しない。",
+      "counterexample": "任意の x, x' \\in K_b について、\\pi_i を \\{0, \\dots, b(i)\\} 上で x(i) \\leftrightarrow x'(i) と互換する全単射とし \\pi(y)(i) := \\pi_i(y(i)) とおくと、\\rho(x', \\pi(y)) = \\rho(x, y) かつ \\pi_* \\mu_b = \\mu_b より h_b(x') = h_b(x)。",
+      "suggested_fix": "「x \\in K_b 上では直積一様測度 \\mu_b の対称性より h_b(x) は x によらず b にのみ依存する（ただし b ごとに非自明に連続変動する。非一様な測度をとれば x にも依存する）」と修正する。"
+    },
+    {
+      "location": "D-L3 のステップ 5 および D-L4 のステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "高々可算個の痩集合の和が \\mathbb{P} で痩せていることを明示的な根拠なしに使用している（標準事実であり結論は正しい）。また D-L3 のステップ 5 では Q = \\emptyset の場合も論理的には排除されるが（空和は \\emptyset で \\mathbb{P} = \\emptyset となり矛盾）、一言添えるとより明確である。",
+      "counterexample": null,
+      "suggested_fix": "「各 M_{s,q,m} が疎な集合の可算和に含まれるので、高々可算添字の和も疎な集合の可算和に含まれる（空添字集合の場合も空集合なので自明）」と一行添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.97
+    },
+    {
+      "id": "D-L2",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.96
+    },
+    {
+      "id": "D-L3",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.95
+    },
+    {
+      "id": "D-L4",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L3(1) のステップ 3〜4（有限和 U = \\bigcup_l \\bigcap_j W(K_{l,j}, (a_{l,j}, b_{l,j})) において、I(U, s, q) と m の選択により l \\notin I(U, s, q) の項がすべて \\Phi_{s,q,m}(z) を弾き、かつ l \\in I(U, s, q) の項の境界の共通部分 K(U, s, q) が x を含み [s] 内のコンパクト集合として [D-L2](4) で境界に一致するか）と、D-L3(2) のステップ 7（任意開集合 O_{U,j} が [0, b_{U,j}) の外に穴を持つ場合に誤動作しないか）。いずれも詳細に検算し、完全に成り立つことを確かめた。",
+  "details": "## 検証サマリー\n\n本草稿が主張する部分結果 `[D-L1]`〜`[D-L4]` は、いずれも数学的に正しく、使用した台帳補題（`[L-0039]` 形式検証済み、`[L-0047]`・`[L-0378]`・`[L-0379]` 非形式検証済み）のみで無条件（`(Ta)` 不使用）に成り立つことを確かめた。使用禁止項目（`L-0161`、`Q-0019`、`L-0106(3)`、`L-0246(1)`、`L-0252(2)`、非 $M_1$ 周囲空間での `L-0109(iii)`）の使用はない。外部文献 `(Ta)`（`Q-0028`）・`[T01]` Thm 12(b)（`Q-0029`）・`(H84)`（`Q-0030`）は背景説明でのみ触れられており、`[D-L1]`〜`[D-L4]` の証明前提には使われていないため `unverified_premises` は空とした。\n\n## 各補題のステップ検査と端点確認\n\n### D-L1（合格、conf 0.97）\n- (1) $\\gamma^{-1}(U)$ が $[0, \\infty)$ の開集合で $0 \\in \\gamma^{-1}(U)$ より $\\exists \\delta > 0, [0, \\delta) \\subseteq \\gamma^{-1}(U)$。$\\{t \\ge 0 : \\gamma(t) \\notin U\\}$ が空なら $c_\\gamma(U) = \\infty > 0$、非空なら $c_\\gamma(U) \\ge \\delta > 0$。$t \\in [0, c_\\gamma(U))$ なら $\\gamma(t) \\in U$。退化ケース $\\mathcal{U} = \\emptyset$、$c_\\gamma(U) = \\infty$ も成立。\n- (2) $c := c_\\gamma(U) < \\infty$ のとき $c > 0$（(1) より）。仮に $\\gamma(c) \\in U$ なら $\\exists \\eta \\in (0, c)$ で $(c - \\eta, c + \\eta) \\subseteq \\gamma^{-1}(U)$（$c - \\eta > 0$ より $[0, \\infty)$ の部分集合）。$[0, c)$ と合わせて $[0, c + \\eta) \\subseteq \\gamma^{-1}(U)$ となり $c_\\gamma(U) \\ge c + \\eta > c$ で矛盾。問題なし。\n- (3) $\\mathcal{U} = \\bigcup_n \\mathcal{U}_n$（各 $\\mathcal{U}_n$ mosaical）。`[L-0378]`(1)（分離公理不要、空族可）より閉被覆 $(C_k)_k$ で $\\tau_n|_{C_k}$ が局所定数。$D_k = \\gamma^{-1}(C_k)$ とし $A_n \\cap D_k$ の各点 $a$ に対し $I_a = (a - \\delta_a, a + \\delta_a) \\cap [0, \\infty)$ 上 $\\gamma(I_a) \\subseteq O_a$ をとる。$b \\in I_a \\cap (A_n \\cap D_k), b \\neq a$ に対し、$b < a$ では $c_\\gamma(U) = a$ なる $U \\in \\mathcal{U}_n$ が $U \\in \\tau_n(\\gamma(b)) \\setminus \\tau_n(\\gamma(a))$ を与え、$a < b$ では $c_\\gamma(U) = b$ なる $U \\in \\mathcal{U}_n$ が $U \\in \\tau_n(\\gamma(a)) \\setminus \\tau_n(\\gamma(b))$ を与え矛盾（なお $a, b \\in A_n \\subseteq (0, \\infty)$ よりともに $[0, \\infty)$ に入る）。したがって $I_a \\cap (A_n \\cap D_k) = \\{a\\}$。$[0, \\infty)$ の有理端点可算開基 $\\mathcal{W}$ から $a \\in W_a \\subseteq I_a$ を選ぶ写像は単射なので $A_n \\cap D_k$ は高々可算。可算和をとって結論を得る。空集合・定数路・空族すべて成立。\n\n### D-L2（軽微な欠陥、conf 0.96）\n- (1) 対称性・$0 \\le \\rho \\le 1$・正定値性・超距離不等式は正確。完備性の議論（$N_i$ と $a(i) := x_{N_i}(i)$、$k \\ge \\max_{0 \\le i \\le r} N_i \\implies \\rho(x_k, a) < 2^{-r}$）も正確。**軽微な欠落**：積位相を誘導することの確認で、$\rho$-開球 $\\{y : \\rho(x, y) < 2^{-r}\\} = [x|_{r+1}]$ しか書いておらず、各基本円筒 $[s] \\ni x$ が $\rho$-開球 $\\{y : \\rho(x, y) < 2^{-|s|}\\} = [x|_{|s|+1}]$ を含む向きが省かれている。\n- (2) $|g_z^{(m)}(y) - g_z^{(m)}(y')| \\le 2^{-m}\\rho(y, y')$、$[s]$ clopen（`[L-0039]`(1)）、$B(f; K, \\varepsilon)$ が基本開近傍系（`[L-0047]`(2)）から $\\Phi_{s, q, m}(z) \\in E$ と連続性が正確に出る。$K = \\emptyset$、$s = \\langle\\rangle$ も成立。\n- (3) $m \\ge 1 \\implies 1 - 2^{-m} \\ge 1/2 > 0$、$q > 0$、$0 \\le \\rho(z, y) \\le 1$ より正確。\n- (4) $K \\subseteq [s]$ コンパクト $\\implies$ 閉（`[L-0039]`(3)）。空でない $[s]$-開 $V \\subseteq K$ があると $\\mathbb{P}$-開より $[u] \\subseteq V \\subseteq K$、$[u]$ 閉（`[L-0039]`(1)）ゆえコンパクト、よって $[u] \\subseteq K_b$（`[L-0039]`(3)）。$y = u^\\frown(b(|u|)+1)^\\frown 0^\\omega \\in [u] \\setminus K_b$（$u = \\langle\\rangle$ でも $y(0) = b(0)+1 > b(0)$ で成立）で矛盾。したがって $\\operatorname{int}_{[s]}(K) = \\emptyset$、$[s] \\setminus K$ は $[s]$ の稠密開集合、$\\operatorname{Bd}_{[s]}([s] \\setminus K) = K$。$K = \\emptyset$ でも両辺 $\\emptyset$ で成立。\n- (5) $0^\\omega \\in \\mathbb{P}, s^\\frown 0^\\omega \\in [s]$。完備距離空間は Baire 空間、その開部分空間 $[s]$ も Baire 空間。$[s]$ 閉なので $N \\subseteq [s]$ が $[s]$ で疎なら $\\operatorname{cl}_{\\mathbb{P}}(N) = \\operatorname{cl}_{[s]}(N) \\subseteq [s]$ より $\\mathbb{P}$ でも疎。したがって $[s]$ で痩せた $M \\subseteq [s]$ は $\\mathbb{P}$ でも痩せている（一般の $M \\subseteq \\bigcup_k N_k$ でも $N_k$ を $N_k \\cap [s]$ に取り替えればよい）。\n\n### D-L3（軽微な欠陥、conf 0.95）\n- 導入部：$\\gamma_s(t) = t\\mathbf{1}_{[s]}$ の連続性（`[L-0039]`(1), `[L-0047]`(2)）および `[D-L1]`(3) による $T_{\\gamma_s}(\\mathcal{U})$ の高々可算性は正確。**軽微**：$\\mathbb{N}^{<\\mathbb{N}}$ の可算性の根拠を `[L-0039]`(1) と書いているが、主張文にあるのは $\\{[s]\\}$ の可算性のみ（証明中に $\\mathbb{N}^{<\\mathbb{N}}$ の可算性がある）。\n- 共通準備：$V = \\bigcap_{j=1}^m W(K_j, O_j) \\subseteq B(\\mathbf{0}; \\{x\\}, 1) \\implies J_x = \\{j : x \\in K_j \\land b_j \\le 1\\} \\neq \\emptyset$ は正確（$K_j = \\emptyset$, $b_j = \\infty$, $b_j = 1$ の各端点を検算済み）。**軽微**：$b_j$ の性質に `[D-L1]`(1)(2) を適用する箇所で、写像の終域が $\\mathbb{R}$ になるよう包含写像 $\\iota : [0, \\infty) \\hookrightarrow \\mathbb{R}$ と書くべき点と、$\\{O_j\\}$ が $\\sigma$-mosaical である確認（`[L-0378]`(2)）が抜けている。\n- (1) ステップ 1〜4：全ての量と場合分け（$a_{U,l,j} = -\\infty$, $b_{U,l,j} = \\infty$, $K_{U,l,j} = \\emptyset$, $I_0 = \\{1, \\dots, L_U\\}$, $K_l(U,s,q) = \\emptyset$, $K(U,s,q) = \\emptyset$, $F' = \\emptyset$）を検算した。\n  - ステップ 3：$\\Phi_{s,q,m}(z)(y) \\ge 0 > a_{U,l,j}$ が常に成り立つため下側制約は無条件に成立。$l \\notin I(U,s,q)$ では $b_{U,l,j} < q(1-2^{-m}) \\le \\Phi_{s,q,m}(z)(y_l)$ で常に $V_{U,l}$ を外す。$l \\in I(U,s,q)$ では $y \\in [s] \\cap K_{U,l,j} \\implies b_{U,l,j} \\ge q$ ゆえ $b_{U,l,j} > q$ は常に満たし $b_{U,l,j} = q$ は $y \\neq z$ と同値。よって $\\Phi_{s,q,m}^{-1}(U) = [s] \\setminus K(U,s,q)$、`[D-L2]`(4) で境界 $= K(U,s,q)$。正確。\n  - ステップ 4：$q \\le 1$ なので $l \\in I_0, x \\in K_{U,l,j}, b_{U,l,j} < q$ なら $b_{U,l,j} < 1$ すなわち $j \\in J_{x,l}$ ゆえ $b_{U,l,j} \\ge q_l = q$ で矛盾、よって $x \\notin F'$。$c_{\\gamma_s}(U) = q \\in Q$, $I(U,s,q) = I_0 \\neq \\emptyset$, $U \\in \\mathcal{U}_{s,q,m}$, $x \\in K(U,s,q)$ を全て検算し正確。\n  - ステップ 5：`[L-0378]`(3)、`[D-L2]`(2)(5)、`[L-0379]` により各 $M_{s,q,m}$ が $\\mathbb{P}$ で痩せる。高々可算和（$Q = \\emptyset$ のときは空和 $\\emptyset$）ゆえ $\\mathbb{P}$ が痩せて Baire 性に矛盾（可算個の痩集合の和が痩集合である根拠の一言は軽微な省略）。\n- (2) ステップ 6〜9：有限和がないため $m=1$ で足りる。$O_{U,j}$ が $[0, b_{U,j})$ の外に穴を持っていても、$U \\in \\mathcal{U}_{s,q}$ と $y \\in [s]$ から $b_{U,j} \\ge q$ が保証され、$\\Phi_{s,q,1}(z)(y) \\in [q/2, q] \\subseteq [0, q]$ なので穴は一切影響しない（$b_{U,j} = q$ では $q \\notin O_{U,j}$ と $[0, q) \\subseteq O_{U,j}$ より $y \\neq z$ と同値）。ステップ 8 の $c_{\\gamma_s}(U) = q \\in Q$、$U \\in \\mathcal{U}_{s,q}$、$x \\in K(U,s,q)$、およびステップ 9 の矛盾も正確（ステップ 6 の `[D-L1]`(1)(2) の軽微な不備は共通準備と同様）。\n\n### D-L4（軽微な欠陥、conf 0.95）\n- $\\mathcal{K}^* := \\mathcal{K} \\setminus \\{\\emptyset\\}$ とすれば和集合は変わらず非痩（特に非空）。\n- 各 $K \\in \\mathcal{K}^*$ に対し $c_{\\gamma_{\\langle\\rangle}}(B(\\mathbf{0}; K, r(K))) = r(K) < \\infty$（$K_1, K_2$ で同じ開球になっても $c_{\\gamma_{\\langle\\rangle}}$ が一致するので $r(K_1) = r(K_2)$ となり問題なし）。`[D-L1]`(3) より $Q := \\{r(K) : K \\in \\mathcal{K}^*\\}$ は高々可算。\n- **軽微**：$\\gamma_{\\langle\\rangle}$ の連続性を `[D-L3]` の証明内部から参照しており、また $B(\\mathbf{0}; K, r(K))$ が $\\mathbf{0}$ の開近傍であることの根拠 `[L-0047]`(2) が明示されていない。\n- ステップ 3〜4：`[D-L2]`(3)(4)（$s = \\langle\\rangle, m = 1$）で $\\operatorname{Bd}_{\\mathbb{P}}(\\Phi_{\\langle\\rangle,q,1}^{-1}(B(\\mathbf{0}; K, q))) = K$、`[L-0378]`(3)・`[D-L2]`(2)(5)・`[L-0379]` で各 $\\bigcup_{K \\in \\mathcal{K}_q} K$ が痩集合、$Q$ が高々可算なので和も痩集合となり矛盾。完全に正確。\n\n## 定理本体外の記述の点検\n\n- **行き詰まった箇所 1（$U_b$）**：$U_b$ の凸性・対称性・solid 性・開性・$B(\\mathbf{0}; K_b, 1/2) \\subseteq U_b \\subseteq B(\\mathbf{0}; K_b, 1)$・$c_{\\gamma_{\\langle\\rangle}}(U_b) = 1/2$・脱出閾値 $t = (1 + h_b(x))^{-1}$ はすべて正しい。ただし直積一様測度 $\\mu_b$ の座標置換不変性により、$x \\in K_b$ のとき $h_b(x)$ は $x$ に依存せず $b$ にのみ依存する（issues に軽微として記録）。\n- **行き詰まった箇所 1（$V_b$）**：$V_b$ の開性・$c_{\\gamma_{\\langle\\rangle}}(V_b) = 1$・$\\Phi_{\\langle\\rangle,1,m}^{-1}(V_b) = \\mathbb{P} \\setminus \\{0^\\omega\\}$・$0^\\omega \\notin [s]$ のときに $\\Phi_{s,3/2,m}$ が $K_b \\cap [s]$ を捕捉すること（$u \\ge 0$ に対し $u < 1 + \\frac{1}{2}\\min(1, u) \\iff u < \\frac{3}{2}$）はいずれも正しい。\n- **探索の記録 1〜4**：$C_b(\\mathbb{P}, \\mathbb{R})$ の $\\mathbb{P}$ の 0 次元性による $\\inf |\\,|f|-1\\,| > 0$ の稠密開性、および $\\mathbb{R}^{(\\mathbb{N})}$ での単一 mosaical 近傍基の構成はいずれも概ね正しい（$\\mathbb{R}^{(\\mathbb{N})}$ では $|x_n|$ の値で $[0, \\infty)$ の $F_\\sigma$ 分割を引き戻せばよい）。\n\n## 引用・依存の照合表\n\n| 引用箇所 | 引用先 | 後の段が使う形 | 引用先の主張文が与えているか | 判定 |\n|---|---|---|---|---|\n| D-L1 段 4 | `[L-0378]`(1) | 分離公理なし・空族可で mosaical $\\Rightarrow$ 閉被覆 $(C_k)$ 上 $\\tau_n|_{C_k}$ が局所定数 | そのまま主張文にある | 一致 |\n| D-L2 段 1 | `[L-0039]`(1) | $\\{[s]\\}$ が積位相の開基であり $\rho$-開球 $\\{y : \\rho(x,y) < 2^{-r}\\} = [x|_{r+1}]$ から $\rho$ が積位相を誘導 | 開基であることはあるが、逆向き $[x|_{|s|+1}] \\subseteq [s]$ の明示が省略 | 軽微 |\n| D-L2 段 2 | `[L-0039]`(1) | $[s]$ clopen、$[z|_{r+1}]$ 開 | そのまま主張文にある | 一致 |\n| D-L2 段 2 | `[L-0047]`(2) | $\\{B(f; K, \\varepsilon)\\}$ が $E$ の基本開近傍系 | そのまま主張文にある（$C_k = C_{\\mathcal{K}(\\mathbb{P})}$） | 一致 |\n| D-L2 段 4 | `[L-0039]`(3) | $K$ コンパクト $\\Rightarrow$ 閉、$[u]$ コンパクト $\\Rightarrow [u] \\subseteq K_b$ | そのまま主張文にある | 一致 |\n| D-L2 段 4 | `[L-0039]`(1) | $[s]$ 開、$\\{[u]\\}$ 開基、$[u]$ 閉 | そのまま主張文にある | 一致 |\n| D-L2 段 5 | `[L-0039]`(1) | $[s]$ 開かつ閉 | そのまま主張文にある | 一致 |\n| D-L3 導入 | `[L-0039]`(1) | $[s]$ clopen | そのまま主張文にある | 一致 |\n| D-L3 導入 | `[L-0039]`(1) | $\\mathbb{N}^{<\\mathbb{N}}$ が可算 | 主張文は $\\{[s]\\}$ の可算性のみ（$\\mathbb{N}^{<\\mathbb{N}}$ は証明中） | 軽微 |\n| D-L3 導入 | `[L-0047]`(2) | $\\{B(f; K, \\varepsilon)\\}$ が基本開近傍系 | そのまま主張文にある | 一致 |\n| D-L3 導入 | `[D-L1]`(3) | 各 $s$ で $\\{c_{\\gamma_s}(U) : U \\in \\mathcal{U}, c_{\\gamma_s}(U) < \\infty\\}$ が高々可算 | そのまま主張文にある（$\\mathcal{U} \\subseteq \\tau$・$0 \\in U$・$\\gamma_s$ 連続・$\\gamma_s(0)=0$） | 一致 |\n| D-L3 共通準備・段 6 | `[D-L1]`(1)(2) | $O_j \\subseteq \\mathbb{R}$ 開・$0 \\in O_j$ に対し $[0, b_j) \\subseteq O_j$ かつ $b_j < \\infty \\implies b_j \\notin O_j$ | $\\gamma$ の終域（包含写像）と $\\{O_j\\}$ の $\\sigma$-mosaical 性の確認が省略 | 軽微 |\n| D-L3 共通準備・段 2,4,8 | `[L-0039]`(1)(3) | コンパクト集合は閉、$[s]$ は閉かつ基本開基 | そのまま主張文にある | 一致 |\n| D-L3 段 3,7 | `[D-L2]`(3)(4) | $\\Phi_{s,q,m}$ の値域・等号条件と $[s]$ 内のコンパクト集合 $K$ に対する $\\operatorname{Bd}_{[s]}([s] \\setminus K) = K$ | そのまま主張文にある | 一致 |\n| D-L3 段 4 | `[L-0047]`(2) | $B(\\mathbf{0}; \\{x\\}, 1)$ が $\\mathbf{0}$ の開近傍 | そのまま主張文にある | 一致 |\n| D-L3 段 5,9 | `[L-0378]`(3) | $\\sigma$-mosaical な族の部分族は $\\sigma$-mosaical | そのまま主張文にある | 一致 |\n| D-L3 段 5,9 | `[D-L2]`(2)(5) | $\\Phi_{s,q,m} : [s] \\to E$ 連続、$[s]$ と $\\mathbb{P}$ は非空 Baire 空間、$[s]$ で痩せた部分集合は $\\mathbb{P}$ で痩せる | そのまま主張文にある | 一致 |\n| D-L3 段 5,9 | `[L-0379]` | Baire 空間 $Y$ 上の連続 $\\Phi : Y \\to E$ と $\\sigma$-mosaical 族 $\\mathcal{A}$ で $\\bigcup_{A \\in \\mathcal{A}} \\operatorname{Bd}_Y \\Phi^{-1}(A)$ は痩集合 | そのまま主張文にある | 一致 |\n| D-L4 段 2 | `[D-L3]`（証明内） | $\\gamma_{\\langle\\rangle}(t) = t\\mathbf{1}_{\\mathbb{P}}$ の定義と連続性 | 主張文にはなく証明内部からの参照 | 軽微 |\n| D-L4 段 2 | `[D-L1]`(3) | $Q = \\{r(K) : K \\in \\mathcal{K}^*\\}$ が高々可算 | そのまま主張文にある（$B(\\mathbf{0}; K, r(K))$ の開性の根拠 `[L-0047]`(2) は省略） | 軽微 |\n| D-L4 段 3 | `[L-0039]`(1), `[D-L2]`(3)(4) | $[\\langle\\rangle] = \\mathbb{P}$、$\\Phi_{\\langle\\rangle,q,1}$ の値域・等号条件、$\\operatorname{Bd}_{\\mathbb{P}}(\\mathbb{P} \\setminus K) = K$ | そのまま主張文にある | 一致 |\n| D-L4 段 4 | `[L-0378]`(3), `[D-L2]`(2)(5), `[L-0379]` | 各 $\\mathcal{U}_q$ に対する $\\bigcup_{K \\in \\mathcal{K}_q} K$ の痩集合性 | そのまま主張文にある | 一致 |"
+}

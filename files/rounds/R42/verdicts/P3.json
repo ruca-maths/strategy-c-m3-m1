@@ -1,0 +1,132 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "最終の標的 (M1-P) および中間の主張 (P3-M) は一般の Type 0 の M_1 空間全体については未決着である。草稿はこの未達を「結果の分類: 部分結果」および「目標の証明（または反例）」で明示しており、代わりに [L-0397] 非依存の基礎補題 [D-L1]〜[D-L3]、肯定クラス [D-L4]〜[D-L5]、および素朴な矩形近傍基の破綻 [D-L6] を証明している。本検証では未達を issues には入れず、草稿が実際に主張している内容の正しさのみで verdict を判定した。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "[補題内] D-L1 の主張 2 および証明 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「(P3-M) が成り立てば (M1-P) が成り立ち、[L-0446](1) より (Ψ) ⇔ (Π) が従う」と書いているが、[L-0446](1) の鎖は (M1-P) ⇒ (Ψ) ⇔ (Π) であり、(Ψ) ⇔ (Π) 自体は [L-0446](1)（および [L-0370](1)）から無条件に成立する。(M1-P) から新たに導かれる帰結は (Ψ) および (Π)（その結果 (Ψ) ⇔ (Π) も字義どおりには従うが要点がぼやける表現）である。",
+      "counterexample": null,
+      "suggested_fix": "主張 2 末尾および証明 6 末尾を「[L-0446](1) より (Ψ) および (Π) が従う（とくに (Ψ) ⇔ (Π) も無条件に成り立つ）」に改める。"
+    },
+    {
+      "location": "[補題内] D-L4 の依存欄および主張 (a) の括弧書き・証明 1",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "(a) の括弧書き「とくに第一可算な M_3 空間および全ての距離空間」において、距離空間が M_3 空間であること（[L-0100]）が依存欄にも証明 1 にも明記されておらず、距離空間が第一可算であることも 1 行の補足が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "依存欄に [L-0100] を追加し、証明 1 の末尾に「また全ての距離空間は [L-0100] より M_3 空間であり、開球族 {B(p, 1/(n+1))}_{n ∈ ℕ} を可算開近傍基として持つため第一可算である」と 1 行補う。"
+    },
+    {
+      "location": "[補題内] D-L4 の依存欄および主張 (c) の括弧書き・証明 3",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "(c) の括弧書き「とくに [L-0344] の空間 Z と O = I」について、[L-0344] が依存欄に挙げられておらず、証明 3 でも [L-0344](1) の主張文（F = Z ∖ I が疎閉集合）から cl_Z(I) = Z ∖ int_Z(F) = Z（よって全 p ∈ M = F で p ∈ int_Z(cl_Z(I)) = Z）を導く 1 行および Z が M_1 ゆえ p ∈ C_CP(Z) となる確認が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "依存欄に [L-0344] を追加し、証明 3 の末尾に「とくに [L-0344](1) の空間 Z は M_1（よって [L-0006]・[L-0281](1) より全点で C_CP(Z)）かつ F = Z ∖ I が疎閉集合ゆえ cl_Z(I) = Z ∖ int_Z(F) = Z となり、任意の p ∈ M = F で p ∈ int_Z(cl_Z(I)) = Z が成り立つ」と補う。"
+    },
+    {
+      "location": "[補題内] D-L4 の証明 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(e) で「(W, O ∩ W, p) が (P3-M) を満たす」と述べ、依存欄に [L-0005] を掲げているが、証明 5 の本文中で W が M_3 空間であること（[L-0005]）および O ∩ W ∈ τ_W であることが明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "証明 5 の冒頭に「[L-0005] より W は M_3 空間であり、O ∩ W ∈ τ_W である」と 1 行補う。"
+    },
+    {
+      "location": "[補題内] D-L4 の主張 (b) の括弧書き",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「とくに全ての M_0 空間」とあるが、草稿本文中に M_0 空間の定義（clopen 集合からなる σ-CP 開基を持つ T_3 空間）およびその参照先（[L-0061] 等）が記されていない。",
+      "counterexample": null,
+      "suggested_fix": "「とくに全ての M_0 空間（[L-0061] の定義：clopen 集合からなる σ-CP 開基を持つ T_3 空間）」のように参照を添える。"
+    },
+    {
+      "location": "[補題内] D-L5 の依存欄および証明 3",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "証明 3 で [D-L4](a)(e) を Y および W := X × {(α, m)} に適用しているが、[D-L4] は M_3 空間であることを仮定する。1 から M_3 性を出す [L-0006]、W の M_3 性を出す [L-0005]（または [L-0100]）、および z_0 = (α, m) の場合に p ∈ M_W = M ∩ W が成り立つ旨が、依存欄および証明 3 本文で省略されている。",
+      "counterexample": null,
+      "suggested_fix": "依存欄に [L-0005], [L-0006] を追加し、証明 3 の冒頭に「1 と [L-0006] より Y は M_3 空間である」と補い、z_0 = (α, m) の場合に「[L-0005] より W は M_3 空間であり、[D-L4](e) より M_W = M ∩ W ∋ p である」と補う。"
+    },
+    {
+      "location": "[補題内] D-L5 の証明 7b",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "開近傍 B_X(x, ε) × W_g が ⋃ 𝒮 と交わらないことの検証で、(α, m) 繊維の半径 s_{j, α, m} < r_{j_0} + ε については確認されているが、∞ 繊維の半径 r_j ≤ r_{j_0} < r_{j_0} + ε についての言及が 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「∞ 繊維でも r_j ≤ r_{j_0} < r_{j_0} + ε であり、」を「任意の (j, f) ∈ I で j ≥ j_0」の直後に補う。"
+    },
+    {
+      "location": "[補題内] D-L5 の証明 8a および 8b",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "8a で (H × {(α, m)}) ∩ V_{j, f} ∩ O ≠ ∅ から直ちに (x, (α, m)) ∈ cl_Y(V_{j, f} ∩ O) と結論し、8b で (H × W_g) ∩ V_{j, f} ∩ O ≠ ∅ から直ちに (x, ∞) ∈ cl_Y(V_{j, f} ∩ O) と結論しているが、それぞれの族が当該点の基本開近傍系をなす旨の 1 行が省かれている（1 の結果と直積位相の定義から即座に従う）。",
+      "counterexample": null,
+      "suggested_fix": "8a に「{(α, m)} ∈ τ_{S_κ} より {H × {(α, m)} : x ∈ H ∈ τ_X} は (x, (α, m)) の開近傍基ゆえ」、8b に「1 より {H × W_g : x ∈ H ∈ τ_X, g ∈ ℕ^κ} は (x, ∞) の開近傍基ゆえ」をそれぞれ補う。"
+    },
+    {
+      "location": "[補題内] D-L6 の証明 1〜3",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "証明内で「{(−ε, ε) × W_f} が p の基本開近傍系であること」「{(α, m)} が S_{(0, 1)} で開であること」「W_f が clopen であること」を再確認せずに用いているが、これらはいずれも [D-L5] の主張文ではなく証明 1 に置かれた補助事実である（規則 11）。もっとも [D-L5] の主張文の τ_{S_κ} の定義から直接 1〜2 行で示せる。",
+      "counterexample": null,
+      "suggested_fix": "証明 1 の冒頭に「τ_{S_{(0, 1)}} の定義より各 {(α, m)} は開（∞ を含まない）、各 W_f は clopen（各繊維の欠元集合 {m : m < f(α)} は有限で補集合は ∞ を含まない）であり、∞ ∈ U ∈ τ_{S_{(0, 1)}} に対し f(α) := 0（F_α = ∅）または 1 + max F_α（F_α := {m : (α, m) ∉ U}）とおけば W_f ⊆ U となるため {(−ε, ε) × W_f} は p の基本開近傍系をなす」と直接記述する。"
+    },
+    {
+      "location": "[補題内] D-L6 の主張 1 および証明 2（非零次元性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "証明 2 で示しているのは「p が clopen 近傍基を持たない（小帰納的次元 ind ≠ 0）」ことである。zero-dimensional を強零次元（dim = 0）の意味で読む場合でも Y が M_1（ゆえに正規）であるから dim = 0 ⇒ ind = 0 により成り立つが、どの意味の非零次元かを 1 行明示すると厳密になる。",
+      "counterexample": null,
+      "suggested_fix": "証明 2 の「非零次元性」末尾に「よって p は clopen 近傍基を持たないため小帰納的次元の意味で非零次元である（また Y は M_1 で正規ゆえ強零次元でもない）」と補う。"
+    },
+    {
+      "location": "[補題外] 目標（明示形）の概略 1・まとめ 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "154 行目などで「[L-0446](1) と合わせて (Ψ) ⇔ (Π) を含意する」と書いている。Issue 1 と同様、本来は「(Ψ) および (Π) を含意する」と書くべき箇所である。",
+      "counterexample": null,
+      "suggested_fix": "「[L-0446](1) と合わせて (Ψ) および (Π) を含意する」に改める。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.95
+    },
+    {
+      "id": "D-L2",
+      "verdict": "合格",
+      "confidence": 0.99
+    },
+    {
+      "id": "D-L3",
+      "verdict": "合格",
+      "confidence": 0.97
+    },
+    {
+      "id": "D-L4",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.93
+    },
+    {
+      "id": "D-L5",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.92
+    },
+    {
+      "id": "D-L6",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.94
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L5 のステップ 4（可算悪半径集合 Bad(A) の構成と単射性）およびステップ 7b（d(x, x_0) = r_{j_0} かつ X が離散で x ∉ cl_X(B_X(x_0, r_{j_0})) の場合にも (x, ∞) ∈ cl_Y(V_{j_0, f_0}) が成り立つか）。どちらも個別に検証した結果、前者は r_1 < r_2 かつ n_{r_1} = n_{r_2} のときに B_{n_{r_2}} ∩ B_X(x_0, r_2) が x_{r_1} の開近傍になり A と交わらないことから単射が完全に成立し、後者は s_{j_0, α_0, m} > r_{j_0} の厳密不等式と κ ≠ ∅ により (x, (α_0, m)) ∈ (H × W_h) ∩ V_{j_0, f_0} が取れるため完全に成立する。",
+  "details": "## 全体評価\n草稿 `R42-P3` は、最終の標的 `(M1-P)` および中間の主張 `(P3-M)` が一般には未決着であることを率直に明記したうえで、基礎補題 `[D-L1]`〜`[D-L3]`、肯定クラス `[D-L4]`〜`[D-L5]`、矩形近傍基の破綻例 `[D-L6]` を非常に精密に証明している。数学的本体に誤り・致命的欠陥・反例は見当たらず、指摘はすべて 1 行で補える軽微な依存欄漏れ・表現の粗さ・内部補助事実の再確認漏れである。また `[L-0397]` および使用禁止補題（`L-0161`, `Q-0019`, 非 $M_1$ での `L-0109`(iii), `L-0246`(1), `L-0252`(2)）への依存はない（推移的にも非依存であることを `[L-0445]` を含めて確認済み）。\n\n## 台帳補題・引用の突き合わせ表\n| 参照元 | 引用補題（状態） | 実際に使う性質 | 主張文との一致 |\n|---|---|---|---|\n| D-L1 証明 1 | `[L-0004]`(1)（形式検証済み） | $A \\subseteq R$ で $\\operatorname{cl}_R(A) = \\operatorname{cl}_Y(A) \\cap R$ | 一致 |\n| D-L1 証明 6 | `[L-0006]`, `[L-0002]`（形式検証済み） | $M_1 \\implies M_3 \\implies T_3$（とくに正則） | 一致 |\n| D-L1 証明 6 | `[L-0446]`(1)（非形式検証済み・形式未着手） | $(\\text{M1-P}) \\implies (\\Psi) \\iff (\\Pi)$（`[L-0397]` 非依存） | ほぼ一致（$(\\Psi) \\iff (\\Pi)$ 自体は既に無条件成立のため表現修正を推奨：Issue 1, 11） |\n| D-L3 証明 4 | `[L-0002]`（形式検証済み） | $M_3 \\implies T_3$（とくに $T_1$ で $\\{p\\}$ 閉） | 一致 |\n| D-L3 証明 4 | `[L-0007]`(1)(3)（形式検証済み） | 閉集合 $F$ に開集合 $G(F, n)$ で $F \\subseteq G(F, n+1) \\subseteq G(F, n)$ かつ $\\bigcap_n \\operatorname{cl}_Y(G(F, n)) = F$ | 一致 |\n| D-L3 証明 4 | `[L-0279]`（形式検証済み） | $M_3$ 空間、単一 CP 開族 $\\mathcal{C}_n$、$p \\in G_n \\in \\tau_Y$ に対し $p \\in E_n \\subseteq G_n$ で全 $C \\in \\mathcal{C}_n$ に $\\operatorname{cl}_Y(C) \\cap \\operatorname{cl}_Y(E_n) = \\operatorname{cl}_Y(C \\cap E_n)$ かつ $\\{C \\cap E_n\\}$ が単一 CP 開族 | 一致 |\n| D-L4 (a) 証明 1 | `[L-0279]`（形式検証済み） | 単元開族 $\\{O\\}$ への適用 | 一致（距離空間が $M_3$ である旨の `[L-0100]` 漏れ：Issue 2） |\n| D-L4 (b) | `[L-0021]`（形式検証済み） | 可算 $M_3$ 空間は clopen $\\sigma$-CP 開基を持つ | 一致 |\n| D-L4 (c) | `[L-0006]`（形式検証済み）, `[L-0281]`(1)（非形式検証済み・形式未着手）, `[L-0188]`（形式検証済み） | $M_1 \\implies M_3$ かつ $C_{\\mathrm{CP}}(Y) = Y$ | 一致（括弧書き `[L-0344]` が依存欄漏れ・1 行導出漏れ：Issue 3） |\n| D-L4 (d) | `[L-0002]`（形式検証済み）, `[L-0188]`（形式検証済み） | $M_3$ の正則性、$C_{\\mathrm{CP}}(Y)$ の定義 | 一致 |\n| D-L4 (e) | `[L-0002]`, `[L-0004]`(1), `[L-0005]`（形式検証済み） | 正則性、部分空間閉包公式、開部分空間の $M_3$ 性 | `[L-0005]` の本文言及漏れ：Issue 4 |\n| D-L5 証明 3 | `[D-L4]`(a)(e) | 第一可算性・開局所性 | `[L-0005]`, `[L-0006]` が依存欄漏れ：Issue 6 |\n| D-L6 証明 1〜3 | `[D-L5]` | $Y$ の $M_1$ 性、$W_f$ clopen・$\\{(−\\varepsilon, \\varepsilon) \\times W_f\\}$ 基本近傍系 | 内部補助事実を直接引用（1 行で再証明可）：Issue 9 |\n\n## 各補題の個別検査（要点）\n### D-L1（合格, 0.95）\n- 端点：$Y = \\emptyset$、$O = \\emptyset$、$\\mathcal{V} = \\emptyset$ いずれも成立。\n- ステップ 1：$\\operatorname{cl}_Y(V \\cap O) = \\operatorname{cl}_R(V \\cap R)$ の両包含を完全に検証済み。\n- ステップ 2・3：(b) $\\implies$ (a) および (a) $\\implies$ (b)（$R = O \\cup M$ の場合分け、$O \\in \\tau_Y$ を使用）を検証済み。\n- ステップ 4・5：選択公理による代表元選択を用いた $\\mathcal{W}$ および $\\mathcal{B}$ の単一 CP 性、$p \\in B = \\operatorname{cl}_Y(B \\cap O)$（$B \\cap O \\subseteq B$ と $V \\cap O \\subseteq B \\cap O$）をすべて検証済み。空部分族も明示処理されている。\n- ステップ 6：正則性による $p \\in U' \\subseteq \\operatorname{cl}_Y(U') \\subseteq U$ と $V \\subseteq U'$ から $B = \\operatorname{cl}_Y(V \\cap O) \\subseteq \\operatorname{cl}_Y(V) \\subseteq U$。完全成立。\n\n### D-L2（合格, 0.99）\n- 端点：$Y = \\emptyset, V = \\emptyset, O = \\emptyset$ 成立。\n- ステップ 1〜3：内部の最大性・閉包の冪等性・$O \\in \\tau_Y$ を使った $U \\cap O \\subseteq \\operatorname{cl}_Y(V \\cap O)$ をすべて確認済み。\n\n### D-L3（合格, 0.97）\n- 端点：$Y = \\emptyset$ は空に真。$\\mathcal{V}'_n = \\emptyset$ や $\\mathcal{A} = \\emptyset$、$N = 0$（矛盾を導出）を正確に処理。\n- ステップ 3：$\\mathcal{V}'_n$ は全元が $p$ を含む単一 CP 開族で (ii) を満たすため `[D-L1]`(2) の仮定を完全に充足。2 つの単一 CP 族の和が単一 CP であることも確認。\n- ステップ 4：`[L-0279]` の仮定を完全に充足。\n- ステップ 5・6：$E_n$ 自体が単調減少であることは不要であり、$E_n \\subseteq G_n$ と $G_n$ の減少性・$\\bigcap_n \\operatorname{cl}_Y(G_n) = \\{p\\}$ のみで 6b が閉じる。重複して $U \\in \\mathcal{U}_{n_1} \\cap \\mathcal{U}_{n_2}$ となる場合も議論は壊れない。\n- ステップ 7：$V \\in \\mathcal{C}_n$ と $V \\cap O \\in \\mathcal{W}_n \\subseteq \\mathcal{C}_n$ の双方に `[L-0279]` の等式を適用しており、$\\operatorname{cl}_Y(V \\cap E_n) \\cap M = \\operatorname{cl}_Y(V) \\cap \\operatorname{cl}_Y(E_n) \\cap M \\subseteq \\operatorname{cl}_Y(V \\cap O) \\cap \\operatorname{cl}_Y(E_n) = \\operatorname{cl}_Y((V \\cap E_n) \\cap O)$ が完全に成り立つ。\n\n### D-L4（軽微な欠陥, 0.93）\n- (a)〜(e) の数学的証明本体はすべて完全に正しい。特に (e) では $p \\in U \\subseteq \\operatorname{cl}_Y(U) \\subseteq W$ をとることで $A \\subseteq U$ に対して $\\operatorname{cl}_W(A) = \\operatorname{cl}_Y(A)$ かつ $\\operatorname{cl}_W(V) \\cap M_W = \\operatorname{cl}_Y(V) \\cap (M \\cap W) = \\operatorname{cl}_Y(V) \\cap M$ が成り立つ。\n- ただし依存欄と 1 行説明に Issue 2〜5 の軽微な欠陥がある。\n\n### D-L5（軽微な欠陥, 0.92）\n- 端点：$X = \\emptyset$、$X$ が単元集合・離散空間・有限空間、$\\kappa = \\emptyset$・有限集合・非可算集合、$B_n = \\emptyset$ をすべて個別に確認した。すべて破綻しない。\n- ステップ 1：$\\tau_{S_\\kappa}$ の位相公理、$W_f$ と $\\{(\\alpha, m)\\}$ の clopen 性、$A \\times \\{m\\}$ の閉性、$T_1$・$T_3$ 性を確認（`\\{\\infty\\}` が閉であることは $S_\\kappa \\setminus \\{\\infty\\} = \\kappa \\times \\mathbb{N} \\in \\tau_{S_\\kappa}$ から自明）。\n- ステップ 2：$\\mathcal{U}_{n, 0}$ と $\\mathcal{U}_{n, m+1}$ の単一 CP 性は $B_n = \\emptyset$・$\\kappa = \\emptyset$ を含め成立。$W_g = \\bigcup_{f \\in F} W_f$ も $F \\neq \\emptyset$ から $\\infty$ を含め完全一致。\n- ステップ 4：`Bad(A)` の高々可算性の単射証明は完全に正しい（離散かつ第二可算な $X$ でも成立）。\n- ステップ 5〜6：$0 < r_j < 2^{-j}$、$r_j < s_{j, \\alpha, m} < r_j + \\min(r_j, 1/(m+1))$ から $s_{j, \\alpha, m} < 2r_j$ および $s_{j, \\alpha, m} < r_j + 1/(m+1)$ を確認。開性・開近傍基性も成立。\n- ステップ 7a：$j > j_* \\implies r_j \\le r_{j_*+1} < r_{j_*}/2 \\implies s_{j, \\alpha, m} < 2r_j < r_{j_*} < s_{j_*, \\alpha, m}$。$s_{j, \\alpha, m}$ は $f$ に依らないため、$(\\bigcup \\mathcal{S}) \\cap (X \\times \\{(\\alpha, m)\\}) = V_{j_*, f_*} \\cap (X \\times \\{(\\alpha, m)\\})$ が正確に成り立つ。\n- ステップ 7b：$d(x, x_0) > r_{j_0}$ からの背理法で $r_j + 1/(m+1) \\le r_{j_0} + 1/(m_0+1) < r_{j_0} + \\varepsilon$ および三角不等式 $B_X(x, \\varepsilon) \\cap B_X(x_0, r_{j_0} + \\varepsilon) = \\emptyset$ を確認（∞ 繊維の 1 行省略は Issue 7）。その後 $d(x, x_0) \\le r_{j_0} < s_{j_0, \\alpha_0, m}$ と $\\kappa \\neq \\emptyset$ から $(x, (\\alpha_0, m)) \\in (H \\times W_h) \\cap V_{j_0, f_0}$ を得る段は離散 $X$ を含め完全に成り立つ。\n- ステップ 8a・8b：`Bad(O_{\\alpha, m})` および `Bad(A_\\infty)` の回避により $d(x, x_0) = s_{j, \\alpha, m}$ および $d(x, x_0) = r_j$ の境界ケースを含めて完全に成立（基本近傍基性の 1 行省略は Issue 8）。\n\n### D-L6（軽微な欠陥, 0.94）\n- ステップ 1：$p \\in M$ の確認で $\\alpha = \\min(\\varepsilon/2, 1/2) < \\min(\\varepsilon, 1)$ ゆえ $t = (\\alpha + \\min(\\varepsilon, 1))/2 \\in (\\alpha, 1) \\cap (-\\varepsilon, \\varepsilon)$。正確。\n- ステップ 2：非第一可算性（$i(k) = 1/(k+2) \\in (0, 1)$ の単射性、$q_k = (0, (i(k), f_k(i(k))))$）、非零次元性（$\\mathbb{R} \\times \\{\\infty\\}$ の連結性）、非可分性、$p \\notin \\operatorname{int}_Y(\\operatorname{cl}_Y(O))$（$t = -\\varepsilon/2 < 0 < \\alpha$）、$p \\in \\operatorname{cl}_Y(M \\setminus \\{p\\})$（$t_n = \\alpha + (1-\\alpha)/(n+2) \\in (\\alpha, 1)$）の計算をすべて再確認し正確。\n- ステップ 3：$q = (r, (r, f(r)))$ が $\\operatorname{cl}_Y((-r, r) \\times W_f) = [-r, r] \\times W_f$ に属し、$q \\notin O$、$t_n = r + (1-r)/(n+2) \\in (r, 1)$ で $q \\in \\operatorname{cl}_Y(O)$、かつ開近傍 $H = \\mathbb{R} \\times \\{(r, f(r))\\}$ に対し $H \\cap V \\cap O = \\emptyset$。完全に正確。\n- Issue 9（`[D-L5]` 内部補助事実の直接利用）および Issue 10（非零次元の定義の明示）のみ軽微。\n\n## `[補題外]` のその他の確認\n- 形式化メモ（191 行目）：`L-0002`, `L-0004`, `L-0005`, `L-0006`, `L-0007`, `L-0021`, `L-0188`, `L-0279` がすべて形式検証済み、`L-0281`, `L-0446` が非形式検証済み・形式未着手であることを各台帳ファイルで確認済み。\n- 行き詰まった箇所 1（173 行目）の自己完結命題が `(M1-P)` を直接与えることも確認した（$x \\in B \\cap R = (B \\cap O) \\cup (B \\cap M)$ のうち $B \\cap O \\subseteq \\operatorname{cl}_Y(B \\cap O)$ は自明、$B \\cap M \\subseteq \\operatorname{cl}_Y(B \\cap O)$ は仮定による；また $\\operatorname{cl}_Y(B \\cap O) \\subseteq B \\subseteq G$）。\n- 未確認候補（178〜179 行目）はいずれも未検証・未確認と誠実に明記されている。"
+}

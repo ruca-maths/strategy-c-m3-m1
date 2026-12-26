@@ -1,0 +1,54 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の (1)(2)(3) および退化端点（$X = \\emptyset$, $G(X) = \\emptyset$）は証明内容と完全に一致している。仮定の追加・量化子の入れ替え・分離公理の暗黙使用はない。ただし、定義参照先 `[C-R19-01]` には「第一類空間」「非第一類空間」の明示的定義が含まれていない（軽微な参照・自己完結性の不備）。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "主張文の定義参照（`[C-R19-01]`）および補助記号 $\\tau_{G(X)}, \\tau_O$",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "主張文は「疎閉集合・第一類集合・第一類空間・非第一類空間・Baire 空間は `[C-R19-01]` の通りとする」としているが、`[C-R19-01]` が明示的に定義しているのは疎閉集合・第一類集合・Baire 空間のみであり、「第一類空間」は括弧書きの注記に一度現れるだけ、「非第一類空間」は出現しない。また部分空間位相 $\\tau_{G(X)}, \\tau_O$ の記号も明示的定義が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "主張文に「$(X, \\tau)$ が第一類空間とは $X$ が $X$ の第一類集合であることをいい、非第一類空間とはそうでないことをいう。また部分集合 $A \\subseteq X$ に対し $\\tau_A$ は部分空間位相を表す」と一行追記する。"
+    },
+    {
+      "location": "証明 ステップ 6（(3) の末尾「ゆえ $(O, \\tau_O)$ は第一類・非 Baire」）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "空でない第一類空間 $(O, \\tau_O)$ が非 Baire であることの証明が省略されている。空空間は第一類かつ Baire であるため、$O \\neq \\emptyset$ を本質的に用いる 2 行の議論を補うべきである。",
+      "counterexample": null,
+      "suggested_fix": "「各 $m \\in \\mathbb{N}$ に対し $O \\setminus (J_m \\cap O)$ は $O$-開かつ $O$-稠密（$J_m \\cap O$ が $O$-内部空であるため）だが、$\\bigcap_{m \\in \\mathbb{N}} (O \\setminus (J_m \\cap O)) = O \\setminus \\bigcup_{m \\in \\mathbb{N}} (J_m \\cap O) = \\emptyset$ は非空開集合 $O \\in \\tau_O$ と交わらず $O$ で稠密でないため、$(O, \\tau_O)$ は非 Baire である」と追記する。"
+    },
+    {
+      "location": "証明 ステップ 4（$R' := R \\cap V_0$ の存在と「すなわち」の表現、および $W^*$ 被覆・添字付け）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) $R := \\operatorname{int}_X(F_n) \\neq \\emptyset$ から「ある $V_0 \\in \\mathcal{D}^*$ で $R' := R \\cap V_0$ が非空」が従う中間根拠（$R \\in \\tau \\setminus \\{\\emptyset\\}$ かつ $R \\subseteq \\operatorname{cl}_X(E_n)$ より $R \\cap E_n \\neq \\emptyset$、さらに $E_n \\subseteq \\bigcup \\mathcal{D}^*$）が省略されている。(b) 「$(O \\cap R') \\cap E_n \\neq \\emptyset$ すなわち $O \\cap K_{V_0, n} \\neq \\emptyset$」は同値ではなく包含 $(O \\cap R') \\cap E_n \\subseteq O \\cap K_{V_0, n}$ による含意（「したがって」）である。(c) $W^* \\subseteq \\bigcup_{n \\in \\mathbb{N}} F_n$ の確認と、$K_{\\mathrm{bd}} \\cup \\bigcup_{n \\in \\mathbb{N}} F_n$ の可算列への添字付け（$L_0 := K_{\\mathrm{bd}}, L_{n+1} := F_n$）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "(a) に「$R \\subseteq \\operatorname{cl}_X(E_n)$ かつ $R \\in \\tau \\setminus \\{\\emptyset\\}$ より $R \\cap E_n \\neq \\emptyset$、$E_n \\subseteq \\bigcup \\mathcal{D}^*$ より」を補い、(b) の「すなわち」を「したがって（$R' \\cap E_n \\subseteq K_{V_0, n}$ より）」に改め、(c) に $V \\subseteq \\bigcup_n K_{V, n}$ から $W^* \\subseteq \\bigcup_n E_n \\subseteq \\bigcup_n F_n$ となることおよび $L_0 := K_{\\mathrm{bd}}, L_{n+1} := F_n$ の添字付けを明記する。"
+    },
+    {
+      "location": "証明 ステップ 2, 3, 5 の軽微な圧縮箇所",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "以下の箇所はすべて真かつ直し方が明らかだが、1 行ずつの根拠が圧縮されている: (a) ステップ 2 で鎖 $\\mathcal{L} \\subseteq \\mathcal{P}$ の和 $\\bigcup \\mathcal{L}$ が互いに素族に属する確認（$\\mathcal{L} = \\emptyset$ の場合および $V_1 \\in \\mathcal{D}_1, V_2 \\in \\mathcal{D}_2$ に対し鎖性より片方が他方を含むこと）。(b) ステップ 3 で第一類集合の部分集合が第一類であること（$U' \\subseteq U \\implies U' \\in \\mathcal{U}(X)$）および $U' \\notin \\mathcal{D}^*$（$U' \\neq \\emptyset$ と $U' \\cap W^* = \\emptyset$ より $\\mathcal{D}^* \\subsetneq \\mathcal{D}^* \\cup \\{U'\\}$）。(c) ステップ 5 で $R' := R \\cap G$ の非空性（$R \\in \\tau \\setminus \\{\\emptyset\\}$ かつ $R \\subseteq \\operatorname{cl}_X(G \\setminus D_n)$ より $R \\cap (G \\setminus D_n) \\neq \\emptyset$）。",
+      "counterexample": null,
+      "suggested_fix": "それぞれ括弧書きで 1 行ずつ根拠を補う。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R19-04",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.92
+    }
+  ],
+  "unverified_premises": [
+    "標準事実：Zorn の補題（`zorn_subset_nonempty` 相当；ZFC において選択公理と同値）",
+    "ZFC の選択公理（`Classical.choice`：添字集合 $\\mathcal{D}^*$ 上での疎閉被覆列の選択）"
+  ],
+  "most_suspicious_step": "ステップ 4 の $F_n := \\operatorname{cl}_X(E_n)$ の疎閉性証明（特に $\\mathcal{D}^*$ が非可算族の場合や各 $V \\in \\mathcal{D}^*$ が共通の集積点を持つ場合）、およびステップ 6 の「第一類 $\\implies$ 非 Baire」の無説明断言。前者は $R' := R \\cap V_0$ で他成分を完全に切り離せるため正しく成立し、後者は $O \\neq \\emptyset$ を用いた 2 行の補足を要する。",
+  "details": "## 検証概要\n\n`C-R19-04`（一般位相空間における Banach の範疇定理）を、`[C-R19-01]` の定義のみを参照して単独・敵対的に検証した。数学的主張 (1)(2)(3) はいずれも真であり、証明の骨格も完全に正しいが、定義参照の不足と数箇所の軽微な省略があるため、総合判定は **軽微な欠陥** とした。\n\n### 1. 主張と定義の照合\n- `[C-R19-01]` にある定義: 疎閉集合（$\\operatorname{cl}_X(K) = K \\land \\operatorname{int}_X(K) = \\emptyset$）、第一類集合（疎閉集合列 $\\{K_m\\}_{m \\in \\mathbb{N}}$ で $M \\subseteq \\bigcup_m K_m$）、Baire 空間（任意の $\\{D_n\\}_{n \\in \\mathbb{N}} \\subseteq \\tau$ 稠密開に対し $\\bigcap_n D_n$ が稠密；空空間も空に Baire かつ第一類）。\n- `[C-R19-01]` に明示定義がない語: 「第一類空間」「非第一類空間」。意味は標準的かつ一意（$X$ が $X$ の第一類集合である／ない）だが、参照表現としては不正確。\n- $\\tau_{G(X)}, \\tau_O$ は部分空間位相の標準記法だが未定義。\n- $M(X) := \\bigcup \\mathcal{U}(X) \\in \\tau$（任意和は開）および $G(X) := X \\setminus \\operatorname{cl}_X(M(X)) \\in \\tau$（閉集合の補集合は開）は正しく定義されている。\n\n### 2. ステップごとの検査\n- **ステップ 1（$X = \\emptyset$）**: $M(\\emptyset) = \\operatorname{cl}_X(M(\\emptyset)) = G(\\emptyset) = \\emptyset$。$K_m := \\emptyset$（全 $m \\in \\mathbb{N}$）により $\\emptyset$ は第一類であり、空空間は空に Baire。(2) の「とくに」仮定（非第一類）と (3) の「非空 $O \\in \\tau$」はともに空に成立。\n- **ステップ 2（極大互いに素族）**: $\\mathcal{P} \\subseteq \\mathcal{P}(\\mathcal{P}(X))$ は集合であり、$\\subseteq$ は半順序。$\\emptyset \\in \\mathcal{P}$ ゆえ非空。鎖 $\\mathcal{L} \\subseteq \\mathcal{P}$ に対し $\\bigcup \\mathcal{L}$ が $\\mathcal{P}$ に属し上界になることは真（$\\mathcal{L} = \\emptyset$ でも $\\bigcup \\emptyset = \\emptyset \\in \\mathcal{P}$；非空なら相異なる $V_1 \\in \\mathcal{D}_1, V_2 \\in \\mathcal{D}_2$ に対し鎖性より同一の $\\mathcal{D}_i \\in \\mathcal{P}$ に属し素）。Zorn の補題により極大元 $\\mathcal{D}^* \\in \\mathcal{P}$ が存在し、$W^* := \\bigcup \\mathcal{D}^* \\in \\tau$。$\\mathcal{U}(X) \\setminus \\{\\emptyset\\} = \\emptyset$ の場合でも $\\mathcal{D}^* = \\emptyset, W^* = \\emptyset$ として以降が滞りなく通る。\n- **ステップ 3（$M(X) \\subseteq \\operatorname{cl}_X(W^*)$ と $K_{\\mathrm{bd}}$）**: $x \\in M(X) \\setminus \\operatorname{cl}_X(W^*)$ なら $x \\in U \\in \\mathcal{U}(X)$ が存在し、$U' := U \\setminus \\operatorname{cl}_X(W^*)$ は開・非空・第一類（$U$ の部分集合）・$W^*$ と素。$U' \\neq \\emptyset$ かつ $U' \\cap W^* = \\emptyset$ より $U' \\notin \\mathcal{D}^*$ ゆえ $\\mathcal{D}^* \\subsetneq \\mathcal{D}^* \\cup \\{U'\\} \\in \\mathcal{P}$ となり極大性に矛盾。$K_{\\mathrm{bd}} := \\operatorname{cl}_X(W^*) \\setminus W^* = \\operatorname{cl}_X(W^*) \\cap (X \\setminus W^*)$ は閉であり、非空開 $R \\subseteq K_{\\mathrm{bd}}$ があると $R \\subseteq \\operatorname{cl}_X(W^*)$ より $R \\cap W^* \\neq \\emptyset$ で矛盾ゆえ内部空（疎閉）。\n- **ステップ 4（(1) の完結）**: 各 $V \\in \\mathcal{D}^*$ に対し疎閉被覆列の集合は非空（$V \\in \\mathcal{U}(X)$）かつ $\\mathcal{P}(X)^{\\mathbb{N}}$ の部分集合。`Classical.choice`（添字 $\\mathcal{D}^*$）により $\\{K_{V, n}\\}_{n \\in \\mathbb{N}}$ を選ぶことができる。$E_n := \\bigcup_{V \\in \\mathcal{D}^*} (V \\cap K_{V, n}), F_n := \\operatorname{cl}_X(E_n)$ とおく。\n  - 疎閉性: $F_n$ は閉。$R := \\operatorname{int}_X(F_n) \\neq \\emptyset$ と仮定すると、$R$ が非空開かつ $R \\subseteq \\operatorname{cl}_X(E_n)$ なので $R \\cap E_n \\neq \\emptyset$。$E_n \\subseteq \\bigcup_{V \\in \\mathcal{D}^*} V$ よりある $V_0 \\in \\mathcal{D}^*$ で $R' := R \\cap V_0$ が非空（かつ $R, V_0 \\in \\tau$ より $R' \\in \\tau$）。互いに素性より任意の $y \\in R' \\cap E_n$ は $y \\in V_0 \\cap (V \\cap K_{V, n})$ を満たす $V \\in \\mathcal{D}^*$ から $V = V_0$ を得て $y \\in K_{V_0, n}$、よって $R' \\cap E_n \\subseteq K_{V_0, n}$。任意の $z \\in R'$ と開近傍 $O \\ni z$ に対し、$O \\cap R'$ は $z \\in R' \\subseteq \\operatorname{cl}_X(E_n)$ の開近傍ゆえ $(O \\cap R') \\cap E_n \\neq \\emptyset$、したがって $O \\cap K_{V_0, n} \\supseteq O \\cap (R' \\cap E_n) \\neq \\emptyset$。$K_{V_0, n}$ は閉なので $z \\in K_{V_0, n}$、すなわち $R' \\subseteq K_{V_0, n}$。$R' \\in \\tau$ より $\\emptyset \\neq R' \\subseteq \\operatorname{int}_X(K_{V_0, n}) = \\emptyset$ で矛盾。\n  - 被覆性: $M(X) \\subseteq \\operatorname{cl}_X(W^*)$ と $\\operatorname{cl}_X(W^*)$ の閉性から $\\operatorname{cl}_X(M(X)) \\subseteq \\operatorname{cl}_X(W^*) = K_{\\mathrm{bd}} \\cup W^*$。また各 $x \\in W^*$ はある $V \\in \\mathcal{D}^*$ と $n \\in \\mathbb{N}$ で $x \\in V \\cap K_{V, n} \\subseteq E_n \\subseteq F_n$。$L_0 := K_{\\mathrm{bd}}, L_{n+1} := F_n$ と添字付けすれば $M(X) \\subseteq \\operatorname{cl}_X(M(X)) \\subseteq \\bigcup_{m \\in \\mathbb{N}} L_m$ で (1) 成立。\n- **ステップ 5（(2) の証明）**: $G := G(X) = \\emptyset$ なら空に Baire。$G \\neq \\emptyset$ のとき、$G \\in \\tau$ より $\\tau_G \\subseteq \\tau$。$G$-稠密開列 $\\{D_n\\}_{n \\in \\mathbb{N}}$ に対し $J_n := \\operatorname{cl}_X(G \\setminus D_n)$ は閉。$R := \\operatorname{int}_X(J_n) \\neq \\emptyset$ なら $R \\cap (G \\setminus D_n) \\neq \\emptyset$ より $R' := R \\cap G \\in \\tau_G$ が非空、$D_n$ の $G$-稠密性より $R' \\cap D_n \\in \\tau$ は非空。しかし $R' \\cap D_n \\subseteq R \\subseteq \\operatorname{cl}_X(G \\setminus D_n)$ かつ $(R' \\cap D_n) \\cap (G \\setminus D_n) = \\emptyset$ で矛盾。よって各 $J_n$ は $X$ で疎閉。任意の非空 $O \\in \\tau_G$（$\\subseteq \\tau$）が $O \\cap \\bigcap_n D_n = \\emptyset$ を満たすなら、$O \\subseteq G$ より $O \\subseteq \\bigcup_n (G \\setminus D_n) \\subseteq \\bigcup_n J_n$ ゆえ $O \\in \\mathcal{U}(X)$、したがって $O \\subseteq M(X) \\subseteq \\operatorname{cl}_X(M(X)) = X \\setminus G$ となり $\\emptyset \\neq O \\subseteq G$ に矛盾。よって $\\bigcap_n D_n$ は $G$ で稠密、すなわち $(G, \\tau_G)$ は Baire。さらに $X$ が非第一類なら $X \\neq \\emptyset$ かつ (1) より $\\operatorname{cl}_X(M(X)) \\neq X$ なので $G(X) \\neq \\emptyset$。\n- **ステップ 6（(3) の証明）**: $G(X) = \\emptyset$ なら $\\operatorname{cl}_X(M(X)) = X$。(1) より $X = \\bigcup_{m \\in \\mathbb{N}} J_m$（各 $J_m$ は $X$ で疎閉）。任意の非空 $O \\in \\tau$ に対し $O = \\bigcup_{m \\in \\mathbb{N}} (J_m \\cap O)$。各 $J_m \\cap O$ は $O$-閉であり、もし非空 $R \\in \\tau_O$ が $R \\subseteq J_m \\cap O$ なら $O \\in \\tau$ より $R \\in \\tau$ かつ $R \\subseteq J_m$ となり $\\operatorname{int}_X(J_m) = \\emptyset$ に矛盾。よって $(O, \\tau_O)$ は第一類空間。さらに非 Baire であることについては、$O \\setminus (J_m \\cap O)$ が $O$-稠密開で交わりが空となる（$O \\neq \\emptyset$ より $O$ で稠密でない）という 2 行の補足が必要。\n\n### 3. 反例攻撃・端点テスト\n- **$X = \\emptyset$**: 成立。\n- **密着空間（$X \\neq \\emptyset$）**: $M(X) = \\emptyset, G(X) = X$（Baire）。成立。\n- **$\\mathbb{Q}$（通常位相）**: $M = \\mathbb{Q}, G = \\emptyset$。全非空開部分空間が第一類かつ非 Baire。成立。\n- **非 $T_1$ 空間** $X = \\mathbb{Q} \\cup \\{\\infty\\}$（開集合は $\\mathbb{Q}$ の通常開集合と $X$ のみ）: $\\{q, \\infty\\}$ が疎閉となり $X$ 自身が第一類、$G(X) = \\emptyset$、全非空開集合が第一類・非 Baire。分離公理なしでも成立。\n- **$M(X) \\subsetneq \\operatorname{cl}_X(M(X))$ の例**: $X = \\mathbb{R}$ に $(0, \\infty)$ の側だけ $\\mathbb{Q}$ を開集合に加えた位相。$M(X) = (0, \\infty), \\operatorname{cl}_X(M(X)) = [0, \\infty), G(X) = (-\\infty, 0)$。$[0, \\infty)$ も第一類、$G(X)$ は非空 Baire 開。成立。\n- **非可算極大互いに素族** $X = \\mathbb{Q} \\times I$（$I$ 非可算離散）: `Classical.choice` により $E_n = \\{q_n\\} \\times I$ を作っても $F_n = \\operatorname{cl}_X(E_n)$ は疎閉のまま。反例なし。\n\n### 4. Zorn・`Classical.choice` の確認\n- 両者とも証明本文および `unverified_premises` に明示されている。ZFC / Lean Mathlib 上では標準的であり、追加の非標準公理はない（Zorn の補題は `Classical.choice` から従う）。"
+}

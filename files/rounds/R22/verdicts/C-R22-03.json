@@ -1,0 +1,23 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の結論は (1)(a)-(d) と (2) の全項目を覆い、仮定の追加、量化子の変更、定数の変更はない。(2) の仮定を満たす例の存在は主張しておらず、証明でも使っていない。",
+  "verdict": "合格",
+  "confidence": 0.97,
+  "issues": [
+    {
+      "location": "ステップ 12 (iii)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\operatorname{cl}W\\subseteq O$ の理由（$W\\subseteq O'$ より $\\operatorname{cl}W\\subseteq\\operatorname{cl}O'\\subseteq O$）が省略されている。直前の $O'$ の選び方から直ちに従うので、証明に影響はない。",
+      "counterexample": null,
+      "suggested_fix": "「$\\operatorname{cl}W\\subseteq\\operatorname{cl}O'\\subseteq O$」と書く。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R22-03", "verdict": "合格", "confidence": 0.97}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 4 と 7。$A$ の点 $a$ を $N_y$（$y\\in D$）で覆い、(E) で $B\\cap A\\neq\\emptyset$ から $B\\cap D\\neq\\emptyset$ を導く部分。(E) の向きと $F\\cap B\\neq\\emptyset\\Rightarrow F\\subseteq B$ の使い方を確かめ、正しいと判断した。",
+  "details": "**依存**: L-0002, L-0005, L-0050, L-0182, L-0188, L-0254 は候補ファイルの記載ですべて非形式検証済み。引用箇所は主張の番号・仮定と合う。L-0050 は閉集合の CP 族 $\\mathcal B$ に適用されている。L-0188 は定義だけを使う。L-0254 が参照する L-0184 の $A_H$ の定義は L-0188 と一致する。引用補題の証明は L-0050, L-0182, L-0254, L-0184 に目を通したが、再検証はしていない。台帳にない主張や逆向きの含意は使われていない。\n\n**(1)**\n- 1: $\\mathcal B$ は閉 CP 族なので $N_y$ は $y$ の開近傍。(E) は対偶で成立。\n- 2-3: 離散族の相異なる元は交わらないので、$Y_k$ の点は各 $F\\in\\mathcal F_k$ に高々 1 つ。$T_1$ より単元集合の離散族の和は閉。空の $F$ は選択の対象外。\n- 4: $a\\in G_k$ なら $a\\in N_y$ ($y\\in Y_j$, $j<k$)。$a\\notin G_k$ なら $a\\in(F\\cap A)\\setminus G_k$ で $y_F$ があり、$y_F\\notin B\\Rightarrow F\\cap B=\\emptyset\\Rightarrow a\\notin B$ より $a\\in N_{y_F}$。\n- 5: $N_y\\subseteq G_{k+1}\\subseteq G_j$ ($j>k$) と $Y_j\\cap G_j=\\emptyset$ から、残るのは有限個の閉集合 $Y_j\\setminus\\{x\\}$ ($j\\le k$) だけ。\n- 6-8: $H\\cap G=D$、$s\\in H$、孤立点が $D$ に等しいこと、$H\\setminus G$ が閉で $A$ と交わらないことを確認。\n\n**(2)**\n- 9: $H\\setminus I$ が $A_H(X)$ と交わらず $I\\subseteq A_H(X)$ なので、$H\\cap A_H(X)=I$、$H\\cap K_H(X)=H\\setminus I$。\n- 10: 単元族 $\\{\\{a\\}\\}$ は CP 開族で、$A_H(H)$ の条件を満たす。\n- 11: $H$ が閉なので $H$ での CP 性は $X$ に移る。$\\mathcal T$ の部分族は $\\mathcal W$ の部分族に持ち上がり、和は閉。\n- 12: $W$ が $H$ で開、$I$ が $H$ で稠密なので $\\operatorname{cl}W=\\operatorname{cl}(W\\cap I)$。(i)(ii)(iii) はすべて成立し、$I\\subseteq A_H(X)$ も満たす。\n- 13: $a\\in A_H(X)$ と $a\\in H\\setminus I\\subseteq K_H(X)$ が矛盾する。\n\n**端点と反例探し**: $A=\\emptyset$ と離散空間は $s\\in\\operatorname{cl}A\\setminus A$ により除かれる。$X=\\mathbb R$ で $A=(0,1)$, $s=0$ と $A=\\mathbb Q$, $s=\\sqrt2$、および収束点列 $A=\\{1/n\\}$, $s=0$（$D=A$ がとれる）では、主張と矛盾しない。(2) は仮定を満たす例が知られていないため、具体例では試していない。"
+}

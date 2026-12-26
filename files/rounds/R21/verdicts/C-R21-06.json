@@ -1,0 +1,16 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明 B が主張 (1)（開性と両側の包含）を、C〜F が主張 (2)（任意の部分族での閉包保存）を、仮定の追加や量化子の変更なしに示している。D_s の番号づけは任意のまま使われている。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "C-R21-06", "verdict": "合格", "confidence": 0.95}
+  ],
+  "unverified_premises": [
+    "C-R21-05（同じラウンドの候補。別に検証中。主張が成り立つと仮定した。使用箇所は (2) のステップ 25, 26 だけで、(1) には使われない）"
+  ],
+  "most_suspicious_step": "ステップ 17〜21（緩い状態 \\bar\\kappa_f から、摂動 g の厳しい状態 \\kappa_g への引き上げ）。とくに (β) の節で g を U 上 0 にして L の証人を作る箇所。確かめた結果、成り立つ。",
+  "details": "全 26 ステップを手で確かめた（計算機は使っていない）。\n\n**A.** $\\theta_k<\\eta_k$、$\\eta_k\\ge 3/2$、(F1)〜(F4) を再計算した。(F2) は 3 通りの場合とも狭義不等式で矛盾する。(F3) の向き（$L$ は $k$ について増加、$N$ は減少）は正しい。\n\n**B (1).** $n_x\\le m_x$ と (F4) から $\\theta_{k_x}\\le\\theta_{\\kappa_f(t_i)}$。$H$ は有限なので $O$ は開。ステップ 4 で必要なのは $\\kappa_g\\ge\\kappa_f$ の向きだけで、$f\\notin L$ かつ $g\\in L$ の場合も $\\kappa_g$ が増えるだけなので問題ない。ステップ 5 の $s\\in T_b\\setminus H$ では $t_i\\subsetneq s$ となり、無限個の $s$ が $K_b$ 上の一様評価で処理される。\n\n**C.** 必要な向きは $\\kappa_g(s_i)\\le\\bar\\kappa_f(s_i)$。$f\\in N$ のとき $g\\in N_{s_i}^{k_i}\\subseteq N_{s_i}^{\\kappa_g(s_i)}$ は $\\kappa_g(s_i)\\le k_i$ と (F3) の向きに合う。$V_s$ は $b$ に依存しない。$s=\\langle\\rangle$ では $V_s=\\{|g(z_s)|>1\\}$ で正しい。\n\n**D.** 状態が有界なら $|f(x)|\\ge\\eta_k$ と $|f(x)|\\le\\theta_k$ が矛盾する（極限で等号が入っても $\\theta_k<\\eta_k$ が狭義なので足りる）。非有界なら、$|f|>1/2$ の円筒上で $f\\notin N$ から $|f|\\le\\eta_{k_n}<2$。(D2) も (F4) から従う。\n\n**E.** (α)(β) の場合分けは網羅的。$|f(y^s_i)|=1/2$ は (α)、$=\\eta_{j_s}$ は (β) 側（区間内）に入り、いずれも因子 $(1-\\eta)$ で狭義不等式になる。$U$ で 0 にしても $|g|\\le(1-\\eta)|f|$ なので、(α) の証人は壊れない。$p_s$ は $s^\\frown(c(|s|)+1)^\\frown0^\\omega=z_{s^\\frown(c(|s|)+1)}\\in D_s$ で $K_c$ の外にある。$s\\in H$ での (W1) は、$|f(z_s)|=\\theta_{j_s}$（Bad でない等号の場合）でも $(1-\\eta)\\theta_{j_s}<\\theta_{j_s}$ から従う。$M_0=\\emptyset$、$\\sup_M|f|=0$、$H_1=\\emptyset$ または (β) の節がない場合も問題ない。\n\n**F.** (∗) の確認は対偶として正しい。$F$ は $\\mathbb B'$ に依存せず有限なので、無限の部分族でも $V$ は開。$\\mathbb B'=\\emptyset$、$F=\\emptyset$（$\\mathrm{Bad}(f)=\\emptyset$ を含む。このとき仮定から $\\mathbb B'=\\emptyset$）も成り立つ。\n\n**攻撃。** 定数関数 $f\\equiv c$（$1<c\\le 3/2$）では $\\langle\\rangle\\in\\mathrm{Bad}(f)$ となり、$V_{\\langle\\rangle}$ が全ての $W_b$ と交わらず主張と合う。$c=1$ では $\\mathrm{Bad}(f)=\\emptyset$ で、E により $f\\in\\operatorname{cl}W_b$（$(1-\\eta)f\\in B(\\mathbf 0;K_b,1)$ から直接にも確かめられる）。反例は見つからなかった。\n\n**引用。** `[L-0039]`(3) と `[L-0047]`(2) の主張は、`ledger/proofs/` の原文と一致し、使い方も合っている（$K_b$ のコンパクト性、コンパクト集合の $K_c$ への包含、$B(f;K,\\varepsilon)$ が基本開近傍系をなすこと）。C-R21-05 の $\\mathbb B$、$T_b$、(∗) の定義は本補題と一致する。"
+}

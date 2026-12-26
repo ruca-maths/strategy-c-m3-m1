@@ -1,0 +1,118 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R27-01",
+      "source": "R27-P1/D-L1, R27-P1/D-L2, R27-P1/D-L3, R27-P1/D-L4(a) の座標ごとの部分",
+      "statement": "**設定。** $Q\\subseteq[0,1)$ を実数の集合とし、互いに素な集合 $S_t$（$t=0,1,2,\\dots$）によって $Q=\\bigcup_tS_t$ と表されているとする。$c\\in S_t$ に対し $c_0:=\\inf\\bigl(\\{q\\in\\bigcup_{i\\le t}S_i:q>c\\}\\cup\\{1\\}\\bigr)$ とおく。各 $t$ と各 $c\\in S_t$ に、狭義減少列 $c^{(1)}>c^{(2)}>\\cdots$ が与えられ、全ての $b\\ge1$ で $c^{(b)}\\in S_{t+1}\\cap(c,c_0)$、かつ $c^{(b)}\\to c$（$b\\to\\infty$）であるとする。区間は $\\mathbb R$ の区間とする。このとき次が成り立つ。\n(1) 各 $r\\in Q$ に対し、$\\mathrm{Bad}(r):=\\{(c,b):c\\in Q,\\ b\\ge1,\\ r\\in(c,c^{(b)})\\}$ は有限集合である。したがって $B(r):=1+\\max\\{b:(c,b)\\in\\mathrm{Bad}(r)\\}$（$\\mathrm{Bad}(r)=\\emptyset$ なら $B(r):=1$）が定まり、$r\\in(c,c^{(b)})$ ならば $b<B(r)$ である。\n(2) $s,x\\in Q$、$a\\ge1$ とする。$x\\in(s,s^{(a)})$ ならば、全ての $\\beta\\ge1$ で $[x,x^{(\\beta)})\\subseteq(s,s^{(a)})$。とくに $x\\in[s,s^{(a)})$ ならば、全ての $\\beta\\ge a$ で $[x,x^{(\\beta)})\\subseteq[s,s^{(a)})$。\n(3) $L\\ge1$、$x_1,\\dots,x_L\\in Q$ とし、整数 $q\\ge\\max_{k\\le L}B(x_k)$ をとる。$a_k\\in Q$ と整数 $c_k\\ge q$（$k\\le L$）が、全ての $k\\le L$ で $x_k\\in[a_k,a_k^{(c_k)})$ を満たすならば、全ての $k\\le L$ で $a_k=x_k$ である。\n（この設定を満たす $Q,S_t,c^{(b)}$ の存在も、特定の文献の構成がこの設定を満たすことも主張しない。）",
+      "hypotheses": [
+        "$Q\\subseteq[0,1)$、$Q=\\bigcup_{t\\ge0}S_t$、$S_t$ は互いに素",
+        "各 $c\\in S_t$ の列 $(c^{(b)})_{b\\ge1}$ は狭義減少で $c$ に収束し、全ての項が $S_{t+1}\\cap(c,c_0)$ に属する"
+      ],
+      "depends_on": [],
+      "proof": "0. $c\\in S_t$ なら、$c_0$ の定義から $(c,c_0)\\cap\\bigcup_{i\\le t}S_i=\\emptyset$ である。$r\\in Q$ が属する $S_u$ の番号 $u$ は、互いに素なので一意である。\n1. （(1)、番号の比較）$(c,b)\\in\\mathrm{Bad}(r)$、$c\\in S_t$、$r\\in S_u$ とする。$c^{(b)}<c_0$ なので $r\\in(c,c_0)$。0 より $r\\notin\\bigcup_{i\\le t}S_i$、よって $t<u$。\n2. （(1)、$c$ の個数）各 $t<u$ について、$r\\in(c,c_0)$ となる $c\\in S_t$ は高々 1 つである。$c<c'$ が共に $S_t$ の元でそうだとすると、$c<c'<r<c_0$ より $c'\\in(c,c_0)\\cap S_t$ となり、0 に反する。よって $\\mathrm{Bad}(r)$ に現れる $c$ は高々 $u$ 個である。\n3. （(1)、$b$ の個数）そのような各 $c$ で $c<r$ かつ $c^{(b)}\\to c$ なので、$c^{(b)}>r$ となる $b$ は有限個である。2 と合わせて $\\mathrm{Bad}(r)$ は有限である。$B(r)$ の性質は定義から出る。\n4. （(2)、$x\\in(s,s^{(a)})$ の場合）$s\\in S_t$、$x\\in S_u$ とする。$s^{(a)}<s_0$ なので $x\\in(s,s_0)$、0 より $u\\ge t+1$。$s^{(a)}\\in S_{t+1}\\subseteq\\bigcup_{i\\le u}S_i$ かつ $s^{(a)}>x$ なので、$x_0$ の定義から $x_0\\le s^{(a)}$。$x^{(\\beta)}\\in(x,x_0)$ より $s<x<x^{(\\beta)}<x_0\\le s^{(a)}$。よって $[x,x^{(\\beta)})\\subseteq(s,s^{(a)})$。\n5. （(2) の後半）$x\\ne s$ なら 4 による。$x=s$ なら、列が減少し $\\beta\\ge a$ なので $x^{(\\beta)}\\le s^{(a)}$、よって $[x,x^{(\\beta)})\\subseteq[s,s^{(a)})$。\n6. （(3)）ある $k\\le L$ で $a_k\\ne x_k$ とすると、$x_k\\in(a_k,a_k^{(c_k)})$。(1) より $c_k<B(x_k)\\le q\\le c_k$ となり矛盾する。∎\n（草稿からの整理：草稿は $Q=[0,1)\\cap\\mathbb Q$ と原稿の記号 $g(q,a)$ で述べていたが、証明が使うのは上の設定だけなので、その範囲で書いた。(2) の後半は D-L4(a) の座標ごとの議論を取り出したものである。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["Set.Ioo, Set.Ico", "StrictAnti", "Filter.Tendsto", "Set.Finite", "sInf（条件付き完備な順序）"],
+        "difficulty": "S",
+        "split": "(1) 有限性、(2) 入れ子、(3) (1) の系。主定理に直接は寄与しない補助補題で、原稿 arXiv-1809.03763v2 の構成をさらに調べるときに限って使うので、形式化の優先度は低い。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-11",
+      "source": "R27-P2/D-L1, R27-P2/D-L2（段 1〜4）",
+      "statement": "**記号。** $\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$（離散空間 $\\mathbb N$ の可算積）、$Z=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）。有限列 $s\\in\\mathbb N^{<\\mathbb N}$ に対し $[s]:=\\{x\\in\\mathbb P:s\\text{ は }x\\text{ の始切片}\\}$、$z_s:=s^\\frown0^\\omega$、$D:=\\{z_s:s\\in\\mathbb N^{<\\mathbb N}\\}$、$D_s:=D\\cap[s]$。$h:\\mathbb P\\to\\mathbb P$ を $h\\circ h=h$ を満たす連続写像とし、$F_h:=\\{f\\in Z:\\forall x\\in\\mathbb P,\\ |f(x)|\\ge|f(h(x))|\\}$ とおく。（これは、空でない閉集合 $K$ への連続レトラクション $h$ を考えることと同じである。$K:=h(\\mathbb P)=\\{x:h(x)=x\\}$ は空でない閉集合で、$h|_K=\\mathrm{id}_K$。）\n**主張。**\n(1) $V'\\subseteq\\mathbb P$ が clopen ならば、$N:=h^{-1}(V')$ は clopen で、全ての $y\\in\\mathbb P$ で $y\\in N\\iff h(y)\\in N$。さらに $f_1,f_2\\in F_h$ に対し、$N$ 上 $f_1$、$\\mathbb P\\setminus N$ 上 $f_2$ である写像は $F_h$ に属する。\n(2) $h$ が次の (H) を満たすとする。(H)：全ての $s\\in\\mathbb N^{<\\mathbb N}$ について、$h([s])$ は $\\mathbb P$ のどのコンパクト集合にも含まれない。このとき、任意のコンパクト集合 $C\\subseteq\\mathbb P$（空を許す）と有限集合 $J\\subseteq\\mathbb N^{<\\mathbb N}$（空を許す）に対し、点 $p_s\\in D_s$（$s\\in J$）と clopen 集合 $V'\\subseteq\\mathbb P$ があって、$N:=h^{-1}(V')$ は全ての $p_s$（$s\\in J$）を含み、$N\\cap C=\\emptyset$ である。とくに $p_s\\in D_s\\setminus C$。",
+      "hypotheses": [
+        "$h:\\mathbb P\\to\\mathbb P$ は連続で $h\\circ h=h$",
+        "(2) では (H)：どの円筒 $[s]$ の像 $h([s])$ も $\\mathbb P$ のコンパクト集合に含まれない"
+      ],
+      "depends_on": ["L-0039"],
+      "proof": "0. （$K$ について。草稿の設定との対応を補った段）$h\\circ h=h$ より $h(\\mathbb P)=\\{x:h(x)=x\\}$ で、これは $\\mathbb P$ が Hausdorff で $h$ が連続なので閉、$\\mathbb P\\ne\\emptyset$ なので空でない。\n1. （(1)、飽和性）$h$ は連続なので $N=h^{-1}(V')$ は clopen である。$h(y)\\in N\\iff h(h(y))\\in V'\\iff h(y)\\in V'\\iff y\\in N$。\n2. （(1)、貼り合わせ）問題の写像を $e$ とする。$N$ と $\\mathbb P\\setminus N$ は開で、$e$ は各々の上で連続なので $e\\in Z$。$y\\in N$ なら 1 より $h(y)\\in N$ で、$|e(y)|=|f_1(y)|\\ge|f_1(h(y))|=|e(h(y))|$。$y\\notin N$ なら 1 より $h(y)\\notin N$ で、$|e(y)|=|f_2(y)|\\ge|f_2(h(y))|=|e(h(y))|$。よって $e\\in F_h$（$N=\\emptyset$、$N=\\mathbb P$ でも正しい）。\n3. （(2)、$h(p_s)\\notin h(C)$ となる $p_s$）$h(C)$ はコンパクト集合の連続像なのでコンパクトで、$\\mathbb P$ の閉集合である。$s\\in J$ とする。$[s]$ に含まれる空でない開集合は、$s$ の延長 $t$ についての円筒 $[t]$ を含み（[L-0039](1)）、$z_t\\in D_s\\cap[t]$ なので、$D_s$ は $[s]$ で稠密である。$h$ の連続性より $h([s])\\subseteq\\operatorname{cl}h(D_s)$。もし $h(D_s)\\subseteq h(C)$ なら $h([s])\\subseteq\\operatorname{cl}h(D_s)\\subseteq h(C)$ となり、(H) に反する。よって $h(p_s)\\notin h(C)$ となる $p_s\\in D_s$ がある。\n4. （(2)、$V'$）有限集合 $\\{h(p_s):s\\in J\\}$ は閉で、開集合 $\\mathbb P\\setminus h(C)$ に含まれる。[L-0039](2) より、clopen 集合 $V'$ で $\\{h(p_s):s\\in J\\}\\subseteq V'\\subseteq\\mathbb P\\setminus h(C)$ となるものがある。\n5. （(2)、結論）$N:=h^{-1}(V')$ は全ての $p_s$ を含む。$y\\in C$ なら $h(y)\\in h(C)$ なので $h(y)\\notin V'$、すなわち $y\\notin N$。よって $N\\cap C=\\emptyset$ で、とくに $p_s\\notin C$。$C=\\emptyset$、$J=\\emptyset$ のときも上の議論はそのまま成り立つ。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["C(X, Y) と ContinuousMap のコンパクト開位相", "IsClopen とその逆像", "clopen 集合上の場合分けで定めた写像の連続性", "IsCompact の像", "Dense"],
+        "difficulty": "S",
+        "split": "(1) と (2) は独立に形式化できる。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-12",
+      "source": "R27-P2/D-L3, R27-P2/D-L4",
+      "statement": "**記号。** $\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$Z=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）、$D:=\\{s^\\frown0^\\omega:s\\in\\mathbb N^{<\\mathbb N}\\}\\subseteq\\mathbb P$。$h:\\mathbb P\\to\\mathbb P$ を $h\\circ h=h$ を満たす連続写像とし（同値に、空でない閉集合 $K:=h(\\mathbb P)$ への連続レトラクション。$K$ のコンパクト性は仮定しない）、$F_h:=\\{f\\in Z:\\forall x\\in\\mathbb P,\\ |f(x)|\\ge|f(h(x))|\\}$ とおく。$\\Theta>0$ に対する $\\Theta$ 閾値列とは、$0<\\lambda<\\theta_0<\\eta_0<\\theta_1<\\eta_1<\\cdots<\\Theta$、$\\theta_k\\to\\Theta$ を満たす実数列をいい、$\\Sigma:=\\{\\lambda\\}\\cup\\{\\theta_k,\\eta_k:k\\in\\mathbb N\\}$ とおく。$p\\in Z$ に対し $E_1:=\\{|p(q)|:q\\in D\\}$、$E:=\\{|p(q)|+|p(h(q))|:q\\in D\\}$ とし、次の条件を (T) と呼ぶ。(T)：$\\Sigma\\cap E_1=\\emptyset$、かつ全ての $\\sigma,\\sigma'\\in\\Sigma$（$\\sigma=\\sigma'$ を含む）で $\\sigma+\\sigma'\\notin E$。\n**主張。**\n(1) 任意の $p\\in Z$ と $\\Theta>0$ に対し、(T) を満たす $\\Theta$ 閾値列がある。\n(2) $p,f\\in F_h$、$\\Theta>0$ とし、$\\Theta$ 閾値列は $p$ について (T) を満たすとする。$C\\subseteq\\mathbb P$ をコンパクト集合（空を許す）、$Q\\subseteq D$ を有限集合（空を許す）、$\\varepsilon>0$ とする。このとき $g\\in F_h$ で次を満たすものがある。(i) $C$ 上 $|g-f|<\\varepsilon$。(ii) 全ての $q\\in Q$、$\\sigma\\in\\Sigma$ について、$|f(q)-p(q)|\\le\\sigma$ ならば $|g(q)-p(q)|<\\sigma$。",
+      "hypotheses": [
+        "$h:\\mathbb P\\to\\mathbb P$ は連続で $h\\circ h=h$",
+        "(2) では $p,f\\in F_h$、閾値列は (T) を満たし、$C$ はコンパクト、$Q\\subseteq D$ は有限、$\\varepsilon>0$"
+      ],
+      "depends_on": ["L-0039", "L-0341"],
+      "proof": "$c(a,v)=\\max(-|a|,\\min(|a|,v))$ と $d(a,b)$ は [L-0341] のもの（その $s$ を $t$ と書く）。$u_f:=|f-p|$、$\\operatorname{sgn}0:=0$ とする。$K=\\{x:h(x)=x\\}$ は閉である。\n\n**(1) の証明。**\n1. $D$ は可算なので $E_1$、$E$ は可算である。\n2. 選ぶ区間を、$\\lambda$ は $(\\Theta/2,5\\Theta/8)$、$\\theta_k$ は $(\\Theta(1-2^{-k-2}),\\Theta(1-2^{-k-2})+\\Theta2^{-k-4})$、$\\eta_k$ は $(\\theta_k,\\Theta(1-2^{-k-3}))$ とする。$\\theta_k<\\Theta(1-3\\cdot2^{-k-4})<\\Theta(1-2^{-k-3})$ なので、どれも空でない開区間である。$\\lambda<5\\Theta/8<3\\Theta/4<\\theta_0$、$\\eta_k<\\Theta(1-2^{-k-3})<\\theta_{k+1}$、$\\theta_k\\to\\Theta$ なので、区間のどこから選んでも $\\Theta$ 閾値列になる。\n3. $\\lambda,\\theta_0,\\eta_0,\\theta_1,\\eta_1,\\dots$ の順に選ぶ。$m$ 番目の元 $x_m$ は、その区間から可算集合 $E_1\\cup\\frac12E\\cup\\bigcup_{j<m}(E-x_j)$ を除いた残り（空でない）から選ぶ。\n4. $x_m\\notin E_1$ より $\\Sigma\\cap E_1=\\emptyset$。$x_i\\notin\\frac12E$ より $2x_i\\notin E$。$j<i$ なら $x_i\\notin E-x_j$ より $x_i+x_j\\notin E$。よって (T) が成り立つ。\n\n**(2) の証明。** $Q_1:=Q\\setminus K$ とおく。\n5. （$O$）$Q_1$ は有限で閉集合 $K$ と交わらない。[L-0039](2) より clopen 集合 $O$ で $K\\subseteq O$、$O\\cap Q_1=\\emptyset$ となるものがある。\n6. （衝突型）$q\\in Q_1$ が衝突型であるとは、$k:=h(q)$ について、$u_f(q)\\in\\Sigma$、$f(q)p(q)<0$、$|f(q)|=|f(k)|$、$f(k)p(k)>0$、$|p(k)|\\ge|f(k)|$ が全て成り立つことをいう。$B:=\\{h(q):q\\in Q_1\\text{ は衝突型}\\}\\subseteq K$（有限）とおく。\n7. （$k\\in B\\cap Q$ なら $u_f(k)\\notin\\Sigma$）$k=h(q)$、$q$ を衝突型とする。$f(q),p(q)$ は逆符号なので $u_f(q)=|f(q)|+|p(q)|$。$f(k),p(k)$ は同符号で $|p(k)|\\ge|f(k)|$ なので $u_f(k)=|p(k)|-|f(k)|$。$|f(q)|=|f(k)|$ より $u_f(q)+u_f(k)=|p(q)|+|p(h(q))|\\in E$（$q\\in D$）。$u_f(q)\\in\\Sigma$ なので、$u_f(k)\\in\\Sigma$ なら (T) に反する。\n8. （$V'$ と $O_V$）$B$ と $(Q\\cap K)\\setminus B$ は互いに素な有限集合なので、[L-0039](2) より clopen 集合 $V'$ で $B\\subseteq V'$、$V'\\cap((Q\\cap K)\\setminus B)=\\emptyset$ となるものがある。$O_V:=O\\cap h^{-1}(V')$（clopen）とおく。$k\\in K$ なら $k\\in O$、$h(k)=k$ なので、$k\\in O_V\\iff k\\in V'$。\n9. （$t$ の選択）$t\\in(0,1/2]$ を次の有限個の条件を満たすようにとる（上界は全て正）。\n　(s1) $3t\\sup_C|f|<\\varepsilon$（$\\sup_\\emptyset:=0$）。\n　(s3) $q\\in Q$（$K$ の点を含む）、$u_f(q)\\notin\\Sigma$、$u_f(q)<\\Theta$ のとき、$\\sigma^+(q):=\\min\\{\\sigma\\in\\Sigma:\\sigma\\ge u_f(q)\\}$ について $3t|f(q)|<\\sigma^+(q)-u_f(q)$。（$\\theta_k\\to\\Theta$ より $\\Sigma\\cap[u_f(q),\\Theta)$ は空でなく、$\\Sigma$ の集積点は $\\Theta$ だけなので最小元がある。$u_f(q)\\notin\\Sigma$ より右辺は正。）\n　(s4) $q\\in Q_1$、$|f(q)|>|f(h(q))|$ のとき、$t\\le(|f(q)|-|f(h(q))|)/(|f(q)|+|f(h(q))|)$。\n10. （構成）$O_V$ 上 $g_1:=(1-t)f$、$\\mathbb P\\setminus O_V$ 上 $g_1:=f+t\\,c(f,p-f)$ とし、$\\varphi(y):=\\max(0,|g_1(h(y))|-|g_1(y)|)$、$g:=g_1+\\operatorname{sgn}(f)\\varphi$ とおく。\n　(a) [L-0341](i)(ii) より、$g_1$ は連続で、各点で $f$ と同符号（$f=0$ なら $g_1=0$）であり、$(1-t)|f|\\le|g_1|\\le(1+t)|f|$、$|g_1-f|\\le t|f|$。\n　(b) $f\\in F_h$ より $\\varphi(y)\\le\\max(0,(1+t)|f(h(y))|-(1-t)|f(y)|)\\le2t|f(y)|$。よって全ての点で $|g-f|\\le3t|f|$。\n　(c) $g$ は連続である。$\\varphi$ は連続で、開集合 $\\{f\\ne0\\}$ 上では $\\operatorname{sgn}f$ が局所定数である。$f(y_0)=0$ の点では、$y\\to y_0$ のとき $|\\operatorname{sgn}(f(y))\\varphi(y)|\\le2t|f(y)|\\to0$。\n　(d) $k\\in K$ なら $h(k)=k$ より $\\varphi(k)=0$、$g(k)=g_1(k)$。\n　(e) $f(y)\\ne0$ なら $g(y)=\\operatorname{sgn}(f(y))\\max(|g_1(y)|,|g_1(h(y))|)$。\n11. （$g\\in F_h$）$y\\in\\mathbb P$、$k:=h(y)\\in K$ とする。$g(k)=g_1(k)$（10(d)）。$f(y)\\ne0$ なら 10(e) より $|g(y)|\\ge|g_1(k)|=|g(k)|$。$f(y)=0$ なら $|f(k)|\\le|f(y)|=0$ なので $g(k)=g_1(k)=0$。\n12. （(i)）10(b) と (s1) より $C$ 上 $|g-f|\\le3t\\sup_C|f|<\\varepsilon$（$C=\\emptyset$ なら条件は空）。\n13. （(ii)、$u_f(q)\\notin\\Sigma$ の場合）$q\\in Q$、$\\sigma\\in\\Sigma$、$u_f(q)\\le\\sigma$ とする。$u_f(q)<\\Theta$、$\\sigma\\ge\\sigma^+(q)$ なので、10(b) と (s3) より $u_g(q)\\le u_f(q)+3t|f(q)|<\\sigma^+(q)\\le\\sigma$。\n14. （(ii)、$u_f(q)\\in\\Sigma$ の場合の準備）$f(q)=0$ なら $u_f(q)=|p(q)|\\in E_1$ となり (T) に反するので $f(q)\\ne0$。また $u_f(q)\\ge\\lambda>0$。以下 $u_g(q)<u_f(q)$ を示す。これで $u_g(q)<\\sigma$ が出る。\n15. （$q\\in Q\\cap K$）7 より $q\\notin B$、8 より $q\\notin V'$、よって $q\\notin O_V$ で $g(q)=g_1(q)=f(q)+t\\,c(f(q),p(q)-f(q))$。[L-0341](iii) より $u_g(q)=u_f(q)-t\\min(|f(q)|,u_f(q))<u_f(q)$。\n16. （$q\\in Q_1$）$k:=h(q)\\in K$ とする。5 より $q\\notin O$、よって $q\\notin O_V$ で、$|g_1(q)|=|f(q)|+t\\,d(f(q),p(q))$（[L-0341](ii)）。$f\\in F_h$ より $|f(q)|\\ge|f(k)|$ なので、次の 4 つで場合は尽くされる。\n　(イ) $|f(q)|>|f(k)|$：(s4) は $(1+t)|f(k)|\\le(1-t)|f(q)|$ と同値なので、$|g_1(k)|\\le(1+t)|f(k)|\\le(1-t)|f(q)|\\le|g_1(q)|$、よって $\\varphi(q)=0$。\n　(ロ) $|f(q)|=|f(k)|$、$k\\in V'$：$k\\in O_V$ なので $|g_1(k)|=(1-t)|f(k)|=(1-t)|f(q)|\\le|g_1(q)|$、よって $\\varphi(q)=0$。\n　(ハ) $|f(q)|=|f(k)|$、$k\\notin V'$、$f(q)p(q)\\ge0$：$k\\notin O_V$、$f(k)\\ne0$ なので $|g_1(k)|=|f(k)|+t\\,d(f(k),p(k))$。$p\\in F_h$ より $|p(k)|\\le|p(q)|$ なので、[L-0341](iv)（$a=f(q)$、$b=p(q)$、$a'=f(k)$、$b'=p(k)$）より $d(f(k),p(k))\\le d(f(q),p(q))$。よって $|g_1(k)|\\le|g_1(q)|$、$\\varphi(q)=0$。\n　(ニ) $|f(q)|=|f(k)|$、$k\\notin V'$、$f(q)p(q)<0$：$B\\subseteq V'$ より $k\\notin B$ なので $q$ は衝突型でない。6 の条件のうち前の 3 つは成り立つので、「$f(k)p(k)>0$ かつ $|p(k)|\\ge|f(k)|$」が成り立たない。$f(k)p(k)<0$ または $p(k)=0$ なら $d(f(k),p(k))=-|f(k)|<0$。$f(k)p(k)>0$ かつ $|p(k)|<|f(k)|$ なら $d(f(k),p(k))=|p(k)|-|f(k)|<0$。$k\\notin O_V$ なので、いずれも $|g_1(k)|<|f(k)|=|f(q)|$。また $d(f(q),p(q))=-|f(q)|$ より $|g_1(q)|=(1-t)|f(q)|<|f(q)|$。10(e) より $g(q)$ は $f(q)$ と同符号で $|g(q)|<|f(q)|$。$p(q)$ は $f(q)$ と逆符号なので $u_g(q)=|g(q)|+|p(q)|<|f(q)|+|p(q)|=u_f(q)$。\n　(イ)(ロ)(ハ) では $g(q)=g_1(q)$ なので、[L-0341](iii) より $u_g(q)=u_f(q)-t\\min(|f(q)|,u_f(q))<u_f(q)$。\n17. 11〜16 より $g$ は求めるものである。∎\n（草稿は $\\Theta=2^{-n}$ としていたが、証明は $\\Theta>0$ であれば変わらないので、その範囲で書いた。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0342",
+        "relation": "主張としては同じでも、より強くも弱くもない（証明の一部の変形）",
+        "proposal": "統合せずに別の補題として登録する。(1) は [L-0342] の証明の段 1〜2 の変形で、除く集合を $\\Sigma+\\Sigma$ と $E$ が交わらない形に替えた。(2) は段 8〜24 の変形で、$U=\\emptyset$ とし、$G_n$ と (s2) を外し、(s3) を $Q\\cap K$ の点にも課した。$K$ のコンパクト性を使わない代わりに、点 $p_s$ での近似と $G_n$ への所属は結論に含まない。(H) も仮定しないので、混合型のレトラクションにも使える。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["C(X, Y) と ContinuousMap のコンパクト開位相", "IsClopen", "Set.Countable（開区間から可算集合を除いても空でないこと）", "Real.sign または SignType", "Finset 上の有限個の正の上界の最小値"],
+        "difficulty": "L",
+        "split": "(1) 閾値列の選択（可算回避の再帰）、(2a) $g$ の連続性と $g\\in F_h$、(2b) $|g-f|\\le3t|f|$、(2c) 点ごとの場合分け（段 13〜16）の 4 つに分けられる。[L-0341] を先に形式化する。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-13",
+      "source": "R27-P2/D-L5, R27-P2/D-T, R27-P2/D-L2（段 5）, R27-P2 の目標の証明",
+      "statement": "**記号。** $\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$Z=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）。有限列 $s$ に対し $[s]$ は $s$ を始切片に持つ $x\\in\\mathbb P$ の全体とする。$K\\subseteq\\mathbb P$ を空でない閉集合、$h:\\mathbb P\\to K$ を連続レトラクション（$h|_K=\\mathrm{id}_K$）とし、$F_h:=\\{f\\in Z:\\forall x\\in\\mathbb P,\\ |f(x)|\\ge|f(h(x))|\\}$（部分空間位相）とおく。次の (H) を仮定する。\n(H) 全ての $s\\in\\mathbb N^{<\\mathbb N}$ について、$h([s])$ は $\\mathbb P$ のどのコンパクト集合にも含まれない。\n**主張。**\n(1) 全ての $p\\in F_h$ は、$M=\\mathbb R$、$F=F_h$、$n_0=0$、全ての $n$ で $G_n=G'_n=Z$ として、[L-0340] の条件 $(R^G_p)$ を満たす。\n(2) $F_h$ は $Z$ の閉部分空間で、$M_3$ 空間であり、その全ての点が $F_h$ で単一の閉包保存（CP）開近傍基（開集合の CP 族で、全ての元がその点を含み、その点の任意の開近傍がある元を含むもの）を持ち、$F_h$ は $M_1$ 空間（`Proj.IsM1`）である。\n(3) とくに、$i$ が偶数なら $h(x)(i)=x(i)$、$i$ が奇数なら $h(x)(i)=0$ と定めた $h$（$K=\\{x\\in\\mathbb P:\\text{全ての奇数 }i\\text{ で }x(i)=0\\}$）は上の仮定を全て満たし、その $F_h$ は $M_1$ 空間である。\n（(H) が成り立てば $K$ はコンパクトでない。(H) が一部の円筒でだけ破れるレトラクションについては何も主張しない。）",
+      "hypotheses": [
+        "$K\\subseteq\\mathbb P$ は空でない閉集合",
+        "$h:\\mathbb P\\to K$ は連続で $h|_K=\\mathrm{id}_K$",
+        "(H)：どの円筒 $[s]$ の像 $h([s])$ も $\\mathbb P$ のコンパクト集合に含まれない"
+      ],
+      "depends_on": ["L-0005", "L-0039", "L-0047", "L-0151", "L-0340", "C-R27-11", "C-R27-12"],
+      "proof": "$D=\\{s^\\frown0^\\omega\\}$、$D_s=D\\cap[s]$、$\\Theta$ 閾値列、$\\lambda$、$\\Sigma$ は [L-0340] の記号で、[C-R27-11]・[C-R27-12] のものと同じである。$u_f:=|f-p|$ とおく。$h$ の値は $K$ に入り $h|_K=\\mathrm{id}_K$ なので、$h\\circ h=h$ である。\n\n**(1) の証明。** $p\\in F_h$ と $n\\ge0$ を固定し、$\\Theta:=2^{-n}$ とする。\n1. [C-R27-12](1) より、条件 (T) を満たす $\\Theta$ 閾値列をとる（$p$ と $n$ だけによる）。$G_n=G'_n=Z$ は開かつ閉で $p$ を含み、$(R^G_p)$ の (4') $g\\in G_n$ は常に成り立つ。\n2. $f\\in F_h$、コンパクト集合 $C$、有限集合 $J\\subseteq\\mathbb N^{<\\mathbb N}$ をとる。(H) と [C-R27-11](2) より、$p_s\\in D_s\\setminus C$（$s\\in J$）と、全ての $p_s$ を含み $C$ と交わらない $N=h^{-1}(V')$（$V'$ は clopen）をとる。これらは次に選ぶ $Q,\\varepsilon$ によらない。\n3. 有限集合 $Q\\subseteq D$ と $\\varepsilon>0$ をとる。[C-R27-12](2) を $p,f,C,Q,\\varepsilon$ に使って $g_0\\in F_h$ をとり、$N$ 上 $p$、$\\mathbb P\\setminus N$ 上 $g_0$ である写像を $g$ とする。[C-R27-11](1) より $g\\in F_h$。\n4. $(R^G_p)$ の (1)：$C\\cap N=\\emptyset$ なので $C$ 上 $g=g_0$ で、$|g-f|<\\varepsilon$。\n5. (2)：$p_s\\in N$ なので $u_g(p_s)=0<\\lambda$。\n6. (3)：$q\\in Q$、$\\sigma\\in\\Sigma$、$u_f(q)\\le\\sigma$ とする。$q\\in N$ なら $u_g(q)=0<\\lambda\\le\\sigma$。$q\\notin N$ なら $g(q)=g_0(q)$ で、[C-R27-12](2)(ii) より $u_g(q)<\\sigma$。\n7. $n\\ge0$ は任意なので (1) が成り立つ。\n\n**(2) の証明。**\n8. 点の評価は $Z$ 上で連続（[L-0047](2)）なので、$F_h=\\bigcap_{x}\\{f:|f(x)|\\ge|f(h(x))|\\}$ は $Z$ の閉集合である。$Z$ は $M_3$（[L-0047](2)）なので $F_h$ も $M_3$（[L-0005]）。\n9. (1) と [L-0340] より、各 $p\\in F_h$ は $F_h$ で単一 CP 開近傍基を持つ。[L-0151](1) より $F_h$ は $M_1$ である。\n\n**(3) の証明。**\n10. $h$ の各座標は $x$ の高々 1 つの座標だけで決まるので、$h$ は連続である。$h(x)$ の奇数座標は $0$ なので $h(h(x))=h(x)$ で、$h(\\mathbb P)=K=\\{x:h(x)=x\\}$ は空でない閉集合、$h|_K=\\mathrm{id}_K$。\n11. （(H)）$s\\in\\mathbb N^{<\\mathbb N}$ と、コンパクト集合 $L\\subseteq\\mathbb P$ をとる。[L-0039](3) より $L\\subseteq\\prod_i\\{0,\\dots,a(i)\\}$ となる $a\\in\\mathbb N^{\\mathbb N}$ がある。$i_s$ を $|s|$ 以上の最小の偶数とし、$y:=s^\\frown0^{\\,i_s-|s|}{}^\\frown(a(i_s)+1)^\\frown0^\\omega\\in[s]$ とおく。$i_s$ は偶数なので $h(y)(i_s)=y(i_s)=a(i_s)+1>a(i_s)$、よって $h(y)\\notin L$。したがって $h([s])\\not\\subseteq L$。\n12. 10、11 と (2) より (3) が成り立つ。\n（最後の注記：$K$ がコンパクトなら $h([s])\\subseteq K$ となり (H) が破れる。）∎",
+      "unverified_premises": [
+        "C-R27-11（同じラウンドの候補。未登録）",
+        "C-R27-12（同じラウンドの候補。未登録）"
+      ],
+      "overlap": {
+        "with": "L-0342",
+        "relation": "どちらも他方を含まない（$h$ についての仮定が両立しない）",
+        "proposal": "別の補題として登録し、互いに参照を付ける。[L-0342] は $K$ がコンパクトな場合、この候補は (H) の場合で、$K$ がコンパクトなら (H) は破れる。(3) の $F_h$ は clopen 集合上の貼り合わせで閉じていないので、[L-0328] の直接の系ではない（$U=\\{x:x(1)\\ge1\\}$ 上で $\\mathbf 0$、ほかで $\\mathbf 1$ とした写像は、$x=\\langle0,1,0,0,\\dots\\rangle$ で値 $0$、$h(x)=0^\\omega$ で値 $1$ となり、$F_h$ に属さない）。[L-0329] も $K$ がコンパクトな場合だけを扱う。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["C(X, Y) と ContinuousMap のコンパクト開位相", "IsClopen", "IsCompact", "部分空間位相と IsClosed"],
+        "difficulty": "M",
+        "split": "(1)、(2)、(3) の (H) の確認に分けられる。M の見積もりは C-R27-11、C-R27-12 と、形式化が未着手の [L-0047]、[L-0151]、[L-0340] を除いた部分だけのもので、それらが済むまで結果は「条件付き」になる。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-51",
+      "source": "L-0281(1) の片方の向き",
+      "statement": "位相空間の部分集合族が CP（閉包保存）であるとは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。位相空間 $(X,\\tau)$ に対し、次のように定める（[L-0188] と同じ定義）。\n・$C_{\\mathrm{CP}}(X)$ は、次を満たす点 $a\\in X$ の全体：開集合からなる単一の CP 族 $\\mathcal U\\subseteq\\tau$ で、全ての $U\\in\\mathcal U$ が $a\\in U$ を満たし、$a\\in O\\in\\tau$ ならば $U\\subseteq O$ となる $U\\in\\mathcal U$ があるものが存在する。\n・$A_H(X)$ は、次を満たす点 $a\\in X$ の全体：開集合からなる単一の CP 族 $\\mathcal W\\subseteq\\tau$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a\\in O\\in\\tau$ ならば $W\\subseteq O$ となる $W\\in\\mathcal W$ があるものが存在する。\n・$K_H(X):=X\\setminus A_H(X)$。\n$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とする。$X$ が $M_1$ 空間（`SPEC.md` §2.4 / `Proj.IsM1`）ならば、$C_{\\mathrm{CP}}(X)=X$ であり、したがって $K_H(X)=\\emptyset$ である。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "$(X,\\tau)$ は $M_1$ 空間（`SPEC.md` §2.4 / `Proj.IsM1`）である。"
+      ],
+      "depends_on": ["L-0280"],
+      "proof": "1. （$C_{\\mathrm{CP}}(X)=X$）$X$ の $\\sigma$-CP 開基 $\\mathcal B=\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は開集合からなる単一の CP 族）をとる。$p\\in X$ を任意にとる。$\\mathcal B$ は開基なので、$p\\in O\\in\\tau$ ならば $p\\in B\\subseteq O$ となる $B\\in\\mathcal B$ がある。$X$ は $M_3$ 空間なので、[L-0280] を $\\mathcal C=\\mathcal B$ に使って $p\\in C_{\\mathrm{CP}}(X)$ を得る。\n2. （$C_{\\mathrm{CP}}(X)\\subseteq A_H(X)$）$p\\in C_{\\mathrm{CP}}(X)$ とし、それを示す族を $\\mathcal U$ とする。全ての $U\\in\\mathcal U$ で $p\\in U\\subseteq\\operatorname{cl}U$ なので、同じ $\\mathcal U$ が $p\\in A_H(X)$ を示す。\n3. 1、2 より $A_H(X)=X$、すなわち $K_H(X)=\\emptyset$。$X=\\emptyset$ のときは、どの集合も空なので主張は成り立つ。∎\n（[L-0281] の証明の段 1、2 を写した。段 2 は元の証明では [L-0184](1) を引いているが、使う包含は上の 1 行で済むので本文に書き、依存から外した。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0281",
+        "relation": "より弱い",
+        "proposal": "[L-0281](1) の同値のうち、`Proj.IsM1(X)` から $C_{\\mathrm{CP}}(X)=X$ と $K_H(X)=\\emptyset$ を出す向きだけの切り出しで、新しい数学的内容はない。逆向き（[L-0151](1) を使う）を含まないので、形式検証済みの [L-0280] だけに依存する。[L-0281] はそのまま残し、形式化用の部品として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["TopologicalSpace.IsTopologicalBasis", "closure"],
+        "difficulty": "S",
+        "split": "分割は不要。[L-0188] と [L-0280] の形式化で使った $C_{\\mathrm{CP}}$、$A_H$ の定義をそのまま使う。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$ とし、$h:\\mathbb P\\to\\mathbb P$ を、$i$ が偶数なら $h(x)(i)=x(i)$、$i$ が奇数なら $h(x)(i)=0$ で定める。このとき $F_h=\\{f\\in C_k(\\mathbb P,\\mathbb R):\\forall x,\\ |f(x)|\\ge|f(h(x))|\\}$（部分空間位相）は $M_1$ でない（$F_h$ に単一 CP 開近傍基を持たない点がある）。",
+      "counterexample": "主張の否定に証明がある。$F_h$ の全ての点は $F_h$ で単一 CP 開近傍基を持ち、$F_h$ は $M_1$ である（候補 C-R27-13(3)。依存：C-R27-11、C-R27-12、L-0005、L-0039、L-0047、L-0151、L-0340、L-0341）。より一般に、空でない閉集合 $K$ への連続レトラクション $h$ が (H)「どの円筒 $[s]$ の像 $h([s])$ も $\\mathbb P$ のコンパクト集合に含まれない」を満たせば、$F_h$ は $M_1$ である。したがって、この型の $h$ からは、$M_3$ だが $M_1$ でない $F_h$ は得られない。[X-0116]（$K$ がコンパクトな場合）と合わせても、(H) が一部の円筒でだけ破れるレトラクション（例：$[\\langle0\\rangle]$ 上では上の $h$、その補集合上では $1^\\omega$ への定値写像）は未決着で、何も示していない。",
+      "how_verified": "R27-P2 の草稿の証明による。個別検証は「合格」（確信度 0.95、issue なし）、横断検証は「支持」で、[L-0342] の証明から流用した段を 1 段ずつ突き合わせている。確かめ方の要点：コンパクト集合 $C$ に対し $h(p_s)\\notin h(C)$ となる $p_s\\in D_s$ をとり、$p_s$ を含み $C$ と交わらない $N=h^{-1}(V')$（$V'$ は clopen）の上で $g=p$ と貼り、$N$ の外では C-R27-12 の $g_0$ を使って [L-0340] の条件 $(R^G_p)$ を $G_n=G'_n=Z$ で満たす。点ごとの場合分けを調べたスクリプトは根拠に数えていない（個別検証でも実行されていない）。Lean での検査はまだない。",
+      "source": "R27-P2"
+    }
+  ]
+}

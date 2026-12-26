@@ -1,0 +1,323 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R34-01",
+      "source": "R34-P2/D-L1",
+      "statement": "位相空間 $(X, \\tau)$ が (W) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つとは、各 $x \\in X$ に対し族 $\\mathcal{B}_x \\subseteq \\tau$ が存在して、(B1) $\\forall x \\in X,\\ \\forall B \\in \\mathcal{B}_x,\\ x \\in B \\land B \\in \\tau$、(B2) $\\forall x \\in X,\\ \\forall V \\in \\tau,\\ (x \\in V \\implies \\exists B \\in \\mathcal{B}_x,\\ x \\in B \\subseteq V)$、および (W) $\\forall x, y \\in X,\\ \\forall B_x \\in \\mathcal{B}_x,\\ \\forall B_y \\in \\mathcal{B}_y,\\ (B_x \\cap B_y \\neq \\emptyset \\implies x \\in \\operatorname{cl}_X(B_y) \\lor y \\in \\operatorname{cl}_X(B_x))$ を満たすことをいう（(S) 型は (W) の帰結を $x \\in B_y \\lor y \\in B_x$ に強めた条件とする）。$(X, \\tau)$ を正則空間（`SPEC.md` §2.1；$X = \\emptyset$ を許し、$T_1$ は仮定しない）とし、$\\{\\mathcal{B}_x\\}_{x \\in X}$ を $(X, \\tau)$ 上の (W) 型の開いた magnetic 基とする。このとき、任意の閉集合 $F \\subseteq X$（$F = \\emptyset$ や $F = X$ を許す）に対し、$U(F, W) := \\bigcup \\{B \\subseteq X : \\exists x \\in F,\\ B \\in \\mathcal{B}_x \\land B \\subseteq W\\}$（$W \\in \\tau,\\ F \\subseteq W$）、$\\mathcal{O}_F := \\{U(F, W) : W \\in \\tau,\\ F \\subseteq W\\}$ とおくと、$\\mathcal{O}_F$ は $F$ の単一 CP 開外開基である。すなわち (1) $\\mathcal{O}_F \\subseteq \\tau$、(2) $\\forall U \\in \\mathcal{O}_F,\\ F \\subseteq U$、(3) $\\forall W \\in \\tau,\\ (F \\subseteq W \\implies \\exists U \\in \\mathcal{O}_F,\\ F \\subseteq U \\subseteq W)$、(4) $\\mathcal{O}_F$ は閉包保存（CP）族である（`SPEC.md` §2.2）。",
+      "hypotheses": [
+        "$(X, \\tau)$ は正則空間である（`SPEC.md` §2.1；$X = \\emptyset$ を許し、$T_1$ は仮定しない）。",
+        "$\\{\\mathcal{B}_x\\}_{x \\in X}$ は $(X, \\tau)$ 上の (W) 型の開いた magnetic 基である。",
+        "$F \\subseteq X$ は閉集合である（$F = \\emptyset$ や $F = X$ を許す）。"
+      ],
+      "depends_on": [],
+      "proof": "1. (1) の確認：各 $U(F, W)$ は (B1) より $\\tau$ に属する集合 $B$ の任意和（空和なら $\\emptyset \\in \\tau$）であるから $U(F, W) \\in \\tau$ である。\n2. (2) の確認：$U = U(F, W) \\in \\mathcal{O}_F$（$W \\in \\tau,\\ F \\subseteq W$）をとり、任意の $x \\in F$ をとる（$F = \\emptyset$ なら空に真）。$x \\in F \\subseteq W \\in \\tau$ より (B2) から $x \\in B \\subseteq W$ なる $B \\in \\mathcal{B}_x$ が存在する。定義より $B \\subseteq U(F, W)$ ゆえ $x \\in U(F, W)$ である。\n3. (3) の確認：任意の $W \\in \\tau$（$F \\subseteq W$）に対し $U := U(F, W) \\in \\mathcal{O}_F$ とおくと、(2) より $F \\subseteq U$ であり、定義中の各 $B$ が $B \\subseteq W$ を満たすため $U \\subseteq W$ である。\n4. (4) の確認：任意の部分族 $\\mathcal{S} \\subseteq \\mathcal{O}_F$ をとる。包含 $\\bigcup_{U \\in \\mathcal{S}} \\operatorname{cl}_X(U) \\subseteq \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ は閉包の単調性から常に成り立つため、逆包含を示す。任意の $p \\in \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ をとる。$\\mathcal{S} = \\emptyset$ なら $\\operatorname{cl}_X(\\bigcup \\emptyset) = \\operatorname{cl}_X(\\emptyset) = \\emptyset$ で矛盾するゆえ $\\mathcal{S} \\neq \\emptyset$ である。背理法により、すべての $U \\in \\mathcal{S}$ に対し $p \\notin \\operatorname{cl}_X(U)$ と仮定する。\n5. 小主張 $p \\in \\operatorname{cl}_X(F)$ の証明：任意の $O \\in \\tau$（$p \\in O$）をとる。正則性（閉集合 $X \\setminus O$ と $p \\notin X \\setminus O$ を分離する互いに素な開集合 $V, V' \\in \\tau$ をとれば $p \\in V \\subseteq \\operatorname{cl}_X(V) \\subseteq X \\setminus V' \\subseteq O$）より、$p \\in V \\subseteq \\operatorname{cl}_X(V) \\subseteq O$ を満たす $V \\in \\tau$ が存在する。\n6. $p \\in V \\in \\tau$ より (B2) から $p \\in B_p \\subseteq V$ を満たす $B_p \\in \\mathcal{B}_p$ をとる。閉包の単調性より $\\operatorname{cl}_X(B_p) \\subseteq \\operatorname{cl}_X(V) \\subseteq O$ である。\n7. $p \\in B_p \\in \\tau$ かつ $p \\in \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ であるから $B_p \\cap \\bigcup \\mathcal{S} \\neq \\emptyset$ である。よってある $U_1 \\in \\mathcal{S}$ に対し $B_p \\cap U_1 \\neq \\emptyset$ となる。$U_1 = U(F, W_1)$（$W_1 \\in \\tau,\\ F \\subseteq W_1$）と表せるため、定義からある $x \\in F$ と $B_x \\in \\mathcal{B}_x$（$B_x \\subseteq W_1$）が存在して $B_p \\cap B_x \\neq \\emptyset$ となる。\n8. 定義より $B_x \\subseteq U(F, W_1) = U_1$ であり、閉包の単調性より $\\operatorname{cl}_X(B_x) \\subseteq \\operatorname{cl}_X(U_1)$ である。ステップ 4 の仮定より $p \\notin \\operatorname{cl}_X(U_1)$ であるから $p \\notin \\operatorname{cl}_X(B_x)$ である。\n9. $B_p \\in \\mathcal{B}_p$, $B_x \\in \\mathcal{B}_x$, $B_p \\cap B_x \\neq \\emptyset$ に条件 (W) を適用すると $p \\in \\operatorname{cl}_X(B_x) \\lor x \\in \\operatorname{cl}_X(B_p)$ を得る。ステップ 8 より前者は偽ゆえ $x \\in \\operatorname{cl}_X(B_p)$ である。ステップ 6 より $\\operatorname{cl}_X(B_p) \\subseteq O$ かつ $x \\in F$ であるから $x \\in O \\cap F$、すなわち $O \\cap F \\neq \\emptyset$ を得る。$O \\in \\tau$（$p \\in O$）は任意であったから $p \\in \\operatorname{cl}_X(F)$ である。\n10. $F$ は閉集合ゆえ $p \\in \\operatorname{cl}_X(F) = F$ である。ステップ 4 より $\\mathcal{S} \\neq \\emptyset$ であるから元 $U_0 \\in \\mathcal{S}$ を 1 つとると、(2) より $p \\in F \\subseteq U_0 \\subseteq \\operatorname{cl}_X(U_0)$ となり、ステップ 4 の仮定に矛盾する。したがってある $U \\in \\mathcal{S}$ で $p \\in \\operatorname{cl}_X(U)$ である。よって $\\mathcal{O}_F$ は CP 族である。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "RegularSpace",
+          "IsOpen",
+          "IsClosed",
+          "closure",
+          "closure_mono",
+          "mem_closure_iff",
+          "Set.sUnion"
+        ],
+        "difficulty": "S",
+        "split": "分割不要。選択公理も不要で 30〜50 行程度で形式化可能。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-02",
+      "source": "R34-P2/D-L2, D-L3, T1, T2",
+      "statement": "位相空間 $(X, \\tau)$ が (W) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つとは、各 $x \\in X$ に対し $\\mathcal{B}_x \\subseteq \\tau$ が存在して、(B1) $\\forall x \\in X,\\ \\forall B \\in \\mathcal{B}_x,\\ x \\in B \\land B \\in \\tau$、(B2) $\\forall x \\in X,\\ \\forall V \\in \\tau,\\ (x \\in V \\implies \\exists B \\in \\mathcal{B}_x,\\ x \\in B \\subseteq V)$、および (W) $\\forall x, y \\in X,\\ \\forall B_x \\in \\mathcal{B}_x,\\ \\forall B_y \\in \\mathcal{B}_y,\\ (B_x \\cap B_y \\neq \\emptyset \\implies x \\in \\operatorname{cl}_X(B_y) \\lor y \\in \\operatorname{cl}_X(B_x))$ を満たすことをいい、(S) 型は (W) の帰結を $x \\in B_y \\lor y \\in B_x$ に強めた条件とする。$C_{\\mathrm{CP}}(X)$ は `[L-0188]` の定義（単一 CP 開近傍基を持つ点の全体）とする。このとき次が成り立つ。(1) $(X, \\tau)$ が `Type 0` の $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`；$X = \\emptyset$ を許す）であり (W) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つならば、各 $\\mathcal{B}_x$ 自体が $x$ の単一 CP 開近傍基であり（したがって $C_{\\mathrm{CP}}(X) = X$）、かつ $(X, \\tau)$ は $M_1$ 空間（`SPEC.md` §2.4 / `Proj.IsM1`）である。(2) $(X, \\tau)$ が `Type 0` の $M_3$ 空間であり (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つならば、$C_{\\mathrm{CP}}(X) = X$ かつ `Proj.IsM1(X)` であり、さらに任意の部分空間 $(Y, \\tau_Y)$ について `Proj.IsM1(Y)` が成り立つ。",
+      "hypotheses": [
+        "$(X, \\tau)$ は `Type 0` の $M_3$ 空間である（$X = \\emptyset$ を許す）。",
+        "(1) では $(X, \\tau)$ は (W) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つ。",
+        "(2) では $(X, \\tau)$ は (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つ。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0025",
+        "L-0026",
+        "L-0035",
+        "L-0188"
+      ],
+      "proof": "1. (1) の端点と $T_3$ 性：$X = \\emptyset$ のとき $C_{\\mathrm{CP}}(\\emptyset) = \\emptyset$ は空に成り立ち、各 $r \\in \\mathbb{N}$ で $\\mathcal{B}_r := \\emptyset$ とおけば `Proj.IsM1(∅)` も成り立つ。以下 $X \\neq \\emptyset$ とする。`[L-0002]` より $(X, \\tau)$ は $T_3$ 空間（$T_1$ かつ正則）である。\n2. 各 $\\mathcal{B}_x$ の CP 性と $C_{\\mathrm{CP}}(X) = X$：$x \\in X$ を固定する。(B1)(B2) より $\\mathcal{B}_x$ は $x$ の開近傍基である。任意の部分族 $\\mathcal{S} \\subseteq \\mathcal{B}_x$ と $p \\in \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ をとる（逆包含は閉包の単調性）。$\\mathcal{S} = \\emptyset$ なら $\\operatorname{cl}_X(\\emptyset) = \\emptyset$ で矛盾ゆえ $\\mathcal{S} \\neq \\emptyset$。$p = x$ なら任意の $B \\in \\mathcal{S}$ で (B1) より $p = x \\in B \\subseteq \\operatorname{cl}_X(B)$。$p \\neq x$ なら $T_1$ 性より $\\{x\\}$ は閉、正則性より互いに素な開集合 $V, V' \\in \\tau$ で $p \\in V, x \\in V'$ をとれば $x \\notin \\operatorname{cl}_X(V)$。(B2) で $p \\in B_p \\subseteq V$ なる $B_p \\in \\mathcal{B}_p$ をとれば $x \\notin \\operatorname{cl}_X(B_p)$。$p \\in B_p \\in \\tau$ かつ $p \\in \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ よりある $B \\in \\mathcal{S} \\subseteq \\mathcal{B}_x$ で $B_p \\cap B \\neq \\emptyset$ となり、(W) と $x \\notin \\operatorname{cl}_X(B_p)$ から $p \\in \\operatorname{cl}_X(B)$ を得る。よって $\\mathcal{B}_x$ は CP 族であり $C_{\\mathrm{CP}}(X) = X$ である。\n3. 閉集合 $F \\subseteq X$ の単一 CP 開外開基 $\\mathcal{O}_F$ の構成：$W \\in \\tau$（$F \\subseteq W$）に対し $U(F, W) := \\bigcup\\{B \\subseteq X : \\exists x \\in F,\\ B \\in \\mathcal{B}_x \\land B \\subseteq W\\}$、$\\mathcal{O}_F := \\{U(F, W) : W \\in \\tau,\\ F \\subseteq W\\}$ とおく。各 $U(F, W)$ は開集合であり（(B1)）、(B2) より $F \\subseteq U(F, W) \\subseteq W$ を満たす。CP 性を示すため $\\mathcal{S} \\subseteq \\mathcal{O}_F$ と $p \\in \\operatorname{cl}_X(\\bigcup \\mathcal{S})$ をとる（$\\mathcal{S} \\neq \\emptyset$）。背理法で全 $U \\in \\mathcal{S}$ につき $p \\notin \\operatorname{cl}_X(U)$ と仮定する。任意の $O \\in \\tau$（$p \\in O$）に対し正則性と (B2) から $p \\in B_p \\subseteq \\operatorname{cl}_X(B_p) \\subseteq O$ なる $B_p \\in \\mathcal{B}_p$ をとると、ある $U_1 = U(F, W_1) \\in \\mathcal{S}$、$x \\in F$、$B_x \\in \\mathcal{B}_x$（$B_x \\subseteq W_1$）で $B_p \\cap B_x \\neq \\emptyset$ となる。$B_x \\subseteq U_1$ と仮定より $p \\notin \\operatorname{cl}_X(B_x)$ であるから、(W) より $x \\in \\operatorname{cl}_X(B_p) \\subseteq O$ となり $O \\cap F \\neq \\emptyset$。よって $p \\in \\operatorname{cl}_X(F) = F$ であり、任意の $U_0 \\in \\mathcal{S}$ について $p \\in F \\subseteq U_0 \\subseteq \\operatorname{cl}_X(U_0)$ となって矛盾する。以上より $\\mathcal{O}_F$ は $F$ の単一 CP 開外開基である。\n4. `Proj.IsM1(X)` の証明：`[L-0035]` より $(X, \\tau)$ の $\\sigma$-離散閉ネットワーク $\\mathcal{N} = \\bigcup_{r \\in \\mathbb{N}} \\mathcal{N}_r$ をとる。各 $r \\in \\mathbb{N}$ に対し、添字集合を $A_r := \\mathcal{N}_r$ とした添字付き族 $\\{D : D \\in \\mathcal{N}_r\\}$ は離散（特に局所有限）であるから、`[L-0025]`(b) より各 $D \\in \\mathcal{N}_r$ で $D \\subseteq W_{r, D} \\in \\tau$ を満たす添字付き局所有限開集合族 $\\{W_{r, D} : D \\in \\mathcal{N}_r\\}$ が存在する。各 $D \\in \\mathcal{N}_r$ にステップ 3 の単一 CP 開外開基 $\\mathcal{O}_D$ を割り当て、$\\mathcal{C}_{r, D} := \\{O \\in \\mathcal{O}_D : O \\subseteq W_{r, D}\\}$ とおく。$\\mathcal{C}_{r, D} \\subseteq \\mathcal{O}_D$ より $\\mathcal{C}_{r, D}$ は CP 開族であり全元が $W_{r, D}$ に含まれる。よって `[L-0026]`(a) により $\\mathcal{B}_r := \\bigcup_{D \\in \\mathcal{N}_r} \\mathcal{C}_{r, D}$ は CP 開族である（$\\mathcal{N}_r = \\emptyset$ でも $\\emptyset$ は CP）。$\\mathcal{B} := \\bigcup_{r \\in \\mathbb{N}} \\mathcal{B}_r$ は $\\sigma$-CP 開族であり、任意の $x \\in U \\in \\tau$ に対しネットワーク性から $x \\in D \\subseteq U$ なる $r \\in \\mathbb{N}, D \\in \\mathcal{N}_r$ をとれば $D \\subseteq U \\cap W_{r, D} \\in \\tau$ ゆえ $\\mathcal{O}_D$ の外開基性から $D \\subseteq O \\subseteq U \\cap W_{r, D}$ なる $O \\in \\mathcal{C}_{r, D} \\subseteq \\mathcal{B}$ が存在する。ステップ 1 の $T_3$ 性と合わせて `Proj.IsM1(X)` が成り立つ。これで (1) が示された。\n5. (2) の証明：任意の $A \\subseteq X$ で $A \\subseteq \\operatorname{cl}_X(A)$ であるから、(S) 型は (W) 型を含意する。したがって (1) より $C_{\\mathrm{CP}}(X) = X$ かつ `Proj.IsM1(X)` が成り立つ。さらに $(Y, \\tau_Y)$ を任意の部分空間とする。`[L-0005]` より $(Y, \\tau_Y)$ は `Type 0` の $M_3$ 空間である。各 $y \\in Y$ に $\\mathcal{B}^Y_y := \\{B \\cap Y : B \\in \\mathcal{B}_y\\}$ とおくと、各元は $y$ を含む $\\tau_Y$-開集合で、任意の $V \\cap Y \\in \\tau_Y$（$V \\in \\tau,\\ y \\in V$）に対し (B2) より $y \\in B \\subseteq V$ なる $B \\in \\mathcal{B}_y$ をとれば $y \\in B \\cap Y \\subseteq V \\cap Y$。また $x, y \\in Y,\\ B_x \\in \\mathcal{B}_x,\\ B_y \\in \\mathcal{B}_y$ で $(B_x \\cap Y) \\cap (B_y \\cap Y) \\neq \\emptyset$ なら $B_x \\cap B_y \\neq \\emptyset$ ゆえ (S) より $x \\in B_y \\lor y \\in B_x$、$x, y \\in Y$ と合わせて $x \\in B_y \\cap Y \\lor y \\in B_x \\cap Y$。よって $(Y, \\tau_Y)$ も (S) 型（したがって (W) 型）の開いた magnetic 基を持つため、(1) より `Proj.IsM1(Y)` が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "RegularSpace",
+          "T1Space",
+          "closure",
+          "Set.sUnion",
+          "Set.iUnion",
+          "Proj.IsM3",
+          "Proj.IsM1"
+        ],
+        "difficulty": "S",
+        "split": "D-L1 (C-R34-01)・D-L2・D-L3 に分割可能。依存台帳補題は全て形式検証済みであり、選択公理すら不要。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-03",
+      "source": "R34-P2/D-L4",
+      "statement": "位相空間 $(X, \\tau)$ が (S) 型（resp. (W) 型）の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つとは、各 $x \\in X$ に対し族 $\\mathcal{B}_x \\subseteq \\tau$ が存在して、(B1) $\\forall x \\in X,\\ \\forall B \\in \\mathcal{B}_x,\\ x \\in B \\land B \\in \\tau$、(B2) $\\forall x \\in X,\\ \\forall V \\in \\tau,\\ (x \\in V \\implies \\exists B \\in \\mathcal{B}_x,\\ x \\in B \\subseteq V)$、および (S) $\\forall x, y \\in X,\\ \\forall B_x \\in \\mathcal{B}_x,\\ \\forall B_y \\in \\mathcal{B}_y,\\ (B_x \\cap B_y \\neq \\emptyset \\implies x \\in B_y \\lor y \\in B_x)$（resp. (W) 帰結を $x \\in \\operatorname{cl}_X(B_y) \\lor y \\in \\operatorname{cl}_X(B_x)$ に弱めた条件）を満たすことをいう。$(X, \\tau)$ を任意の位相空間（$X = \\emptyset$ を許す）とし、(1)(2) では $(X, \\tau)$ は $T_1$ 空間であると仮定する。このとき次が成り立つ。(1) $\\{\\mathcal{B}_x\\}_{x \\in X}$ が $(X, \\tau)$ 上の (S) 型の開いた magnetic 基ならば、すべての $x \\in X$ とすべての $B \\in \\mathcal{B}_x$ に対し $B$ は $X$ で閉集合（したがって clopen）である。(2) $X$ 内に相異なる 2 点 $x, y \\in X$ を含む連結部分集合 $C \\subseteq X$（部分空間位相 $\\tau_C$）が存在するならば、$(X, \\tau)$ は (S) 型の開いた magnetic 基を持たない。(3) $(X, \\tau)$ が (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つとき、任意の部分空間 $(Y, \\tau_Y)$ は制限 $\\{\\{B \\cap Y : B \\in \\mathcal{B}_y\\}\\}_{y \\in Y}$ を (S) 型の開いた magnetic 基として持つ。また $(X, \\tau)$ が (W) 型の開いた magnetic 基 $\\{\\mathcal{B}_x\\}_{x \\in X}$ を持つとき、任意の開部分空間 $(Y, \\tau_Y)$（$Y \\in \\tau$）は同じ制限を (W) 型の開いた magnetic 基として持つ。",
+      "hypotheses": [
+        "$(X, \\tau)$ は位相空間である（$X = \\emptyset$ を許す）。",
+        "(1)(2) では $(X, \\tau)$ は $T_1$ 空間である。"
+      ],
+      "depends_on": [],
+      "proof": "1. (1) の証明：$x \\in X$ および $B_x \\in \\mathcal{B}_x$ をとる。任意の $p \\in X \\setminus B_x$ をとる（$X \\setminus B_x = \\emptyset$ なら $B_x = X$ は閉）。(B1) より $x \\in B_x$ であるから $p \\neq x$ である。$T_1$ 性より $\\{x\\}$ は閉集合、すなわち $p \\in X \\setminus \\{x\\} \\in \\tau$ である。(B2) より $p \\in B_p \\subseteq X \\setminus \\{x\\}$ なる $B_p \\in \\mathcal{B}_p$ をとれば $x \\notin B_p$ である。いま $p \\notin B_x$ かつ $x \\notin B_p$ であるから、(S) の対偶より $B_x \\cap B_p = \\emptyset$ である。$B_p \\in \\tau$ は $B_x$ と交わらない $p$ の開近傍であるから $p \\notin \\operatorname{cl}_X(B_x)$ である。よって $\\operatorname{cl}_X(B_x) \\subseteq B_x$ であり、$B_x \\in \\tau$ と合わせて $B_x$ は clopen である。\n2. (2) の証明：背理法により $(X, \\tau)$ が (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_z\\}_{z \\in X}$ を持つと仮定する。$x, y \\in C$（$x \\neq y$）をとり、$T_1$ 性より $x \\in X \\setminus \\{y\\} \\in \\tau$ であるから (B2) により $x \\in B_x \\subseteq X \\setminus \\{y\\}$ なる $B_x \\in \\mathcal{B}_x$ をとる。(1) より $B_x$ は clopen であるから、$U_1 := B_x \\cap C$ と $U_2 := (X \\setminus B_x) \\cap C$ は $C$ の互いに素な相対開集合で $C = U_1 \\cup U_2$ を満たし、$x \\in U_1$ かつ $y \\in U_2$ より共に非空である。これは $C$ の連結性に矛盾する。\n3. (3) の証明：$(Y, \\tau_Y)$ を任意の部分空間とし、$\\mathcal{B}^Y_y := \\{B \\cap Y : B \\in \\mathcal{B}_y\\}$（$y \\in Y$）とおく。$\\mathcal{B}^Y_y$ の各元は $y$ を含む $\\tau_Y$-開集合であり、任意の $V \\cap Y \\in \\tau_Y$（$V \\in \\tau,\\ y \\in V$）に対し (B2) より $y \\in B \\subseteq V$ なる $B \\in \\mathcal{B}_y$ をとれば $y \\in B \\cap Y \\subseteq V \\cap Y$ ゆえ開近傍基をなす。(S) の場合、$x, y \\in Y,\\ B_x \\in \\mathcal{B}_x,\\ B_y \\in \\mathcal{B}_y$ について $(B_x \\cap Y) \\cap (B_y \\cap Y) \\neq \\emptyset$ ならば $B_x \\cap B_y \\neq \\emptyset$、ゆえに (S) より $x \\in B_y \\lor y \\in B_x$、$x, y \\in Y$ と合わせて $x \\in B_y \\cap Y \\lor y \\in B_x \\cap Y$ が成り立つ。(W) かつ $Y \\in \\tau$ の場合、同様に $(B_x \\cap Y) \\cap (B_y \\cap Y) \\neq \\emptyset$ から (W) より $x \\in \\operatorname{cl}_X(B_y) \\lor y \\in \\operatorname{cl}_X(B_x)$ を得る。ここで $Y \\in \\tau$ かつ $A \\subseteq X$ のとき $\\operatorname{cl}_X(A) \\cap Y \\subseteq \\operatorname{cl}_Y(A \\cap Y)$ である（$q \\in \\operatorname{cl}_X(A) \\cap Y$ と任意の $O \\in \\tau_Y$（$q \\in O$）に対し $Y \\in \\tau$ より $O \\in \\tau$ であるから $O \\cap A \\neq \\emptyset$、$O \\subseteq Y$ ゆえ $O \\cap (A \\cap Y) = O \\cap A \\neq \\emptyset$）。よって $x \\in \\operatorname{cl}_Y(B_y \\cap Y) \\lor y \\in \\operatorname{cl}_Y(B_x \\cap Y)$ が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "T1Space",
+          "IsClopen",
+          "IsConnected",
+          "Subtype"
+        ],
+        "difficulty": "S",
+        "split": "分割不要。約 25 行で Lean 4 へ直接形式化可能。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-04",
+      "source": "R34-P2/D-L5",
+      "statement": "`[L-0015]` の蝶ネクタイ空間 $(B, \\tau_B)$（$B = \\mathbb{R}^2$、$v \\neq 0$ は孤立、$(x, 0)$ の基本近傍は $T(x, r) = \\{(x, 0)\\} \\cup \\{(u, v) \\in \\mathbb{R}^2 : |u - x| < r,\\ |v| < r|u - x|\\}$）および通常の Euclid 位相を入れた $\\mathbb{R}$ について次が成り立つ（(S) 型・(W) 型の開いた magnetic 基の定義は `[C-R34-03]` と同じ）。(a) $(B, \\tau_B)$ は無限非離散の $T_1$・第一可算・$M_3$・$M_1$ 空間であり、孤立点全体 $D := \\{(u, v) \\in B : v \\neq 0\\}$ は $B$ で稠密である。(b) $(B, \\tau_B)$ と通常の $\\mathbb{R}$ はいずれも `[L-0403]` の結論を満たすが、(S) 型の開いた magnetic 基を一切持たない。(c) $(B, \\tau_B)$ および通常の $\\mathbb{R}$ はそれぞれ (W) 型の開いた magnetic 基を持つ。",
+      "hypotheses": [
+        "$(B, \\tau_B)$ は `[L-0015]` の蝶ネクタイ空間である。",
+        "$\\mathbb{R}$ は通常の Euclid 位相を備える。"
+      ],
+      "depends_on": [
+        "L-0015",
+        "L-0100",
+        "L-0403"
+      ],
+      "proof": "1. (a) の証明：$T_1$・第一可算・$M_3$・$M_1$ 性は `[L-0015]`(a)(b)(c) による。$B = \\mathbb{R}^2$ は無限である。各 $(u, v) \\in D$ は定義より単元集合が開なので孤立点である。稠密性を示すため、任意の非空開集合 $U \\in \\tau_B$ と $p \\in U$ をとる。$p \\in D$ なら $p \\in U \\cap D$。$p = (x, 0)$ なら基本近傍性より $r > 0$ が存在して $T(x, r) \\subseteq U$ となる。このとき点 $q := (x + \\frac{r}{2}, \\frac{r^2}{4})$ は $|(x + \\frac{r}{2}) - x| = \\frac{r}{2} < r$ かつ $|\\frac{r^2}{4}| = \\frac{r^2}{4} < \\frac{r^2}{2} = r \\cdot \\frac{r}{2}$ かつ $\\frac{r^2}{4} > 0$ を満たすため $q \\in T(x, r) \\cap D \\subseteq U \\cap D$ である。よって $D$ は $B$ で稠密である。また任意の $(x, 0)$ の基本近傍 $T(x, r)$ は $(x, 0)$ と異なる点 $q \\in D$ を含むので各 $(x, 0)$ は非孤立であり、したがって $D$ が孤立点全体であり（特に $(0, 0)$ は非孤立ゆえ）$(B, \\tau_B)$ は非離散である。\n2. 非 (S) 性の準備（$T_1$ 空間で相異なる 2 点 $x, y$ を含む連結部分集合 $C$ があれば (S) 型を持たない）：もし (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_z\\}$ を持てば、$T_1$ 性と (B2) から $x \\in B_x \\subseteq X \\setminus \\{y\\}$ なる $B_x \\in \\mathcal{B}_x$ がとれ、任意の $p \\in X \\setminus B_x$（ゆえに $p \\neq x$）に対し $p \\in B_p \\subseteq X \\setminus \\{x\\}$ なる $B_p \\in \\mathcal{B}_p$ をとれば (S) の対偶で $B_x \\cap B_p = \\emptyset$ となって $B_x$ は clopen である。よって $B_x \\cap C$ と $(X \\setminus B_x) \\cap C$ が $C$ の非自明な開分離を与え矛盾する。\n3. (b) の証明：$(B, \\tau_B)$ は $M_3$（`[L-0015]`(b)）、$\\mathbb{R}$ も距離空間ゆえ $M_3$（`[L-0100]`）であるから、どちらも `[L-0403]` の結論が成り立つ。$T_1$ 空間 $\\mathbb{R}$ は連結（`[標準: ℝ の通常位相における連結性]`）かつ相異なる 2 点 $0, 1$ を含むのでステップ 2 より (S) 型を持たない。$B$ については、写像 $\\iota : \\mathbb{R} \\to B,\\ \\iota(x) := (x, 0)$ は連続である（任意の $x \\in \\mathbb{R}$ と $T(x, r)$ に対し、$u \\in (x - r, x + r)$ なら $u = x$ では直接、$u \\neq x$ では $|u - x| < r$ かつ $0 < r|u - x|$ より $\\iota(u) \\in T(x, r)$）。よって連続像 $C := \\iota(\\mathbb{R}) = \\mathbb{R} \\times \\{0\\}$ は連結部分集合で相異なる 2 点 $(0, 0), (1, 0)$ を含み、`[L-0015]`(a) の $T_1$ 性とステップ 2 より $(B, \\tau_B)$ は (S) 型を一切持たない。\n4. (c) の準備（$\\mathbb{R}$ 上の 2 進区間族）：各 $n \\in \\mathbb{N}$ で $G_n := \\{k \\cdot 2^{-n} : k \\in \\mathbb{Z}\\} \\subseteq \\mathbb{R}$（$G_n \\subseteq G_{n+1}$）とおき、$x \\in G_n$ なら $I_n(x) := (x - 2^{-n}, x + 2^{-n})$、$x \\notin G_n$ なら $k_n(x) := \\lfloor 2^n x \\rfloor \\in \\mathbb{Z}$ として $I_n(x) := (k_n(x) 2^{-n}, (k_n(x)+1) 2^{-n})$ と定める。(i) 全ての $x \\in \\mathbb{R}, n \\in \\mathbb{N}$ で $x \\in I_n(x)$ かつ $\\forall u \\in I_n(x),\\ |u - x| < 2^{-n}$：($x \\in G_n$ は直接；$x \\notin G_n$ では $k_n(x) < 2^n x < k_n(x)+1$ より $x \\in I_n(x)$ で区間長は $2^{-n}$)。(ii) $I_n(x) \\cap I_m(y) \\neq \\emptyset \\implies x \\in \\operatorname{cl}_{\\mathbb{R}}(I_m(y)) \\lor y \\in \\operatorname{cl}_{\\mathbb{R}}(I_n(x))$：対称性より $n \\le m$ として $y \\in \\operatorname{cl}_{\\mathbb{R}}(I_n(x))$ を示す。$u \\in I_n(x) \\cap I_m(y)$ をとる。$I_n(x) = (a, b)$ とおくと $a, b \\in G_n \\subseteq G_m$ ゆえ $a = \\alpha 2^{-m},\\ b = \\beta 2^{-m}$（$\\alpha, \\beta \\in \\mathbb{Z}$）と書け $\\operatorname{cl}_{\\mathbb{R}}(I_n(x)) = [a, b]$。$y \\notin G_m$ のとき $j := k_m(y)$ とすれば $\\alpha 2^{-m} < u < (j+1) 2^{-m}$ と $j 2^{-m} < u < \\beta 2^{-m}$ より整数性で $\\alpha \\le j$ かつ $j+1 \\le \\beta$、よって $a \\le j 2^{-m} < y < (j+1) 2^{-m} \\le b$。$y \\in G_m$ のとき $y = j 2^{-m}$ とすれば $\\alpha 2^{-m} < u < (j+1) 2^{-m}$ と $(j-1) 2^{-m} < u < \\beta 2^{-m}$ より整数性で $\\alpha \\le j$ かつ $j \\le \\beta$、よって $a \\le y \\le b$。(i)(ii) より $\\{\\{I_n(x) : n \\in \\mathbb{N}\\}\\}_{x \\in \\mathbb{R}}$ は $\\mathbb{R}$ 上の (W) 型の開いた magnetic 基である（任意の $(x - \\varepsilon, x + \\varepsilon)$ に対し $2^{-n} < \\varepsilon$ で $I_n(x) \\subseteq (x - \\varepsilon, x + \\varepsilon)$）。\n5. (c) の証明（蝶ネクタイ空間 $B$）：$v \\neq 0$ では $\\mathcal{B}_{(u, v)} := \\{\\{(u, v)\\}\\}$、$p = (x, 0)$ では $W_n(x) := \\{(x, 0)\\} \\cup \\{(u, v) \\in \\mathbb{R}^2 : u \\in I_n(x),\\ |v| < 2^{-n}|u - x|\\}$、$\\mathcal{B}_{(x, 0)} := \\{W_n(x) : n \\in \\mathbb{N}\\}$ と定める。\n6. 開性と開近傍基性：$W_n(x) \\in \\tau_B$（$I_n(x) = (a, b)$ とおく）：$q = (u, v)$（$v \\neq 0$）では $\\{q\\} \\subseteq W_n(x)$。$q = (x, 0)$ では $\\delta := \\min(x - a, b - x, 2^{-n}) > 0$ で $T(x, \\delta) \\subseteq W_n(x)$。$q = (y, 0)$（$y \\in I_n(x) \\setminus \\{x\\}$）では $d := \\min(y - a, b - y, |y - x|) > 0$、$\\delta := \\min(d/2, \\sqrt{d \\cdot 2^{-n-1}}) > 0$ とおけば、$(u, v) \\in T(y, \\delta)$ で $(u, v) \\neq (y, 0)$ のとき $|u - y| < d/2$ より $u \\in (a, b)$ かつ $|u - x| \\ge |y - x| - |u - y| > d/2 > 0$、さらに $v \\neq 0$ なら $|v| < \\delta|u - y| < \\delta^2 \\le d \\cdot 2^{-n-1} = 2^{-n}(d/2) < 2^{-n}|u - x|$ より $T(y, \\delta) \\subseteq W_n(x)$。近傍基性は、任意の $T(x, r)$ に対し $2^{-n} < r$ をとれば、$(u, v) \\in W_n(x) \\setminus \\{(x, 0)\\}$ で $|v| < 2^{-n}|u - x|$ より $|u - x| > 0$、(i) より $|u - x| < 2^{-n} < r$、かつ $|v| < r|u - x|$ ゆえ $W_n(x) \\subseteq T(x, r)$。\n7. 条件 (W)：$B_p \\in \\mathcal{B}_p,\\ B_q \\in \\mathcal{B}_q$ が $B_p \\cap B_q \\neq \\emptyset$ を満たすとする。$p$ または $q$ が $D$ に属すれば単元集合ゆえ自明。$p = (x, 0),\\ q = (y, 0),\\ B_p = W_n(x),\\ B_q = W_m(y)$ とし $(u, v) \\in W_n(x) \\cap W_m(y)$ をとると、定義と (i) より $u \\in I_n(x) \\cap I_m(y)$。ステップ 4(ii) より対称性を失わず $y \\in \\operatorname{cl}_{\\mathbb{R}}(I_n(x))$ として $(y, 0) \\in \\operatorname{cl}_B(W_n(x))$ を示す。任意の $T(y, r)$ に対し $J := (y - r, y + r) \\cap I_n(x)$ は非空開区間 $(c, d)$（$c < d$）である。$u' := (c+d)/2$（それが $x$ に等しければ $(3c+d)/4$）とおくと $u' \\in J \\setminus \\{x\\}$ ゆえ $(u', 0) \\in W_n(x) \\cap T(y, r)$（$|0| = 0 < 2^{-n}|u' - x|$、および $u' = y$ なら直接・$u' \\neq y$ なら $0 < r|u' - y|$）。よって $(y, 0) \\in \\operatorname{cl}_B(W_n(x))$。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Int.floor",
+          "Real",
+          "isConnected_univ",
+          "IsConnected.image",
+          "linarith"
+        ],
+        "difficulty": "M",
+        "split": "(b) の非 (S) 性と (c) の 2 進構成による (W) 性に分割可能。前提 `[L-0015]`・`[L-0100]`・`[L-0403]` は形式未着手。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-05",
+      "source": "R34-P2/D-L7",
+      "statement": "$C_k(\\mathbb{P}, \\mathbb{R})$（`[L-0030]`・`[L-0269]` のコンパクト開位相空間）は無限非離散の $T_1$・$M_3$・$M_1$ 空間であり、`[L-0403]` の結論を満たすが、(S) 型の開いた magnetic 基（`[C-R34-03]` の定義）を一切持たない。",
+      "hypotheses": [
+        "$C_k(\\mathbb{P}, \\mathbb{R})$ は $\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ 上の実数値連続関数空間にコンパクト開位相を入れた空間である。"
+      ],
+      "depends_on": [
+        "L-0006",
+        "L-0030",
+        "L-0269",
+        "L-0403"
+      ],
+      "proof": "1. `[L-0269]`(2) より $C_k(\\mathbb{P}, \\mathbb{R})$ は $M_1$ 空間であり、`[L-0006]` より $M_3$ 空間（よって `[L-0403]` の結論が成り立つ）である。また `[L-0030]`(1) より $T_1$ 空間である。\n2. `[L-0030]`(3) より $C_k(\\mathbb{P}, \\mathbb{R})$ は弧状連結（よって連結）である。相異なる 2 点として定数関数 $\\mathbf{0}$ と $\\mathbf{1}$（$0^\\omega \\in \\mathbb{P}$ で $\\mathbf{0}(0^\\omega) = 0 \\neq 1 = \\mathbf{1}(0^\\omega)$）を含み、また定数関数 $t \\cdot \\mathbf{1}$（$t \\in \\mathbb{R}$）の族を含むため無限である。さらに連結かつ相異なる 2 点 $\\mathbf{0}, \\mathbf{1}$ を含むため非離散である（離散なら $\\{\\mathbf{0}\\}$ とその補集合が非自明な開分離を与える）。\n3. 背理法により $C_k(\\mathbb{P}, \\mathbb{R})$ が (S) 型の開いた magnetic 基 $\\{\\mathcal{B}_f\\}$ を持つと仮定する。$T_1$ 性と (B2) より $\\mathbf{0} \\in B_{\\mathbf{0}} \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{1}\\}$ なる $B_{\\mathbf{0}} \\in \\mathcal{B}_{\\mathbf{0}}$ をとる。任意の $g \\notin B_{\\mathbf{0}}$（$g \\neq \\mathbf{0}$）に対し $T_1$ 性と (B2) で $g \\in B_g \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{0}\\}$ なる $B_g \\in \\mathcal{B}_g$ をとると、(S) の対偶より $B_{\\mathbf{0}} \\cap B_g = \\emptyset$ ゆえ $B_{\\mathbf{0}}$ は clopen である。よって $B_{\\mathbf{0}}$ とその補集合は $\\mathbf{0} \\in B_{\\mathbf{0}},\\ \\mathbf{1} \\notin B_{\\mathbf{0}}$ を満たす非自明な開分離を与え、ステップ 2 の連結性に矛盾する。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap",
+          "CompactOpen",
+          "IsConnected",
+          "IsClopen"
+        ],
+        "difficulty": "S",
+        "split": "分割不要。前提 `[L-0030]`・`[L-0269]`・`[L-0403]` の形式化後に数行で完了する。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-06",
+      "source": "R34-P3/D-L1",
+      "statement": "$(Y, \\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙；$Y = \\emptyset$ を許す）、$T \\subseteq Y$ を任意の部分集合（$T = \\emptyset$ および稠密でない場合を許す）とする。閉集合 $F \\subseteq Y$ の性質 $\\mathsf{P}_T(F)$ を次で定める：閉集合からなる単一 CP 族 $\\mathcal{C} \\subseteq \\mathcal{P}(Y)$（任意の部分族 $\\mathcal{S} \\subseteq \\mathcal{C}$ に対し $\\operatorname{cl}_Y \\bigcup \\mathcal{S} = \\bigcup_{C \\in \\mathcal{S}} \\operatorname{cl}_Y C$）が存在して、(i) 全ての $C \\in \\mathcal{C}$ で $F \\subseteq C = \\operatorname{cl}_Y(C \\cap T)$、(ii) 任意の $U \\in \\tau$（$F \\subseteq U$）に対し $C \\subseteq U$ となる $C \\in \\mathcal{C}$ が存在する、を満たす。$(K_n)_{n \\in \\mathbb{N}}$ を $Y$ の閉集合列（$K_n = \\emptyset$ を許す）とし、全ての $n \\in \\mathbb{N}$ で $\\mathsf{P}_T(K_n)$ が成り立つとする。$K := \\operatorname{cl}_Y(\\bigcup_{n \\in \\mathbb{N}} K_n)$ とおく。このとき $\\mathsf{P}_T(K)$ が成り立ち、$K_0 := \\bigcup_{n \\in \\mathbb{N}} K_n$ が $Y$ で閉集合であるならば $\\mathsf{P}_T(K_0)$ が成り立つ。",
+      "hypotheses": [
+        "$(Y, \\tau)$ は $M_3$ 空間である（任意の宇宙；$Y = \\emptyset$ を許す）。",
+        "$T \\subseteq Y$ は任意の部分集合である（非空・稠密性は仮定しない）。",
+        "$(K_n)_{n \\in \\mathbb{N}}$ は $Y$ の閉集合列で、全ての $n \\in \\mathbb{N}$ に対し $\\mathsf{P}_T(K_n)$ が成り立つ。"
+      ],
+      "depends_on": [
+        "L-0007"
+      ],
+      "proof": "1. 端点 $Y = \\emptyset$：$K = \\emptyset$ であり、単元族 $\\mathcal{C} := \\{\\emptyset\\}$ が閉集合の単一 CP 族（部分族は $\\emptyset$ と $\\{\\emptyset\\}$ のみ）で (i)(ii) を満たすため $\\mathsf{P}_T(\\emptyset)$ が成り立つ。以下 $Y \\neq \\emptyset$ とする。\n2. `[L-0007]` より、各閉集合 $F \\subseteq Y$ と $n \\in \\mathbb{N}$ に開集合 $G(F, n) \\in \\tau$ を対応させる写像 $G$ であって、(1) $F \\subseteq G(F, n+1) \\subseteq G(F, n)$、(2) 閉集合 $F_1 \\subseteq F_2$ に対し全 $n \\in \\mathbb{N}$ で $G(F_1, n) \\subseteq G(F_2, n)$、(3) 閉集合 $F$ に対し $F = \\bigcap_{n \\in \\mathbb{N}} \\operatorname{cl}_Y G(F, n)$、を満たすものを固定する。\n3. 各 $n \\in \\mathbb{N}$ に対し $\\mathsf{P}_T(K_n)$ の証人 $\\mathcal{D}_n \\subseteq \\mathcal{P}(Y)$ を 1 つ選び（可算選択公理）、$\\mathcal{C}_n := \\{D \\in \\mathcal{D}_n : D \\subseteq G(K_n, n)\\}$ とおく。次が成り立つ：(3a) 全ての $D \\in \\mathcal{C}_n$ は閉で $K_n \\subseteq D = \\operatorname{cl}_Y(D \\cap T) \\subseteq G(K_n, n)$；(3b) $\\mathcal{C}_n \\subseteq \\mathcal{D}_n$ より $\\mathcal{C}_n$ は単一 CP 族；(3c) 任意の $U \\in \\tau$（$K_n \\subseteq U$）に対し $K_n \\subseteq U \\cap G(K_n, n) \\in \\tau$ ゆえ $\\mathcal{D}_n$ の (ii) から $D \\subseteq U \\cap G(K_n, n)$ なる $D \\in \\mathcal{C}_n$ が存在；(3d) (3c) を $U := Y$ に適用して $\\mathcal{C}_n \\neq \\emptyset$。\n4. $K = \\operatorname{cl}_Y(\\bigcup_{n \\in \\mathbb{N}} K_n)$ は閉集合である。(3d) と可算選択公理より $\\prod_{n \\in \\mathbb{N}} \\mathcal{C}_n \\neq \\emptyset$。各 $c = (c_n)_{n \\in \\mathbb{N}} \\in \\prod_{n \\in \\mathbb{N}} \\mathcal{C}_n$ に対し $C(c) := K \\cup \\bigcup_{n \\in \\mathbb{N}} c_n$ とおき、$\\mathcal{C} := \\{C(c) : c \\in \\prod_{n \\in \\mathbb{N}} \\mathcal{C}_n\\}$ と定める。\n5. 任意部分族 $\\mathcal{S} \\subseteq \\mathcal{C}$ の和の閉性：$\\mathcal{S} = \\emptyset$ なら $\\bigcup \\emptyset = \\emptyset$ は閉。$\\mathcal{S} \\neq \\emptyset$ とし $x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{S})$ をとる。場合 1（$x \\in K$）：$\\mathcal{S} \\neq \\emptyset$ よりある $S_0 = C(c) \\in \\mathcal{S}$ をとれば $x \\in K \\subseteq S_0 \\subseteq \\bigcup \\mathcal{S}$。場合 2（$x \\notin K$）：$K$ が閉ゆえ `[L-0007]`(3) より $x \\notin \\operatorname{cl}_Y G(K, N)$ なる $N \\in \\mathbb{N}$ が存在する。各 $S \\in \\mathcal{S}$ に $S = C(c^{(S)})$ なる $c^{(S)} \\in \\prod_{n \\in \\mathbb{N}} \\mathcal{C}_n$ を 1 つ選ぶ（選択公理）。全ての $S \\in \\mathcal{S}$ と $n \\ge N$ に対し、閉集合 $K_n \\subseteq K$ と (3a)・`[L-0007]`(2)・`[L-0007]`(1)（$n - N$ の帰納法）より $c^{(S)}_n \\subseteq G(K_n, n) \\subseteq G(K, n) \\subseteq G(K, N)$。よって（$N = 0$ のときは $\\bigcup_{n < 0} = \\emptyset$）$\\bigcup \\mathcal{S} \\subseteq K \\cup (\\bigcup_{n < N} \\bigcup_{S \\in \\mathcal{S}} c^{(S)}_n) \\cup G(K, N)$。両辺の閉包をとり、閉包の単調性・有限和（空和を含む）との交換・$K$ の閉性より $x \\in K \\cup (\\bigcup_{n < N} \\operatorname{cl}_Y(\\bigcup_{S \\in \\mathcal{S}} c^{(S)}_n)) \\cup \\operatorname{cl}_Y G(K, N)$。$x \\notin K$ かつ $x \\notin \\operatorname{cl}_Y G(K, N)$ よりある $n < N$（特に $N \\ge 1$）で $x \\in \\operatorname{cl}_Y(\\bigcup_{S \\in \\mathcal{S}} c^{(S)}_n)$。$\\mathcal{T}_n := \\{c^{(S)}_n : S \\in \\mathcal{S}\\} \\subseteq \\mathcal{C}_n$ は $\\bigcup \\mathcal{T}_n = \\bigcup_{S \\in \\mathcal{S}} c^{(S)}_n$ を満たし、(3a)(3b) より $x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{T}_n) = \\bigcup_{D \\in \\mathcal{T}_n} D$、すなわちある $S \\in \\mathcal{S}$ で $x \\in c^{(S)}_n \\subseteq C(c^{(S)}) = S \\subseteq \\bigcup \\mathcal{S}$。よって $\\bigcup \\mathcal{S}$ は閉である。\n6. 閉単一 CP 族性：単元族 $\\{C\\}$ にステップ 5 を適用して各 $C \\in \\mathcal{C}$ は閉。よって任意 $\\mathcal{S} \\subseteq \\mathcal{C}$ に対しステップ 5 より $\\operatorname{cl}_Y(\\bigcup \\mathcal{S}) = \\bigcup \\mathcal{S} = \\bigcup_{C \\in \\mathcal{S}} C = \\bigcup_{C \\in \\mathcal{S}} \\operatorname{cl}_Y C$。\n7. 条件 (i)：$C = C(c) \\in \\mathcal{C}$ に対し $K \\subseteq C$、$C$ の閉性より $\\operatorname{cl}_Y(C \\cap T) \\subseteq C$。逆に各 $n$ で $c_n = \\operatorname{cl}_Y(c_n \\cap T) \\subseteq \\operatorname{cl}_Y(C \\cap T)$ より $\\bigcup_n c_n \\subseteq \\operatorname{cl}_Y(C \\cap T)$、さらに $\\bigcup_n K_n \\subseteq \\bigcup_n c_n \\subseteq \\operatorname{cl}_Y(C \\cap T)$ の閉包をとって $K \\subseteq \\operatorname{cl}_Y(C \\cap T)$、よって $C \\subseteq \\operatorname{cl}_Y(C \\cap T)$。\n8. 条件 (ii)：$U \\in \\tau$（$K \\subseteq U$）なら全 $n$ で $K_n \\subseteq U$ ゆえ (3c) と可算選択公理で各 $n$ に $c_n \\subseteq U$ なる $c_n \\in \\mathcal{C}_n$ を選べば $C(c) \\in \\mathcal{C}$ かつ $C(c) \\subseteq U$。\n9. 後段の主張：$K_0 := \\bigcup_{n \\in \\mathbb{N}} K_n$ が $Y$ で閉集合なら $K = \\operatorname{cl}_Y K_0 = K_0$ なのでステップ 1〜8 より $\\mathsf{P}_T(K_0)$ が成り立つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "IsClosed",
+          "IsOpen",
+          "closure",
+          "closure_mono",
+          "closure_union",
+          "closure_empty",
+          "Finset.range",
+          "Classical.choose"
+        ],
+        "difficulty": "S",
+        "split": "分割不要。依存補題 `[L-0007]` は形式検証済みであり宇宙多相 `Type u` で即形式化可能。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-07",
+      "source": "R34-P3/D-L2",
+      "statement": "$(Y, \\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙；$Y = \\emptyset$ を許す）、$T \\subseteq Y$ を任意の部分集合（$T = \\emptyset$ および稠密でない場合を許す）とする。閉集合 $F \\subseteq Y$ の性質 $\\mathsf{P}_T(F)$ を `[C-R34-06]`（＝`[L-0424]`）の定義とする。(1) $\\{F_\\alpha : \\alpha \\in A\\}$（$A = \\emptyset$ を許す）を $Y$ における添字付けられた局所有限な閉集合族とし、全ての $\\alpha \\in A$ で $\\mathsf{P}_T(F_\\alpha)$ が成り立つならば、$F := \\bigcup_{\\alpha \\in A} F_\\alpha$ は $Y$ で閉集合であり、$\\mathsf{P}_T(F)$ が成り立つ。(2) 各 $n \\in \\mathbb{N}$ に対し $\\{F_{n, \\alpha} : \\alpha \\in A_n\\}$（$A_n = \\emptyset$ を許す）を $Y$ における添字付けられた局所有限な閉集合族とし、全ての $n \\in \\mathbb{N}$ と $\\alpha \\in A_n$ で $\\mathsf{P}_T(F_{n, \\alpha})$ が成り立つならば、$K := \\operatorname{cl}_Y(\\bigcup_{n \\in \\mathbb{N}} \\bigcup_{\\alpha \\in A_n} F_{n, \\alpha})$ について $\\mathsf{P}_T(K)$ が成り立ち、$\\bigcup_{n \\in \\mathbb{N}} \\bigcup_{\\alpha \\in A_n} F_{n, \\alpha}$ が $Y$ で閉ならばそれが $\\mathsf{P}_T$ を満たす。",
+      "hypotheses": [
+        "$(Y, \\tau)$ は $M_3$ 空間である（任意の宇宙；$Y = \\emptyset$ を許す）。",
+        "$T \\subseteq Y$ は任意の部分集合である。",
+        "(1) $\\{F_\\alpha : \\alpha \\in A\\}$ は添字付けられた局所有限閉集合族で各 $\\alpha$ につき $\\mathsf{P}_T(F_\\alpha)$。",
+        "(2) 各 $n \\in \\mathbb{N}$ で $\\{F_{n, \\alpha} : \\alpha \\in A_n\\}$ は添字付けられた局所有限閉集合族で各 $n, \\alpha$ につき $\\mathsf{P}_T(F_{n, \\alpha})$。"
+      ],
+      "depends_on": [
+        "L-0007",
+        "L-0025"
+      ],
+      "proof": "1. (1) の端点 $A = \\emptyset$ または $Y = \\emptyset$：$F = \\emptyset$ は閉であり、$\\mathcal{C} := \\{\\emptyset\\}$ が $\\mathsf{P}_T(\\emptyset)$ の証人となる。以下 $A \\neq \\emptyset$ かつ $Y \\neq \\emptyset$ とする。\n2. 局所有限開拡大と $F$ の閉性：`[L-0025]`(b) を $\\{F_\\alpha : \\alpha \\in A\\}$ に適用し、各 $\\alpha \\in A$ で $F_\\alpha \\subseteq W_\\alpha \\in \\tau$ を満たす添字付き局所有限開集合族 $\\{W_\\alpha : \\alpha \\in A\\}$ を得る。$x \\in \\operatorname{cl}_Y F$ に対し $J_x := \\{\\alpha \\in A : P_x \\cap W_\\alpha \\neq \\emptyset\\}$ が有限となる開近傍 $P_x \\in \\tau$ をとると、$F_\\alpha \\subseteq W_\\alpha$ より $P_x \\cap F \\subseteq \\bigcup_{\\alpha \\in J_x} F_\\alpha$。任意の開近傍 $O \\ni x$ に対し $(O \\cap P_x) \\cap F \\neq \\emptyset$ ゆえ $x \\in \\operatorname{cl}_Y(P_x \\cap F) \\subseteq \\operatorname{cl}_Y(\\bigcup_{\\alpha \\in J_x} F_\\alpha) = \\bigcup_{\\alpha \\in J_x} F_\\alpha \\subseteq F$（有限和の閉性；$J_x = \\emptyset$ なら矛盾）。よって $F$ は閉集合である。\n3. 制限族と $\\mathcal{C}$ の定義：選択公理で各 $\\alpha \\in A$ の $\\mathsf{P}_T(F_\\alpha)$ 証人 $\\mathcal{D}_\\alpha$ を選び、$\\mathcal{C}_\\alpha := \\{D \\in \\mathcal{D}_\\alpha : D \\subseteq W_\\alpha\\}$ とおく。各 $\\mathcal{C}_\\alpha$ は閉集合からなる単一 CP 族であり、全 $D \\in \\mathcal{C}_\\alpha$ で $F_\\alpha \\subseteq D = \\operatorname{cl}_Y(D \\cap T) \\subseteq W_\\alpha$、任意の $U \\in \\tau$（$F_\\alpha \\subseteq U$）に対し $F_\\alpha \\subseteq U \\cap W_\\alpha \\in \\tau$ より $D \\subseteq U$ なる $D \\in \\mathcal{C}_\\alpha$ が存在し（特に $U := Y$ で $\\mathcal{C}_\\alpha \\neq \\emptyset$）である。選択公理より $\\prod_{\\alpha \\in A} \\mathcal{C}_\\alpha \\neq \\emptyset$。$C(c) := \\bigcup_{\\alpha \\in A} c_\\alpha$、$\\mathcal{C} := \\{C(c) : c \\in \\prod_{\\alpha \\in A} \\mathcal{C}_\\alpha\\}$ と定める。\n4. 閉性と単一 CP 族性：$\\mathcal{S} \\subseteq \\mathcal{C}$ について $\\mathcal{S} = \\emptyset$ は自明。$\\mathcal{S} \\neq \\emptyset$ とし $x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{S})$ をとる。選択公理で各 $S \\in \\mathcal{S}$ に $S = C(c^{(S)})$ なる $c^{(S)}$ を選ぶ。ステップ 2 の $P_x, J_x$ について $P_x \\cap \\bigcup \\mathcal{S} \\subseteq \\bigcup_{\\alpha \\in J_x} \\bigcup_{S \\in \\mathcal{S}} c^{(S)}_\\alpha$（$c^{(S)}_\\alpha \\subseteq W_\\alpha$ による）ゆえ $x \\in \\operatorname{cl}_Y(P_x \\cap \\bigcup \\mathcal{S}) \\subseteq \\bigcup_{\\alpha \\in J_x} \\operatorname{cl}_Y(\\bigcup_{S \\in \\mathcal{S}} c^{(S)}_\\alpha)$。よってある $\\alpha \\in J_x$（特に $J_x \\neq \\emptyset$）で $x \\in \\operatorname{cl}_Y(\\bigcup_{S \\in \\mathcal{S}} c^{(S)}_\\alpha)$。$\\mathcal{T}_\\alpha := \\{c^{(S)}_\\alpha : S \\in \\mathcal{S}\\} \\subseteq \\mathcal{C}_\\alpha$ の閉 CP 性よりある $S \\in \\mathcal{S}$ で $x \\in c^{(S)}_\\alpha \\subseteq S \\subseteq \\bigcup \\mathcal{S}$。よって $\\bigcup \\mathcal{S}$ は閉。単元族に適用して各 $C \\in \\mathcal{C}$ は閉、したがって $\\mathcal{C}$ は閉集合の単一 CP 族である。\n5. 条件 (i)(ii)：$C = C(c) \\in \\mathcal{C}$ に対し $F \\subseteq C$、閉性より $\\operatorname{cl}_Y(C \\cap T) \\subseteq C$、逆に各 $c_\\alpha = \\operatorname{cl}_Y(c_\\alpha \\cap T) \\subseteq \\operatorname{cl}_Y(C \\cap T)$ より $C \\subseteq \\operatorname{cl}_Y(C \\cap T)$。$U \\in \\tau$（$F \\subseteq U$）に対し各 $\\alpha$ で $F_\\alpha \\subseteq U$ ゆえ選択公理で $c_\\alpha \\subseteq U$（$c_\\alpha \\in \\mathcal{C}_\\alpha$）を選べば $C(c) \\in \\mathcal{C}$ かつ $C(c) \\subseteq U$。これで (1) が示された。\n6. (2) の証明：各 $n \\in \\mathbb{N}$ に対し $K_n := \\bigcup_{\\alpha \\in A_n} F_{n, \\alpha}$ とおくと、(1) より各 $K_n$ は閉集合で $\\mathsf{P}_T(K_n)$ を満たす。以下 `[C-R34-06]` の手順で $\\mathsf{P}_T(K)$ を示す：$Y = \\emptyset$ なら $\\{\\emptyset\\}$ が証人。`[L-0007]` の閉層化写像 $G$ をとり、各 $n$ の証人 $\\mathcal{D}_n$ を $\\mathcal{C}_n := \\{D \\in \\mathcal{D}_n : D \\subseteq G(K_n, n)\\}$ に制限し、$\\mathcal{C} := \\{K \\cup \\bigcup_{n \\in \\mathbb{N}} c_n : c \\in \\prod_{n \\in \\mathbb{N}} \\mathcal{C}_n\\}$ とおく。任意 $\\mathcal{S} \\subseteq \\mathcal{C}$（$\\mathcal{S} \\neq \\emptyset$）と $x \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{S})$ について、$x \\in K$ なら自明、$x \\notin K$ なら $x \\notin \\operatorname{cl}_Y G(K, N)$ なる $N \\in \\mathbb{N}$ をとると $n \\ge N$ で $c^{(S)}_n \\subseteq G(K_n, n) \\subseteq G(K, n) \\subseteq G(K, N)$ となり、有限個の $n < N$ での $\\mathcal{C}_n$ の閉 CP 性から $x \\in \\bigcup \\mathcal{S}$。よって $\\mathcal{C}$ は閉単一 CP 族。$K_n \\subseteq c_n = \\operatorname{cl}_Y(c_n \\cap T) \\subseteq \\operatorname{cl}_Y(C(c) \\cap T)$ の閉包から (i)、$K_n \\subseteq K \\subseteq U$ ごとの $c_n \\subseteq U$ の選択から (ii) が従う。和自身が閉のときは $K$ がその和に一致する。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "LocallyFinite",
+          "closure_union",
+          "Classical.choice"
+        ],
+        "difficulty": "S",
+        "split": "依存補題 `[L-0007]`・`[L-0025]` はともに形式検証済み。宇宙多相 `Type u` で形式化可能。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-08",
+      "source": "R34-P3/D-L3",
+      "statement": "$(Y, \\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、任意の宇宙；$Y = \\emptyset$ を許す）とし、孤立点の全体 $I := \\{d \\in Y : \\{d\\} \\in \\tau\\}$ が $Y$ で稠密（$\\operatorname{cl}_Y I = Y$）であるとする。$A_H(Y), K_H(Y), E_{\\neg\\mathrm{CP}}(Y)$ は `[L-0188]` の定義、$\\mathrm{(P^{\\mathrm{cl}}_1)}, \\mathrm{(P^*_1)}, \\mathrm{(P^*_\\sigma)}, \\mathrm{(P^{A_H}_1)}$ は `[L-0414]` の定義とする。(1) $K, L \\subseteq Y$ を閉集合とし $L \\subseteq K$ かつ $K \\setminus L \\subseteq A_H(Y)$ とすると、$\\mathrm{(P^{\\mathrm{cl}}_1)}(L) \\implies \\mathrm{(P^{\\mathrm{cl}}_1)}(K)$ かつ $\\mathrm{(P^{A_H}_1)}(L) \\implies \\mathrm{(P^{A_H}_1)}(K)$。(2) 任意の閉集合 $K \\subseteq Y$ に対し $K^* := \\operatorname{cl}_Y(K \\cap K_H(Y))$ とおくと、$K^*$ は $K \\cap \\operatorname{cl}_Y K_H(Y)$ の閉部分集合であり、$\\mathrm{(P^{\\mathrm{cl}}_1)}(K^*) \\implies \\mathrm{(P^{\\mathrm{cl}}_1)}(K)$ かつ $\\mathrm{(P^{A_H}_1)}(K^*) \\implies \\mathrm{(P^{A_H}_1)}(K)$。(3) `[L-0416]` の設定で $p \\in E_{\\neg\\mathrm{CP}}(Y)$ とし、`[L-0416]`(5) が与える $\\lambda \\in \\Lambda$ と空でない閉集合 $K_\\lambda := F_\\lambda \\cap N_U \\subseteq M_0 \\cap \\operatorname{cl}_Y K_H(Y)$ について次が成り立つ：(3a) $Y$ の閉集合列 $(F_m)_{m \\in \\mathbb{N}}$ が $K_\\lambda = \\operatorname{cl}_Y(\\bigcup_{m \\in \\mathbb{N}} F_m)$ を満たすならば、ある $m \\in \\mathbb{N}$ が存在して $F_m$ は $\\mathrm{(P^{A_H}_1)}, \\mathrm{(P^{\\mathrm{cl}}_1)}, \\mathrm{(P^*_1)}, \\mathrm{(P^*_\\sigma)}$ のいずれも満たさず、かつ $F_m \\cap K_H(Y) \\neq \\emptyset$ である。(3b) $K_\\lambda^* := \\operatorname{cl}_Y(K_\\lambda \\cap K_H(Y))$ は $K_\\lambda$ の空でない閉部分集合であり、上記 4 条件のいずれも満たさない。(3c) ある点 $q \\in K_\\lambda \\cap A_H(Y)$ と clopen 集合の減少列 $B_0 = Y \\supseteq B_1 \\supseteq B_2 \\supseteq \\cdots$（$\\bigcap_{m \\in \\mathbb{N}} B_m = \\{q\\}$）が存在するとき、$A_m := B_m \\setminus B_{m+1}$ とおくと、ある $m \\in \\mathbb{N}$ で閉集合 $K_\\lambda \\cap A_m$ が上記 4 条件のいずれも満たさない。さらに $Y$ が `Type 0` で clopen 開基を持つ距離空間（`Type 0`）への連続単射を持つときは、任意の $q \\in K_\\lambda \\cap A_H(Y)$ に対してこのような $(B_m)$ が存在する。",
+      "hypotheses": [
+        "$(Y, \\tau)$ は $M_3$ 空間で、孤立点の全体 $I$ が $Y$ で稠密である。",
+        "(3) では `[L-0416]` の設定および $p \\in E_{\\neg\\mathrm{CP}}(Y)$ と `[L-0416]`(5) の $K_\\lambda$ を仮定する。",
+        "(3c) 後段ではさらに $Y$ が `Type 0` で clopen 開基を持つ `Type 0` 距離空間への連続単射を持つとする。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0007",
+        "L-0013",
+        "L-0188",
+        "L-0411",
+        "L-0414",
+        "L-0415",
+        "L-0416"
+      ],
+      "proof": "1. 準備（可算閉和の閉包の $\\mathsf{P}_T$ 閉性）：任意の部分集合 $T \\subseteq Y$ に対する $\\mathsf{P}_T$（閉集合の単一 CP 族 $\\mathcal{C}$ で全 $C \\in \\mathcal{C}$ が $F \\subseteq C = \\operatorname{cl}_Y(C \\cap T)$、全開 $U \\supseteq F$ に $C \\subseteq U$ なる $C \\in \\mathcal{C}$ がある）について、閉集合列 $(K_k)_{k \\in \\mathbb{N}}$ が全 $k$ で $\\mathsf{P}_T(K_k)$ ならば $K := \\operatorname{cl}_Y(\\bigcup_k K_k)$ も $\\mathsf{P}_T(K)$ を満たす（`[C-R34-06]`：`[L-0007]` の閉層化写像 $G$ で各証人 $\\mathcal{D}_k$ を $\\mathcal{C}_k := \\{D \\in \\mathcal{D}_k : D \\subseteq G(K_k, k)\\}$ に制限し $\\mathcal{C} := \\{K \\cup \\bigcup_k c_k : c \\in \\prod_k \\mathcal{C}_k\\}$ を作れば、$x \\notin K$ で $x \\notin \\operatorname{cl}_Y G(K, N)$ なる $N$ をとると $k \\ge N$ で $c^{(S)}_k \\subseteq G(K_k, k) \\subseteq G(K, k) \\subseteq G(K, N)$ と一様吸収され、有限個の $k < N$ の閉 CP 性から任意部分族和の閉性が従い、(i)(ii) も直接従う）。また `[L-0414]` と `[L-0424]` の定義式の直接比較より、$(\\mathrm{P}^{\\mathrm{cl}}_1)$ は $\\mathsf{P}_I$、$(\\mathrm{P}^{A_H}_1)$ は $\\mathsf{P}_{A_H(Y)}$ と一致する。\n2. (1) の証明：$Y \\setminus L \\in \\tau$ であり、`[L-0013]` より $Y$ は完全正規ゆえ閉集合列 $(H_m)_{m \\in \\mathbb{N}}$ で $Y \\setminus L = \\bigcup_{m \\in \\mathbb{N}} H_m$ と表せる。$K_0 := L$, $K_{m+1} := K \\cap H_m$ とおくと各 $K_k$ は閉で $\\bigcup_{k \\in \\mathbb{N}} K_k = K$（$x \\in K$ が $L$ なら $K_0$、$K \\setminus L$ ならある $K_{m+1}$ に属する）。各 $m$ で $K_{m+1} \\subseteq K \\setminus L \\subseteq A_H(Y)$ ゆえ `[L-0415]` より $\\mathrm{(P^{\\mathrm{cl}}_1)}(K_{m+1})$ および $\\mathrm{(P^{A_H}_1)}(K_{m+1})$ が成り立つ。ステップ 1 より $\\mathrm{(P^{\\mathrm{cl}}_1)}(L)$（resp. $\\mathrm{(P^{A_H}_1)}(L)$）ならば全 $k$ で $\\mathsf{P}_I(K_k)$（resp. $\\mathsf{P}_{A_H(Y)}(K_k)$）が成り立ち、$K$ が閉ゆえ $\\mathsf{P}_I(K)$（resp. $\\mathsf{P}_{A_H(Y)}(K)$）が従う。\n3. (2) の証明：$K$ が閉で $K \\cap K_H(Y) \\subseteq K$ かつ $K \\cap K_H(Y) \\subseteq K_H(Y)$ ゆえ $K^* = \\operatorname{cl}_Y(K \\cap K_H(Y))$ は $K \\cap \\operatorname{cl}_Y K_H(Y)$ の閉部分集合である。$K \\cap K_H(Y) \\subseteq \\operatorname{cl}_Y(K \\cap K_H(Y)) = K^*$ であるから、$x \\in K \\setminus K^*$ ならば $x \\notin K \\cap K_H(Y)$ かつ $x \\in K$ より $x \\notin K_H(Y) = Y \\setminus A_H(Y)$（`[L-0188]`）、すなわち $x \\in A_H(Y)$。よって $K \\setminus K^* \\subseteq A_H(Y)$ であり、(1) を $L := K^*$ に適用して結論を得る。\n4. (3a) の証明：全ての $m$ で $\\mathrm{(P^{A_H}_1)}(F_m)$ ならばステップ 1（$T := A_H(Y)$）より $\\mathrm{(P^{A_H}_1)}(K_\\lambda)$ が成り立ち `[L-0416]`(5c) に矛盾する。よってある $m$ で $\\neg \\mathrm{(P^{A_H}_1)}(F_m)$ であり、`[L-0414]`(1) の対偶で残り 3 条件も成り立たず、`[L-0415]` の対偶より $F_m \\not\\subseteq A_H(Y)$ すなわち $F_m \\cap K_H(Y) \\neq \\emptyset$（`[L-0188]` より $K_H(Y) = Y \\setminus A_H(Y)$）。\n5. (3b) の証明：`[L-0416]`(5d) より $K_\\lambda \\cap K_H(Y) \\neq \\emptyset$ ゆえ $K_\\lambda^*$ は空でない閉集合で、`[L-0416]`(5b) と合わせて $K_\\lambda^* \\subseteq K_\\lambda \\subseteq M_0 \\cap \\operatorname{cl}_Y K_H(Y)$。(2) の対偶と `[L-0416]`(5c) より $\\neg \\mathrm{(P^{A_H}_1)}(K_\\lambda^*)$、`[L-0414]`(1) の対偶より残り 3 条件も成り立たない。\n6. (3c) の証明：`[L-0002]` の $T_1$ 性より $\\{q\\}$ は閉集合であり、`[L-0416]`(5b) より $K_\\lambda$ は閉、各 $A_m = B_m \\cap (Y \\setminus B_{m+1})$ は clopen（特に閉）ゆえ $K_\\lambda \\cap A_m$ も閉集合である。さらに $K_\\lambda = \\{q\\} \\cup \\bigcup_{m \\in \\mathbb{N}} (K_\\lambda \\cap A_m)$ である（$x \\in K_\\lambda \\setminus \\{q\\}$ に対し $\\bigcap_m B_m = \\{q\\}$ より $m_0 := \\min\\{m : x \\notin B_m\\}$ が存在し、$B_0 = Y$ より $m_0 \\ge 1$ かつ $x \\in B_{m_0-1} \\setminus B_{m_0} = A_{m_0-1}$）。$\\{q\\}$ の閉性と $q \\in A_H(Y)$ より `[L-0414]`(3c)(1) から $\\mathrm{(P^{A_H}_1)}(\\{q\\})$ が成り立つ。全 $m$ で $\\mathrm{(P^{A_H}_1)}(K_\\lambda \\cap A_m)$ ならステップ 1（$T := A_H(Y), K_0 := \\{q\\}, K_{m+1} := K_\\lambda \\cap A_m$）より $\\mathrm{(P^{A_H}_1)}(K_\\lambda)$ となり `[L-0416]`(5c) に矛盾する。よってある $m$ で $\\neg \\mathrm{(P^{A_H}_1)}(K_\\lambda \\cap A_m)$ であり、`[L-0414]`(1) の対偶より残り 3 条件も成り立たない。後段については、`[L-0416]`(1)(5b) より $q \\in K_\\lambda \\subseteq M_0 \\subseteq M = Y \\setminus I$ なので、`[L-0411]` の前提（`Type 0`, $M_3$, $I$ 稠密, clopen 開基を持つ距離空間への連続単射, $q \\in Y \\setminus I$）が満たされ、条件を満たす減少列 $(B_m)$ が存在する。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "IsClosed",
+          "IsClopen",
+          "Nat.find"
+        ],
+        "difficulty": "M",
+        "split": "前提 `[L-0411]`・`[L-0414]`・`[L-0415]`・`[L-0416]` が未形式化。非形式探索（`Ψ_𝔖` のタイル障害解析）で直接利用。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-09",
+      "source": "R34-P1/D-L4",
+      "statement": "位相空間は `Type 0` のものとする。「空間 $Z$ が型 $\\mathfrak{B}$」とは、高々可算個の空間 $W_j$ があり、各 $W_j$ が部分空間として距離化可能な閉集合の可算和（空集合を許す。$W_j$ に分離公理は課さない）で、$Z$ が $\\prod_j W_j$ に位相埋め込みできることをいう。$(X, \\tau)$ を $M_3$ 空間（空を許す）、$\\{F_m\\}_{m \\in \\mathbb{N}}$ を $X$ の閉集合列で、$X = \\bigcup_{m \\in \\mathbb{N}} F_m$ かつ各部分空間 $F_m$ が型 $\\mathfrak{B}$ であるものとする（互いに素性は仮定しない）。$K_H(Z)$ は `[L-0188]` の定義による。順序数 $\\alpha$ で添字付けられた列 $\\{L_\\alpha\\}_\\alpha$ を超限再帰で $L_0 := X$、$L_{\\alpha + 1} := \\{x \\in L_\\alpha : \\forall O \\in \\tau,\\ (x \\in O \\implies \\{m \\in \\mathbb{N} : O \\cap L_\\alpha \\cap F_m \\neq \\emptyset\\}\\text{ が無限})\\}$、極限順序数 $\\lambda > 0$ に対し $L_\\lambda := \\bigcap_{\\alpha < \\lambda} L_\\alpha$ と定める。このとき次が成り立つ。(1) 全ての順序数 $\\alpha$ で $L_\\alpha$ は $X$ の閉集合であり、$\\alpha \\le \\beta \\implies L_\\beta \\subseteq L_\\alpha$。(2) 全ての順序数 $\\alpha$ で $K_H(X) \\subseteq L_\\alpha$。(3) ある順序数 $\\alpha_0$ が存在して $L_{\\alpha_0 + 1} = L_{\\alpha_0}$。$L^* := L_{\\alpha_0}$ とおくと、$L^*$ は $K_H(X) \\subseteq L^*$ を満たす閉 $M_3$ 部分空間であり、$L^*$ の任意の空でない開集合は無限個の $F_m$ と交わる。(4) $L^*$ が $X$ のある閉 $M_1$ 部分空間 $Z$ に含まれるならば（特に $L^* = \\emptyset$ のとき、または $L^*$ が有限個の $F_m$ と可算個の距離化可能な閉部分空間の和に含まれるとき）、$X$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "位相空間は `Type 0` のものである。",
+        "$(X, \\tau)$ は $M_3$ 空間である（空を許す）。",
+        "$\\{F_m\\}_{m \\in \\mathbb{N}}$ は $X$ の閉集合列で $X = \\bigcup_{m \\in \\mathbb{N}} F_m$ を満たし、各部分空間 $F_m$ は型 $\\mathfrak{B}$ である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0271",
+        "L-0281",
+        "L-0357",
+        "L-0423",
+        "L-0426"
+      ],
+      "proof": "1. (1) の証明：閉性は $\\alpha$ の超限帰納法。$\\alpha = 0$：$L_0 = X$ は閉。$\\alpha \\to \\alpha + 1$：定義より $L_{\\alpha + 1} \\subseteq L_\\alpha$。$x \\in X \\setminus L_{\\alpha + 1}$ について、$x \\notin L_\\alpha$ なら帰納仮定で $X \\setminus L_\\alpha$ が $L_{\\alpha + 1}$ と交わらない $x$ の開近傍；$x \\in L_\\alpha \\setminus L_{\\alpha + 1}$ ならある $O \\in \\tau$（$x \\in O$）で $\\{m \\in \\mathbb{N} : O \\cap L_\\alpha \\cap F_m \\neq \\emptyset\\}$ が有限であり、同じ $O$ が全 $y \\in O \\cap L_\\alpha$ について $y \\notin L_{\\alpha + 1}$ を証するため $O \\cap L_{\\alpha + 1} = \\emptyset$。極限 $\\lambda$：閉集合の共通部分は閉。さらに任意の $\\alpha$ を固定して $\\beta \\ge \\alpha$ に関する超限帰納法を行うと、$\\beta = \\alpha$ は自明、$\\beta = \\gamma + 1 > \\alpha$ では $L_{\\gamma + 1} \\subseteq L_\\gamma \\subseteq L_\\alpha$、極限 $\\beta = \\lambda > \\alpha$ では $\\alpha < \\lambda$ より $L_\\lambda = \\bigcap_{\\gamma < \\lambda} L_\\gamma \\subseteq L_\\alpha$ ゆえ $\\alpha \\le \\beta \\implies L_\\beta \\subseteq L_\\alpha$。\n2. (2) の証明：超限帰納法。$\\alpha = 0$：$K_H(X) \\subseteq X = L_0$。極限 $\\lambda$：全 $\\alpha < \\lambda$ で $K_H(X) \\subseteq L_\\alpha$ なら $K_H(X) \\subseteq L_\\lambda$。後続 $\\alpha \\to \\alpha + 1$：$K_H(X) \\subseteq L_\\alpha$ と仮定。$L_\\alpha$ は閉集合（(1)）ゆえ `[L-0005]` より $M_3$、`[L-0002]` より $T_3$。`[L-0271]`(1) より $K_H(X) \\subseteq K_H(L_\\alpha)$。$W := L_\\alpha \\setminus L_{\\alpha + 1}$ は $L_\\alpha$ の開集合（(1)）で `[L-0005]` より $M_3$。族 $\\mathcal{F} := \\{W \\cap F_m : m \\in \\mathbb{N}\\}$ について、各 $W \\cap F_m$ は $W$ で閉、型 $\\mathfrak{B}$ の埋め込みの制限で型 $\\mathfrak{B}$、かつ `[L-0005]` と `[L-0423]`(1) より $M_1$ である。また $\\mathcal{F}$ は $W$ で局所有限（任意の $x \\in W$ に対し $I := \\{m : O \\cap L_\\alpha \\cap F_m \\neq \\emptyset\\}$ 有限なる $O \\ni x$ をとれば、$\\{E \\in \\mathcal{F} : (O \\cap W) \\cap E \\neq \\emptyset\\} \\subseteq \\{W \\cap F_m : m \\in I\\}$ は有限）。さらに被覆仮定 $X = \\bigcup_m F_m$ より $\\bigcup \\mathcal{F} = W \\supseteq K_H(W)$。よって `[L-0357]` より $W$ は $M_1$（$W = \\emptyset$ も含む）、`[L-0281]`(1) より $K_H(W) = \\emptyset$。$T_3$ 空間 $L_\\alpha$ の開集合 $W$ に `[L-0188]`(3) を適用して $K_H(L_\\alpha) \\cap W = K_H(W) = \\emptyset$、したがって $K_H(X) \\subseteq K_H(L_\\alpha) \\subseteq L_\\alpha \\setminus W = L_{\\alpha + 1}$。\n3. (3) の証明：$X$ の Hartogs 数を $\\kappa$ とする。もし全ての順序数 $\\alpha < \\kappa$ で $L_{\\alpha + 1} \\subsetneq L_\\alpha$ ならば、選択公理により各 $\\alpha < \\kappa$ で $x_\\alpha \\in L_\\alpha \\setminus L_{\\alpha + 1}$ をとると、$\\alpha < \\beta < \\kappa$ で $x_\\alpha \\notin L_{\\alpha + 1} \\supseteq L_\\beta \\ni x_\\beta$（(1)）より $\\alpha \\mapsto x_\\alpha$ は単射 $\\kappa \\hookrightarrow X$ となり $\\kappa$ の定義に矛盾する（$X = \\emptyset$ でも $\\kappa = 1$ で $\\alpha = 0 < 1$ が $L_0 \\setminus L_1 = \\emptyset$ となり矛盾）。よってある $\\alpha_0 < \\kappa$ で $L_{\\alpha_0 + 1} = L_{\\alpha_0}$。$L^* := L_{\\alpha_0}$ は (1)(2) と `[L-0005]` より $K_H(X) \\subseteq L^*$ を満たす閉 $M_3$ 部分空間であり、空でない相対開集合 $V = O \\cap L^*$（$O \\in \\tau$）の点 $x \\in V$ に対し $x \\in L_{\\alpha_0 + 1}$ より $\\{m \\in \\mathbb{N} : V \\cap F_m \\neq \\emptyset\\} = \\{m \\in \\mathbb{N} : O \\cap L_{\\alpha_0} \\cap F_m \\neq \\emptyset\\}$ は無限である。\n4. (4) の証明：$K_H(X) \\subseteq L^* \\subseteq Z$（$Z$ 閉 $M_1$）なら `[L-0271]`(3) より $X$ は $M_1$ である。$L^* = \\emptyset$ なら $Z := \\emptyset$（`SPEC.md` §6 より閉かつ $M_1$）。もし $L^* \\subseteq \\bigcup_{i \\le k} F_{m_i} \\cup \\bigcup_{n \\in \\mathbb{N}} M_n$（各 $M_n$ は $X$ の距離化可能な閉部分空間、空を許す）なら、$L^* = \\bigcup_{i \\le k} (L^* \\cap F_{m_i}) \\cup \\bigcup_{n \\in \\mathbb{N}} (L^* \\cap M_n)$ において $L^*$ は $M_3$（`[L-0005]`）、各 $L^* \\cap F_{m_i}$ は $L^*$ で閉かつ型 $\\mathfrak{B}$（埋め込みの制限）、各 $L^* \\cap M_n$ は $L^*$ で閉かつ距離化可能なので、`[L-0426]`(1) より $L^*$ は型 $\\mathfrak{B}$ かつ $M_1$ となり、$Z := L^*$ として前半に帰着する。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Ordinal.limitRecOn",
+          "Cardinal.ord",
+          "IsClosed",
+          "LocallyFinite"
+        ],
+        "difficulty": "M",
+        "split": "依存補題 `[L-0271]`・`[L-0281]`・`[L-0357]`・`[L-0423]`・`[L-0426]` が未形式化。注：`[L-0423]`(1)・`[L-0426]`(1) は非形式検証済み（LLM 検証のみ・形式未着手）。"
+      }
+    },
+    {
+      "provisional_id": "C-R34-10",
+      "source": "R34-P1/D-L5",
+      "statement": "位相空間は `Type 0` のものとする。型 $\\mathfrak{B}$ の定義は `[C-R34-09]`（＝`[L-0425]`）と同じとする。$(X, \\tau)$ を $M_3$ 空間、$\\{F_m\\}_{m \\in \\mathbb{N}}$ を互いに素な閉集合列で $X = \\bigcup_{m \\in \\mathbb{N}} F_m$ を満たし各部分空間 $F_m$ が型 $\\mathfrak{B}$ であるものとする。もし $X$ が $M_1$ 空間でないならば、$K := \\operatorname{cl}_X K_H(X)$（部分空間位相 $\\tau_K$、`[L-0188]`）および $K_m := K \\cap F_m$（$m \\in \\mathbb{N}$）について次が成り立つ。(1) $K$ は空でない $M_3$ 空間であり、$\\{K_m\\}_{m \\in \\mathbb{N}}$ は $K$ の互いに素な閉集合列で $K = \\bigcup_{m \\in \\mathbb{N}} K_m$ を満たし、各部分空間 $K_m$ は型 $\\mathfrak{B}$ かつ $M_1$ である。(2) 各 $K_m$ の $K$ での内部は空であり、$K$ は第一類空間で、$K$ の空でない開部分空間はどれも Baire 空間でない。(3) $K$ の空でない開部分空間 $V$ は、どれも $M_1$ でなく、型 $\\mathfrak{B}$ でもない。(4) $K$ の空でない開部分空間 $V$ は、有限個の $F_m$ と可算個の $X$ の距離化可能な閉部分空間の和には含まれず、無限個の $K_m$ と交わる。",
+      "hypotheses": [
+        "位相空間は `Type 0` のものである。",
+        "$(X, \\tau)$ は $M_3$ 空間で、`Proj.IsM1(X)` が成り立たない。",
+        "$\\{F_m\\}_{m \\in \\mathbb{N}}$ は互いに素な $X$ の閉集合列で $X = \\bigcup_{m \\in \\mathbb{N}} F_m$ かつ各 $F_m$ が型 $\\mathfrak{B}$ である。"
+      ],
+      "depends_on": [
+        "L-0005",
+        "L-0272",
+        "L-0356",
+        "L-0358",
+        "L-0423",
+        "L-0425",
+        "L-0426"
+      ],
+      "proof": "1. (1) の証明：`[L-0005]` より $K$ は $M_3$、`[L-0272]`(2) より $K \\neq \\emptyset$。$\\{F_m\\}$ の互いに素性・閉性と $X = \\bigcup_m F_m$ より、$\\{K_m\\} = \\{K \\cap F_m\\}$ は互いに素な $K$ の閉集合列で $K = \\bigcup_m K_m$ を満たす。各 $K_m$ は $F_m$ の部分空間ゆえ埋め込みの制限で型 $\\mathfrak{B}$、また `[L-0005]` より $M_3$ ゆえ `[L-0423]`(1) より $M_1$ である。\n2. (2) の証明：各 $F_m$ は `[L-0005]` と `[L-0423]`(1) より閉 $M_1$ なので、`[L-0356]`(2) より $K_m = K \\cap F_m$ の $K$ での内部は空であり、$K = \\bigcup_m (F_m \\cap K)$ に `[L-0358]`(2) を適用して $K$ は第一類空間、空でない開部分空間はどれも Baire 空間でない。\n3. (3) の証明：`[L-0425]`(1) を $Y := X$ に適用する。\n4. (4) の証明：もし $K$ の空でない開部分空間 $V$ が $\\bigcup_{i \\le k} F_{m_i} \\cup \\bigcup_{n \\in \\mathbb{N}} M_n$（各 $M_n$ は $X$ の距離化可能な閉部分空間、空を許す）に含まれるなら、$V = \\bigcup_{i \\le k} (V \\cap F_{m_i}) \\cup \\bigcup_{n \\in \\mathbb{N}} (V \\cap M_n)$ において $V$ は $M_3$（`[L-0005]`）、各 $V \\cap F_{m_i}$ は $V$ で閉かつ型 $\\mathfrak{B}$（埋め込みの制限）、各 $V \\cap M_n$ は $V$ で閉かつ距離化可能であるから、`[L-0426]`(1) より $V$ は型 $\\mathfrak{B}$ となり (3) に反する。特に $M_n = \\emptyset$（全 $n$）とすれば $V$ は有限個の $K_m$ の和に含まれないため、無限個の $K_m$ と交わる。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace",
+          "IsClosed",
+          "BaireSpace",
+          "interior"
+        ],
+        "difficulty": "S",
+        "split": "依存補題 `[L-0272]`・`[L-0356]`・`[L-0358]`・`[L-0423]`・`[L-0425]`・`[L-0426]` が未形式化。注：`[L-0423]`(1)・`[L-0425]`(1)・`[L-0426]`(1) は非形式検証済み（LLM 検証のみ・形式未着手）。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "P1-M の設定（`Type 0` の $M_3$ 空間 $(X, \\tau)$ と互いに素な閉型 $\\mathfrak{B}$ 部分空間列 $\\{F_m\\}_{m \\in \\mathbb{N}}$、$X = \\bigcup_m F_m$、$Y_m := F_0 \\cup \\dots \\cup F_m$）において、任意の許容される型 $\\mathfrak{B}$ 埋め込み $h_m : F_m \\to \\prod_{j \\ge 1} W_{m, j}$ と、`[L-0419]` の結論（$\\tau \\times \\tau$-連続性と (i)(ii)）を満たす任意の距離 $e$ の組について、$\\rho_{m, N_m}$ を $\\mathrm{id} : F_m \\to (X, e)$ と $pr_{m, j}|_{F_m}$（$1 \\le j \\le N_m$）の始位相、$\\sigma_{\\mathbf{N}} := \\{H \\in \\tau : \\forall m \\in \\mathbb{N},\\ H \\cap F_m \\in \\rho_{m, N_m}\\}$ とおくと、非可算族 $\\{\\sigma_{\\mathbf{N}}\\}_{\\mathbf{N} \\in \\mathbb{N}_{\\ge 1}^{\\mathbb{N}}}$（$0$ を許す $\\mathbb{N}^{\\mathbb{N}}$ も同様）が $\\tau$ を生成する（$\\sup_{\\mathbf{N}} \\sigma_{\\mathbf{N}} = \\tau$）という主張 (3a)。",
+      "counterexample": "$F := \\mathbb{N}^{\\mathbb{N}}$（離散 $\\mathbb{N}$ の積位相）、$X := \\{p\\} \\sqcup \\bigsqcup_{m \\ge 1} (\\{m\\} \\times F)$（`Type 0`、$F_0 := \\{p\\}$、$F_m := \\{m\\} \\times F$）、$\\alpha_k(0) := k, \\alpha_k(j) := 0$（$j \\ge 1$）、$a_{m, k} := (m, \\alpha_k)$ に、Arens 空間 $S_2$ 型の開集合条件（$U \\cap F_m$ が $\\tau_F$-開、かつ $p \\in U$ なら $\\{m : \\{k : a_{m, k} \\notin U\\}\\text{ が無限}\\}$ が有限）で位相 $\\tau$ を入れる。標準埋め込み $h_0 : F_0 \\to \\{*\\}$、$h_m : F_m \\to \\prod_{j \\ge 1} \\mathbb{N}$（$pr_{m, j}(m, x) = x(j-1)$）と、$\\varphi(0) = 0, \\varphi(r) = 1/r$（$r \\ge 1$）、$s_m(m, x) = 1/(x(0)+1)$（$u \\notin F_m$ で $0$）からなる連続距離 $e(u, v) = \\sum_{m \\ge 1} 2^{-m}|s_m(u)-s_m(v)| + \\sum_{j \\ge 0} 2^{-j}|\\varphi(\\pi(u)(j)) - \\varphi(\\pi(v)(j))|$ は閉 $\\sigma$-CP clopen 基と $\\{Y_m\\}$ に関し `[L-0419]` の (i)(ii) を満たす。このとき開集合 $O := \\{p\\} \\cup \\bigcup_{m, k \\ge 1} \\{(m, x) \\in F_m : x(0) = k \\land x(k) = 0\\}$ に対し、いかなる $\\mathbf{N} \\in \\mathbb{N}_{\\ge 1}^{\\mathbb{N}}$ と $V \\in \\sigma_{\\mathbf{N}}$ でも $p \\in V \\subseteq O$ とならず、有向性より $\\sup_{\\mathbf{N}} \\sigma_{\\mathbf{N}} \\subsetneq \\tau$。",
+      "how_verified": "R34-P1 `[D-L1]`〜`[D-L3]` の全ステップを R34-P1 個別検証（各補題 合格・confidence 0.96）および R34 横断検証で独立に確認済み。なおこれは任意量化版 (3a) のみの反例であり、$\\{h_m\\}, e$ をうまく選ぶ存在量化版 (3b) や P1-M 自身の反例ではない（$X$ は $M_1$ かつ型 $\\mathfrak{B}$）。",
+      "source": "R34-P1/D-L1, D-L2, D-L3"
+    },
+    {
+      "statement": "全ての `Type 0` の $M_3$ 空間（さらには孤立点稠密な第一可算 $M_3$ かつ $M_1$ 空間）が (S) 型の開いた magnetic 基（`[C-R34-03]` の定義）を持つ、および `[L-0403]` の条件 (iii) を $b \\in H(a, V) \\lor a \\in H(b, U)$ に強めた作用素 $H$ が全 $M_3$ 空間上に存在する、という主張。",
+      "counterexample": "蝶ネクタイ空間 $(B, \\tau_B)$（`[L-0015]`：孤立点稠密・第一可算・$M_3$・$M_1$）、通常の $\\mathbb{R}$、および $C_k(\\mathbb{P}, \\mathbb{R})$（`[L-0030]`・`[L-0269]`）。いずれも $T_1$ かつ相異なる 2 点を含む連結部分集合を持つため `[C-R34-03]`(2) により (S) 型を一切持たない。さらに `(S)` 型の任意部分空間遺伝（`[C-R34-03]`(3)）と `[L-0387]`(2)（$E = C_k(\\mathbb{P}, \\mathbb{R}) \\cong \\eta(E) \\subseteq Y_{3,1} \\subseteq A(E)$）により、$Y_{3,1}$ や $A(E)$ も (S) 型の開いた magnetic 基を一切持たない（(W) 型はいずれも未判定）。",
+      "how_verified": "R34-P2 `[D-L4]`・`[D-L5]`(b)・`[D-L7]` を個別検証（合格・confidence 0.95〜0.98）および横断検証で独立確認済み（$Y_{3,1}, A(E)$ への帰結は横断検証 `combination_opportunities` #1 および `[L-0387]`(2) との照合による）。",
+      "source": "R34-P2/D-L4, D-L5, D-L7"
+    },
+    {
+      "statement": "R34-P4 `[D-L1]`(1) の $Y_{3,1} = S_{\\le 3} \\cap \\deg^{-1}(1)$ における Type 4・Type 5 の一意性の主張：「Type 4（$g = (m+r)[x_1] - r[x_2] + (1-m)[y]$, $m \\ge 2, r \\ge 1$, $x_1, x_2, y$ 相異なる）は $r \\neq m-1$ なら一意、$r = m-1$ なら $(x_2, y)$ の入れ替えを除き一意」「Type 5（$g = m[x] + r[y_2] - (m+r-1)[y_1]$, $m, r \\ge 2$, $x, y_1, y_2$ 相異なる）は $m \\neq r$ なら一意、$m = r$ なら $(x, y_2)$ の入れ替えを除き一意」。",
+      "counterexample": "Type 4：$g = 4[x_1] - [x_2] - 2[y]$ は $(m, r, x_1, x_2, y) = (3, 1, x_1, x_2, y)$（$r = 1 \\neq 2 = m - 1$）と $(2, 2, x_1, y, x_2)$ の 2 通りの表現を持つ（正しくは対合 $(m, r, x_2, y) \\mapsto (r+1, m-1, y, x_2)$ を除き一意）。Type 5：$g = 2[x] + 3[y_2] - 4[y_1]$ は $(m, r, x, y_1, y_2) = (2, 3, x, y_1, y_2)$（$m = 2 \\neq 3 = r$）と $(3, 2, y_2, y_1, x)$ の 2 通りの表現を持つ（正しくは対合 $(m, r, x, y_2) \\mapsto (r, m, y_2, x)$ を除き一意）。",
+      "how_verified": "R34-P4 個別検証および R34 横断検証で係数を直接代入して反例を確認済み（なお P4 定理 1 自体は一意性を使っていないが、P4 は他箇所の軽微欠陥を含め `疑義` フラグのため草稿留保）。",
+      "source": "R34-P4/D-L1(1)"
+    }
+  ]
+}

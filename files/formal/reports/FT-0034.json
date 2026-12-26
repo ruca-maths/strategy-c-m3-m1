@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0034",
+  "round": "R22",
+  "lemma_id": "L-0270",
+  "provisional_id": "C-R21-08",
+  "decl": "Proj.L0270",
+  "stmt": "Proj.L0270.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0270.lean",
+  "proof_file": "lean/Proj/Lemmas/L0270.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0270.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R22 形式トラック。閉集合に対する推移的開近傍割当と閉 CP 族の拡張（L-0271〜L-0273 の還元の土台）。c20（884）→ 盲目逆翻訳 c03（885、注釈を除いたコードだけを渡した）→ c04（886、一致 0.97）→ 凍結 → c21（887）→ check.ps1 -Mode lemma で verified（6 モジュール、カーネル再検査を含む）。import は Statements.L0270 と Lemmas.L0146 だけ。L-0129(1) の列は L0146 の主張の第2部を使ったので、L-0129 の形式化は不要だった。"
+}

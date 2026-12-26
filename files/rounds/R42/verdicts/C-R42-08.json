@@ -1,0 +1,77 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の数学的内容は主張（M_3 + σ-mosaical 開基 ⇒ [L-0472](c)(b)(a)）に一致する。ただし主張文（およびステップ 10）に未定義の語「型 𝔅」と「(Ta)」が混入しているため、規則 2 に従い「軽微な欠陥」とした。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "主張（4 行目）およびステップ 10（24 行目）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "主張文およびステップ 10 に記された「型 $\\mathfrak{B}$」は本補題内にも引用先 `[L-0472]` の主張文にも定義されておらず、自己完結した主張になっていない。また主張末尾の括弧書きにある「`(Ta)`」も本補題内および引用先補題の主張文に定義がない。",
+      "counterexample": null,
+      "suggested_fix": "主張文を次のように差し替える: 「位相空間 $(X, \\tau) \\in \\mathrm{Type\\ 0}$（$X = \\emptyset$ を許す）が $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）であり、かつ `[L-0378]` の意味で $\\sigma$-mosaical な開基 $\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$（$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$、各 $\\mathcal{B}_n \\subseteq \\tau$ は空族を許す mosaical 族であり、任意の $x \\in X$ と $O \\in \\tau$（$x \\in O$）に対し $x \\in B \\subseteq O$ を満たす $B \\in \\mathcal{B}$ が存在する）を持つならば、$(X, \\tau)$ は `[L-0472]`(c) を満たし（すなわち $X$ 上の位相列 $(\\sigma_n)_{n \\in \\mathbb{N}}$ が存在し、(i) 全 $n$ で $\\sigma_n \\subseteq \\tau$、(ii) 全 $n$ で $(X, \\sigma_n)$ は部分空間として距離化可能な $\\sigma_n$-閉集合の可算和（空集合を許す）、(iii') $\\bigcup_{n \\in \\mathbb{N}} \\sigma_n$ は $\\tau$ の開基）、かつ `[L-0472]`(b) および `[L-0472]`(a) も満たす。（`[L-0397]` および `[L-0423]` には依存しない。）」 あわせてステップ 10 の「（型 $\\mathfrak{B}$）」を削除する。"
+    },
+    {
+      "location": "ステップ 2（16 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$\\tau$-離散な `\\t`au$-閉族列」とタブ文字による TeX 誤記がある。また $\\emptyset$ を除いても離散性（$\\mathcal{F}'_{n,k} \\subseteq \\mathcal{F}_{n,k}$ の部分族）および和集合（$\\bigcup \\mathcal{F}'_{n,k} = \\bigcup \\mathcal{F}_{n,k}$）が保たれることの一言が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「各 $n \\in \\mathbb{N}$ で $\\tau$-離散な $\\tau$-閉族列 $(\\mathcal{F}_{n, k})_{k \\in \\mathbb{N}}$」に修正し、末尾に「部分族ゆえ離散性が保たれ、$\\emptyset$ を除いても和集合は変わらないため $\\bigcup_{k \\in \\mathbb{N}} C_{n, k} = X$ である。」を 1 行添える。"
+    },
+    {
+      "location": "ステップ 3（17 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(3b) で $Q \\setminus F_0$ が $x$ を含む理由（$x \\notin \\bigcup \\mathcal{G}$ かつ $F_0 \\in \\mathcal{G}$ より $x \\notin F_0$）が省略されており、また末尾の「各 $C_{n, k} \\setminus F = \\bigcup (\\mathcal{F}'_{n, k} \\setminus \\{F\\})$」は $F \\in \\mathcal{F}'_{n, k}$ を明示し (3a) の互いに素性から従うことを添える必要がある。",
+      "counterexample": null,
+      "suggested_fix": "「唯一の $F_0 \\in \\mathcal{G}$ と交わるなら $x \\notin F_0$ ゆえ $Q \\setminus F_0 \\in \\tau$ が $x$ を含み $\\bigcup \\mathcal{G}$ と素。とくに $C_{n, k}$ と、各 $F \\in \\mathcal{F}'_{n, k}$ について (3a) より $C_{n, k} \\setminus F = \\bigcup (\\mathcal{F}'_{n, k} \\setminus \\{F\\})$ は $\\tau$-閉。」に差し替える。"
+    },
+    {
+      "location": "ステップ 4（18 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "Cantor 対関数 $p(n, k) = \\frac{(n+k)(n+k+1)}{2} + k$ が $\\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}$ の全単射であること（とくに逆写像 $\\psi$ が全射であり全 $C_{n, k}$ がいずれかの $T_m$ として現れること）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「各対角線 $n + k = s$ を区間 $[\\frac{s(s+1)}{2}, \\frac{(s+1)(s+2)}{2} - 1]$ へ全単射で写す Cantor 対関数 $p(n, k) := \\frac{(n+k)(n+k+1)}{2} + k$ の逆写像 $\\psi : \\mathbb{N} \\to \\mathbb{N} \\times \\mathbb{N}$ を固定し $T_m := C_{\\psi(m)}$（閉）とおけば、$\\psi$ の全射性より全 $C_{n, k} = T_{p(n, k)}$ が $\\tau_e$-閉になる」と差し替える。"
+    },
+    {
+      "location": "ステップ 7（21 行目、連続性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$U_x \\times U_y$ 上で固定有限集合 $\\mathcal{S}$ 上の和と一致する」とあり、外側の $\\min(1, \\cdot)$ が抜けており、また任意の $(x', y') \\in U_x \\times U_y$ で $S_{n, k}(x', y') \\subseteq \\mathcal{S}$ かつ $F \\in \\mathcal{S} \\setminus S_{n, k}(x', y')$ 上で $f_{n, k, F}(x') = f_{n, k, F}(y') = 0$ となる確認が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「任意の $(x', y') \\in U_x \\times U_y$ で $S_{n, k}(x', y') \\subseteq \\mathcal{S}$ であり、$F \\in \\mathcal{S} \\setminus S_{n, k}(x', y')$ では $x', y' \\notin W_{n, k, F}$ より $f_{n, k, F}(x') = f_{n, k, F}(y') = 0$ ゆえ $e_{n, k}(x', y') = \\min(1, \\sum_{F \\in \\mathcal{S}} |f_{n, k, F}(x') - f_{n, k, F}(y')|)$ と一致し（$\\mathcal{S} = \\emptyset$ でも定数 $0$）、有限和と $\\min(1, \\cdot)$ の連続性から $U_x \\times U_y$ 上で $\\tau \\times \\tau$-連続である。」と差し替える。"
+    },
+    {
+      "location": "ステップ 7（21 行目、三角不等式・分離性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "不等式 $\\min(1, a + b) \\le \\min(1, a) + \\min(1, b)$（$a, b \\ge 0$）の確認、および分離性で $y \\in C_{n, k} \\setminus F \\implies y \\notin W_{n, k, F}$ の根拠（ステップ 5 の $W_{n, k, F} \\cap C_{n, k} = F$）と「他の非負項を足しても和は $1$ 以上ゆえ $\\min(1, \\text{和}) = 1$」の一句が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "三角不等式末尾に「（$a \\ge 1$ または $b \\ge 1$ なら右辺 $\\ge 1 \\ge$ 左辺、$a, b < 1$ なら右辺 $= a + b \\ge$ 左辺）」を、分離性に「ステップ 5 の $W_{n, k, F} \\cap C_{n, k} = F$ より $y \\notin W_{n, k, F}$、ゆえに $f_{n, k, F}(x) = 1, f_{n, k, F}(y) = 0$、$F \\in S_{n, k}(x, y)$ であり、非負項の和は $|1 - 0| = 1$ 以上なので $e_{n, k}(x, y) = 1$。」と差し替える。"
+    },
+    {
+      "location": "ステップ 8（22 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$d_n$ の $\\tau \\times \\tau$-連続性から $z \\mapsto d_n(x, z)$ が連続になる理由（$z \\mapsto (x, z)$ との合成）と開球が $\\tau_{d_n}$ の開基であることから $\\tau_{d_n} \\subseteq \\tau$ となること、また全項非負ゆえ $e \\le d_n$（およびステップ 9 で使う $2^{-k-1} e_{n, k} \\le d_n$）が明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "「各 $x \\in X$ で $z \\mapsto (x, z)$ との合成より $z \\mapsto d_n(x, z)$ が $\\tau$-連続なので全開球 $B_{d_n}(x, r) \\in \\tau$ となり $\\tau_{d_n} \\subseteq \\tau$。また $e \\ge 0$ および全 $e_{n, k} \\ge 0$ より $d_n \\ge e$ および各 $k$ で $2^{-k-1} e_{n, k} \\le d_n$ である。」と差し替える。"
+    },
+    {
+      "location": "ステップ 9（23 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$B \\cap C_{n, k} \\in \\tau_{d_n}|_{C_{n, k}}$ の結論で $2^{-k-1} > 0$ の明記と「各 $x \\in B \\cap C_{n, k}$ に対する相対開近傍 $B_{d_n}(x, 2^{-k-1}) \\cap C_{n, k} \\subseteq B \\cap C_{n, k}$ の和として相対開」の一句が圧縮されており、また $B_{d_n|_{C_{n, k}}}(x, r) = B_{d_n}(x, r) \\cap C_{n, k}$ から $\\tau_{d_n|_{C_{n, k}}} = \\tau_{d_n}|_{C_{n, k}}$ の両包含が従うことが省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$2^{-k-1} > 0$ より $e_{n, k}(x, y) < 1$、ステップ 7 の分離性の対偶より $y \\in F \\subseteq B$ ゆえ $x \\in B_{d_n}(x, 2^{-k-1}) \\cap C_{n, k} \\subseteq B \\cap C_{n, k}$ となり、$B \\cap C_{n, k}$ は $\\tau_{d_n}|_{C_{n, k}}$-開である（空でも成立）。また $B_{d_n|_{C_{n, k}}}(x, r) = B_{d_n}(x, r) \\cap C_{n, k}$ より開球全体が一致するため両位相の開基が一致し、$\\tau_{d_n}|_{C_{n, k}}$ は制限距離 $d_n|_{C_{n, k} \\times C_{n, k}}$（空なら空距離）が誘導する距離位相である。」と差し替える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 9 の $\\sigma_n|_{C_{n, k}} = \\tau_{d_n}|_{C_{n, k}}$（とくに非第一可算な $M_3$ 空間や $\\mathcal{B}_n$ が非可算族の場合に $B \\cap C_{n, k} \\in \\tau_{d_n}|_{C_{n, k}}$ が本当に成り立つか）を最優先で攻撃した。任意の $B \\in \\mathcal{B}_n$ と $x \\in B \\cap C_{n, k}$ に対し、$x \\in F \\in \\mathcal{F}'_{n, k}$ 上で型写像 $\\tau_{\\mathcal{B}_n}$ が定数であることから $F \\subseteq B$ が成立し、一方 $C_{n, k} \\setminus F$ は $F$ と素な $\\tau$-閉集合の離散和であってステップ 7 の $e_{n, k}$ により $x$ から距離 $1$ に分離されるため、$B_{d_n}(x, 2^{-k-1}) \\cap C_{n, k} \\subseteq F \\subseteq B$ が例外なく成り立つことを確認した。",
+  "details": "verdict は規則 2 による。\n\n## 1. 主張の照合と未定義語\n\n本補題の数学的主張は「$M_3$ 空間 $(X, \\tau) \\in \\mathrm{Type\\ 0}$（空空間を許す）が `[L-0378]` の意味で $\\sigma$-mosaical な開基を持てば、`[L-0472]`(c)、したがって (b) および (a) を満たす」であり、証明はこれを忠実に示している。ただし主張文（4 行目）およびステップ 10（24 行目）に、本補題内にも引用先 `[L-0472]` の主張文にも定義されていない語「型 $\\mathfrak{B}$」および「`(Ta)`」が含まれるため、規則 2 により verdict は「軽微な欠陥」とした（数学的本体の誤りや `重大`・`致命的` な issue はなし）。\n\n## 2. 依存補題の突き合わせ表\n\n| 引用補題 | 状態（非形式/形式） | 証明が使う形 | 台帳の主張文が与える形 | 一致 |\n|---|---|---|---|---|\n| `[L-0013]` | 非形式検証済み/形式検証済み | ステップ 6: $M_3$ 空間 $(X, \\tau)$ の正規性 | 任意の $M_3$ 空間は完全正規（とくに正規） | 一致 |\n| `[L-0025]`(b) | 非形式検証済み/形式検証済み | ステップ 5: 添字付き局所有限族 $\\{F : F \\in \\mathcal{F}'_{n, k}\\}$ に対する局所有限開拡大 $\\{O_{n, k, F}\\}$ | 任意の $M_3$ 空間で添字付き局所有限部分集合族に局所有限開拡大が存在 | 一致 |\n| `[L-0107]`(1) | 非形式検証済み/形式検証済み | ステップ 4: $M_2$ 空間の閉集合からなる $\\sigma$-CP 準基 $\\mathcal{Q} = \\bigcup_{i \\in \\mathbb{N}} \\mathcal{Q}_i$（$z \\in \\operatorname{int}(Q) \\subseteq Q \\subseteq U$） | 左記の exact な主張 | 一致 |\n| `[L-0146]` | 非形式検証済み/形式検証済み | ステップ 4: $M_3 \\implies M_2$ および `[L-0107]`(1) の閉 $\\sigma$-CP 準基の存在 | 左記の exact な主張 | 一致 |\n| `[L-0378]` | 非形式検証済み/未着手 | ステップ 2: mosaical / $\\sigma$-mosaical の定義（空空間・空族を許す） | 左記の exact な定義 | 一致 |\n| `[L-0419]` | 非形式検証済み/未着手 | ステップ 4: $M_3$ 空間（空を許す）・閉 CP 準基 $\\bigcup_i \\mathcal{Q}_i$・閉集合列 $T_m$ に対し、全 $T_m$ を $\\tau_e$-閉にする $\\tau \\times \\tau$-連続距離 $e$ の存在 | 左記の exact な主張（(i) は未使用） | 一致 |\n| `[L-0472]` | 非形式検証済み/未着手 | ステップ 1, 10: $M_3$ 空間 $(X, \\tau) \\in \\mathrm{Type\\ 0}$（空を許す）で (c) $\\implies$ (b) かつ (a) | (a)(b)(c) の同値（ただし「型 $\\mathfrak{B}$」の記載なし） | ラベルのみ不一致（issue 1） |\n\n禁止項目（`L-0161`、`Q-0019`、`L-0246`(1)、`L-0252`(2)、`L-0397`、`L-0423`）への依存はない（`L-0472` の依存先 `L-0362` も `L-0264` のみに依存し非依存）。\n\n## 3. 各仮定を外すとどの段が壊れるか\n\n- `$(X, \\tau) \\in \\mathrm{Type\\ 0}$`: ステップ 1・10 の `[L-0472]` 適用が壊れる（ステップ 2〜9 の構成自体は宇宙に依存しない）。\n- `$(X, \\tau)$ が $M_3$ 空間`: ステップ 1・10（`[L-0472]`）、ステップ 4（`[L-0146]`・`[L-0419]`）、ステップ 5（`[L-0025]`(b)）、ステップ 6（`[L-0013]` の正規性）が壊れる。\n- `$\\mathcal{B} = \\bigcup_n \\mathcal{B}_n$ の各 $\\mathcal{B}_n \\subseteq \\tau$`: ステップ 9(i)（$\\sigma_n \\subseteq \\tau$）が壊れる。\n- `$\\mathcal{B}$ が $\\tau$ の開基`: ステップ 9(iii')（$\\bigcup_n \\sigma_n$ が $\\tau$ の開基）が壊れる。\n- `各 $\\mathcal{B}_n$ が mosaical`: ステップ 2（$\\tau$-離散 $\\tau$-閉被覆と型定数性）が壊れ、ステップ 3〜9 全体が成立しない。\n- `選択公理（Classical.choice）`: ステップ 2（各 $n$ の $(\\mathcal{F}_{n, k})_k$ 選択）、ステップ 5（各 $(n, k)$ の $\\{O_{n, k, F}\\}$ 選択）、ステップ 6（各 $(n, k, F)$ の $f_{n, k, F}$ 選択）、および `[L-0146]`・`[L-0472]` が壊れる。\n- `[標準: Urysohn の補題]`: ステップ 6（連続分離関数 $f_{n, k, F}$ の存在）が壊れる。\n- `[標準: Weierstrass の M 判定法（一様収束極限の連続性）]`: ステップ 8（$d_n$ の $\\tau \\times \\tau$-連続性）が壊れる。\n\n## 4. 端点・退化したケースの検査\n\n- **$X = \\emptyset$**: ステップ 1 で $\\sigma_n := \\{\\emptyset\\} = \\tau$ により (i)(ii)(iii') が成立し、`[L-0472]` は空空間を許すため (b)(a) も成立。\n- **$|X| = 1$**: $\\mathcal{F}'_{n, k}$ は $\\{X\\}$ または $\\emptyset$。$W_{n, k, X} = X$ のときステップ 6 で定数 $1$ が選ばれるため問題なし。$C_{n, k} \\setminus X = \\emptyset$ で分離性は空に成立し、$e_{n, k} \\equiv 0$、$d_n = e \\equiv 0$。\n- **$\\mathcal{B}_n = \\emptyset$**: 型写像は恒等的に $\\emptyset$ で定数。$\\mathcal{F}'_{n, 0} = \\{X\\}, \\mathcal{F}'_{n, k} = \\emptyset$ ($k \\ge 1$) のようにとれ、ステップ 9 で $\\sigma_n = \\tau_{d_n}$ となり成立。\n- **$\\mathcal{F}'_{n, k} = \\emptyset$（$C_{n, k} = \\emptyset$）**: 添字集合が空ゆえステップ 5 の局所有限開族は空族、ステップ 7 の $S_{n, k}(x, y) = \\emptyset$ で空和 $= 0$、$e_{n, k} \\equiv 0$、分離性は空に成立、ステップ 9 で $\\emptyset$ は $\\sigma_n$-閉かつ空距離で距離化可能。\n- **$W_{n, k, F} = X$**: ステップ 6 で明示的に分岐し $f_{n, k, F} \\equiv 1$ と定めており、$x \\notin W_{n, k, F}$ は空に成立。\n- **$\\mathcal{F}'_{n, k} = \\{F\\}$ の 1 元族**: $C_{n, k} \\setminus F = \\bigcup \\emptyset = \\emptyset$（閉）、分離性は空に成立。\n- **$k = 0$**: 重みは $2^{-0-1} = 1/2 > 0$。ステップ 9 で $d_n(x, y) < 1/2 \\implies \\frac{1}{2} e_{n, 0}(x, y) < 1/2 \\implies e_{n, 0}(x, y) < 1$ が成り立つ。\n- **有限交叉 $r_\\alpha = 0$ / 空和 $A = \\emptyset$**: ステップ 9 で $X \\cap C_{n, k} = C_{n, k} \\in \\tau_{d_n}|_{C_{n, k}}$ および $\\emptyset \\cap C_{n, k} = \\emptyset \\in \\tau_{d_n}|_{C_{n, k}}$ を正しく処理している。\n\n## 5. 具体例による健全性確認\n\n1. **離散空間 $X$（$\\mathcal{B}_n = \\{\\{x\\} : x \\in X\\}$）**: $\\mathcal{F}'_{n, 0} = \\{\\{x\\} : x \\in X\\}, C_{n, 0} = X$ となり $e_{n, 0}$ は離散距離、$\\sigma_n = \\tau_{d_n}$ は離散位相。成立。\n2. **$\\mathbb{R}$ と可算開区間基 $\\mathcal{B} = \\bigcup_n \\{I_n\\}$**: 各 $I_n = (a, b)$ に対し $C_{n, 0} = \\mathbb{R} \\setminus I_n$, $C_{n, k} = [a+1/k, b-1/k]$。たとえ $e$ が標準位相より粗くて $I_n \\notin \\tau_e$ であっても、各 $C_{n, k}$ 上で $I_n \\cap C_{n, k}$ は $\\emptyset$ または $C_{n, k}$ となり $\\tau_e|_{C_{n, k}}$ で開（しかも clopen）。成立。\n3. **非第一可算な $M_3$ 空間（例: 非可算本数の $[0, 1]$ の一点和）**: $B \\in \\mathcal{B}_n$ が特異点 $0$ を含む場合、$0$ を含む $F \\in \\mathcal{F}'_{n, k}$ 上で型写像が定数ゆえ $F \\subseteq B$ であり、離散族の他元（$C_{n, k} \\setminus F$）とは $e_{n, k}$ が距離 $1$ に分離するため $B_{d_n}(0, 2^{-k-1}) \\cap C_{n, k} \\subseteq F \\subseteq B$ が成立する。\n\n## 6. ステップごとの確認結果\n\nステップ 1〜9 はすべて数学的に正しい。記載の圧縮や TeX 誤記（`issues` 2〜8）はいずれも 1 行の補足・修正で解消でき、反例はない。ステップ 4 の Cantor 対関数 $p(n, k) = \\frac{(n+k)(n+k+1)}{2} + k$ の値域を $s = n + k = 0, 1, 2, 3$ で確認した（$[0,0], [1,2], [3,5], [6,9]$）。ステップ 7 の三角不等式で $T = S_{n, k}(x, y) \\cup S_{n, k}(y, z) \\supseteq S_{n, k}(x, z)$ が成立し、$T \\setminus S_{n, k}(u, v)$ 上の項が $0$ となることを確認した。ステップ 8 の級数 $\\sum_{k=0}^\\infty 2^{-k-1} = 1$ と一様収束・極限移行での擬距離公理保存・$d_n(x, y) = 0 \\implies e(x, y) = 0 \\implies x = y$ を確認した。ステップ 9 で $\\sigma_n$ の開基構成、包含 $\\mathcal{B}_n \\cup \\tau_{d_n} \\subseteq \\tau$、開基条件 (iii')、相対位相の一致 $\\sigma_n|_{C_{n, k}} = \\tau_{d_n}|_{C_{n, k}}$、制限距離による距離化可能性を確認した。"
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張の文・仮定と証明の一致を確認した。任意の f ∈ Z_1 と s ∈ Bad(f) に対し、K に依存しない開集合 V_s ⊆ Z_1 を構成し、(1) f ∈ V_s、(2) s ∈ T_K を満たす全 K ∈ I_ctbl(2^ω) で V_s ∩ W_K = ∅ を示しており、主張と完全に一致している。なお、主張およびステップ 4 が [C-R42-02] の W_K と (W1) の定義を参照しているため、depends_on に C-R42-02 が漏れている点は issues に記録した。",
+  "verdict": "前提つき合格",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "依存（depends_on）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "主張の文が「W_K を [C-R42-02] の定義」とし、証明のステップ 4 が (W1) を直接用いているが、depends_on に C-R42-01 のみ記載され C-R42-02 が漏れている（C-R42-02 の結論 (1)(2) 自体は未使用だが、W_K および (W1) の定義依存として記載が必要）。",
+      "counterexample": null,
+      "suggested_fix": "依存欄を「C-R42-01, C-R42-02」とする（C-R42-02 は W_K と (W1) の定義のみ使用し、結論 (1)(2) は未使用）。"
+    },
+    {
+      "location": "証明のステップ 1（およびステップ 3）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "[C-R42-01] 冒頭は $x|_n := (x(0), \\dots, x(n-1))$ および連接 $s^\\frown t$ を導入しているが、有限列 $s \\in \\{0, 1\\}^{<\\mathbb{N}}$ と $0 \\le i \\le |s|$ に対する $s|_i$ の適用範囲が明示されておらず、また $s_i^\\frown s(i)$ は長さ 1 の列 $\\langle s(i) \\rangle$ の連接の略記である（[C-R42-01](f) の $\\kappa_f(s^\\frown j)$ と同じ略記）。",
+      "counterexample": null,
+      "suggested_fix": "$s_0 := \\langle\\rangle$、$1 \\le i \\le |s|$ では $s_i := s|_i = (s(0), \\dots, s(i-1))$（$s_{i+1} = s_i^\\frown \\langle s(i) \\rangle$）および $k_i := \\bar{\\kappa}_f(s_i)$（$0 \\le i \\le |s|$）とおく。"
+    },
+    {
+      "location": "証明のステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) $V_s$ の開集合性について、第 1 項に [C-R42-01](d) を適用するための $z_s \\in 2^\\omega, \\theta_{k_{|s|}} \\in \\mathbb{R}$ と、第 2 項が空添字のとき $Z_1$ 自身が開集合であることが明記されていない。(b) $f \\in V_s$ の確認が第 1 項 $|f(z_s)| > \\theta_{k_{|s|}}$ のみで、第 2 項への帰属（添字条件 $f \\in N_{s_i}^{k_i}$、または空添字時の $f \\in Z_1$）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "第 1 項は $z_s \\in 2^\\omega, \\theta_{k_{|s|}} \\in \\mathbb{R}$ より [C-R42-01](d) から開集合、第 2 項は該当 $i$ があれば [C-R42-01](f)(F1) の各開集合の有限交わり、なければ $Z_1$ 自身ゆえ開集合であり、$V_s$ はその交わりゆえ開集合である。また $s \\in \\mathrm{Bad}(f)$ と $s_{|s|} = s$ より $|f(z_s)| > \\theta_{\\bar{\\kappa}_f(s)} = \\theta_{k_{|s|}}$、さらに第 2 項にも添字条件 $f \\in N_{s_i}^{k_i}$（空のときは $f \\in Z_1$）より $f$ が属するので $f \\in V_s$（(1)）。"
+    },
+    {
+      "location": "証明のステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "基底の $s_0 = \\langle\\rangle$ と $\\kappa_g(\\langle\\rangle) = 0 = \\bar{\\kappa}_f(\\langle\\rangle) = k_0$、場合 1 の $k_{i+1} = k_i + 1$、場合 2 の $k_{i+1} = k_i$ および $\\kappa_g(s_{i+1}) = \\kappa_g(s_i)$ が [C-R42-01](f) の再帰定義によることが明示されておらず、場合 2 でも $0 \\le i < |s|$ かつ $f \\in N_{s_i}^{k_i}$ ゆえ $V_s \\subseteq N_{s_i}^{k_i}$ となることおよび (F3) が与える包含の向き $N_{s_i}^{k_i} \\subseteq N_{s_i}^{\\kappa_g(s_i)}$ が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "[C-R42-01](f) の定義より、$i = 0$ では $s_0 = \\langle\\rangle$ で $\\kappa_g(\\langle\\rangle) = 0 = \\bar{\\kappa}_f(\\langle\\rangle) = k_0$。場合 1（$f \\notin N_{s_i}^{k_i}$）では定義より $k_{i+1} = k_i + 1$ で (F4) と帰納法の仮定より $\\kappa_g(s_{i+1}) \\le \\kappa_g(s_i) + 1 \\le k_i + 1 = k_{i+1}$。場合 2（$f \\in N_{s_i}^{k_i}$）では定義より $k_{i+1} = k_i$、$0 \\le i < |s|$ かつ $f \\in N_{s_i}^{k_i}$ より $V_s \\subseteq N_{s_i}^{k_i}$ ゆえ $g \\in N_{s_i}^{k_i}$、帰納法の仮定 $\\kappa_g(s_i) \\le k_i$ と (F3) の $N_{s_i}^{k_i} \\subseteq N_{s_i}^{\\kappa_g(s_i)}$ より $g \\in N_{s_i}^{\\kappa_g(s_i)}$、(F2) より $g \\notin L_{s_i}^{\\kappa_g(s_i)}$、定義より $\\kappa_g(s_{i+1}) = \\kappa_g(s_i) \\le k_i = k_{i+1}$。"
+    },
+    {
+      "location": "証明のステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「[C-R42-01](e) より $|g(z_s)| > \\theta_{k_{|s|}} \\ge \\theta_{\\kappa_g(s)}$」で、前半の厳密不等号が $g \\in V_s$ に由来し後半の不等号が [C-R42-01](e) の $(\\theta_k)$ の狭義単調増加（ゆえに非減少）と $\\kappa_g(s) \\le k_{|s|}$ に由来する点が圧縮されている。また (W1) が [C-R42-02] の定義であることと、$V_s$ の定義が $K$ を含まず非依存であることが明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "とくに $i = |s|$（$s_{|s|} = s$）で $\\kappa_g(s) \\le k_{|s|}$ ゆえ、[C-R42-01](e) の $(\\theta_k)$ の狭義単調増加性より $\\theta_{k_{|s|}} \\ge \\theta_{\\kappa_g(s)}$ であり、$g \\in V_s$ の第 1 項と合わせて $|g(z_s)| > \\theta_{k_{|s|}} \\ge \\theta_{\\kappa_g(s)}$。よって $s \\in T_K$ なる任意の $K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ で $g$ は [C-R42-02] の (W1)（$|g(z_s)| < \\theta_{\\kappa_g(s)}$）を破り $g \\notin W_K$、すなわち $V_s \\cap W_K = \\emptyset$（なお $V_s$ は $f, s$ と固定した番号づけのみで定まり $K$ に依存しない）（(2)）。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": ["C-R42-01", "C-R42-02"],
+  "most_suspicious_step": "ステップ 3 の場合 2 における [C-R42-01](f)(F3) の適用方向（$\\kappa_g(s_i) \\le k_i$ かつ $g \\in N_{s_i}^{k_i}$ から $g \\in N_{s_i}^{\\kappa_g(s_i)}$ を導く部分）。$N_s^k$ の定義にある $\\eta_k = 2 - 2^{-(k+1)}$ が $k$ について狭義単調増加ゆえ条件 $|g(y_n^s)| > \\eta_k$ は $k$ が大きいほど厳しく、したがって $k \\le k' \\implies N_s^{k'} \\subseteq N_s^k$ は実際に成り立つことを確認した。",
+  "details": "verdict は規則 3 による（主張・仮定に誤りや未定義記号はなく、重大・致命的な issue もない。全 issue は依存欄または証明への 1 行補足で解消でき、書かれた段に反例がない。同ラウンド候補 C-R42-01, C-R42-02 を成立と仮定したため「前提つき合格」）。\n\n### 1. 各仮定・依存を外すと壊れる段\n- 仮定「各 $s \\in \\{0, 1\\}^{<\\mathbb{N}}$ に対する全単射番号づけ $y_i^s : \\mathbb{N} \\to D_s$ を固定（存在は [C-R42-01](c)）」：外すと $L_s^k, N_s^k, \\kappa_f, \\bar{\\kappa}_f, W_K, \\mathrm{Bad}(f)$ が定まらず、主張およびステップ 1〜4 の全段が壊れる（なお全単射性そのものはステップ 1〜4 の不等式推論では直接使わず、番号づけ列の存在保証と [C-R42-01](f)・[C-R42-02] の前提として必要）。\n- [C-R42-01](a)(b)：直接の推論では未使用（ただし $2^\\omega, \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega), T_K$ 等の記号は [C-R42-01] 冒頭で導入）。\n- [C-R42-01](c)：仮定の全単射番号づけ $y_i^s$ の存在保証に使用（外すと仮定の存在部分が壊れる）。\n- [C-R42-01](d)：ステップ 2 で第 1 項 $\\{g \\in Z_1 : |g(z_s)| > \\theta_{k_{|s|}}\\}$ の開集合性に必須（外すとステップ 2 の開集合性が壊れる）。\n- [C-R42-01](e)：ステップ 4 で $\\kappa_g(s) \\le k_{|s|} \\implies \\theta_{\\kappa_g(s)} \\le \\theta_{k_{|s|}}$ に必須（外すとステップ 4 で $|g(z_s)| > \\theta_{\\kappa_g(s)}$ が導けず (2) が壊れる）。\n- [C-R42-01](f) 定義（$L_s^k, N_s^k, \\kappa_f, \\bar{\\kappa}_f$）：ステップ 1, 3, 4 の全段で必須。\n- [C-R42-01](f)(F1)：ステップ 2 で各 $N_{s_i}^{k_i}$ の開集合性に必須（外すとステップ 2 が壊れる）。\n- [C-R42-01](f)(F2)：ステップ 3 の場合 2 で $g \\in N_{s_i}^{\\kappa_g(s_i)} \\implies g \\notin L_{s_i}^{\\kappa_g(s_i)}$ に必須（外すと場合 2 で $\\kappa_g(s_{i+1}) = \\kappa_g(s_i)$ が導けず壊れる）。\n- [C-R42-01](f)(F3)：ステップ 3 の場合 2 で $\\kappa_g(s_i) \\le k_i \\land g \\in N_{s_i}^{k_i} \\implies g \\in N_{s_i}^{\\kappa_g(s_i)}$ に必須（外すと場合 2 が壊れる）。なお $L_s^k \\subseteq L_s^{k'}$ の部分は未使用。\n- [C-R42-01](f)(F4)：ステップ 3 の場合 1 で $\\kappa_g(s_{i+1}) \\le \\kappa_g(s_i) + 1$ に必須（外すと場合 1 が壊れる）。なお始切片単調性 $s \\subseteq t \\implies \\dots$ および $\\bar{\\kappa}_f(s^\\frown j) \\le \\bar{\\kappa}_f(s) + 1$ は未使用。\n- [C-R42-02] の $W_K$ と (W1) の定義（`depends_on` から漏れ）：主張の (2) とステップ 4 に必須（外すと (2) の主張が未定義となりステップ 4 が壊れる）。なお [C-R42-02] の結論 (1)(2) および (W2) は未使用。\n\n### 2. 端ケース検査\n- $|s| = 0$（$s = \\langle\\rangle$）：第 2 項は $Z_1$ となり $V_{\\langle\\rangle} = \\{g \\in Z_1 : |g(0^\\omega)| > \\theta_0\\} = \\{g \\in Z_1 : |g(0^\\omega)| > 1\\}$。開集合であり、$\\langle\\rangle \\in \\mathrm{Bad}(f)$ より $f \\in V_{\\langle\\rangle}$。帰納法は基底 $i = 0$ のみ（$\\kappa_g(\\langle\\rangle) = 0 = k_0$）で成立し、ステップ 4 で $\\langle\\rangle \\in T_K$ なる任意の $K$（すなわち非空な $K$）で (W1) を破る。\n- 該当 $i$ が空（$|s| \\ge 1$ だが全 $i < |s|$ で $f \\notin N_{s_i}^{k_i}$）：第 2 項は $Z_1$、$k_i = i$ で $k_{|s|} = |s|$。任意の $g \\in V_s$ でステップ 3 の場合 1 のみ適用され $\\kappa_g(s_i) \\le i = k_i$、$i = |s|$ で $|g(z_s)| > \\theta_{|s|} \\ge \\theta_{\\kappa_g(s)}$ となり (W1) を破る。\n- $\\mathrm{Bad}(f) = \\emptyset$：任意の $s \\in \\mathrm{Bad}(f)$ に対する主張が vacuously に成立。\n- $K = \\emptyset$：$T_\\emptyset = \\emptyset$ ゆえ $s \\in T_K$ を満たさず、(2) の量化範囲外（実際 $W_\\emptyset = Z_1$ だが主張と矛盾しない）。\n- $K = \\{z_s\\}$：$s \\in T_K$ を満たす非空な $K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ が存在し、確かに $V_s \\cap W_K = \\emptyset$。\n- 等号境界：$|g(z_s)| = \\theta_{k_{|s|}}$ は $V_s$ に含まれない（厳密不等号 $>$）。\n- 量化子の順序：$V_s$ の定義は $f, s$（と固定した $y_i^s$）のみに依存し $K$ を含まないため、「$V_s$ が存在して全 $K$ について $V_s \\cap W_K = \\emptyset$」の順序を正しく満たす。\n- $|s| = 2$ で $k_0 = 0, k_1 = 1, k_2 = 1$ かつ $\\kappa_g(s_1) = 0 < 1 = k_1$ のケース：$g \\in V_s \\subseteq N_{s_1}^1$ と (F3) より $g \\in N_{s_1}^0$、(F2) より $g \\notin L_{s_1}^0$、よって $\\kappa_g(s_2) = 0 \\le 1 = k_2$ となり成立。\n\n### 3. 引用突き合わせ表\n| 箇所 | 証明・主張での使用形 | 引用先の文 | 判定 |\n|---|---|---|---|\n| 仮定 / 主張 | 全単射 $\\mathbb{N} \\to D_s$, $i \\mapsto y_i^s$ の存在 | [C-R42-01](c)：各 $s$ に対する全単射番号づけ $\\mathbb{N} \\to D_s$, $i \\mapsto y_i^s$ が存在する | 一致 |\n| 主張 | $W_K$ の定義 | [C-R42-02]：(W1) と (W2) を満たす $f \\in Z_1$ の全体 | 一致（`depends_on` 漏れ） |\n| ステップ 1 | $s_i := s|_i$, $s_i^\\frown s(i)$ | [C-R42-01] 冒頭：$x|_n := (x(0),\\dots,x(n-1))$, $x|_0 := \\langle\\rangle$, 連接 $s^\\frown t$ | 概ね一致（有限列 $s$ への適用範囲の明記なし） |\n| ステップ 2 | $\\{g \\in Z_1 : |g(z_s)| > \\theta_{k_{|s|}}\\}$ が開 | [C-R42-01](d)：任意 $x \\in 2^\\omega, a \\in \\mathbb{R}$ で $\\{g \\in Z_1 : |g(x)| > a\\}$ は開 | 一致 |\n| ステップ 2 | $N_{s_i}^{k_i}$ が開 | [C-R42-01](f)(F1)：$L_s^k$ と $N_s^k$ は $Z_1$ の開集合 | 一致 |\n| ステップ 3 | $\\kappa_g(\\langle\\rangle)=\\bar{\\kappa}_f(\\langle\\rangle)=0$ および再帰式 | [C-R42-01](f)：$\\kappa_f, \\bar{\\kappa}_f$ の再帰定義 | 一致（参照が暗黙） |\n| ステップ 3 場合 1 | $\\kappa_g(s_{i+1}) \\le \\kappa_g(s_i) + 1$ | [C-R42-01](f)(F4)：$\\kappa_f(s^\\frown j) \\le \\kappa_f(s) + 1$ | 一致 |\n| ステップ 3 場合 2 | $\\kappa_g(s_i) \\le k_i \\implies N_{s_i}^{k_i} \\subseteq N_{s_i}^{\\kappa_g(s_i)}$ | [C-R42-01](f)(F3)：$k \\le k' \\implies L_s^k \\subseteq L_s^{k'} \\land N_s^{k'} \\subseteq N_s^k$ | 一致 |\n| ステップ 3 場合 2 | $g \\in N_{s_i}^{\\kappa_g(s_i)} \\implies g \\notin L_{s_i}^{\\kappa_g(s_i)}$ | [C-R42-01](f)(F2)：$L_s^k \\cap N_s^k = \\emptyset$ | 一致 |\n| ステップ 4 | $\\kappa_g(s) \\le k_{|s|} \\implies \\theta_{k_{|s|}} \\ge \\theta_{\\kappa_g(s)}$ | [C-R42-01](e)：$(\\theta_k)_{k \\in \\mathbb{N}}$ は狭義単調増加 | 一致（$|g(z_s)| > \\theta_{k_{|s|}}$ は $g \\in V_s$ より） |\n| ステップ 4 | $s \\in T_K \\land |g(z_s)| > \\theta_{\\kappa_g(s)} \\implies g \\notin W_K$ | [C-R42-02] (W1)：$\\forall s \\in T_K,\\ |f(z_s)| < \\theta_{\\kappa_f(s)}$ | 一致（`depends_on` 漏れ・参照先明記なし） |\n"
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は主張の (1)(2) をそのまま示している。仮定の追加・量化子の入れ替え・結論の弱化はない。主張中の M_3 の定義は SPEC.md §2.6 および Defs.lean の Proj.IsM3 と一致する。",
+  "verdict": "合格",
+  "confidence": 0.97,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "C-R23-20", "verdict": "合格", "confidence": 0.97}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3。Z での CP 性を X での CP 性へ移す段。部分族の和の X での閉包が Z の外に出ないことに依存する。",
+  "details": "台帳の補題・外部の定理・同じラウンドの候補への依存はなく、使うのは M_3 の定義と初等的な位相の事実だけである。\n\n- ステップ 1: 層化の条件 $Z=\\bigcup_m S(Z,m)=\\bigcup_m\\operatorname{cl}_X S(Z,m)$ から、各 $m$ で $\\operatorname{cl}_X S(Z,m)\\subseteq Z$。$Z$ が開なので $S(Z,m)$ は定義される。\n- ステップ 2: 開部分空間の開集合は $X$ の開集合である。\n- ステップ 3（導き直した）: $\\mathcal S\\subseteq\\mathcal B_{n,m}$、$A=\\bigcup\\mathcal S\\subseteq S(Z,m)$ とする。$\\operatorname{cl}_X A\\subseteq Z$ なので $\\operatorname{cl}_X A=\\operatorname{cl}_X A\\cap Z=\\operatorname{cl}_Z A$。$\\mathcal S\\subseteq\\mathcal B_n$ の $Z$ での CP 性より、これは $\\bigcup_{B\\in\\mathcal S}(\\operatorname{cl}_X B\\cap Z)$ に等しく、$\\bigcup_{B\\in\\mathcal S}\\operatorname{cl}_X B$ に含まれる。逆の包含は自明。$\\mathcal S=\\emptyset$ でも成立する。\n- ステップ 4: $x\\in U$ と $x\\in S(Z,m)$ をとる。$U\\cap S(Z,m)$ は $Z$ の空でない開集合なので、π-基の元 $B\\ne\\emptyset$ が中に入り、$B\\in\\mathcal B_{n,m}$。$\\mathbb N^2$ の番号付け替えで (1) を得る。\n- ステップ 5: $Z$ が稠密なら $U\\cap Z\\ne\\emptyset$。(1) より (2)。\n\n端点: $Z=\\emptyset$ では (1) は空虚に成立し、(2) は稠密性から $X=\\emptyset$ の場合だけになる。離散空間でも成立する。$X=\\mathbb R$、$Z=\\mathbb R\\setminus\\{0\\}$ で、$Z$ の可算基を 1 元ずつの族に分け、$S(Z,m)=\\{|x|>1/(m+1)\\}$ とすると主張と合う。反例は見つからなかった。\n\n仮定を外したとき: $Z$ が開でなければ、ステップ 1（$S(Z,m)$ が使えない）とステップ 2（$B$ が $X$ で開とは限らない）が壊れる。$M_3$（実際に使うのは、$Z$ が閉包を $Z$ 内にもつ可算個の開集合の和であること）がなければ、ステップ 1 と 3 が壊れる。稠密性がなければステップ 5 が壊れる。層化の単調性と $T_1$ は使っていない。\n\n確かめていないこと: 依存先の証明はない（依存が空）。非自明な非距離化 $M_3$ 空間の例では試していない。循環の確認は、依存がないので対象外。Lean での形式化は行っていない。"
+}

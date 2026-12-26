@@ -1,0 +1,77 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張・仮定と証明の整合を確認した。主張 (1)(2) の全項目が過不足なく証明されており、引用補題 L-0002, L-0007, L-0188 はいずれも非形式検証済み・形式検証済みで、使用している性質・定義が主張文に明記されている。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 2 の見出し",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「正則開近傍列」という語は通常 $V_n = \\operatorname{int}(\\operatorname{cl}(V_n))$（正則開集合）を連想させるが、ここで構成した $V_n$ が満たすのは $\\operatorname{cl}_{Y_2}(V_{n+1}) \\subseteq V_n \\cap U_n$ であり、正則開性は示されておらず証明中でも使われていない。",
+      "counterexample": null,
+      "suggested_fix": "「（(2) の準備：$y \\in Y_2$ の減少正則開近傍列）」を「（(2) の準備：$y \\in Y_2$ の減少開近傍列（$\\operatorname{cl}_{Y_2}(V_{n+1}) \\subseteq V_n$））」に差し替える。"
+    },
+    {
+      "location": "ステップ 2 (V2)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "等式 $\\bigcap_{n \\in \\mathbb{N}} \\operatorname{cl}_{Y_2}(V_n) = \\{y\\}$ のうち、包含 $\\supseteq$（全 $n \\in \\mathbb{N}$ で $y \\in V_n \\subseteq \\operatorname{cl}_{Y_2}(V_n)$）の記述が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「(V2) $\\bigcap_{n \\in \\mathbb{N}} \\operatorname{cl}_{Y_2}(V_n) = \\{y\\}$：」の直後に「全 $n \\in \\mathbb{N}$ で $y \\in V_n \\subseteq \\operatorname{cl}_{Y_2}(V_n)$ より $\\supseteq$ は成立。」を 1 行足す。"
+    },
+    {
+      "location": "ステップ 2 (V3)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "等式 $V_N \\setminus \\{y\\} = \\bigcup_{n \\ge N} (V_n \\setminus V_{n+1})$ のうち、包含 $\\supseteq$（$n \\ge N$ なら単調性より $V_n \\subseteq V_N$、また $y \\in V_{n+1}$ より $y \\notin V_n \\setminus V_{n+1}$）の記述が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「(V3) 全 $N \\in \\mathbb{N}$ で $V_N \\setminus \\{y\\} = \\bigcup_{n \\ge N} (V_n \\setminus V_{n+1})$：」の直後に「$n \\ge N$ なら $V_n \\subseteq V_N$ かつ $y \\in V_{n+1}$ より $\\supseteq$ は成立；逆に」を足す。"
+    },
+    {
+      "location": "ステップ 6 冒頭",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$n \\in S$（$x \\in \\operatorname{cl}_{Y_1}(A_n)$）から $x \\in \\operatorname{cl}_{Y_1}(A_n \\cap G_n)$ を導く根拠（$x \\in G_n \\in \\tau_1$ より任意の開近傍 $U \\ni x$ に対し $U \\cap G_n$ が $A_n$ と交わること）が 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「各 $n \\in S$ で $x \\in \\operatorname{cl}_{Y_1}(A_n \\cap G_n)$ ゆえ、」を「各 $n \\in S$ で $x \\in G_n \\in \\tau_1$（任意の $x \\in U \\in \\tau_1$ に対し $U \\cap G_n \\in \\tau_1$ が $A_n$ と交わる）ゆえ $x \\in \\operatorname{cl}_{Y_1}(A_n \\cap G_n)$ であり、」に差し替える。"
+    },
+    {
+      "location": "ステップ 6 (6b)(6c)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(6b) で $n \\ge N_1$ から $y_{n, k} \\in V_n \\subseteq V_{N_1} \\subseteq U_2$ となること、および (6c) で $n \\ge N$ から $y_{n, k} \\in V_n \\subseteq V_N \\subseteq U_2$ となることの明示が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "(6b) の「$d_{n, k} \\in W_{N, f} \\cap O$」の前に「$y_{n, k} \\in V_n \\subseteq V_{N_1} \\subseteq U_2$ かつ」、(6c) の「$W_{N, f} \\subseteq O$」の前に「$n \\ge N$ で $y_{n, k} \\in V_n \\subseteq V_N \\subseteq U_2$ より」を足す。"
+    },
+    {
+      "location": "ステップ 6 (6d)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$z \\in Q \\cap Y \\in \\tau_Y$ と $z \\in \\operatorname{cl}_Y(\\bigcup \\mathcal{W}')$ から $z \\in \\operatorname{cl}_Y(Q \\cap \\bigcup \\mathcal{W}')$ が出る 1 行理由、および $R_{n_0} \\neq \\emptyset$ と $n_0 \\in F \\subseteq S$ から $\\{W \\in \\mathcal{W}' : N_W \\le n_0\\}$ が非空で $f_W(n_0)$ が定義済みであることの明示が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$z \\in \\operatorname{cl}_Y(Q \\cap \\bigcup \\mathcal{W}')$。」を「$z \\in \\operatorname{cl}_Y(Q \\cap \\bigcup \\mathcal{W}')$（任意の $z \\in O \\in \\tau_Y$ で $O \\cap Q \\cap Y \\in \\tau_Y$ が $\\bigcup \\mathcal{W}'$ と交わるため）。」に、「（$R_{n_0} \\neq \\emptyset$）、最小元」を「（$R_{n_0} \\neq \\emptyset$ ゆえ $\\{W \\in \\mathcal{W}' : N_W \\le n_0\\} \\neq \\emptyset$、また $n_0 \\in F \\subseteq S$）、最小元」に差し替える。"
+    },
+    {
+      "location": "ステップ 7",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$(U_1 \\times V_{N_2}) \\cap Y$ が $D$ と交わる根拠（条件 (ii)）、$V_{N_2} \\subseteq V_{N_1} \\subseteq U_2$ より $d \\in O \\cap O'$ となること、および $p \\in \\operatorname{cl}_Y(\\bigcup_{n \\ge N_0} E_n)$ から $x \\in \\operatorname{cl}_{Y_1}(\\bigcup_{n \\ge N_0} A_n)$ が出る射影の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$(U_1 \\times V_{N_2}) \\cap Y$ は $D$ の点 $d = (a, b)$ と交わり」を「条件 (ii) より $(U_1 \\times V_{N_2}) \\cap Y$ は $D$ の点 $d = (a, b)$ と交わり（$V_{N_2} \\subseteq V_{N_1} \\subseteq U_2$ より $d \\in O \\cap O'$）」に、「ゆえに $x \\in \\operatorname{cl}_{Y_1}(\\bigcup_{n \\ge N_0} A_n)$。」を「ゆえに（任意の $x \\in U_1 \\in \\tau_1$ で $(U_1 \\times Y_2) \\cap Y \\in \\tau_Y$ が $\\bigcup_{n \\ge N_0} E_n$ と交わり、第 1 射影で $U_1 \\cap \\bigcup_{n \\ge N_0} A_n \\neq \\emptyset$）$x \\in \\operatorname{cl}_{Y_1}(\\bigcup_{n \\ge N_0} A_n)$。」に差し替える。"
+    },
+    {
+      "location": "ステップ 7",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「ある $n^* \\in \\{N_0, \\dots, M_0 - 1\\}$ に無限部分列が落ち $n^* \\in S$ となり矛盾」で、$I^* := \\{k \\in \\mathbb{N} : n_k = n^*\\}$ の無限性と $x_k \\to x$ から $x \\in \\operatorname{cl}_{Y_1}(A_{n^*})$ が出る 1 行理由が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$n^* \\in S$ となり矛盾」を「（任意の $x \\in U_1 \\in \\tau_1$ に対し $k \\ge K \\implies x_k \\in U_1$ なる $K$ をとると、$I^* := \\{k : n_k = n^*\\}$ の無限性から $k \\in I^*$ かつ $k \\ge K$ なる $k$ があり $x_k \\in U_1 \\cap A_{n^*}$ ゆえ）$n^* \\in S$ となり $n^* \\ge N_0$ に矛盾」に差し替える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 6 (6d) の CP 性（特に $z = (a, y)$ with $a \\neq x$ のとき、および $M_0 = 0$ や非可算な部分族 $\\mathcal{W}'$ の場合）",
+  "details": "verdict は規則 3 による\n\n### 仮定を外すとどの段が壊れるか\n- `$(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$`: 宇宙レベルの固定（`SPEC.md` §10 および `L-0002`, `L-0007` の前提と整合）。証明自体は任意の宇宙でそのまま通る。\n- `Proj.IsM3(Y_1)`: ステップ 3（`L-0002` による $T_1$ 性と `L-0007` による $G_n = G(\\{x\\}, n)$ の構成）が壊れ、ステップ 6 (6d) の $b = y, a \\neq x$ の場合が壊れる。（(1) では未使用。）\n- `$(Y_1, \\tau_1)$ は Fréchet–Urysohn 空間`: ステップ 5（Case 1）、ステップ 6（Case 2）、ステップ 7（Case 3）での点列抽出が壊れる。（(1) では未使用。）\n- `$(Y_2, \\tau_2)$ は $T_3$ 空間`: 正則性を外すとステップ 2 の $c(W)$（$\\operatorname{cl}_{Y_2}(V_{n+1}) \\subseteq V_n \\cap U_n$）が壊れ、$T_1$ 性を外すとステップ 2 (V2) が壊れ、したがって (V3)・ステップ 6 (6d)（$b \\neq y$）・ステップ 7 が壊れる。（(1) では未使用。）\n- `$Y \\subseteq Y_1 \\times Y_2$`（部分空間位相 $\\tau_Y$）: 主張および全ステップの舞台設定（直積座標 $p = (x, y)$ と部分空間閉包 $\\operatorname{cl}_Y$）。\n- `(i) ∀ d ∈ D, {d} ∈ τ_Y`: ステップ 1 の $W_m \\in \\tau_Y$ およびステップ 6 (6a) の $W_{N, f} \\in \\tau_Y$ が壊れる。\n- `(ii) cl_Y(D) = Y`: ステップ 7（Case 3）で $(U_1 \\times V_{N_2}) \\cap Y$ が $D$ と交わることが壊れる。（(1)・ステップ 5・ステップ 6 では未使用。）\n- `$p = (x, y) \\in Y$`（$p \\in Y \\setminus D$ のうち $p \\in Y$ 部分）: ステップ 1・2・5・6・7 全体（$x \\in Y_1, y \\in Y_2$、および $Y = \\emptyset$ の除外）。\n- `$p \\notin D$`（$p \\in Y \\setminus D$ のうち非所属部分）: **未使用**（$p \\in D$ でも (1) の $W_m$ はそのまま有効であり、ステップ 5 では定数点列でも可、ステップ 6 では $y_{n, k} \\neq y$ が自動成立、ステップ 7 では $p \\notin \\operatorname{cl}_Y(D_\\infty)$ が $p \\notin D_\\infty$ を自動含意する）。\n- (1) の仮定「$D$ の点列 $d_k \\to p$」: ステップ 1 の $W_m$ 定義・閉包所属・細分性が壊れる。\n- (2) の仮定「$Y_2$ が点 $y$ において第一可算」: ステップ 2 の全射列挙 $n \\mapsto U_n$ と (V1)(V2)(V3) が壊れ、ステップ 6・7 が壊れる。\n- 選択公理（`Classical.choice`）: ステップ 2（$U_n$ と $c$）、ステップ 6（$x_{n, k}, y_{n, k}$ および (6d) の表現 $(N_W, f_W)$）、ステップ 7（$n_k, y_k$）の選択が壊れる。（(1) では未使用。）\n\n### 依存補題との突き合わせ\n| 引用箇所 | 引用先 | 主張の文に含まれているか |\n|---|---|---|\n| ステップ 1, ステップ 6 (6d) | `L-0188`（非形式検証済み/形式検証済み） | 含まれる。任意位相空間 $(Z, \\tau_Z)$ での $A_H(Z)$ の定義のみを使用（定理 (1)-(3) の追加仮定は不要）。 |\n| ステップ 3 | `L-0002`（非形式検証済み/形式検証済み） | 含まれる。$M_3 \\implies T_3$（$T_1$ かつ正則）より $T_1$ 性を使用。 |\n| ステップ 3 | `L-0007`（非形式検証済み/形式検証済み） | 含まれる。(1) $G(F, n) \\in \\tau_1$ かつ $F \\subseteq G(F, n+1) \\subseteq G(F, n)$、(3) $F = \\bigcap_{n \\in \\mathbb{N}} \\overline{G(F, n)}$ をそのまま使用。 |\n\n### 検証・攻撃の要約\n1. **主張 (1)（ステップ 1）**: $W_m = \\{d_k : k \\ge m\\}$ は (i) から開。任意の $p \\in O \\in \\tau_Y$ に対し $k \\ge K \\implies d_k \\in O$ をとれば全 $m$ で $d_{\\max(m, K)} \\in W_m \\cap O$ より $p \\in \\operatorname{cl}_Y(W_m)$、かつ $W_K \\subseteq O$。$(d_k)$ に重複や定数化があっても、非空部分族 $\\mathcal{W}'$ に対し $I = \\{m : W_m \\in \\mathcal{W}'\\}$ の最小元 $m_0$ で $\\bigcup \\mathcal{W}' = W_{m_0}$ が正確に成り立ち、CP 性が成立する。$\\mathcal{W}' = \\emptyset$ も明示処理されている。\n2. **準備（ステップ 2, 3）**: $Y = \\emptyset$ の処理、$\\mathcal{U}$ の非空性（$y \\in Y_2 \\in \\tau_2$）、帰納的定義 $V_0 = Y_2, V_{n+1} = c(V_n \\cap U_n)$ は正当。$V_n$ の単調性、(V1)、(V2)、(V3) はすべて成立（(V2)(V3) の自明な $\\supseteq$ 包含のみ `issues` に軽微として記録）。ステップ 3 の $G_n$ も `L-0002`, `L-0007` から正当。\n3. **Case 1（ステップ 5）**: $p \\in \\operatorname{cl}_Y(D_\\infty)$ から $x \\in \\operatorname{cl}_{Y_1}(\\pi_1(D_\\infty))$ が出て、Fréchet–Urysohn 性により $x_k \\to x$（$x_k \\in \\pi_1(D_\\infty)$）を得る。$D_\\infty \\subseteq Y_1 \\times \\{y\\}$ ゆえ $d_k = (x_k, y) \\in D_\\infty \\subseteq D$ かつ $d_k \\to p$（$Y$）。(1) で完結。有限 $D_\\infty$ でも定数点列で問題ない。\n4. **Case 2（ステップ 6）**: 最重要の (6d) を攻撃した。$z = p$ なら $\\mathcal{W}' \\neq \\emptyset$ より (6b) で完結。$z = (a, b) \\neq p$ で $b \\neq y$ なら (V2) で $M_0$ をとって $y_{n, k} \\in V_n \\subseteq V_{M_0}$ を排除し、$b = y, a \\neq x$ ならステップ 3 で $M_0$ をとって $x_{n, k} \\in G_n \\subseteq G_{M_0}$ を排除する。どちらの場合も $M_0 = 0$ のときは $F = \\emptyset$ で $Q \\cap \\bigcup \\mathcal{W}' = \\emptyset$ となり矛盾。$F = \\{n \\in S : n < M_0\\}$ は有限ゆえ有限和の閉包公式である $n_0 \\in F$ が $z \\in \\operatorname{cl}_Y(R_{n_0})$（ゆえに $R_{n_0} \\neq \\emptyset$）を満たし、$\\{f_W(n_0) : W \\in \\mathcal{W}', N_W \\le n_0\\} \\subseteq \\mathbb{N}$ が非空であるため、$\\mathcal{W}'$ が非可算であっても整列性により最小元 $f_{W_0}(n_0)$ が存在して $R_{n_0} \\subseteq W_0$ となる。よって $z \\in \\operatorname{cl}_Y(W_0)$。典型例 $Y_1 = S_\\omega$（非第一可算 Fréchet–Urysohn $M_3$ 空間）、$Y_2 = \\omega + 1$ でも機能することを確認した。\n5. **Case 3（ステップ 7）**: $S = \\emptyset$（$N_0 = 0$）と有限非空（$N_0 = \\max S + 1$）の両方で全 $n \\ge N_0$ が $n \\notin S$。$p \\in O' = Y \\setminus \\operatorname{cl}_Y(D_\\infty)$ と (ii) と (V3) から $p \\in \\operatorname{cl}_Y(\\bigcup_{n \\ge N_0} E_n)$、射影で $x \\in \\operatorname{cl}_{Y_1}(\\bigcup_{n \\ge N_0} A_n)$。抽出列 $(x_k, y_k)$ と $n_k \\ge N_0$ について、各 $M_0$ で $J_{M_0} = \\{k : n_k < M_0\\}$ が有限（$M_0 \\le N_0$ なら空、無限なら鳩の巣原理である $n^* \\in [N_0, M_0 - 1]$ が $S$ に入り矛盾）。よって $d_k \\to p$（$Y$）が示され (1) に帰着する。\n6. **判定**: 主張・仮定に誤りや未定義記号はなく（規則 2 非該当）、重大・致命的欠陥もない（規則 1 非該当）。指摘はいずれも 1 行で補足できる軽微な記述省略・見出しの用語のみであり、書かれた段に反例はないため、規則 3 により **合格** とする。"
+}

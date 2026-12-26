@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0029",
+  "round": "R17",
+  "lemma_id": "L-0146",
+  "provisional_id": "C-R10-07",
+  "decl": "Proj.L0146",
+  "stmt": "Proj.L0146.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0146.lean",
+  "proof_file": "lean/Proj/Lemmas/L0146.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0146.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R17 形式トラック（FORMAL_SLOTS = 1）。M₃ ⇒ M₂（減少推移的開近傍割当列 {V_n} および閉 σ-CP 準基 𝒬 の存在を含む）を形式化し、盲目逆翻訳（734）および忠実度判定（735：`一致`, confidence 0.95）後に主張ファイルを凍結した。8GB RAM 環境で leanchecker の OOM を回避するため、Proj.Statements.L0107 の既存凍結定義のみを import し、L-0002 / L-0003 / L-0007 / L-0025(a) / L-0034 / L-0129(1)(⇐) を private theorem として自己完結化（依存モジュールは Proj.Defs / Proj.Statements.L0107 / Proj.Statements.L0146 / Proj.Lemmas.L0146 の 4 本のみ）。c21（736、2 反復）で sorry なく証明完了し、`check-ws.ps1 -Mode lemma -Ns Proj -Id L0146` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS、2m5s）を取得。"
+}

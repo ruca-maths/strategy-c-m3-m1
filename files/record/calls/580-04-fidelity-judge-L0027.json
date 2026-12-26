@@ -1,0 +1,11 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [],
+  "suggested_fix": "",
+  "recommended_candidate": "",
+  "equivalence_lemmas": [],
+  "human_attention": [],
+  "explanation": "意図した主張と `Proj.L0027.Stmt` を要素ごとに比較した結果、両者は同じ意味である。1) 宇宙と空間・部分集合の量化: `∀ (X : Type) [TopologicalSpace X] (F : Set X)` は SPEC.md §10 の G0 決定に沿った `Type 0` の任意の位相空間 `(X, τ)` とその任意の部分集合 `F ⊆ X` の量化であり、`↥F` は Mathlib の部分空間位相 `τ_F` を備えた部分空間 `(F, τ_F)` を表す。2) `IsM1`, `IsOpenBase`, `IsSigmaClosurePreserving`: `lean/Proj/Defs.lean` の定義は SPEC.md §2.2–2.4 と一致する（`σ`-閉包保存は空族を許す `ℕ` 添字列の和）。3) 境界保存条件と量化子の形: Lean 版の `closure B ∩ F ⊆ Subtype.val '' closure ((Subtype.val ⁻¹' B) : Set F)` は、部分集合 `B ∩ F`（部分空間の原像 `Subtype.val ⁻¹' B`）の `F` における閉包を `X` へ埋め込んだ像が `cl_X(B) ∩ F` を含むことを述べており、意図した主張の `cl_X(B) ∩ F ⊆ cl_F(B ∩ F)` と完全に同じ意味である。また、意図した主張の「`ℬ` をその `σ`-閉包保存開基とし、…を満たすならば `F` は `M₁`」は `∀ ℬ, P(ℬ) → IsM1 (↥F)` を表すが、結論 `IsM1 (↥F)` が `ℬ` を自由変数に含まないため、Lean 版の `(∃ ℬ, P(ℬ)) → IsM1 (↥F)` と論理的に同値である。4) 系: 第2連言肢 `IsM1 X → IsOpen F → IsM1 (↥F)` および第3連言肢 `IsM1 X → Dense F → IsM1 (↥F)` は、それぞれ「`M₁` 空間の任意の開部分空間は `M₁` 空間である」「`M₁` 空間の任意の稠密部分空間は `M₁` 空間である」と一致する。5) 退化ケース: `X = ∅`、`F = ∅`、`F = X` のいずれにおいても両者は同じ真偽値を与える。"
+}

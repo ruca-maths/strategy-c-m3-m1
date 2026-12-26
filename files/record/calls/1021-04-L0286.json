@@ -1,0 +1,15 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [
+    {"element": "宇宙レベル", "intended": "任意の M_3 空間 (X,τ)。SPEC §10 の G0 決定で X : Type に固定", "lean": "∀ (X : Type) [TopologicalSpace X]", "direction": "無関係", "lean_ref": "Statements/L0286.lean 34行"},
+    {"element": "層化写像の定義域", "intended": "SPEC §2.6 では S : τ → τ^ω", "lean": "全域関数 S : Set X → ℕ → Set X で、条件は開集合にだけ課す。開でない集合での値を任意（空集合など）に取れるので同値", "direction": "無関係", "lean_ref": "Defs.lean 43-50行"},
+    {"element": "(ii) の開性条件の書き方", "intended": "ℒ = ⋃_n ℒ_n は開集合の族", "lean": "∀ n, ∀ L ∈ ℒseq n, IsOpen L（和の各元が開であることと同値）", "direction": "無関係", "lean_ref": "Statements/L0286.lean 38行"}
+  ],
+  "suggested_fix": "修正は不要。",
+  "human_attention": [
+    "(i)⇒(ii) は ℒ_0 = 𝒲、n≥1 で ℒ_n = ∅ と取れば任意の位相空間で成り立つ。内容があるのは (ii)⇒(i) だけである（意図した主張でも同じなので、不一致ではない）。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n| 要素 | 意図した主張 | Lean | 比較 |\n|---|---|---|---|\n| 対象 | M_3 空間 X と p∈X | `∀ (X : Type) [TopologicalSpace X], IsM3 X → ∀ p : X` | 一致。`IsM3` は SPEC §2.6 の T_1 と層化（S(U)(n) が開、U = ⋃S(U)(n) = ⋃cl S(U)(n)、単調性）に対応する |\n| (i) | 開集合からなる単一の CP 族 𝒲 で、全 W が p∈cl W を満たし、p の任意の開近傍がある W を含む | `p ∈ AH X`（`Proj.Aux.L0188.AH`） | 一致。L-0188 の A_H の定義どおりで、p∈W は要求していない |\n| 量化子 (ii) | 列 (ℒ_n) が存在し、条件を満たす | `∃ ℒseq : ℕ → Set (Set X)` | 一致。列は p に依存してよく、近傍 O より先に選ばれる |\n| CP 性 | 各 ℒ_n が単独で CP（和の CP 性は要求しない） | `∀ n, IsClosurePreserving (ℒseq n)` | 一致。`IsClosurePreserving` は SPEC §2.2 どおり全部分族を量化する |\n| p の閉包条件 | ℒ の全元 L で p∈cl L | `∀ L ∈ ⋃ n, ℒseq n, p ∈ closure L` | 一致 |\n| 細分性 | p の任意の開近傍 O がある L∈ℒ を含む | `∀ O, IsOpen O → p ∈ O → ∃ L ∈ ⋃ n, ℒseq n, L ⊆ O` | 一致（L⊆O の向きも正しい） |\n| 結論 | (i) と (ii) は同値 | `↔` | 一致。両方向が含まれる |\n\n「(ii) から p∈cl L を外してよいとは主張しない」という注記は主張の一部ではなく、Lean 版も条件を残している。\n\n## 端点・退化ケース\n- X = ∅：点 p がないので両者とも空に真。\n- 孤立点 p（一点空間・離散空間）：{{p}} により (i)(ii) とも両者で真。\n- ℒ_n が空：両者とも許す。全ての n で空なら O = X で細分性が成り立たず、両者とも (ii) の証拠にならない。\n- ∅∈ℒ_n：p∈cl L により両者とも排除される。\n\n## 補足\n逆翻訳は Lean コードを自分で読んだ結果と合致する。逆翻訳が指摘した「開集合の可算族が条件 3・4 を満たせば p∈A_H(X)」という帰結は、一元族が CP なので意図した主張からも従う。したがって差異ではない。ファイル中の非空虚性の `example` は `Stmt` の意味に影響しない。この判定は主張の一致だけを扱う。コンパイルと証明の正しさは確かめていない。"
+}

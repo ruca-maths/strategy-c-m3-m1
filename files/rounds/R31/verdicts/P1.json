@@ -1,0 +1,97 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "P1 の目標 3 項目のうち、(1) 還元（Φ ⇔ Ψ_𝔖；[L-0400](2) を LLM 検証のみ・形式未着手として前提に明記し、[D-L1] で無条件の Ψ ⇔ Ψ_𝔖、[D-L2] で無条件の 4 条件同値まで確立）と、(3) 未決着時の殻 A_n 内で I∩A_n の CP 族構成が破れる点・条件の具体例つき特定（[D-L3]〜[D-L5]）は実施されている。しかし (2) 標的（孤立点が稠密な任意の Y ∈ 𝔖 が M_1 であるか）および主定理 Φ の真偽は未決着であり、草稿自身も「部分結果」「未決着」と明記しているため、target_match は false とし、verdict は草稿が実際に主張している内容の正しさのみで判定した。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "D-L5(1d)(i) の主張（114 行目）、概略 5（26 行目）、目標 (3) の項目 1（151 行目）",
+      "severity": "軽微",
+      "kind": "計算の誤り",
+      "description": "「段付け $\\nu$ で下に有界」（D-L5(1d)(i) では「段付け $\\nu(p_{i, j}) := j$ で下に有界」）と書かれているが、値域が $\\mathbb{N}$ である以上すべての部分集合 $S$ は $0$ で下に有界である。特に D-L5(1d)(iii) の成功する証人族 $\\mathcal{M}_n = \\{\\{p_{n, j} : j \\ge m\\} : m \\in \\mathbb{N}\\}$ の元も下に有界であるため、字義どおりには主張が偽になる。D-L4(3) の主張本体（$\\exists m_S \\in \\mathbb{N},\\ S \\subseteq V_{m_S} = \\{i \\in I : \\nu(i) < m_S\\}$）から、意図されているのは「上に有界」である。また 151 行目後半の「$\\nu(p_{i,j})=j$ で有界」も「上に有界」と明記すべきである。",
+      "counterexample": "S_2 の (1d)(iii) の $S = \\{p_{n, j} : j \\ge m\\}$ は $\\nu(p_{n, j}) = j \\ge 0$ より下に有界であるが閉集合でなく、$\\mathcal{M}_n = \\{\\{p_{n, j} : j \\ge m\\}\\}$ は D-L3(b) を満たす。",
+      "suggested_fix": "26 行目・114 行目・151 行目の「下に有界」をすべて「上に有界」に修正し、151 行目後半の「有界」も「上に有界」に修正する。"
+    },
+    {
+      "location": "D-L5(1d)(i) の証明（126 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "主張 (1d)(i) は $S \\subseteq I \\cap A_n$ について「閉集合（同値に有限集合、または段付け $\\nu(p_{i, j}) := j$ で［上に］有界）」と 3 条件の同値性を述べているが、証明（126 行目）は [D-L4](1)(3) により「有限集合／上に有界 ⇒ 閉集合 ⇒ D-L3(b) 不可」を示しているのみで、閉集合 ⇒ 有限集合（および有限集合 ⇒ 上に有界）の逆向きを示していない。補った内容：$S \\subseteq \\{p_{n, j} : j \\in \\mathbb{N}\\}$ が無限集合なら $x_n$ の任意の開近傍は補有限個の $p_{n, j}$ を含むので $S$ と交わり、$x_n \\in \\operatorname{cl}(S) \\setminus S$ となって閉でない。また $S$ が有限なら $m_S := 1 + \\max\\{j : p_{n, j} \\in S\\}$ で上に有界（$S \\neq \\emptyset$）。",
+      "counterexample": null,
+      "suggested_fix": "126 行目に、$S \\subseteq I \\cap A_n$ が無限なら $x_n \\in \\operatorname{cl}(S) \\setminus S$ ゆえ閉でないこと、および有限集合なら $\\nu$ で上に有界であることの一行確認を追記する（または主張から「同値に」を外す）。"
+    },
+    {
+      "location": "D-L5(1d)(ii) の証明（127 行目）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「`[L-0018]` の証明 5・6 の clopen $\\sigma$-CP 開基 $\\mathcal{B}$」と引用しているが、`[L-0018]` の主張の文にあるのは「(3) $M_1$ 空間である」のみであり、clopen な $\\sigma$-CP 開基の存在は証明の内部（手順 5・6）にしかない。数学的内容自体は `ledger/proofs/L-0018.md` の手順 5・6 で正しいことを直接確認したが、再検証規約上、台帳補題の主張にない性質を証明内から引いている点として指摘する。",
+      "counterexample": null,
+      "suggested_fix": "`[L-0018]` の主張を clopen $\\sigma$-CP 開基つきに補強するか、D-L5 の証明中で $\\mathcal{B}_0, \\mathcal{C}_j, \\mathcal{D}_i$ の構成と clopen・CP 性を直接述べるか、あるいは任意の $M_1$ 空間の $\\sigma$-CP 開基の元の閉包をとって $\\sigma$-CP 閉準基を得る（`[L-0018]` の主張のみを使う）形に書き換える。"
+    },
+    {
+      "location": "D-L4 のステップ 5（106 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$E := r^{-1}(\\{x\\}) \\cap I$ について $\\operatorname{cl}_Y(E) \\subseteq r^{-1}(\\{x\\})$ と $\\operatorname{cl}_Y(E) \\cap M \\subseteq \\{x\\}$ を示した直後に $x \\in \\operatorname{cl}_Y(E) \\subseteq E \\cup \\{x\\}$ と結論しているが、$\\operatorname{cl}_Y(E) \\cap I \\subseteq E$ となる理由の 1 行が省かれている。補った内容：$\\operatorname{cl}_Y(E) \\subseteq r^{-1}(\\{x\\})$ より $\\operatorname{cl}_Y(E) \\cap I \\subseteq r^{-1}(\\{x\\}) \\cap I = E$（または $z \\in \\operatorname{cl}_Y(E) \\cap I$ なら開近傍 $\\{z\\}$ が $E$ と交わるため $z \\in E$）。",
+      "counterexample": null,
+      "suggested_fix": "106 行目に「また $\\operatorname{cl}_Y(E) \\cap I \\subseteq r^{-1}(\\{x\\}) \\cap I = E$」の 1 文を追記する。"
+    },
+    {
+      "location": "D-L2 のステップ 1（58 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "端点 $X = \\emptyset$ について「$Y = \\emptyset \\in \\mathfrak{S}$」と述べているが、$\\emptyset$ が $M_3$ 空間であること（`[L-0011]` は $M_1$ 性のみ述べ、`[L-0006]` を併用するか $S(\\emptyset, n) = \\emptyset$ を確認する必要がある）と、clopen 開基を持つ距離空間 `Type 0`（例：$Z = \\emptyset$）への連続単射（空写像）の存在が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "$\\emptyset$ は $T_1$ かつ $S(\\emptyset, n) = \\emptyset$ で $M_3$、さらに空写像 $\\emptyset \\to \\emptyset$（距離空間、空族が clopen 開基）が連続単射ゆえ $\\emptyset \\in \\mathfrak{S}$ である旨を 1 行添える。"
+    },
+    {
+      "location": "D-L2 のステップ 3（60〜64 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "2 点の自明な確認が省かれている。(1) $d_\\infty(s, t) := |\\iota(s) - \\iota(t)|$ が距離になるための $\\iota : \\mathbb{N}_\\infty \\to \\mathbb{R}$ の単射性（$1/(n+1) > 0 = \\iota(\\infty)$ および $1/(n+1) = 1/(m+1) \\implies n = m$）。(2) $d_\\infty$ が一点コンパクト化位相を誘導することの「$d_\\infty$-開集合 $\\implies$ 一点コンパクト化開集合」向き（$\\infty \\in U$ が $d_\\infty$-開ならある $\\varepsilon > 0$ と $m \\ge 1$（$1/m < \\varepsilon$）で $[m, \\infty] = B_{d_\\infty}(\\infty, 1/m) \\subseteq B_{d_\\infty}(\\infty, \\varepsilon) \\subseteq U$ ゆえ $\\mathbb{N} \\setminus U$ は有限；$\\infty \\notin U$ なら $U \\subseteq \\mathbb{N}$ は常に開）。逆向きも $\\{n\\}$ がすべて $d_\\infty$-開かつ $[m, \\infty]$ が $d_\\infty$-開であることからの帰結として明記するとよい。",
+      "counterexample": null,
+      "suggested_fix": "60〜63 行目に $\\iota$ の単射性と位相の一致の両方向の 1 行確認を追記する。"
+    },
+    {
+      "location": "D-L5(1b)（123 行目）・(2b)（130 行目）・(1d)(iii)（128 行目）・(2d) の主張（119 行目）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "いずれも容易に補える微小な省略である。(a) (1b) の $K$ での各 $\\{1/(n+1)\\}$ の孤立性と (2b) の $K_2$ での各 $\\{2^{-k}\\}$ の孤立性の証人開区間が省略されている（$K$ では $n=0$ に $(1/2, 2)$、$n \\ge 1$ に $(\\frac{1}{n+2}, \\frac{1}{n})$；$K_2$ では $(2^{-(k+1)}, 2^{-(k-1)})$）。(b) (1d)(iii) の「$\\{j : p_{n, j} \\notin O\\}$ が有限であり、その上限より大きい $m$ をとれば」で、その有限集合が空集合のときに $m = 0$ ととる場合分けが省略されている。(c) (2d) の主張（119 行目）で「$F \\neq \\emptyset$ に対し $G(F, n) := \\dots$」と書いており、`[L-0371]` の定義通り $F$ を $Y_C$ の閉集合に限る旨が文面上省略されている（(G3) の証明は $F$ の閉性を使う）。",
+      "counterexample": null,
+      "suggested_fix": "各箇所に上記の一言（孤立点の開区間、空集合時は $m = 0$、$F$ は閉集合）を補う。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "D-L1",
+      "verdict": "合格",
+      "confidence": 0.97
+    },
+    {
+      "id": "D-L2",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.94
+    },
+    {
+      "id": "D-L3",
+      "verdict": "合格",
+      "confidence": 0.97
+    },
+    {
+      "id": "D-L4",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.94
+    },
+    {
+      "id": "D-L5",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.93
+    }
+  ],
+  "unverified_premises": [
+    "[L-0400](2) / [L-0397]（(H15) と Φ ⇔ Ψ：非形式検証済み・R31 前処理で独立再検証合格と計画に記載されているが、LLM の検証のみ・形式は未着手。草稿自身もその旨を明記して前提に用いている。無条件の D-L1〜D-L5 および 4 条件同値 Ψ ⇔ Ψ_𝔖 ⇔ Θ ⇔ Θ_𝔖 には不要。）"
+  ],
+  "most_suspicious_step": "D-L5(1d)(i)（114 行目、および概略 5・目標 (3)）の「段付け $\\nu(p_{i, j}) := j$ で下に有界」。$\\mathbb{N}$ 値写像に対して「下に有界」は空虚な条件であり、成功例 (1d)(iii) も満たしてしまう（正しくは「上に有界」）。次いで、D-L5(1d)(ii) が `[L-0018]` の主張ではなく証明内部の clopen $\\sigma$-CP 開基を引いている点。",
+  "details": "## 検証概要\n- 対象：`rounds/R31/drafts/P1_stripped.md`（目標は `rounds/R31/plan.json` の `slots[0]`）\n- 使用禁止項目（`L-0161`、`Q-0019`、非 $M_1$ 周囲空間での `L-0109(iii)`、`L-0106(3)`）および不使用項目（`L-0246(1)`、`L-0252(2)`）の使用はなし。\n- `[L-0397]`・`[L-0400]` についての注記（LLM 検証のみ・形式未着手・文献で既知の定理の書き起こしで主定理の証明ではない）は `notes-common.md` 規則 8 に従って適切に記載されている。\n- 目標 (2)（$\\Psi_{\\mathfrak{S}}$）および $\\Phi$ は未決着と明示されており、偽の決着主張はない。\n- 数学的な致命的誤り・重大な欠陥は見つからなかった。D-L1・D-L3 はそのまま合格。D-L2・D-L4・D-L5 には字句の誤り（「下に有界」→「上に有界」）、証明内部への引用（`[L-0018]` 手順 5・6）、および容易に補える 1 行の省略があるため「軽微な欠陥」とした。\n\n## 主張・目標の照合\n- 目標 (1) $\\Phi \\iff \\Psi_{\\mathfrak{S}}$：`[L-0400]`(2) と `[D-L1]` の組合せで完全に成立。さらに `[D-L2]`(2) により無条件の 4 条件同値 $\\Psi \\iff \\Psi_{\\mathfrak{S}} \\iff \\Theta \\iff \\Theta_{\\mathfrak{S}}$ も成立。\n- 目標 (2) 孤立点稠密な全 $Y \\in \\mathfrak{S}$ が $M_1$ か：未決着（`target_match: false`）。\n- 目標 (3) 未決着時の殻内 CP 族構成の障害解析：`[D-L3]`〜`[D-L5]` により、孤立点部分集合族への無損失制限、閉元・段付け上界元・連続レトラクション単元リフトの 3 障害、$\\sigma$-CP 閉準基内部の単純制限の破綻を具体例 $S_2 \\in \\mathfrak{S}$ および $Y_C \\in \\mathfrak{S}$ つきで整理している（ただし $S_2, Y_C$ とも第一可算／既知の $M_1$ 空間であり反例ではないことも誠実に明記されている）。\n\n## 依存補題の突き合わせ表（`notes-13.md` 再検証規則）\n\n| 引用箇所 | 参照先 | 状態（一覧/本文） | 草稿が使う形 | 主張の文に含まれるか | 判定 |\n|---|---|---|---|---|---|\n| D-L1 ステップ 2 | `[L-0287]` | 非形式検証済み/未着手 | 空でない `Type 0` の $M_3$ 空間 $X$ に対し $F \\in \\mathfrak{S}$ と連続閉全射・各ファイバーコンパクト・既約な $\\pi : F \\to X$ | はい（`Type 0`・$\\mathfrak{S}$・完全・既約すべて明記） | OK |\n| D-L1 ステップ 6 | `[L-0011]` | 非形式検証済み/未着手 | $X = \\emptyset$ の $M_3$ 空間は $M_1$ | はい（空集合を含む有限 $T_1$、特に有限 $M_3$ は $M_1$） | OK |\n| D-L1 ステップ 6 | `[L-0160]`(1) | 非形式検証済み/未着手 | $F$ が $M_1$、$\\pi : F \\to X$ が既約完全閉連続全射 $\\implies X$ が $M_1$ | はい | OK |\n| D-L2 ステップ 1 | `[L-0011]` | 非形式検証済み/未着手 | $X = \\emptyset$ は $M_1$ | はい（$\\emptyset \\in \\mathfrak{S}$ の根拠のみ省略） | 軽微 |\n| D-L2 ステップ 2 | `[L-0319]`(1) | 非形式検証済み/未着手 | $M_3$ かつ $\\operatorname{cl} A_H(X) = X \\implies$ 閉離散増大列 $(D_n)$、$\\bigcup D_n \\subseteq A_H(X)$、$\\operatorname{cl}(\\bigcup D_n) = X$ | はい | OK |\n| D-L2 ステップ 2 | `[L-0318]`(2)(3) | 非形式検証済み/未着手 | $Y$ は $M_3$、$D^*$ は孤立点からなる稠密集合 | はい | OK |\n| D-L2 ステップ 2 | `[L-0319]`(3) | 非形式検証済み/未着手 | $X$ 非 $M_1 \\implies$ (1) の任意の $(D_n)$ から作る $Y$ が非 $M_1$ | はい（(2) に「そのような任意の $(D_n)$ に対し」と明記） | OK |\n| D-L2 ステップ 4 | `[L-0320]` | 非形式検証済み/未着手 | (c) $\\implies$ (b)（`Type 0`） | はい | OK |\n| D-L3 ステップ 2, 3 | `[L-0306]`(1) | 非形式検証済み/未着手 | 分離公理なし、非孤立点 $p$、clopen 減少列 $(B_n)$、$B_0 = Y$、$\\bigcap B_n = \\{p\\}$ での (a) $\\iff$ (b) | はい | OK |\n| D-L3 ステップ 7 | `[L-0306]`(2) | 非形式検証済み/未着手 | $Y \\in \\mathfrak{S}$ の各 $p$ に $(B_n)$ が存在、孤立点 $d \\in A_H(Y)$ | はい | OK |\n| D-L3 ステップ 7 | `[L-0281]`(1) | 非形式検証済み/未着手 | $M_3$ 空間で $M_1 \\iff K_H(Y) = \\emptyset$（$\\iff A_H(Y) = Y$） | はい | OK |\n| D-L4 主張 | `[L-0376]` | 非形式検証済み/未着手 | $\\delta(A)$ の定義 | はい | OK |\n| D-L4 主張(3) | `[L-0371]`(3) | 非形式検証済み/未着手 | $M_3$ 空間なら全 $m$ で $\\{\\nu < m\\}$ が閉なる $\\nu : I \\to \\mathbb{N}$ が存在 | はい | OK |\n| D-L4 主張(4) | `[L-0291]` | 非形式検証済み/未着手 | $M_3$ 空間・非空閉集合 $M$・$Y \\setminus M$ が孤立点 $\\implies$ 連続レトラクション $r : Y \\to M$ | はい（$M$ の閉性は $I$ の開性から従い、括弧内に $M \\neq \\emptyset$ を明記） | OK |\n| D-L5(1a)-(1d) | `[L-0018]`(a)(b)(c),(2) | 非形式検証済み/未着手 | $S_2$ の位相定義と $M_3$ 性 | はい | OK |\n| D-L5(1d)(ii) | `[L-0018]` 証明 5・6 | 非形式検証済み/未着手 | clopen $\\sigma$-CP 開基 $\\mathcal{B}$ | **いいえ**（主張は「$M_1$ 空間」のみ；証明内部の性質） | **軽微** |\n| D-L5(2b) | `[L-0100]` | 非形式検証済み/未着手 | 任意の距離空間は $M_3$ | はい | OK |\n| D-L5(2d) | `[L-0371]` | 非形式検証済み/未着手 | (G1)〜(G3) と $T_{G, \\nu}$ の定義 | はい（ただし主張文で $F$ の閉性を省略） | 軽微 |\n| 目標 (1) | `[L-0400]`(2) | 非形式検証済み/未着手 | $\\Phi \\iff \\Psi$ | はい（注記つき） | OK |\n| 目標 (3) | `[L-0291]`, `[L-0321]`, `[L-0281]`(1) | 非形式検証済み/形式検証済み(L-0321) | $M$ が $M_1$ なら $Y$ が $M_1$ | はい（`L-0006` による $M_1 \\implies M_3$ も併用） | OK |\n| 行き詰まった箇所 | `[L-0375]`(4), `[L-0376]`(1) | 非形式検証済み/未着手 | $p \\in K_H(Y) \\implies \\forall \\alpha, p \\notin A_\\alpha$、および $p \\in \\operatorname{cl} E \\implies p \\in K_H(\\operatorname{cl} E \\setminus E)$ | はい | OK |\n\n## 各補題のステップ・端点チェック要点\n- **D-L1**：ステップ 3 で任意の $z \\in \\pi^{-1}(\\{d\\})$ に対し $E = (F \\setminus \\pi^{-1}(\\{d\\})) \\cup \\{z\\}$ を構成。$F$ の $T_1$ 性（`SPEC.md` §2.6）・$\\pi$ の連続性から $E$ は閉、全射性から $\\pi(E) = X$、既約性から $E = F$、ゆえに $\\pi^{-1}(\\{d\\}) = \\{z\\} \\subseteq I_F$。ステップ 4 の $F \\setminus \\{z\\}$ は単元空間 $F = \\{z\\}$ でも真閉集合 $\\emptyset$ として成立。ステップ 5 の $U = F$ や $I_X = \\emptyset$ でも問題なし。ステップ 6 の $X = \\emptyset$ は `[L-0011]` で処理。すべて正しい。\n- **D-L2**：$r_n = \\frac{1}{(n+1)(n+2)}$ による開球 $B_{d_\\infty}(n, r_n) = \\{n\\}$ を再計算し、$m < n$（$\\ge \\frac{1}{n(n+1)} > r_n$）、$m > n$（$\\ge r_n$、狭義不等号で除外）、$\\infty$（$= \\frac{1}{n+1} > r_n$）、および $n = 0$ の場合すべて成立。$B_{d_\\infty}(\\infty, 1/m) = [m, \\infty]$（$m \\ge 1$）、$B_{d_\\infty}(\\infty, 2) = [0, \\infty]$ も確認。積距離 $\\max(d_Z, d_\\infty)$ と直積 clopen 開基 $\\mathcal{B}$ も正しい。issues に挙げた $\\emptyset \\in \\mathfrak{S}$ の根拠および $\\iota$ 単射性・位相一致の逆向きの省略のみ軽微。\n- **D-L3**：分離公理不要、$A_n = \\emptyset$ や $I \\cap A_n = \\emptyset$ や $Y \\setminus I = \\emptyset$ の場合も空族 $\\mathcal{M}_n = \\emptyset$ を許すことで完全に成立。$\\operatorname{cl}_Y(U \\cap I) = \\operatorname{cl}_Y(U)$ の両方向・AC による代表 $U_S$ 選択・CP 等式・共終性・`[L-0306]`(2) と `[L-0281]`(1) による $Y \\in \\mathfrak{S}$ への帰着すべて正しい。\n- **D-L4**：(1) の $N \\ge 1$ と $E = E_{<N} \\cup E_{\\ge N}$ の閉包分解・空族処理、(2) の $p \\notin \\delta(I)$ からの背理法・有限集合仮定（$k=0$ 含む）からの矛盾・正則性による $F_S \\subseteq \\operatorname{cl}_Y(S) \\subseteq \\operatorname{cl}_Y(V) \\subseteq O$・$F_S$ の CP 性、(3) の $Y \\setminus S = (Y \\setminus V_{m_S}) \\cup (V_{m_S} \\setminus S)$ および有限／単一段の $m_S$、(4) の連続レトラクションによる $r^{-1}(\\{x\\})$ の閉性、すべて正しい。唯一の漏れは (4) 証明で $\\operatorname{cl}_Y(E) \\cap I \\subseteq E$ の 1 行を省いた点（light issue として記録）。\n- **D-L5**：(1a)〜(1c) と (1d) の $B_n = h^{-1}(C_n \\times K)$、$C_m = K \\cap (-\\infty, \\frac{1}{m+1/2})$、$\\operatorname{int}(Q_m) = B_1 \\cup \\{p_{0, m}\\}$、$x_0 \\in Q_m \\setminus \\operatorname{cl}(\\operatorname{int}(Q_m))$、(1d)(iii) の $\\mathcal{M}_n$ の CP 性と共終性、(2a) の $r = 2^{-(k+2)}$ での孤立性評価（$k=1$ 含む）・稠密性、(2b) の $C'_n = K_2 \\cap (-\\infty, \\frac{3}{2} \\cdot 2^{-n})$、(2c) の $(x_*, 0) \\in A_1$ と $r^{-1}(\\{(x_*, 0)\\}) \\cap I_C = \\emptyset$、(2d) の (G1)〜(G3)・$\\{\\nu_1 < m\\}$ の閉性・$d_Y(i, B) \\ge 2^{-k} = 2^{-\\nu_1(i)}$ による $T_{G, \\nu_1}(B) = \\emptyset$ をすべて再計算し成立を確認した。字句誤り「下に有界」→「上に有界」と、上記の軽微な省略・引用の指摘のみ。\n\n## 攻撃（反例作成の試み）\n- D-L1：単元空間・孤立点なし空間・ファイバーが非自明な完全写像（例：$2^\\omega \\to [0, 1]$ の 2 進展開写像）で試行。2 進展開の $I_X = \\emptyset$ では $I_F = \\emptyset$ となり、端点でも成立。反例なし。\n- D-L5(1d)(i)：字義どおりの「下に有界」に対し (1d)(iii) の $S = \\{p_{n, j} : j \\ge m\\}$ が反例となることを検出（issues 1 番目に記録）。「上に有界」に直せば反例なし。\n- D-L5(2c)：$k = 1$ の $d \\in D_1 = \\{0^\\omega, 10^\\omega\\}$ と $x_* = 01^\\omega$ を直接比較し、$d(1) = 0 \\neq 1 = x_*(1)$ で一致せず反例なし。\n- D-L5(2d)：$i = (0^\\omega, 2^{-1})$、$B = \\{(0^\\omega, 0)\\}$ を試行。$d_Y(i, B) = 2^{-1} = 2^{-\\nu_1(i)}$、狭義不等号 $< 2^{-1}$ のため $i \\notin G(B, \\nu_1(i))$ で $T_{G, \\nu_1}(B) = \\emptyset$。反例なし。"
+}

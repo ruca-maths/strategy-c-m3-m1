@@ -1,0 +1,73 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張と証明を照合。証明は (1) における U の開性・0∈U・開近傍基性・単一 CP 性、および (2) における各 U_n の開性・単一 CP 性・(i)・(ii) のすべてをそのままの量化子順序と定数で示している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "ステップ 1",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "A := {m_{2^{-n}}^{-1}(U) : U ∈ B} ⊆ W が成り立つ理由（U ∈ U_n ゆえ U = m_{2^{-n}}(W_K) なる K があり、全単射性から m_{2^{-n}}^{-1}(U) = W_K ∈ W）、W ↦ m_{2^{-n}}(W) が A から B への全単射であること、および自己同相写像が開集合と閉包を保存することの 1 行説明が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "m_{2^{-n}} は自己同相（全単射・開写像・閉包保存）ゆえ各 2^{-n} W_K は開であり、任意の U ∈ B ⊆ U_n は U = m_{2^{-n}}(W_K) の形なので m_{2^{-n}}^{-1}(U) = W_K ∈ W となって A ⊆ W、かつ W ↦ m_{2^{-n}}(W) は A と B の全単射対応を与えるため m_{2^{-n}}(⋃ A) = ⋃ B と添字の付け替えが成り立つ。"
+    },
+    {
+      "location": "ステップ 2（およびステップ 4）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "全 n ∈ ℕ に対する不等式 2^n ≥ n の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "2^n ≥ n（n の帰納法：n=0 で 1 ≥ 0、2^{n+1} = 2⋅2^n ≥ 2n ≥ n+1（n=0 では 2 ≥ 1））より 2^n ≥ n ≥ 2/ε ゆえ 2^{1-n} ≤ ε。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "f = 0 の場合に「任意の U ∈ S が 0 ∈ U ⊆ cl_{Z_1}(U) を満たす」から結論 f ∈ ⋃_{U ∈ S} cl_{Z_1}(U) を得る段で、S ≠ ∅ を用いる 1 句が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "f = 0 なら S ≠ ∅ よりある U ∈ S が存在し、ステップ 1 より f = 0 ∈ U ⊆ cl_{Z_1}(U) ⊆ ⋃_{V ∈ S} cl_{Z_1}(V) を満たす。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "{x ∈ 2^ω : |f(x)| > 0} が非空開集合である理由（x_0 を含むこと、および絶対値との合成 |⋅| ∘ f の連続性による開区間 (0, ∞) の逆像であること）の記述が簡略である。",
+      "counterexample": null,
+      "suggested_fix": "f ≠ 0 よりある x_0 ∈ 2^ω で |f(x_0)| > 0、f と絶対値の連続性より {x ∈ 2^ω : |f(x)| > 0} = (|⋅| ∘ f)^{-1}((0, ∞)) は x_0 を含む非空開集合である。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "各 U ∈ S に対し表示 (n_U, K_U) ∈ J が少なくとも 1 つ存在すること（S ⊆ U と U の定義）と、n_U ≥ N から 2^{1-n_U} ≤ 2^{1-N} が従う理由（t ↦ 2^t の単調増加性）の 1 句が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "S ⊆ U の定義より各 U ∈ S で {(n, K) ∈ J : U = 2^{-n} W_K} ≠ ∅ なので表示 (n_U, K_U) ∈ J を 1 つ固定する（選択公理）。また n_U ≥ N と底 2 > 1 より 2^{1-n_U} ≤ 2^{1-N}。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "B(f; {d_i}, c/2) = ev_{d_i}^{-1}((f(d_i) - c/2, f(d_i) + c/2)) が開集合である根拠として c/2 > 0 ゆえ (f(d_i) - c/2, f(d_i) + c/2) が ℝ の開区間である点の明示が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "c/2 > 0 より (f(d_i) - c/2, f(d_i) + c/2) は ℝ の開集合だから、[C-R42-01](d) の ev_{d_i} の連続性より B(f; {d_i}, c/2) = ev_{d_i}^{-1}((f(d_i) - c/2, f(d_i) + c/2)) は f を含む開近傍である。"
+    },
+    {
+      "location": "ステップ 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "f ∈ cl_{Z_1}(⋃_{n=0}^{N-1} ⋃ S_n) に至る理由として、交点 g ∈ O' ∩ B(f; {d_i}, c/2) ∩ U（n_U < N）が O' ∩ ⋃_{n=0}^{N-1} ⋃ S_n に属する 1 句が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "交点 g を含む U ∈ S は n_U < N を満たすため g ∈ O' ∩ ⋃_{n=0}^{N-1} ⋃ S_n となり、O' の任意性より f ∈ cl_{Z_1}(⋃_{n=0}^{N-1} ⋃ S_n) が従う。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R42-01",
+    "C-R42-02",
+    "C-R42-05"
+  ],
+  "most_suspicious_step": "ステップ 4 の表示 (n_U, K_U) の選択と排除論法（U = 2^{-n} W_K = 2^{-n'} W_{K'} のように表示が一意でない場合に破綻しないか）。実際に検査すると、選択された 1 つの表示 (n_U, K_U) に基づいて n_U ≥ N の U はその K_U が d_i を含み U ⊆ B(0; K_U, 2^{1-n_U}) から B(f; {d_i}, c/2) ∩ U = ∅ が集合 U 自体に対して成立するため排除され、n_U < N の U はその (n_U, K_U) により U ∈ U_{n_U} に入るため、表示の非一意性があっても完全に正しく機能する。",
+  "details": "verdict は規則 3 による\n\n## 概要\n- 補題 `C-R42-18` の主張と仮定の文に字義どおり成り立たない部分や未定義記号はなく、証明の各ステップをすべて検算して誤りや反例は見つからなかった。\n- 見つかった `issues` はすべて 1 行の補足で解消できる軽微な省略（計 7 件）のみ。\n- 同じラウンドの候補 `C-R42-01`, `C-R42-02`, `C-R42-05` を成り立つと仮定しているため、`verdict` は **前提つき合格** とした。\n\n## 仮定を外すと壊れる段\n- `全単射番号づけ d_i : ℕ → D を固定（存在は [C-R42-01](c)）`: ステップ 3（$K := K_0 \\cup \\{d_0, \\dots, d_n\\}$ と $J$ の定義）およびステップ 4（$D$ の稠密性と全単射性から $c = |f(d_i)| > 0$ を得る段、および $n_U \\ge N \\implies d_i \\in K_U$）が壊れる。\n- `各 s の y_i^s : ℕ → D_s を固定（存在は [C-R42-01](c)）`: 補題本文の直接の式には現れないが、$W_K$ の定義（`[C-R42-02]`）および CP 性（`[C-R42-05]`）を適用するために必要。外すとステップ 1（および主張における $W_K$ の定義）が壊れる。\n- `選択公理（Classical.choice：各 U ∈ S に対する表示 (n_U, K_U) の選択）`: ステップ 4 で各 $U \\in \\mathcal{S}$ に表示 $(n_U, K_U) \\in J$ を 1 つ固定する段が壊れる。\n- `[標準: 実数の Archimedes 性]`: ステップ 2（$n \\ge 2/\\varepsilon$）、ステップ 3（$n \\ge 2/\\varepsilon$）、ステップ 4（$N_0 > 4/c$）のすべてが壊れる。\n\n## 依存を外すと壊れる段\n- `C-R42-01`: ステップ 1（`(d)` の $m_{2^{-n}}$ の自己同相性と $m_c(B(h; K, \\varepsilon)) = B(ch; K, c\\varepsilon)$）、ステップ 3（`(b)` の単元集合と有限合併閉性）、ステップ 4（`(c)` の $D$ の稠密性と番号づけ、`(d)` の $\\mathrm{ev}_{d_i}$ の連続性）が壊れる。\n- `C-R42-02`: ステップ 1（`(1)` の $\\mathbf{0} \\in W_K$ と $W_K \\subseteq B(\\mathbf{0}; K, 2)$、`(2)` の $W_K$ の開性）および主張における $W_K$ の定義が壊れる。\n- `C-R42-05`: ステップ 1（`(2)` の $\\mathcal{W}$ の単一 CP 性）が壊れる。\n\n## 引用突き合わせ表\n| 引用箇所 | 証明で使った形 | 参照先の主張の文に含まれるか |\n|---|---|---|\n| ステップ 1: `[C-R42-01](d)` | $c = 2^{-n} > 0$ で $m_c : g \\mapsto cg$ は $Z_1$ の自己同相写像 | 一致（`[C-R42-01](d)` に明記） |\n| ステップ 1: `[C-R42-01](d)` | $m_{2^{-n}}(B(\\mathbf{0}; K, 2)) = B(\\mathbf{0}; K, 2^{1-n})$ | 一致（`m_c(B(h; K, ε)) = B(ch; K, cε)` に $c=2^{-n}, h=\\mathbf{0}, ε=2$ を代入） |\n| ステップ 1: `[C-R42-02](1)` | $\\mathbf{0} \\in W_K$ および $W_K \\subseteq B(\\mathbf{0}; K, 2)$ | 一致（`[C-R42-02](1)` に明記） |\n| ステップ 1: `[C-R42-02](2)` | $W_K$ は $Z_1$ の開集合 | 一致（`[C-R42-02](2)` に明記） |\n| ステップ 1: `[C-R42-05](2)` | $\\mathcal{W} = \\{W_K : K \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)\\}$ は CP（全 $\\mathcal{A} \\subseteq \\mathcal{W}$ で $\\operatorname{cl}_{Z_1}(\\bigcup \\mathcal{A}) = \\bigcup_{W \\in \\mathcal{A}} \\operatorname{cl}_{Z_1}(W)$） | 一致（`[C-R42-05](2)` に明記） |\n| ステップ 2, 3, 4: `[標準: 実数の Archimedes 性]` | 任意の実数 $r > 0$（$2/\\varepsilon$ または $4/c$）に対し $n \\ge r$（または $N_0 > r$）なる自然数が存在 | 一致（標準的事実、かつ $2/\\varepsilon > 0, 4/c > 0$） |\n| ステップ 3: 基本開近傍系の定義 | $\\mathbf{0} \\in O \\in \\tau_{Z_1} \\implies \\exists K_0 \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega), \\exists \\varepsilon > 0, B(\\mathbf{0}; K_0, \\varepsilon) \\subseteq O$ | 一致（`[C-R42-01]` 冒頭の $Z_1$ の基本開近傍の定義） |\n| ステップ 3: `[C-R42-01](b)` | 単元集合 $\\{d_j\\}$ を含み有限合併で閉じる | 一致（`[C-R42-01](b)` に明記、$d_j \\in D \\subseteq 2^\\omega$） |\n| ステップ 4: `[C-R42-01](c)` | $D = \\{d_0, d_1, \\dots\\}$（全単射番号づけが存在）かつ $D$ は $2^\\omega$ で稠密 | 一致（`[C-R42-01](c)` に明記） |\n| ステップ 4: `[C-R42-01](d)` | $\\mathrm{ev}_{d_i} : Z_1 \\to \\mathbb{R}$ は連続 | 一致（`[C-R42-01](d)` に明記） |\n\n## 計算検算\n- ステップ 1: $2^{-n} \\cdot 2 = 2^{1-n}$。$n=0$ で $2$, $n=1$ で $1$, $n=2$ で $1/2$。正しい。\n- ステップ 2, 3: $2^n \\ge n \\ge 2/\\varepsilon$（$\\varepsilon > 0$）より $2^n \\varepsilon \\ge 2$、ゆえに $2^{1-n} = 2 \\cdot 2^{-n} \\le \\varepsilon$。正しい。\n- ステップ 4: $2^N \\ge N \\ge N_0 > 4/c$（$c > 0$）より $2^N c > 4$、ゆえに $2^{1-N} = 2 \\cdot 2^{-N} < c/2$。$c=4 \\implies N_0=2 \\implies 2^{1-N} \\le 1/2 < 2=c/2$；$c=1 \\implies N_0=5 \\implies 2^{1-N} \\le 1/16 < 1/2=c/2$；$c=100 \\implies N_0=1 \\implies 2^{1-N} \\le 1 < 50=c/2$。すべて正しい。\n- ステップ 4 三角不等式: $c = |f(d_i)| \\le |g(d_i)| + |f(d_i) - g(d_i)| < |g(d_i)| + c/2 \\implies |g(d_i)| > c/2$。$g \\in U$（$n_U \\ge N$）の $|g(d_i)| < 2^{1-n_U} \\le 2^{1-N} < c/2$ と矛盾。正しい。\n\n## 端ケース検査\n- $\\mathcal{B} = \\emptyset$（ステップ 1）: $\\mathcal{A} = \\emptyset$、$\\operatorname{cl}_{Z_1}(\\emptyset) = \\emptyset = \\bigcup_{U \\in \\emptyset} \\operatorname{cl}_{Z_1}(U)$ で成立。\n- $\\mathcal{B} = \\{U\\}$（1 点、ステップ 1）: $\\mathcal{A} = \\{m_{2^{-n}}^{-1}(U)\\}$ で両辺 $\\operatorname{cl}_{Z_1}(U)$ となり成立。\n- $n = 0$（ステップ 1, 3）: $m_1 = \\mathrm{id}$, $2^{1-0} = 2$, $\\mathcal{U}_0 = \\mathcal{W}$、およびステップ 3 で $K = K_0 \\cup \\{d_0\\}$ となり成立。\n- $K = \\emptyset$（ステップ 1, 2）: $B(\\mathbf{0}; \\emptyset, \\varepsilon) = Z_1$ で成立。\n- $K_0 = \\emptyset$（ステップ 3）: $K = \\{d_0, \\dots, d_n\\} \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$ かつ $(n, K) \\in J$ で成立。\n- $\\mathcal{S} = \\emptyset$（ステップ 4）: $\\operatorname{cl}_{Z_1}(\\emptyset) = \\emptyset$ より $f \\in \\operatorname{cl}_{Z_1}(\\bigcup \\mathcal{S})$ と矛盾し排除される。\n- $f = \\mathbf{0}$（ステップ 4）: $\\mathcal{S} \\neq \\emptyset$ よりある $U \\in \\mathcal{S}$ で $\\mathbf{0} \\in U \\subseteq \\operatorname{cl}_{Z_1}(U)$ が成り立つ。\n- $N = \\max(i, 1, N_0)$: 3 元の最大値なので空でない。$N \\ge 1$ より $\\{0, \\dots, N-1\\}$ は非空有限集合（$N=1$ のとき $\\{0\\}$ の 1 項）。\n- ゼロ除算: ステップ 2, 3 では $\\varepsilon > 0$ より $2/\\varepsilon$、ステップ 4 では $c = |f(d_i)| > 0$ より $4/c$ でゼロ除算はない。\n- 量化子の順序: (2)(ii) は $\\forall K, \\forall \\varepsilon > 0, \\exists n, \\exists U \\in \\mathcal{U}_n$ であり、証明も $K, \\varepsilon$ を先に固定してから $n, U$ を構成している。一致。\n- 表示 $(n_U, K_U)$ の非一意性: 選択公理で 1 つ固定した後は $U \\mapsto (n_U, K_U)$ が確定し、$n_U \\ge N$ は集合 $U$ 自体が $B(f; \\{d_i\\}, c/2)$ と互いに素であることから排除され、$n_U < N$ は対応する $\\mathcal{S}_{n_U} \\subseteq \\mathcal{U}_{n_U}$ へ振られる。破綻しない。\n- $\\mathcal{S}_n = \\emptyset$ が生じる場合（ステップ 5）: $\\bigcup \\emptyset = \\emptyset, \\operatorname{cl}_{Z_1}(\\emptyset) = \\emptyset$ のため有限合併と閉包の交換に影響せず、$f \\in \\operatorname{cl}_{Z_1}(\\bigcup \\mathcal{S}_n)$ を満たす $n$ は自動的に $\\mathcal{S}_n \\neq \\emptyset$ となる。"
+}

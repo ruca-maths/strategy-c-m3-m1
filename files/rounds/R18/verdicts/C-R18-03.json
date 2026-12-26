@@ -1,0 +1,47 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張・仮定（M_3 空間 (X, τ)、x ∈ O ∈ τ、各 D_n ⊆ X が閉かつ x ∉ D_n、D_n = ∅ を許す、ℕ = {0, 1, 2, …}）および 3 条件 f^{-1}({0}) = {x}、f(X \\ O) ⊆ {1}、∀n ∈ ℕ, f(D_n) ⊆ [2^{-n}, 1]（とくに [2^{-(n+1)}, 1]）は証明の内容と完全に一致している。仮定の追加・量化子の入替・定数の緩和はない。L-0002, L-0007, L-0013 の定義および SPEC.md §2.6 / Proj.IsM3 とも整合する。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 3 の括弧書き（端点 $X = \\{x\\}, O = X, D_j = \\emptyset$ を含む）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「端点 $X = \\{x\\}, O = X, D_j = \\emptyset$ を含む」は3条件が同時に成り立つ退化配置（$X = \\{x\\}$ なら $x \\in O \\subseteq X$ と $x \\notin D_j \\subseteq X$ から必然的に $O = X$ かつ全 $j$ で $D_j = \\emptyset$ となり $U_k = X$）を指す限り正しいが、コンマ並列を個別の十分条件と誤読する余地がある（例：$X \\neq \\{x\\}$ では $O = X$ 単独や $D_j = \\emptyset$ 単独は $U_k = X$ を含意しない）。また $U_k = X$ となるかどうかの判定自体は $U_k$ の定義から排中律のみで正しく分岐できているため、論理的欠陥はない。",
+      "counterexample": null,
+      "suggested_fix": "「（端点 $X = \\{x\\}$ の場合を含む；このとき $O = X$ かつ全 $j$ で $D_j = \\emptyset$ ゆえ必然的に $U_k = X$）」のように明記する。"
+    },
+    {
+      "location": "ステップ 3 の選択公理の強度記載（Classical.choice（可算添字 ℕ））",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "外側の「各 $k \\in \\mathbb{N}$ に対して連続関数 $f_k$ を選ぶ」操作の添字集合は可算集合 $\\mathbb{N}$ であり、必要な選択原理は可算選択 $\\mathsf{AC}_\\omega$ である。ただし一般の正規空間に対する Urysohn の補題を黒箱として使う場合は通常、従属選択 $\\mathsf{DC}$ を要し、また $U_k = X$ の場合分けには排中律が用いられる。`Classical.choice`（全選択公理）は $\\mathsf{AC}_\\omega$・$\\mathsf{DC}$・排中律をすべて包含するため ZFC / Lean 上で妥当であり、非可算添字での選択は混入していない。なお本空間は $M_3$ であり `[L-0013]` が単調正規作用素 $H(A, B)$ を明示的に与えるため、これを用いて二進有理数上の帰納法で Urysohn 関数を構成すれば選択公理なしでも証明可能である。",
+      "counterexample": null,
+      "suggested_fix": "外側の選択は可算選択 $\\mathsf{AC}_\\omega$、Urysohn の補題（黒箱）は $\\mathsf{DC}$（Lean ではいずれも `Classical.choice` から導出）と区別して注記する（または `[L-0013]` の $H$ による決定論的構成を用いる）。"
+    },
+    {
+      "location": "ステップ 7 の末尾（主張条件 3 の括弧書き）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "主張条件 3 の括弧書き「（とくに $f(D_n) \\subseteq [2^{-(n+1)}, 1]$）」への明示的な一文がステップ 7 にない。ただし全 $n \\in \\mathbb{N}$ に対し $0 < 2^{-(n+1)} < 2^{-n} \\le 1$ ゆえ $[2^{-n}, 1] \\subseteq [2^{-(n+1)}, 1]$ であり、直ちに従う。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 7 末尾に「$2^{-(n+1)} < 2^{-n}$ より特に $f(D_n) \\subseteq [2^{-(n+1)}, 1]$」と一行添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R18-03",
+      "verdict": "前提つき合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [
+    "標準事実：Urysohn の補題（正規空間上の互いに素な非空閉集合 A, B に対し f(A) ⊆ {0}, f(B) ⊆ {1} となる連続写像 f : X → [0, 1] の存在）",
+    "標準事実：Weierstrass の M 判定法および一般位相空間から ℝ への連続関数列の一様収束極限の連続性",
+    "選択公理：ZFC の選択公理（proof 記載は Classical.choice（可算添字 ℕ）；外側の {f_k}_{k ∈ ℕ} の選択は可算選択 AC_ω、一般の Urysohn の補題は従属選択 DC、U_k = X 分岐は排中律で足り、Classical.choice はこれらを包含）"
+  ],
+  "most_suspicious_step": "ステップ 3：各 k ∈ ℕ に対して U_k = X と U_k ⊊ X を場合分けし、U_k ⊊ X のときに互いに素な非空閉集合 {x} と X \\ U_k へ [L-0013] の正規性と Urysohn の補題を適用し、Classical.choice（可算添字 ℕ）で f_k を選択する箇所（括弧書きの端点表記の曖昧さと選択公理の記載強度を含む）。",
+  "details": "## 検証詳細（C-R18-03 / lemma モード）\n\n### 1. 主張の照合と自己完結性\n- 元の文脈（`rounds/R18/` 等）を参照せず、`record/scratch/r18_cands/C-R18-03.json`、`ledger/ledger.jsonl`、`ledger/proofs/L-0002.md`, `L-0007.md`, `L-0013.md`、`problem/SPEC.md`、`lean/Proj/Defs.lean` のみを用いて検証した。\n- 補題の主張・仮定は自己完結しており、`SPEC.md` §2.6 / `Proj.IsM3` の定義（$T_1$ 性 + 層化写像、$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$）と完全に一致している。\n- 結論の 3 条件：\n  1. $f^{-1}(\\{0\\}) = \\{x\\}$；\n  2. $f(X \\setminus O) \\subseteq \\{1\\}$；\n  3. $\\forall n \\in \\mathbb{N},\\ f(D_n) \\subseteq [2^{-n}, 1]$（とくに $f(D_n) \\subseteq [2^{-(n+1)}, 1]$）。\n  いずれも仮定の追加・量化子の入替・定数の緩和なく証明されている。\n\n### 2. 依存台帳補題の状態確認（`ledger/ledger.jsonl`）\n- `L-0002`：状態 `非形式検証済み` / 形式状態 `形式検証済み`。$M_3 \\implies T_3$（$T_1$ かつ正則）。\n- `L-0007`：状態 `非形式検証済み` / 形式状態 `形式検証済み`。閉集合 $F$ と $n \\in \\mathbb{N}$ に開集合 $G(F, n) \\in \\tau$ を割り当てる写像で (1) $F \\subseteq G(F, n+1) \\subseteq G(F, n)$、(3) $F = \\bigcap_{n \\in \\mathbb{N}} G(F, n) = \\bigcap_{n \\in \\mathbb{N}} \\overline{G(F, n)}$ 等を満たすものの存在。\n- `L-0013`：状態 `非形式検証済み` / 形式状態 `形式検証済み`。$M_3 \\implies$ 完全正規（とくに正規：互いに素な閉集合が互いに素な開集合で分離可能）かつ単調正規。\n- いずれも使用可能状態であり、適用仮定（$(X, \\tau)$ が $M_3$、$F = \\{x\\}$ が閉集合、$\\{x\\}$ と $X \\setminus U_k$ が互いに素な閉集合）がすべて満たされている。\n\n### 3. ステップごとの検査\n- **ステップ 1**：$x \\in X$ より $X \\neq \\emptyset$。`[L-0002]`（および $M_3$ 定義の $T_1$ 性）より $\\{x\\}$ は閉集合。`[L-0007]` の閉層化写像 $G$ を $F = \\{x\\}$ に適用すると、全 $k \\in \\mathbb{N}$ で $x \\in G(\\{x\\}, k) \\in \\tau$ かつ $\\bigcap_{k \\in \\mathbb{N}} \\operatorname{cl}_X(G(\\{x\\}, k)) = \\{x\\}$。なお単一の写像 $G$ の存在を $F = \\{x\\}$ で評価するだけであり選択は不要。誤りなし。\n- **ステップ 2**：各 $k \\in \\mathbb{N}$ に対し $U_k := O \\cap G(\\{x\\}, k) \\cap \\bigcap_{j=0}^k (X \\setminus D_j)$。$O, G(\\{x\\}, k) \\in \\tau$ かつ各 $D_j$ が閉ゆえ $X \\setminus D_j \\in \\tau$、有限個（$k+3$ 個）の交わりなので $U_k \\in \\tau$（$k = 0$ でも $j = 0$ の1項を含み問題なし）。$x \\in O$, $x \\in G(\\{x\\}, k)$, $\\forall j,\\ x \\notin D_j$ より $x \\in U_k$。明らかに $U_k \\subseteq O$。$n \\le k$ のとき $j = n \\in \\{0, \\dots, k\\}$ より $U_k \\subseteq X \\setminus D_n$、よって $D_n \\subseteq X \\setminus U_k$（$D_n = \\emptyset$ でも自明に成立）。$\\{x\\} \\subseteq \\bigcap_{k \\in \\mathbb{N}} U_k \\subseteq \\bigcap_{k \\in \\mathbb{N}} G(\\{x\\}, k) \\subseteq \\bigcap_{k \\in \\mathbb{N}} \\operatorname{cl}_X(G(\\{x\\}, k)) = \\{x\\}$ より $\\bigcap_{k \\in \\mathbb{N}} U_k = \\{x\\}$。第一可算性は不要。誤りなし。\n- **ステップ 3**：\n  - $U_k = X$ のとき：$f_k \\equiv 0$ は連続で $f_k(x) = 0$、$f_k(X \\setminus U_k) = f_k(\\emptyset) = \\emptyset \\subseteq \\{1\\}$ を満たす。括弧書き「端点 $X = \\{x\\}, O = X, D_j = \\emptyset$ を含む」については、3条件が同時に成り立つ退化配置では実際に $U_k = X$ となる（ただし個別条件の並列としては曖昧であり軽微な指摘とした）。\n  - $U_k \\subsetneq X$ のとき：$x \\in U_k$ より $\\{x\\}$ は非空閉集合、$U_k \\in \\tau$ かつ $U_k \\subsetneq X$ より $X \\setminus U_k$ は非空閉集合、また $x \\in U_k$ より両者は互いに素。`[L-0013]` より $(X, \\tau)$ は正規（さらには $T_1$ も持つので $T_4$）ゆえ、Urysohn の補題がそのまま適用でき、$f_k(x) = 0$ かつ $f_k(X \\setminus U_k) \\subseteq \\{1\\}$ を満たす連続関数 $f_k : X \\to [0, 1]$ が存在する。\n  - 選択公理の点検：添字集合は可算集合 $\\mathbb{N}$ であり、非可算添字の選択は一切現れない。外側の選択は可算選択 $\\mathsf{AC}_\\omega$ で十分（Urysohn の補題自体は一般正規空間では $\\mathsf{DC}$ を要し、$U_k = X$ 分岐は排中律を用いるが、Lean の `Classical.choice` はこれらすべてを包含）。\n- **ステップ 4**：各 $k \\in \\mathbb{N}, y \\in X$ で $0 \\le 2^{-(k+1)} f_k(y) \\le 2^{-(k+1)}$、また $\\sum_{k=0}^\\infty 2^{-(k+1)} = \\frac{1/2}{1 - 1/2} = 1$。Weierstrass の $M$ 判定法（空間 $X$ に位相的仮定不要）により級数は $X$ 上で一様収束し、$s_N(y) = \\sum_{k=0}^N 2^{-(k+1)} f_k(y) \\in [0, 1]$ より極限も $f(y) \\in [0, 1]$ に入る。任意位相空間 $X$ から距離空間 $\\mathbb{R}$ への連続関数列の一様収束極限は連続であり、部分空間位相の普遍性より $f : X \\to [0, 1]$ は連続。誤りなし。\n- **ステップ 5（条件 1）**：全 $k \\in \\mathbb{N}$ で $f_k(x) = 0$ ゆえ $f(x) = 0$。逆に $y \\in X \\setminus \\{x\\}$（$X = \\{x\\}$ なら空に真）なら $\\bigcap_k U_k = \\{x\\}$ よりある $k_0 \\in \\mathbb{N}$ で $y \\notin U_{k_0}$、すなわち $y \\in X \\setminus U_{k_0}$ かつ $U_{k_0} \\subsetneq X$（選択は不要、単一の $y$ に対する存在除去）。ゆえに $f_{k_0}(y) = 1$、他項はすべて非負なので $N \\ge k_0$ に対し $s_N(y) \\ge 2^{-(k_0+1)}$、極限をとって $f(y) \\ge 2^{-(k_0+1)} > 0$。よって $f^{-1}(\\{0\\}) = \\{x\\}$。誤りなし。\n- **ステップ 6（条件 2）**：$X \\setminus O = \\emptyset$ なら空に真。$y \\in X \\setminus O$ なら全 $k \\in \\mathbb{N}$ で $U_k \\subseteq O \\subsetneq X$ かつ $y \\in X \\setminus U_k$ より $f_k(y) = 1$。したがって $f(y) = \\sum_{k=0}^\\infty 2^{-(k+1)} = 1$。よって $f(X \\setminus O) \\subseteq \\{1\\}$。誤りなし。\n- **ステップ 7（条件 3）**：$D_n = \\emptyset$ なら空に真。$n \\in \\mathbb{N}$ と $y \\in D_n$ に対し、全 $k \\ge n$ で $y \\in D_n \\subseteq X \\setminus U_k$（特に $U_k \\subsetneq X$）より $f_k(y) = 1$。$0 \\le k < n$ の項は非負ゆえ $N \\ge n$ に対し $s_N(y) \\ge \\sum_{k=n}^N 2^{-(k+1)}$。極限をとって\n  $$f(y) \\ge \\sum_{k=n}^\\infty 2^{-(k+1)} = 2^{-(n+1)} \\sum_{m=0}^\\infty 2^{-m} = \\frac{2^{-(n+1)}}{1 - 1/2} = 2^{-n}.$$\n  代表値：$n = 0 \\implies 2^0 = 1$（実際全 $k \\ge 0$ で $f_k(y) = 1$ より $f(y) = 1$）、$n = 1 \\implies 1/2$、$n = 2 \\implies 1/4$。値域が $[0, 1]$ より $f(D_n) \\subseteq [2^{-n}, 1]$。また $2^{-(n+1)} < 2^{-n} \\le 1$ より $[2^{-n}, 1] \\subseteq [2^{-(n+1)}, 1]$ が直ちに従う。\n\n### 4. 端点ケースと反例攻撃\n- $X = \\{x\\}$（必然的に $O = X, D_n = \\emptyset$）：$U_k = X, f_k \\equiv 0, f \\equiv 0$ で 3 条件すべて成立。\n- $X = \\{0, 1\\}$ 離散、$x = 0, O = X, D_0 = \\{1\\}, D_n = \\emptyset$ ($n \\ge 1$)：$U_k = \\{0\\}, f(0) = 0, f(1) = 1$ で成立。\n- $X = \\{0, 1\\}$ 離散、$x = 0, O = X, D_0 = \\emptyset, D_1 = \\{1\\}$、$G(\\{0\\}, 0) = X, G(\\{0\\}, k) = \\{0\\}$ ($k \\ge 1$)：$f_0 \\equiv 0, f_k(1) = 1$ ($k \\ge 1$) で $f(1) = 1/2 \\in [2^{-1}, 1]$ となり成立。\n- $X = \\mathbb{R}, x = 0, O = (-1, 1), D_n = \\{1/(n+1)\\}$（$\\bigcup_n D_n$ が $x$ に集積）：$D_0 = \\{1\\} \\subseteq X \\setminus O$ で $f(1) = 1$、各 $D_n$ 上で $f \\ge 2^{-n} \\to 0 = f(0)$ で矛盾なし。\n- $D_n$ と $D_m$ や $X \\setminus O$ が重なる場合：$f(y) = 1$ は全区間 $[2^{-n}, 1]$ に属するため矛盾なし。\n- 非第一可算・非距離化可能 $M_3$ 空間（CW ハリネズミ等）：第一可算性・距離化可能性を一切使用していないため成立。\n\n### 5. 判定の根拠\n依存台帳補題 `L-0002, L-0007, L-0013` を用いた全ステップと端点ケースに論理的誤り・計算ミスはなく、主張と証明も完全に一致している。ただし標準定理（Urysohn の補題、Weierstrass の $M$ 判定法・一様収束極限の連続性）および選択公理（`Classical.choice`）を未検証の外部前提として引用しているため、判定は **前提つき合格**（confidence: 0.95）とする。"
+}
