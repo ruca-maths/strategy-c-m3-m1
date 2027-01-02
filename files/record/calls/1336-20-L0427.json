@@ -1,0 +1,88 @@
+{
+ "status": "ok",
+ "decl": "Proj.L0427",
+ "stmt": "Proj.L0427.Stmt",
+ "stmt_file": "import Proj.Statements.L0188\n\n/-!\n# Statement of Lemma `L-0427` (`M₃` Spaces with Magnetic Open Bases)\n\nThis file states `Proj.L0427.Stmt`, corresponding to ledger lemma `L-0427`.\n\nFor a topological space `(X, τ)` and an assignment `ℬ : X → Set (Set X)`\n(`ℬ x` is the family `ℬ_x`):\n- `Proj.Aux.L0427.IsOpenMagneticBaseBasic ℬ` is (B1) every `B ∈ ℬ x` contains `x` and\n  is open, and (B2) every open `V` containing `x` contains some `B ∈ ℬ x` with `x ∈ B`;\n- `Proj.Aux.L0427.IsOpenMagneticBaseW ℬ` (type (W)) is (B1), (B2) and\n  (W) `Bx ∩ By ≠ ∅ → x ∈ closure By ∨ y ∈ closure Bx`;\n- `Proj.Aux.L0427.IsOpenMagneticBaseS ℬ` (type (S)) is (B1), (B2) and\n  (S) `Bx ∩ By ≠ ∅ → x ∈ By ∨ y ∈ Bx`;\n- `Proj.Aux.L0427.IsCPOpenNbhdBase x 𝒲` says that `𝒲` is a single closure-preserving\n  open neighborhood base of `x` (the property defining `C_CP(X)` in `L-0188`).\n\n`C_CP` is `Proj.Aux.L0188.CCP`, borrowed from the frozen statement file of `L-0188`.\n\nThe lemma states (with `X : Type`, per G0 decision; `X = ∅` allowed):\n1. If an `M₃` space `X` has an open magnetic base `ℬ` of type (W), then every `ℬ x` is\n   a single CP open neighborhood base of `x`, `C_CP(X) = X`, and `X` is `M₁`.\n2. If an `M₃` space `X` has an open magnetic base `ℬ` of type (S), then `C_CP(X) = X`,\n   `X` is `M₁`, and every subspace `Y : Set X` of `X` is `M₁`.\n\nLedger dependencies (used in the proof file): `L-0002`, `L-0005`, `L-0025`,\n`L-0026`, `L-0035`, `L-0188`.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0427\n\n/-- Conditions (B1) and (B2): for every `x`, each member of `ℬ x` is an open set\ncontaining `x`, and every open set containing `x` includes a member of `ℬ x`\ncontaining `x`. -/\ndef IsOpenMagneticBaseBasic {X : Type*} [TopologicalSpace X] (ℬ : X → Set (Set X)) : Prop :=\n  (∀ x : X, ∀ B ∈ ℬ x, x ∈ B ∧ IsOpen B) ∧\n  (∀ x : X, ∀ V : Set X, IsOpen V → x ∈ V → ∃ B ∈ ℬ x, x ∈ B ∧ B ⊆ V)\n\n/-- An open magnetic base of type (W): (B1), (B2), and whenever `Bx ∈ ℬ x` and\n`By ∈ ℬ y` intersect, `x ∈ closure By` or `y ∈ closure Bx`. -/\ndef IsOpenMagneticBaseW {X : Type*} [TopologicalSpace X] (ℬ : X → Set (Set X)) : Prop :=\n  IsOpenMagneticBaseBasic ℬ ∧\n  ∀ x y : X, ∀ Bx ∈ ℬ x, ∀ By ∈ ℬ y,\n    (Bx ∩ By).Nonempty → x ∈ closure By ∨ y ∈ closure Bx\n\n/-- An open magnetic base of type (S): (B1), (B2), and whenever `Bx ∈ ℬ x` and\n`By ∈ ℬ y` intersect, `x ∈ By` or `y ∈ Bx`. -/\ndef IsOpenMagneticBaseS {X : Type*} [TopologicalSpace X] (ℬ : X → Set (Set X)) : Prop :=\n  IsOpenMagneticBaseBasic ℬ ∧\n  ∀ x y : X, ∀ Bx ∈ ℬ x, ∀ By ∈ ℬ y,\n    (Bx ∩ By).Nonempty → x ∈ By ∨ y ∈ Bx\n\n/-- `𝒲` is a single closure-preserving open neighborhood base of `x`: a\nclosure-preserving family of open sets, each containing `x`, such that every open set\ncontaining `x` includes a member of `𝒲`. -/\ndef IsCPOpenNbhdBase {X : Type*} [TopologicalSpace X] (x : X) (𝒲 : Set (Set X)) : Prop :=\n  (∀ W ∈ 𝒲, IsOpen W) ∧\n  IsClosurePreserving 𝒲 ∧\n  (∀ W ∈ 𝒲, x ∈ W) ∧\n  (∀ O : Set X, IsOpen O → x ∈ O → ∃ W ∈ 𝒲, W ⊆ O)\n\nend Aux.L0427\n\nopen Aux.L0188 Aux.L0427 in\n/-- Ledger `L-0427`:\n(1) if an `M₃` space `X : Type` has an open magnetic base `ℬ` of type (W), then each\n`ℬ x` is a single CP open neighborhood base of `x`, `C_CP(X) = X`, and `X` is `M₁`;\n(2) if an `M₃` space `X : Type` has an open magnetic base `ℬ` of type (S), then\n`C_CP(X) = X`, `X` is `M₁`, and every subspace of `X` is `M₁`. -/\nabbrev L0427.Stmt : Prop :=\n  (∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ ℬ : X → Set (Set X), IsOpenMagneticBaseW ℬ →\n      (∀ x : X, IsCPOpenNbhdBase x (ℬ x)) ∧ CCP X = Set.univ ∧ IsM1 X) ∧\n  (∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ ℬ : X → Set (Set X), IsOpenMagneticBaseS ℬ →\n      CCP X = Set.univ ∧ IsM1 X ∧ ∀ Y : Set X, IsM1 ↥Y)\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` is `M₃` and `ℬ x = {univ}`\nis an open magnetic base of type (S) and of type (W). -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (ℬ : X → Set (Set X)),\n    Nonempty X ∧ IsM3 X ∧ Aux.L0427.IsOpenMagneticBaseS ℬ ∧\n      Aux.L0427.IsOpenMagneticBaseW ℬ := by\n  let : TopologicalSpace Unit := ⊥\n  have : DiscreteTopology Unit := ⟨rfl⟩\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  have hM3 : IsM3 Unit := by\n    refine ⟨⟨fun _ => hcl _⟩, fun U _ => U, fun U _ => ?_, fun _ _ _ _ h _ => h⟩\n    exact ⟨fun _ => isOpen_discrete _, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  have hbasic : Aux.L0427.IsOpenMagneticBaseBasic (fun _ : Unit => {Set.univ}) := by\n    refine ⟨fun _ B hB => ?_, fun x V _ hx => ⟨Set.univ, rfl, trivial, fun y _ => ?_⟩⟩\n    · rw [Set.mem_singleton_iff.mp hB]\n      exact ⟨trivial, isOpen_univ⟩\n    · exact Subsingleton.elim x y ▸ hx\n  refine ⟨Unit, inferInstance, fun _ => {Set.univ}, ⟨()⟩, hM3, ⟨hbasic, ?_⟩, ⟨hbasic, ?_⟩⟩\n  · intro x _ _ _ By hBy _\n    rw [Set.mem_singleton_iff.mp hBy]\n    exact Or.inl trivial\n  · intro x _ _ _ By hBy _\n    rw [Set.mem_singleton_iff.mp hBy]\n    exact Or.inl (subset_closure trivial)\n\nend Proj\n",
+ "proof_file": "import Proj.Statements.L0427\n\n/-!\n# Proof of Lemma `L-0427`\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0427`: `M₃` spaces with an open magnetic base of type (W) are `M₁` (and\n`C_CP(X) = X`); with type (S), every subspace is also `M₁`.\n\nLedger dependencies: `Proj.L0002`, `Proj.L0005`, `Proj.L0025`, `Proj.L0026`,\n`Proj.L0035`, `Proj.L0188` (to be brought in as private lemmas rather than by\nimporting other `Proj.Lemmas` files). -/\ntheorem L0427 : L0427.Stmt := by\n  sorry\n\nend Proj\n",
+ "aux_defs": [
+  "Proj.Aux.L0427.IsOpenMagneticBaseBasic",
+  "Proj.Aux.L0427.IsOpenMagneticBaseW",
+  "Proj.Aux.L0427.IsOpenMagneticBaseS",
+  "Proj.Aux.L0427.IsCPOpenNbhdBase"
+ ],
+ "correspondence": [
+  {
+   "informal": "族 {B_x}_{x∈X}, B_x ⊆ τ",
+   "lean": "ℬ : X → Set (Set X)（開性は (B1)）"
+  },
+  {
+   "informal": "(B1)(B2)",
+   "lean": "Aux.L0427.IsOpenMagneticBaseBasic"
+  },
+  {
+   "informal": "(W) 型の開いた magnetic 基",
+   "lean": "Aux.L0427.IsOpenMagneticBaseW（(B1)(B2) と閉包による条件）"
+  },
+  {
+   "informal": "(S) 型の開いた magnetic 基",
+   "lean": "Aux.L0427.IsOpenMagneticBaseS（x ∈ By ∨ y ∈ Bx）"
+  },
+  {
+   "informal": "各 B_x が x の単一 CP 開近傍基",
+   "lean": "∀ x, IsCPOpenNbhdBase x (ℬ x)（L-0188 の CCP の条件と同じ形）"
+  },
+  {
+   "informal": "C_CP(X) = X",
+   "lean": "Aux.L0188.CCP X = Set.univ"
+  },
+  {
+   "informal": "Type 0 の M_3 空間（X=∅ 可）",
+   "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →"
+  },
+  {
+   "informal": "magnetic 基を持つならば",
+   "lean": "∀ ℬ, IsOpenMagneticBaseW/S ℬ → …（存在の仮定をカリー化した同値な形）"
+  },
+  {
+   "informal": "M_1 空間",
+   "lean": "IsM1 X"
+  },
+  {
+   "informal": "(2) 任意の部分空間 (Y, τ_Y) が M_1",
+   "lean": "∀ Y : Set X, IsM1 ↥Y（部分空間位相）"
+  }
+ ],
+ "pitfalls": [
+  {
+   "item": "自然数の減算",
+   "result": "該当なし"
+  },
+  {
+   "item": "ゼロ除算",
+   "result": "該当なし"
+  },
+  {
+   "item": "Finset.range",
+   "result": "該当なし"
+  },
+  {
+   "item": "型強制",
+   "result": "対処済み: ↥Y は部分空間位相の型"
+  },
+  {
+   "item": "量化子の順序",
+   "result": "対処済み: ℬ ごとに全称。(1) の結論はすべての与えられた基について述べる"
+  },
+  {
+   "item": "暗黙の型クラス仮定",
+   "result": "対処済み: Nonempty や分離公理は追加していない"
+  },
+  {
+   "item": "空の場合",
+   "result": "対処済み: X=∅、ℬ x=∅ の扱いに追加の仮定なし（X の点 x では (B2) を V=univ に使い ℬ x は非空）"
+  }
+ ],
+ "nonvacuity": "示した（Unit の離散空間と ℬ x = {univ} が IsM3、(S) 型、(W) 型を満たす。Statements の example）",
+ "compile": "ok（build Proj.Lemmas.L0427 成功。警告は Defs.lean の module 案内と証明の sorry のみ）",
+ "return_reason": null
+}

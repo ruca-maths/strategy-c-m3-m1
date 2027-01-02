@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0033",
+  "round": "R21",
+  "lemma_id": "L-0188",
+  "provisional_id": "C-R15-03",
+  "decl": "Proj.L0188",
+  "stmt": "Proj.L0188.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0188.lean",
+  "proof_file": "lean/Proj/Lemmas/L0188.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0188.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R21 形式トラック。A_H・K_H・C_CP・E_¬CP の内部点での局所性と開部分空間への遺伝。c20（856）→ 盲目逆翻訳 c03（857、注釈を除いたコードだけを渡した）→ c04（858、一致 0.98）→ 凍結 → c21（859、2 反復、import は主張のファイルだけ）→ check.ps1 -Mode lemma で verified（3 モジュール）。Lean の証明は正則性だけを使い、T1 と L-0004 は使っていない。補助定義 Proj.Aux.L0188.AH・KH・CCP・ENotCP は、後の補題の主張でも再利用できる。"
+}

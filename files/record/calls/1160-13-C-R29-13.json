@@ -1,0 +1,25 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の結論(各 n での疎性と、和の痩せ性)は主張と一致する。仮定の追加、量化子の変更はない。主張に書かれた mosaical、σ-mosaical の定義は、C-R29-12 の主張文にある定義と一致する。",
+  "verdict": "前提つき合格",
+  "confidence": 0.97,
+  "issues": [
+    {
+      "location": "段 2「相対閉集合の可算和なので、ある k で … 空でない開集合 V' を含む」",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "主張では Baire 空間を「可算個の稠密開集合の共通部分が稠密」で定義しているが、段 2 は「空でない Baire 空間が閉集合の可算和なら、どれかが内部をもつ」という形で使い、言い換えを書いていない。検証者が補った内容: どの V∩Φ^{-1}(C_k) も V での内部が空なら、V での補集合は全て V の稠密開集合で、その共通部分は V で稠密、V≠∅ なので空でない。一方 V=⋃_k(V∩Φ^{-1}(C_k)) より共通部分は空で、矛盾する。結論に影響はない。",
+      "counterexample": null,
+      "suggested_fix": "段 2 に「さもなければ補集合 V∖Φ^{-1}(C_k) は V の稠密開集合の可算族で、共通部分が空になり、V≠∅ が Baire であることに反する」と一行加える。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "C-R29-13", "verdict": "前提つき合格", "confidence": 0.97 }
+  ],
+  "unverified_premises": [
+    "C-R29-12(同じラウンドの候補。使うのは (1) の「mosaical ならば閉集合列 (C_k) がある」の向きだけ。この向きは details で検証者が独立に導いたが、候補 C-R29-12 の証明そのものは見ていない)"
+  ],
+  "most_suspicious_step": "段 2(O_n の稠密性。Baire 性を使う唯一の段)。確かめた結果、正しい。",
+  "details": "## 各段の検査\n\n**段 1**: [C-R29-12](1) の適用。(1) に仮定はなく、$X$ は任意の位相空間でよいので適用できる。使う向きは次のように直接導ける。$\\mathcal F=\\bigcup_k\\mathcal F_k$ を定義の被覆とし、$C_k:=\\bigcup\\mathcal F_k$ とおく。離散族は局所有限なので、閉集合の族の和 $C_k$ は閉である。$x\\in C_k$ に対し、$\\mathcal F_k$ の高々 1 個の元としか交わらない開近傍 $O$ をとると、$O\\cap C_k$ は $x$ を含む 1 つの $F\\in\\mathcal F_k$ に含まれ、$\\tau_n$ はその上で定数である。$\\mathcal F_k$ が空なら $C_k=\\emptyset$ で問題ない。\n\n**段 2**: 開部分空間が Baire であることを確かめた。$V$ が開、$D_i$ が $V$ の稠密開集合なら、$D_i\\cup(Y\\setminus\\operatorname{cl}V)$ は $Y$ の稠密開集合で、共通部分は $Y$ で稠密、$V$ と交わらせると $\\bigcap_iD_i$ が $V$ で稠密になる。$\\Phi$ の連続性から $\\Phi^{-1}(C_k)$ は閉。被覆 $V=\\bigcup_k(V\\cap\\Phi^{-1}(C_k))$ は $X=\\bigcup_kC_k$ から従う。Baire 性の言い換えは issues に記した。$V'$ は $V$ で開、$V$ は $Y$ で開なので $V'$ は $Y$ で開であり、$V'\\subseteq\\operatorname{int}_Y\\Phi^{-1}(C_k)\\subseteq O_n$。よって $V\\cap O_n\\supseteq V'\\neq\\emptyset$。\n\n**段 3**: $\\Phi(y)\\in C_k$ なので、局所定数性から $O$ がとれる。$N$ は開で $y\\in N$。$y'\\in N$ なら $\\Phi(y')\\in O\\cap C_k$。$\\tau_n(\\Phi(y'))=\\tau_n(\\Phi(y))$ は、全ての $A\\in\\mathcal A_n$ について同時に $y'\\in\\Phi^{-1}(A)\\iff y\\in\\Phi^{-1}(A)$ を意味する。$N\\subseteq\\Phi^{-1}(A)$ なら $y\\in\\operatorname{int}$、$N\\cap\\Phi^{-1}(A)=\\emptyset$ なら $y\\notin\\operatorname{cl}$ で、どちらでも $y\\notin\\operatorname{Bd}_Y\\Phi^{-1}(A)$。$N$ が $A$ によらないことが、和をとっても成り立つ理由である。$A$ の開性は使っていない。\n\n**段 4**: $Y\\setminus O_n$ は閉で、$O_n$ が稠密なので内部は空。左辺の閉包もこれに含まれるので、左辺は疎。$\\mathcal A=\\bigcup_n\\mathcal A_n$ より全体の和は $n$ ごとの和の可算和で、痩せている。\n\n## 端の場合\n\n- $Y=\\emptyset$: $O_n=\\emptyset$ は稠密で、結論は自明。段 2 は空でない $V$ だけを扱うので問題ない。\n- $X=\\emptyset$: $Y=\\emptyset$ となり、上と同じ。\n- $\\mathcal A_n=\\emptyset$: 和は空集合で疎。\n- $A=\\emptyset$、$A=X$: 境界は空。\n- $Y$ が 1 点、または $y$ が孤立点: $O_n$ は稠密開集合なので全ての孤立点を含み、孤立点は境界に入らない。実際、孤立点はどの部分集合の境界にも入らないので整合する。\n- 量化子の順序: $n$ を固定してから $C_k$、$V$、$k$ の順に選んでおり、入れ替えはない。\n\n## 攻撃(仮定を外したとき)\n\n- 「$\\mathcal A_n$ が mosaical」を外す: 段 1 が壊れる。$X=Y=\\mathbb R$、$\\Phi=\\mathrm{id}$、$\\mathcal A_0$ を全ての 1 点集合の族とすると、境界の和は $\\mathbb R$ で、結論は偽になる。\n- 「$Y$ が Baire」を外す: 段 2 が壊れる。$X=Y=\\mathbb Q$、$\\Phi=\\mathrm{id}$、$\\mathcal A_0$ を全ての 1 点集合の族とすると、1 点集合による可算閉被覆で $\\mathcal A_0$ は mosaical だが、境界の和は $\\mathbb Q$ で疎でない。\n- 「$\\Phi$ が連続」を外す: 段 2 の $\\Phi^{-1}(C_k)$ の閉性と、段 3 の $N$ の開性が壊れる。$X=\\{0,1\\}$(離散)、$Y=\\mathbb R$、$\\Phi=1_{\\mathbb Q}$、$\\mathcal A_0=\\{\\{1\\}\\}$ とすると、境界は $\\mathbb R$ で結論は偽になる。\n- 「$\\mathcal A$ が可算個の層の和」を外す: 段 4 の可算和が壊れる(痩せ性だけに使う。各 $n$ の疎性には使わない)。\n- 未使用の仮定はない。\n\n全ての仮定の下での反例は見つからなかった。\n\n## 判定の理由\n\n全ての段を確かめ、誤りはなかった。C-R29-12 は同じラウンドの候補で、その証明の全文は確かめていないため、「合格」ではなく「前提つき合格」とする。"
+}

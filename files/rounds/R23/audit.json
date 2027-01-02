@@ -1,0 +1,580 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R23-01",
+      "source": "R23-P1/D-L3",
+      "statement": "位相空間は `Type 0` のものとする（`SPEC.md` §10）。$\\mathfrak S$ を、$M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）$F$ であって、clopen 集合からなる開基を持つ距離空間 $Z$ への連続単射 $F\\to Z$ が存在するもの全体とする。このとき任意の $M_3$ 空間 $X$（$X=\\emptyset$ を許す）に対し、$F\\in\\mathfrak S$ と写像 $\\pi:F\\to X$ で、$\\pi$ が連続な閉全射、各ファイバー $\\pi^{-1}(x)$ がコンパクト、かつ既約（$F$ の任意の真閉部分集合 $E$ に対し $\\pi(E)\\neq X$）であるものが存在する。（$F$ 自身が clopen 開基を持つとは主張しない。）",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間である（$X=\\emptyset$ を許す）。"
+      ],
+      "depends_on": [
+        "L-0005",
+        "L-0013",
+        "L-0024",
+        "L-0035"
+      ],
+      "proof": "$X=\\emptyset$ なら $F=\\emptyset$ でよい。以下 $X\\neq\\emptyset$ とする。\n\n【A: 距離空間への連続単射】\n1. [L-0035] により、$\\sigma$-離散閉ネットワーク $\\bigcup_{r\\in\\mathbb N}\\mathcal N_r$（各 $\\mathcal N_r$ は離散閉族）をとる。\n2. [L-0024] により、各 $r$ に離散開族 $\\{U_N:N\\in\\mathcal N_r\\}$ で $N\\subseteq U_N$ となるものがある。\n3. [L-0013] より $X$ は完全正規である。完全正規空間の閉集合は零集合である［標準］ので、$g_N:X\\to[0,1]$ を $g_N^{-1}(0)=N$ となる連続関数とし、Urysohn の補題で $\\varphi_N:X\\to[0,1]$ を $N$ 上 $1$、$X\\setminus U_N$ 上 $0$ にとる。$f_N:=\\min(1-g_N,\\varphi_N)$ は連続で、$f_N^{-1}(1)=N$、かつ $U_N$ の外で $0$ である。\n4. $J_r$ を、$\\mathcal N_r$ を足の添字とする距離ハリネズミとする。点は中心 $0$ と $(N,t)$（$t\\in(0,1]$）で、距離は同じ足なら $|t-t'|$、異なる足なら $t+t'$、中心と $(N,t)$ の間は $t$ である。\n5. $h_r:X\\to J_r$ を、$x\\in U_N$ かつ $f_N(x)>0$ なら $h_r(x)=(N,f_N(x))$、それ以外は $0$ と定める（$U_N$ は互いに素なので定義できる）。各点は高々 1 つの $U_N$ と交わる開近傍 $O$ を持つ。$O$ 上で $h_r$ は、$f_N$ と $[0,1]$ の足への等長埋め込み（$0\\mapsto 0$）の合成であるか、定値 $0$ である。よって $h_r$ は連続である。\n6. $h:=(h_r)_r:X\\to\\prod_r J_r$ は連続で、行き先は距離化可能である。$x\\neq y$ なら、開集合 $X\\setminus\\{y\\}$ に対し $x\\in N\\subseteq X\\setminus\\{y\\}$ となる $N\\in\\mathcal N_r$ がある。$h_r(x)=(N,1)$ であり、$h_r(y)=(N,1)$ なら $f_N(y)=1$、すなわち $y\\in N$ となるので矛盾する。よって $h$ は単射である。$M:=h(X)$ に部分距離 $d$ を入れると、$h:X\\to M$ は連続全単射である（同相とは限らない）。\n\n【B: 零次元距離空間からの完全写像】\n7. 各 $n$ で、直径 $\\le 2^{-n}$ の空でない閉集合からなる $M$ の局所有限被覆 $\\{F_{n,\\lambda}:\\lambda\\in\\Lambda_n\\}$ をとる（半径 $2^{-n-2}$ の開球の被覆に、距離空間のパラコンパクト性（Stone の定理）を使って局所有限開細分をとり、閉包をとる）。\n8. $\\Lambda_n$ に離散位相を入れ、$Z:=\\{\\lambda\\in\\prod_n\\Lambda_n:\\bigcap_n F_{n,\\lambda_n}\\neq\\emptyset\\}$ を積の部分空間とする。$Z$ は距離化可能で、長さ $k$ の始切片を指定した筒 $[s]=\\{\\lambda\\in Z:\\lambda|_k=s\\}$ が clopen 開基をなす。\n9. $g(\\lambda)$ を $\\bigcap_n F_{n,\\lambda_n}$ の唯一の点とする（直径が $0$ に収束する）。被覆性より $g:Z\\to M$ は全射である。$\\lambda'|_{n+1}=\\lambda|_{n+1}$ なら $d(g\\lambda',g\\lambda)\\le 2^{-n}$ なので $g$ は連続である。\n10. $\\Lambda_n(m):=\\{\\lambda\\in\\Lambda_n:m\\in F_{n,\\lambda}\\}$ は空でない有限集合で、$g^{-1}(m)=\\prod_n\\Lambda_n(m)$ はコンパクトである。\n11. $g$ は閉写像である。$A\\subseteq Z$ を閉集合、$m\\in\\operatorname{cl}g(A)$ とし、$a^k\\in A$ を $g(a^k)\\to m$ となるようにとる。局所有限な閉族なので、各 $n$ に $m$ の近傍 $N_n$ で、$N_n$ と交わる $F_{n,\\lambda}$ がすべて $m$ を含むものがある。大きい $k$ では $g(a^k)\\in N_n\\cap F_{n,a^k_n}$ なので $a^k_n\\in\\Lambda_n(m)$ である。対角線論法により、各座標がいずれ一定値 $\\sigma_n\\in\\Lambda_n(m)$ になる部分列がとれる。10 より $\\sigma\\in Z$、$g(\\sigma)=m$。部分列は $\\sigma$ に収束するので $\\sigma\\in A$ であり、$m\\in g(A)$。\n\n【C: $X\\times Z$ は $M_3$】\n12. $X\\times Z$ は $T_1$ である。$S_X$ を $X$ の層化（開集合 $U$ に対し $U=\\bigcup_j S_X(U,j)=\\bigcup_j\\operatorname{cl}S_X(U,j)$、$U$ について単調）とする。開集合 $W\\subseteq X\\times Z$ と空でない筒 $[s]$ に対し、$W_s$ を $O\\times[s]\\subseteq W$ となる開集合 $O\\subseteq X$ 全体の和とする。$S(W,k,j):=\\bigcup_{|s|=k,\\,[s]\\neq\\emptyset}S_X(W_s,j)\\times[s]$ とおく。\n13. 長さ $k$ の空でない筒は $Z$ の開分割なので、$\\operatorname{cl}S(W,k,j)=\\bigcup_s\\operatorname{cl}S_X(W_s,j)\\times[s]\\subseteq W$。$(x,z)\\in W$ なら、ある $k$ と開集合 $O$ で $(x,z)\\in O\\times[z|_k]\\subseteq W$ なので、$x\\in W_{z|_k}$ であり、ある $j$ で $(x,z)\\in S(W,k,j)$。よって $W=\\bigcup_{k,j}S(W,k,j)=\\bigcup_{k,j}\\operatorname{cl}S(W,k,j)$。$W\\subseteq W'$ なら $W_s\\subseteq W'_s$ なので単調である。$(k,j)$ を $\\mathbb N$ で番号づければ $X\\times Z$ の層化になる。\n\n【D: 引き戻し】\n14. $Y:=\\{(x,z)\\in X\\times Z:h(x)=g(z)\\}$ とする。$M$ はハウスドルフなので $Y$ は閉で、[L-0005] より $M_3$ である。$h$ が単射なので、第 2 射影 $Y\\to Z$ は連続単射である。\n15. 第 1 射影 $p:Y\\to X$ は、$g$ の全射性から全射で、ファイバー $\\{x\\}\\times g^{-1}(h(x))$ はコンパクトである。\n16. $p$ は閉写像である。$A\\subseteq Y$ を閉集合、$x\\notin p(A)$ とし、$K:=g^{-1}(h(x))$（空でないコンパクト集合）とする。$\\{x\\}\\times K$ の有限個の開の箱 $U_i\\times V_i$ で、$Y$ との交わりが $A$ と交わらず、$x\\in U_i$、$K\\subseteq\\bigcup_i V_i=:V$ となるものがある。$U:=\\bigcap_i U_i$ とする。$g$ は閉なので $G:=M\\setminus g(Z\\setminus V)$ は $h(x)$ の開近傍で、$g^{-1}(G)\\subseteq V$。$(x',z')\\in Y$ で $x'\\in U\\cap h^{-1}(G)$ なら $z'\\in V$ なので、ある $i$ で $(x',z')\\in U_i\\times V_i$ となり、$(x',z')\\notin A$。よって $x\\notin\\operatorname{cl}p(A)$。\n\n【E: 既約化】\n17. $\\mathfrak F:=\\{E\\subseteq Y:E\\text{ は閉},\\ p(E)=X\\}$ は $Y$ を含む。$\\mathfrak F$ の空でない鎖 $\\{E_\\alpha\\}$ と $x\\in X$ について、$E_\\alpha\\cap p^{-1}(x)$ はコンパクト集合の空でない閉部分集合の鎖なので、共通部分は空でない。よって $\\bigcap_\\alpha E_\\alpha\\in\\mathfrak F$。\n18. Zorn の補題により $\\mathfrak F$ の極小元 $F$ がある。$F$ は [L-0005] より $M_3$ で、第 2 射影の制限が $Z$ への連続単射なので $F\\in\\mathfrak S$。$\\pi:=p|_F$ は連続な閉全射で、ファイバーはコンパクトである。$F$ の真閉部分集合は $Y$ でも閉なので、極小性より $X$ の全体には写らない。よって $\\pi$ は既約である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ParacompactSpace",
+          "PerfectlyNormalSpace",
+          "IsProperMap / IsClosedMap",
+          "PiNat 型の積位相",
+          "Zorn の補題",
+          "距離ハリネズミ（代わりに ℓ¹(𝒩_r) への写像 x ↦ (f_N(x))_N でもよい）"
+        ],
+        "difficulty": "L",
+        "split": "(i) M_3 空間は距離化可能な粗い位相を持つ（手順 1–6）。(ii) 距離空間は clopen 開基を持つ距離空間の完全像である（手順 7–11）。(iii) M_3 空間と零次元距離空間の積は M_3（手順 12–13）。(iv) 引き戻しと Zorn による既約化（手順 14–18）。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-02",
+      "source": "R23-P1/D-L4",
+      "statement": "位相空間は `Type 0` のものとする。$\\mathfrak S$ を、clopen 開基を持つ距離空間への連続単射を持つ $M_3$ 空間全体とし、$A_H$ は [L-0188] の定義による。次の 3 命題は互いに同値である。(a) 全ての $M_3$ 空間は $M_1$ 空間である（`SPEC.md` §1 の肯定命題）。(b) 全ての $Y\\in\\mathfrak S$ は $M_1$ 空間である。(c) 空でない全ての $Y\\in\\mathfrak S$ で $A_H(Y)\\neq\\emptyset$。さらに (a) が偽ならば、空でない $C\\in\\mathfrak S$ で、$A_H(C)=\\emptyset$ かつ $C$ の空でない全ての開部分空間が第一類（それ自身の中で）であるものが存在する。（(a)〜(c) のどれが成り立つかは主張しない。）",
+      "hypotheses": [
+        "仮定のない同値である（位相空間は `Type 0`）。"
+      ],
+      "depends_on": [
+        "C-R23-01",
+        "L-0002",
+        "L-0005",
+        "L-0160",
+        "L-0188",
+        "L-0236",
+        "L-0281",
+        "L-0285"
+      ],
+      "proof": "1. $\\mathfrak S$ は部分空間で閉じる。$M_3$ 性は [L-0005] により、連続単射は制限できる。\n2. (a)⇒(b) は $\\mathfrak S$ の元が $M_3$ 空間であることによる。\n3. (b)⇒(a)：$X$ を $M_3$ 空間とする。C-R23-01 により、$F\\in\\mathfrak S$ と既約な完全写像（連続閉全射でファイバーがコンパクト）$\\pi:F\\to X$ がある。(b) より $F$ は $M_1$ なので、[L-0160](1) より $X$ は $M_1$ である。\n4. (b)⇒(c)：空でない $Y\\in\\mathfrak S$ は $M_1$ なので、[L-0281](1) より $K_H(Y)=\\emptyset$、すなわち $A_H(Y)=Y\\neq\\emptyset$。\n5. (a) が偽であるとする。3 の対偶より $M_1$ でない $Y\\in\\mathfrak S$ がある。[L-0281](1) より $s\\in K_H(Y)$ があり、[L-0285](1) より閉集合 $C\\subseteq Y$ で $s\\in C$、$A_H(C)=\\emptyset$ となるものがある。1 より $C\\in\\mathfrak S$ で、$C\\neq\\emptyset$。\n6. (c)⇒(a)：(a) が偽なら 5 の $C$ が (c) に反する。2〜4 と合わせて (a)、(b)、(c) は同値である。\n7. 追加の主張：$U$ を $C$ の空でない開部分空間とする。$C$ は [L-0002] より $T_3$ なので、[L-0188](3) より $A_H(U)=A_H(C)\\cap U=\\emptyset$。$U$ は [L-0005] より $M_3$ なので、[L-0236](1) より $U$ は第一類である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0285",
+        "relation": "より強い",
+        "proposal": "L-0285(3) は「P ⇔ 空でない全ての M_3 空間 Y で A_H(Y)≠∅」。本候補は検査すべき空間を部分クラス 𝔖 に絞る点が新しい。別の補題として登録し、L-0285(3) と相互参照する。草稿の D-L5 はここに統合した。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "部分空間位相",
+          "連続単射",
+          "第一類集合（IsMeagre）"
+        ],
+        "difficulty": "S",
+        "split": "依存補題（C-R23-01、L-0160、L-0281、L-0285）が形式化された後の短い合成。(a)⇔(b) は C-R23-01 と L-0160 だけで先に形式化できる。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-03",
+      "source": "R23-P1/D-L1",
+      "statement": "位相空間は `Type 0` のものとする。$\\mathfrak C_0$ を、clopen 集合からなる開基を持つ $M_3$ 空間の全体とし、$A_H$ は [L-0188] の定義による。(1) 次の 2 命題は同値である。(a) 全ての $X\\in\\mathfrak C_0$ は $M_1$ 空間である。(b) 空でない全ての $X\\in\\mathfrak C_0$ で $A_H(X)\\neq\\emptyset$。(2) (a) が偽ならば、空でない $C\\in\\mathfrak C_0$ で次を満たすものが存在する。$A_H(C)=\\emptyset$。$C$ の空でない全ての開部分空間は第一類である。$C$ のどの点も可算な近傍基を持たない（とくに $C$ は孤立点を持たない）。（(a) の真偽は主張しない。）",
+      "hypotheses": [
+        "仮定のない同値と含意である（位相空間は `Type 0`）。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0236",
+        "L-0281",
+        "L-0285"
+      ],
+      "proof": "1. $\\mathfrak C_0$ は部分空間で閉じる。$M_3$ 性は [L-0005] による。$\\mathcal B$ が $X$ の clopen 開基なら、$\\{B\\cap Y:B\\in\\mathcal B\\}$ は $Y$ の clopen 開基である。\n2. (a)⇒(b)：空でない $X\\in\\mathfrak C_0$ は $M_1$ なので、[L-0281](1) より $A_H(X)=X\\neq\\emptyset$。\n3. (a) が偽であるとし、$X\\in\\mathfrak C_0$ を $M_1$ でないものとする。[L-0281](1) より $s\\in K_H(X)$ があり、[L-0285](1) より閉集合 $C\\ni s$ で $A_H(C)=\\emptyset$ となるものがある。1 より $C\\in\\mathfrak C_0$ で、$C\\neq\\emptyset$。\n4. (b)⇒(a)：(a) が偽なら 3 の $C$ が (b) に反する。\n5. 3 の $C$ の空でない開部分空間 $U$ をとる。$C$ は [L-0002] より $T_3$ なので、[L-0188](3) より $A_H(U)=A_H(C)\\cap U=\\emptyset$。$U$ は [L-0005] より $M_3$ なので、[L-0236](1) より第一類である。\n6. $a\\in C$ が可算な近傍基を持つとし、減少する開近傍基 $O_0\\supseteq O_1\\supseteq\\cdots$ をとる。$\\{O_n\\}$ は CP である。添字集合 $J\\neq\\emptyset$ について $\\bigcup_{n\\in J}O_n=O_{\\min J}$ であり、$J=\\emptyset$ の場合は自明だからである。各 $O_n$ は $a$ を含むので、この族は $a\\in A_H(C)$ を示し、$A_H(C)=\\emptyset$ に反する。孤立点は可算な近傍基を持つので、$C$ に孤立点はない。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0285",
+        "relation": "より弱い",
+        "proposal": "(1) は L-0285(2) を部分空間で閉じたクラス C_0 に適用した系で、(2) は L-0285(1)、L-0236(1)、L-0188(3) の合成である。数学的な新規性は小さい。零次元版の目標 T を台帳から直接参照したい場合だけ系として登録し、不要なら落としてよい。草稿の D-L2 はここに統合した。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "TopologicalSpace.IsTopologicalBasis",
+          "IsClopen",
+          "第一可算性（nhds の可算基）",
+          "IsMeagre"
+        ],
+        "difficulty": "S",
+        "split": "clopen 開基の遺伝と (1) を先に形式化し、(2) は L-0236 の形式化後に追加する。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-06",
+      "source": "R23-P2/D-L1",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$O\\subseteq X$ を開集合（$O=\\emptyset$ を許す）とし、$\\partial O:=\\overline O\\setminus O$（閉包は $X$ でとる）とおく。このとき、部分空間 $O$ の閉かつ離散な部分集合 $D\\subseteq O$ で $\\overline D=D\\cup\\partial O$ を満たすものが存在する。さらに、$D$ の各点は部分空間 $D\\cup\\partial O$ の孤立点であり、$D$ は $D\\cup\\partial O$ で稠密である。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間",
+        "$O$ は $X$ の開集合"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0013",
+        "L-0035",
+        "L-0170"
+      ],
+      "proof": "1. $O=\\emptyset$ なら $\\partial O=\\emptyset$ なので $D=\\emptyset$ でよい。以下 $O\\neq\\emptyset$ とする。\n2. 点版の作用素を作る。$H$ を [L-0013] の単調正規作用素とする。互いに素な閉集合 $A,B$ に $H'(A,B):=H(A,B)\\setminus\\overline{H(B,A)}$ とおく。これは開集合で、$H$ の単調性から $A$ について増大し $B$ について減少する。また定義から $H'(A,B)\\cap H'(B,A)=\\emptyset$ である。開集合 $U$ と $x\\in U$ に $\\mu(x,U):=H'(\\{x\\},X\\setminus U)$ とおく（$\\{x\\}$ は [L-0002] の $T_1$ 性より閉）。\n3. (μ1) $x\\in\\mu(x,U)\\subseteq U$ である。[L-0013](i) より $\\{x\\}\\subseteq H(\\{x\\},X\\setminus U)\\subseteq U$ であり、$\\overline{H(X\\setminus U,\\{x\\})}\\subseteq X\\setminus\\{x\\}$ だから $x$ は除かれない。\n4. (μ2) $\\mu(x,U)\\cap\\mu(y,V)\\neq\\emptyset$ ならば $x\\in V$ または $y\\in U$ である。$x\\notin V$ かつ $y\\notin U$ とする。$x\\in U$、$y\\in V$ より $x\\neq y$ である。$\\{y\\}\\subseteq X\\setminus U$ と単調性より $\\mu(x,U)\\subseteq H'(\\{x\\},\\{y\\})$、$\\{x\\}\\subseteq X\\setminus V$ より $\\mu(y,V)\\subseteq H'(\\{y\\},\\{x\\})$。右辺どうしは互いに素なので、交わりは空である。\n5. 部分空間 $O$ は $M_3$ [L-0005] なので $T_1$ [L-0002] で、$\\sigma$-離散な閉ネットワークを持つ [L-0035]。$d\\in O$ に対し $N_d:=\\mu(d,X\\setminus\\partial O)\\cap O$ とおく（$d\\in O\\subseteq X\\setminus\\partial O$）。$N_d$ は $O$ での $d$ の開近傍である。[L-0170] より、$O$ で閉離散な $D\\subseteq O$ で $\\bigcup_{d\\in D}N_d=O$ となるものがある。\n6. $\\partial O\\subseteq\\overline D$：$s\\in\\partial O$ と $s$ を含む開集合 $Q$ をとる。$s\\in\\overline O$ より $a\\in\\mu(s,Q)\\cap O$ がある。5 より $a\\in N_d$ となる $d\\in D$ がある。$a\\in\\mu(s,Q)\\cap\\mu(d,X\\setminus\\partial O)$ なので、(μ2) より $s\\in X\\setminus\\partial O$ または $d\\in Q$。前者は偽だから $d\\in Q$。\n7. $\\overline D\\subseteq D\\cup\\partial O$：$\\overline D\\subseteq\\overline O$ であり、$D$ は $O$ で閉だから $\\overline D\\cap O=D$。\n8. 6、7 と $D\\subseteq\\overline D$ より $\\overline D=D\\cup\\partial O$。$d\\in D$ には、$D$ の離散性より開集合 $Q\\subseteq O$ で $Q\\cap D=\\{d\\}$ となるものがあり、$Q\\cap\\partial O=\\emptyset$。よって $d$ は $D\\cup\\partial O$ の孤立点である。稠密性は $\\overline D=D\\cup\\partial O$ から従う。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0277",
+        "relation": "より強い",
+        "proposal": "L-0277(1) は $A$ の閉包の 1 点 $s$ について離散な稠密部分を持つ閉部分空間を作る。本補題は開集合 $O$ の境界全体を一度に極限点にする点が新しい（L-0277(1) の開集合 $G$ に関する性質は含まないので、置き換えではなく別登録）。(μ1)(μ2) は L-0263(1) に点型作用素として既にあるので、そちらを引用して 2〜4 を省いてもよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "IsOpen",
+          "closure",
+          "Set.diff",
+          "部分空間位相",
+          "DiscreteTopology"
+        ],
+        "difficulty": "M",
+        "split": "先に L-0170 の前半（開近傍割当を閉離散集合の点で被覆する）と L-0035 を使える形にする。点型作用素 (μ1)(μ2) を別補題にし、本体はステップ 5〜8 とする。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-07",
+      "source": "R23-P2/D-L2",
+      "statement": "$Y$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$M\\subseteq Y$ を空でない閉集合とし、$Y\\setminus M$ の全ての点が $Y$ の孤立点であるとする。このとき、連続写像 $r:Y\\to M$（$M$ は部分空間位相）で $r|_M=\\mathrm{id}_M$ を満たすものが存在する。",
+      "hypotheses": [
+        "$Y$ は $M_3$ 空間",
+        "$M$ は $Y$ の空でない閉集合",
+        "$Y\\setminus M$ の各点は $Y$ の孤立点"
+      ],
+      "depends_on": [
+        "L-0007"
+      ],
+      "proof": "1. $G$ を $Y$ に対する [L-0007] の写像とする。$y_0\\in M$ を固定する。$y\\in M$ には $r(y):=y$ とする。\n2. $d\\in Y\\setminus M$ に対し $N_d:=\\{n\\in\\mathbb N:\\exists y\\in M,\\ d\\in G(\\{y\\},n)\\}$ とおく（$M_3$ 空間は $T_1$ なので $\\{y\\}$ は閉）。[L-0007](3) より $M=\\bigcap_nG(M,n)$ なので、$d\\notin G(M,n_0)$ となる $n_0$ がある。[L-0007](1)(2) より、$n\\ge n_0$ と $y\\in M$ について $G(\\{y\\},n)\\subseteq G(M,n)\\subseteq G(M,n_0)$。よって $N_d$ は上に有界である。\n3. $N_d\\neq\\emptyset$ なら $n(d):=\\max N_d$ とし、$d\\in G(\\{y\\},n(d))$ となる $y\\in M$ を選んで $r(d):=y$ とする（選択公理）。$N_d=\\emptyset$ なら $r(d):=y_0$ とする。\n4. $Y\\setminus M$ の点は孤立点なので、そこでの連続性は自明である。\n5. $x\\in M$ での連続性。$W$ を $x$ を含む $M$ の開集合とし、$W=\\tilde W\\cap M$（$\\tilde W$ は $Y$ の開集合）と書く。$F:=M\\setminus W$ は $Y$ の閉集合で $x\\notin F$。[L-0007](3) より $x\\notin\\overline{G(F,N)}$ となる $N$ がある。$Q:=(G(\\{x\\},N)\\cap\\tilde W)\\setminus\\overline{G(F,N)}$ は $x$ の開近傍である。\n6. $z\\in Q\\cap M$ なら $r(z)=z\\in\\tilde W\\cap M=W$。\n7. $d\\in Q\\setminus M$ とする。$d\\in G(\\{x\\},N)$ より $N\\in N_d$ なので $n(d)\\ge N$。$y:=r(d)$ は [L-0007](1) より $d\\in G(\\{y\\},n(d))\\subseteq G(\\{y\\},N)$ を満たす。$y\\in F$ なら [L-0007](2) より $G(\\{y\\},N)\\subseteq G(F,N)$ となり、$d\\in Q$ に反する。$y\\in M$ だから $y\\in W$。\n8. 以上より $r(Q)\\subseteq W$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousAt",
+          "IsClosed",
+          "部分空間位相",
+          "Nat の有界集合の最大値 (Nat.findGreatest など)",
+          "Classical.choose"
+        ],
+        "difficulty": "S",
+        "split": "r の定義（N_d の有界性）と、M の点での連続性の 2 補題。依存 L-0007 は形式検証済み。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-08",
+      "source": "R23-P2/D-L3",
+      "statement": "$Y$ を位相空間、$M\\subseteq Y$ を部分空間位相を持つ部分集合で、$Y\\setminus M$ の全ての点が $Y$ の孤立点であるものとし、$r:Y\\to M$ を $r|_M=\\mathrm{id}_M$ を満たす連続写像とする。点 $p$ の CP 開近傍基とは、開集合の閉包保存族（任意の部分族で、和の閉包が閉包の和に等しい族）で、全ての元が $p$ を含み、$p$ の任意の開近傍がある元を含むものをいう。このとき、$p\\in M$ が部分空間 $M$ で CP 開近傍基を持てば、$p$ は $Y$ でも CP 開近傍基を持つ。",
+      "hypotheses": [
+        "$Y$ は位相空間（分離公理は不要）",
+        "$Y\\setminus M$ の各点は $Y$ の孤立点",
+        "$r:Y\\to M$ は連続で $M$ 上恒等",
+        "$p\\in M$ は $M$ で CP 開近傍基を持つ"
+      ],
+      "depends_on": [],
+      "proof": "1. $\\mathcal V$ を $M$ における $p$ の CP 開近傍基とし、$\\mathcal U:=\\{r^{-1}(V)\\cap G:V\\in\\mathcal V,\\ G \\text{ は } Y \\text{ の開集合で } V\\subseteq G\\}$ とおく。\n2. 各元は $Y$ の開集合である。$r|_M=\\mathrm{id}$ と $V\\subseteq G$ より $V\\subseteq r^{-1}(V)\\cap G$。特に各元は $p$ を含む。\n3. 近傍基であること：$W$ を $p$ の $Y$ での開近傍とする。$V\\in\\mathcal V$ を $V\\subseteq W\\cap M$ ととり、$G:=W$ とすると、$r^{-1}(V)\\cap W\\in\\mathcal U$ は $W$ に含まれる。\n4. 閉包保存性：$U_i=r^{-1}(V_i)\\cap G_i$（$i\\in I$）を $\\mathcal U$ の元とし、$x\\in\\overline{\\bigcup_iU_i}$ をとる（$I=\\emptyset$ なら自明）。$x\\notin M$ なら $x$ は孤立点なので $x\\in\\bigcup_iU_i$。\n5. $x\\in M$ なら、$r$ の連続性と $r(\\bigcup_iU_i)\\subseteq\\bigcup_iV_i$ より $x=r(x)\\in\\mathrm{cl}_M\\bigcup_iV_i$。$\\mathcal V$ は $M$ で CP なので、ある $j$ で $x\\in\\mathrm{cl}_MV_j$。\n6. 2 より $V_j\\subseteq U_j$ なので $x\\in\\mathrm{cl}_YV_j\\subseteq\\overline{U_j}$。よって $\\overline{\\bigcup_iU_i}\\subseteq\\bigcup_i\\overline{U_i}$。逆向きの包含は常に成り立つ。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Continuous",
+          "image_closure_subset_closure_image",
+          "mem_closure_iff",
+          "isOpen_induced_iff",
+          "閉包保存族（自前定義）"
+        ],
+        "difficulty": "S",
+        "split": "分割不要"
+      }
+    },
+    {
+      "provisional_id": "C-R23-09",
+      "source": "R23-P2/D-T",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$O\\subseteq X$ を開集合、$\\partial O:=\\overline O\\setminus O$、$p\\in\\partial O$ とする。性質 (P) at $(O,p)$ を次で定める：閉集合からなる閉包保存（CP）族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ で $B=\\overline{B\\cap O}$ となるものが存在する。（$M_3$ 空間が性質 (P) を持つとは、全ての開集合 $O$ と全ての $p\\in\\overline O\\setminus O$ で (P) at $(O,p)$ が成り立つことをいう。）このとき、部分空間 $\\partial O$ において $p$ が CP 開近傍基（開集合の CP 族で、全ての元が $p$ を含み、$p$ の任意の開近傍がある元を含むもの）を持てば、(P) at $(O,p)$ が成り立つ。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間",
+        "$O$ は開集合で $p\\in\\overline O\\setminus O$",
+        "$p$ は部分空間 $\\partial O$ で CP 開近傍基を持つ"
+      ],
+      "depends_on": [
+        "C-R23-06",
+        "C-R23-07",
+        "C-R23-08",
+        "L-0002",
+        "L-0005"
+      ],
+      "proof": "1. [C-R23-06] より、$D\\subseteq O$ で $\\overline D=D\\cup\\partial O$、かつ $D$ の各点が $D\\cup\\partial O$ の孤立点となるものをとる。$Y:=D\\cup\\partial O$、$M:=\\partial O$ とおく。$Y$ は $X$ の閉集合で、部分空間として $M_3$ である [L-0005]。$M$ は $Y$ の閉集合で $p$ を含み（特に空でない）、$Y\\setminus M=D$ の点は $Y$ の孤立点である。\n2. [C-R23-07] の連続レトラクション $r:Y\\to M$ と [C-R23-08] より、$p$ は $Y$ で CP 開近傍基 $\\mathcal U$ を持つ。\n3. $\\mathcal B:=\\{\\overline U:U\\in\\mathcal U\\}$ とおく（$Y$ は閉なので、閉包は $X$ でとっても $Y$ でとっても同じ）。\n4. CP：任意の $U_i\\in\\mathcal U$ について $\\overline{\\bigcup_i\\overline{U_i}}=\\overline{\\bigcup_iU_i}=\\bigcup_i\\overline{U_i}$。\n5. 局所ネットワーク：$p$ の開近傍 $W$ に対し、正則性 [L-0002] より開集合 $V$ で $p\\in V\\subseteq\\overline V\\subseteq W$ となるものをとる。$U\\in\\mathcal U$ を $U\\subseteq V\\cap Y$ ととると $p\\in\\overline U\\subseteq W$。\n6. $B=\\overline{B\\cap O}$：$B=\\overline U$ とする。$D$ は $Y$ で稠密で $U$ は $Y$ の開集合だから $U\\subseteq\\overline{U\\cap D}$。$U\\cap D\\subseteq B\\cap O$ より $B=\\overline U\\subseteq\\overline{B\\cap O}\\subseteq B$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0051",
+        "relation": "より強い",
+        "proposal": "L-0051（第一可算 $M_3$ 空間は (P)）は本補題の系になる（$\\partial O$ も第一可算で、減少する可算開近傍基は CP）。L-0051 は残し、notes に本補題の特別な場合と記す。L-0254(1) は閉 CP 局所ネットワークから $p\\in A_H(X)$ を出す逆向きの主張で、重複ではない。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "IsClosed.closure_subset_iff",
+          "Dense.open_subset_closure_inter",
+          "部分空間位相",
+          "閉包保存族（自前定義）"
+        ],
+        "difficulty": "S",
+        "split": "C-R23-06〜08 を先に形式化すれば本体は短い。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-10",
+      "source": "R23-P2/D-C1",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$O\\subseteq X$ を開集合、$M:=\\partial O=\\overline O\\setminus O$（部分空間位相）、$p\\in M$ とする。(P) at $(O,p)$ を次で定める：閉集合からなる閉包保存（CP）族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ で $B=\\overline{B\\cap O}$ となるものが存在する。$(O,p)$ で (P) が成り立たないならば、次が全て成り立つ。(a) $M$ は $M_1$ でない $M_3$ 空間である。(b) $p$ は $M$ で CP 開近傍基を持たない。(c) $p\\in R_M(M)$（残余核、[L-0179]）。(d) $p$ の $M$ での任意の開近傍 $W$ に対し、部分空間 $W\\cap\\mathrm{cl}_MK_H(M)$ は $F_\\sigma$-距離化可能（部分空間として距離化可能な閉集合の可算和、[L-0265]）でない。ここで $K_H(M)=M\\setminus A_H(M)$ は [L-0188] の定義による。特に、性質 (P) を持たない $M_3$ 空間があれば、$M_1$ でない $M_3$ 空間がある。（そのような空間の存在は主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間",
+        "$O$ は開集合で $p\\in\\overline O\\setminus O$",
+        "$(O,p)$ で (P) が成り立たない"
+      ],
+      "depends_on": [
+        "C-R23-09",
+        "L-0005",
+        "L-0184",
+        "L-0265",
+        "L-0281"
+      ],
+      "proof": "1. [C-R23-09] の対偶より、$p$ は $M$ で CP 開近傍基を持たない。これが (b) で、$p\\notin C_{\\mathrm{CP}}(M)$ を意味する。\n2. $M$ は $M_3$ 空間である [L-0005]。$M$ が $M_1$ なら [L-0281](1) より $C_{\\mathrm{CP}}(M)=M$ となり 1 に反する。よって (a)。\n3. [L-0184](1) より $M\\setminus C_{\\mathrm{CP}}(M)\\subseteq\\mathrm{cl}_MK_H(M)$ であり、[L-0281](2) より $\\mathrm{cl}_MK_H(M)=R_M(M)$。よって $p\\in R_M(M)$ で (c)。\n4. (a)、(c) と [L-0265](3) を $M$ に適用して (d)。\n5. 最後の主張は (a) から従う。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "部分空間位相",
+          "frontier / closure",
+          "TopologicalSpace.MetrizableSpace"
+        ],
+        "difficulty": "S",
+        "split": "(a)(b) と最後の帰結を先に形式化し（依存は C-R23-09、L-0005、L-0281(1)）、(c)(d) は L-0184・L-0281・L-0265 の形式化の後にする。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-13",
+      "source": "R23-P3/D-L4",
+      "statement": "【定義】位相空間の部分集合族 $\\mathcal F$ が CP とは、任意の部分族 $\\mathcal S\\subseteq\\mathcal F$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A_H(X)$ は `[L-0188]` の定義（開集合の CP 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものが存在する点 $a$ の全体）、$K_H(X):=X\\setminus A_H(X)$ とする。開集合 $O$ と点 $p\\in\\operatorname{cl}O\\setminus O$ について「$(O,p)$ で (P) が成り立つ」とは、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。【主張】$X$ を $M_3$ 空間（`SPEC.md` §2.6）とし、$W_0:=\\operatorname{int}A_H(X)$ と全ての $p\\in\\operatorname{cl}W_0\\setminus W_0$ について $(W_0,p)$ で (P) が成り立つとする。このとき (1) $\\operatorname{cl}(\\operatorname{int}A_H(X))\\subseteq A_H(X)$。(2) $K_H(X)\\subseteq\\operatorname{int}(\\operatorname{cl}K_H(X))$。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間（$X=\\emptyset$ を許す）。",
+        "$W_0=\\operatorname{int}A_H(X)$ と全ての $p\\in\\operatorname{cl}W_0\\setminus W_0$ で $(W_0,p)$ の (P) が成り立つ。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0254"
+      ],
+      "proof": "1. $p\\in\\operatorname{cl}W_0$ とする。$p\\in W_0$ なら $W_0\\subseteq A_H(X)$ より $p\\in A_H(X)$。\n2. $p\\notin W_0$ とする。(P) の族 $\\mathcal B$ をとり、$\\mathcal T:=\\{B\\in\\mathcal B:p\\in B\\}$ とおく。$\\mathcal T$ は $\\mathcal B$ の部分族なので閉 CP 族である。$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ は $\\mathcal T$ に属する。各 $T\\in\\mathcal T$ は $T=\\operatorname{cl}(T\\cap W_0)$ を満たす。\n3. `[L-0254]`(1) を $D:=W_0\\subseteq A_H(X)$ と $\\mathcal T$ に適用すると $p\\in A_H(X)$。これで (1) が出る。\n4. $X\\setminus\\operatorname{cl}K_H=\\operatorname{int}(X\\setminus K_H)=W_0$ である。$p\\in K_H$ なら $p\\notin A_H$ なので、(1) より $p\\notin\\operatorname{cl}W_0=\\operatorname{cl}(X\\setminus\\operatorname{cl}K_H)$。すなわち $p\\in\\operatorname{int}(\\operatorname{cl}K_H)$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0254",
+        "relation": "より弱い",
+        "proposal": "`[L-0254]`(1) を $D=\\operatorname{int}A_H(X)$ と (P) の族に適用した系。(P) の下で $\\operatorname{cl}\\operatorname{int}A_H\\subseteq A_H$ という帰結を述べた補題は、台帳の一覧を調べた範囲では見当たらないので、別の補題として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "interior",
+          "interior_compl"
+        ],
+        "difficulty": "S",
+        "split": "`[L-0254]`(1) の形式化が前提。それ以外は位相の初等的な計算だけ。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-14",
+      "source": "R23-P3/D-L4",
+      "statement": "【定義】部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A_H(X)$ は `[L-0188]` の定義、$K_H(X):=X\\setminus A_H(X)$ とする。開集合 $O$ と点 $p\\in\\operatorname{cl}O\\setminus O$ について「$(O,p)$ で (P) が成り立つ」とは、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。【主張】$X$ を $M_3$ 空間（`SPEC.md` §2.6）とする。(1) $K_H(X)$ が疎（$\\operatorname{int}\\operatorname{cl}K_H(X)=\\emptyset$）で、$O:=X\\setminus\\operatorname{cl}K_H(X)$ と全ての $p\\in\\operatorname{cl}K_H(X)$ について $(O,p)$ で (P) が成り立つならば、$X$ は $M_1$ 空間である。(2) $E$ を CP 開近傍基（開集合の CP 族で、全元が点を含み、点の任意の開近傍がその元を含むもの）を持たない点の全体とする。$E$ が疎で、$O:=X\\setminus\\operatorname{cl}E$ と全ての $p\\in\\operatorname{cl}E$ について $(O,p)$ で (P) が成り立つならば、$X$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間（$X=\\emptyset$ を許す）。",
+        "(1) では $K_H(X)$ が疎、(2) では $E$ が疎。",
+        "それぞれの開集合 $O$ と、対応する閉包の全ての点 $p$ で (P) が成り立つ。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0254",
+        "L-0281",
+        "C-R23-13"
+      ],
+      "proof": "1. (1)：$K_H$ が疎なので $O=X\\setminus\\operatorname{cl}K_H=\\operatorname{int}A_H(X)$ は稠密で、$\\operatorname{cl}O\\setminus O=\\operatorname{cl}K_H$ である。よって `[C-R23-13]` の仮定が満たされ、$K_H\\subseteq\\operatorname{int}\\operatorname{cl}K_H=\\emptyset$。`[L-0281]`(1) より $X$ は $M_1$。\n2. (2)：CP 開近傍基の元は点を含むので閉包も点を含む。したがってその基は $A_H$ の定義を満たし、$X\\setminus E\\subseteq A_H(X)$。とくに $O\\subseteq A_H(X)$ で、$E$ が疎なので $O$ は稠密であり $\\operatorname{cl}O\\setminus O=\\operatorname{cl}E$。\n3. $p\\in\\operatorname{cl}E$ に対し (P) の族 $\\mathcal B$ をとり、$\\mathcal T:=\\{B\\in\\mathcal B:p\\in B\\}$ とおく。$\\mathcal T$ は閉 CP 族で、$p$ の任意の開近傍の中に元を持ち、各 $T$ は $T=\\operatorname{cl}(T\\cap O)$ を満たす。`[L-0254]`(1) を $D:=O$ に適用して $p\\in A_H(X)$。\n4. よって $\\operatorname{cl}E\\subseteq A_H(X)$ で、2 と合わせて $A_H(X)=X$。`[L-0281]`(1) より $X$ は $M_1$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "IsNowhereDense",
+          "closure",
+          "interior"
+        ],
+        "difficulty": "S",
+        "split": "`[L-0254]`(1)、`[L-0281]`、`[C-R23-13]` の形式化が前提。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-15",
+      "source": "R23-P3/D-L5",
+      "statement": "【定義】部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。位相空間 $X$ が性質 (P) を持つとは、全ての開集合 $O$ と全ての点 $p\\in\\operatorname{cl}O\\setminus O$ に対し、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。【主張】$X$ を (P) を持つ正則空間とする。$Y\\subseteq X$ が開部分空間、または正則閉部分空間（ある開集合 $W$ で $Y=\\operatorname{cl}W$）ならば、部分空間 $Y$ も (P) を持つ。",
+      "hypotheses": [
+        "$X$ は性質 (P) を持つ正則空間。",
+        "$Y$ は $X$ の開集合、または $X$ の正則閉集合。"
+      ],
+      "depends_on": [],
+      "proof": "以下 $\\operatorname{cl}$ は $X$ でとる。\n1. $Y$ が開の場合。$O'$ を $Y$ の開集合（したがって $X$ の開集合）、$p\\in Y$ を $p\\in\\operatorname{cl}O'\\setminus O'$ となる点とする。$X$ で $(O',p)$ の族 $\\mathcal B$ をとる。正則性より開集合 $V$ で $p\\in V\\subseteq\\operatorname{cl}V\\subseteq Y$ となるものをとり、$\\mathcal B_Y:=\\{B\\in\\mathcal B:B\\subseteq\\operatorname{cl}V\\}$ とおく。\n2. $\\mathcal B_Y$ の元は $Y$ の閉集合である。部分族の和は、$X$ の CP 性より $X$ で閉じているので、$Y$ でも閉じている。よって $\\mathcal B_Y$ は $Y$ の閉 CP 族である。$B=\\operatorname{cl}(B\\cap O')\\subseteq Y$ なので、$Y$ でとった閉包でも等式が成り立つ。\n3. $p$ の $Y$ での開近傍 $U$ に対し、$p\\in B\\subseteq U\\cap V$ となる $B\\in\\mathcal B$ があり、$B\\in\\mathcal B_Y$ である。\n4. $Y=\\operatorname{cl}W$ の場合。$O'=Y\\cap G$（$G$ は $X$ の開集合）を $Y$ の開集合、$p\\in Y$ を $Y$ での閉包に属し $O'$ に属さない点とする。$O:=G\\cap W$ は $X$ の開集合で $O\\subseteq O'$。$x\\in O'$ とその開近傍 $N$ に対し、$N\\cap G$ は $x\\in\\operatorname{cl}W$ の近傍なので $W$ と交わる。よって $O'\\subseteq\\operatorname{cl}O$ となり、$p\\in\\operatorname{cl}O\\setminus O$。\n5. $X$ で $(O,p)$ の族 $\\mathcal B$ をとる。$B=\\operatorname{cl}(B\\cap O)\\subseteq\\operatorname{cl}W=Y$。また $B\\cap O\\subseteq B\\cap O'\\subseteq B$ で $B$ は閉なので $B=\\operatorname{cl}(B\\cap O')$。$\\mathcal B$ は $Y$ の閉 CP 族である。\n6. $p$ の $Y$ での開近傍 $U=U_X\\cap Y$（$U_X$ は $X$ の開集合）に対し、$p\\in B\\subseteq U_X$ となる $B\\in\\mathcal B$ があり、$B\\subseteq Y$ なので $B\\subseteq U$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "RegularSpace",
+          "Topology.IsOpenEmbedding",
+          "Topology.IsClosedEmbedding",
+          "closure_subtype"
+        ],
+        "difficulty": "S",
+        "split": "開部分空間の場合と正則閉部分空間の場合の 2 つに分けられる。性質 (P) と CP 族の定義を先に用意する。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-16",
+      "source": "R23-P3/D-L6",
+      "statement": "【定義】部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A_H(X)$ は `[L-0188]` の定義、$K_H(X):=X\\setminus A_H(X)$ とする。位相空間 $X$ が性質 (P) を持つとは、全ての開集合 $O$ と全ての点 $p\\in\\operatorname{cl}O\\setminus O$ に対し、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。位相空間は `Type 0` のものとする。【主張】次の (a)、(b) は同値である。(a) (P) を持つ全ての $M_3$ 空間は $M_1$ 空間である。(b) (P) を持つ空でない全ての $M_3$ 空間 $Y$ で $\\operatorname{int}A_H(Y)\\neq\\emptyset$。さらに、(a) の反例が存在するならば、(P) を持ち $K_H(Y)$ が $Y$ で稠密な空でない $M_3$ 空間 $Y$ が存在する。（(a)、(b) のどちらが成り立つかは主張しない。）",
+      "hypotheses": [
+        "仮定のない同値である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0281",
+        "C-R23-13",
+        "C-R23-15"
+      ],
+      "proof": "1. (a)⇒(b)。(b) の $Y$ は (a) より $M_1$ なので、`[L-0281]`(1) より $A_H(Y)=Y\\neq\\emptyset$。よって $\\operatorname{int}A_H(Y)=Y\\neq\\emptyset$。\n2. $X$ を (a) の反例（(P) を持つ $M_3$ で $M_1$ でない空間）とする。`[L-0281]`(1) より $K_H(X)\\neq\\emptyset$。$Y:=\\operatorname{int}\\operatorname{cl}K_H(X)$ とおく。`[C-R23-13]`(2) より $K_H(X)\\subseteq Y$ なので $Y\\neq\\emptyset$。\n3. $Y$ は `[L-0005]` より $M_3$ で、`[L-0002]` より $X$ は正則なので `[C-R23-15]` より $Y$ は (P) を持つ。\n4. `[L-0188]`(3)（$X$ は $T_3$）より $K_H(Y)=K_H(X)\\cap Y=K_H(X)$。$Y$ は開で $Y\\subseteq\\operatorname{cl}K_H(X)$ なので、$K_H(X)$ は $Y$ で稠密である。これで後半の主張が出る。\n5. この $Y$ は $\\operatorname{int}_Y A_H(Y)=\\emptyset$ を満たすので、(b) が成り立たない。対偶により (b)⇒(a)。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0285",
+        "relation": "より弱い",
+        "proposal": "`[L-0285]`(3) と `[L-0272]`(4) の、性質 (P) を持つクラスに限った版。どちらからも直接は出ない（(P) の遺伝と `[C-R23-13]` が必要）ので、別の補題として登録する。relation の値は近いものを選んだだけである。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "interior",
+          "Subtype のトポロジー"
+        ],
+        "difficulty": "S",
+        "split": "(a)⇔(b) と、稠密な $K_H$ を持つ反例の存在の 2 つに分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-17",
+      "source": "R23-P3/D-L7",
+      "statement": "【定義】部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A_H(\\cdot)$ は `[L-0188]` の定義とする。開集合 $O$ と点 $p\\in\\operatorname{cl}O\\setminus O$ について「$(O,p)$ で (P) が成り立つ」とは、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。$Z:=\\operatorname{cl}O$（部分空間）とする。【主張】(1) $X$ が正則空間で $p\\in A_H(Z)$ ならば、$(O,p)$ で (P) が成り立つ。(2) $X$ が $M_3$ 空間（`SPEC.md` §2.6）で $O\\subseteq A_H(X)$ ならば、$(O,p)$ で (P) が成り立つことと $p\\in A_H(Z)$ は同値である。また、このとき $(O,p)$ の (P) から $p\\in A_H(X)$ が従う。",
+      "hypotheses": [
+        "$O$ は $X$ の開集合、$p\\in\\operatorname{cl}O\\setminus O$。",
+        "(1) では $X$ は正則空間で $p\\in A_H(\\operatorname{cl}O)$。",
+        "(2) では $X$ は $M_3$ 空間で $O\\subseteq A_H(X)$。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0254"
+      ],
+      "proof": "以下 $\\operatorname{cl}$ は $X$ でとる。$Z$ は閉なので、$Z$ の部分集合の閉包は $Z$ でとっても同じである。\n1. (1)：$p\\in A_H(Z)$ の証人（$Z$ の開集合の CP 族）$\\mathcal W$ をとり、$\\mathcal B:=\\{\\operatorname{cl}W:W\\in\\mathcal W\\}$ とおく。\n2. CP 性：$\\mathcal S\\subseteq\\mathcal W$ に対し $\\operatorname{cl}\\bigcup_{W\\in\\mathcal S}\\operatorname{cl}W=\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{W\\in\\mathcal S}\\operatorname{cl}W$。各元は閉集合で $p$ を含む。\n3. $p$ の開近傍 $U$ に対し、正則性より $p\\in V\\subseteq\\operatorname{cl}V\\subseteq U$ となる開集合 $V$ をとる。$W\\subseteq V\\cap Z$ となる $W\\in\\mathcal W$ があり、$p\\in\\operatorname{cl}W\\subseteq U$。\n4. $W$ は $Z$ の開集合で $O$ は $Z$ で稠密なので $\\operatorname{cl}W=\\operatorname{cl}(W\\cap O)\\subseteq\\operatorname{cl}(\\operatorname{cl}W\\cap O)\\subseteq\\operatorname{cl}W$。よって $(O,p)$ で (P) が成り立つ。\n5. (2)：`[L-0002]` より $M_3$ の $X$ は $T_3$ なので、(1) から片方の向きが出る。逆に (P) の族 $\\mathcal B$ をとり $\\mathcal T:=\\{B\\in\\mathcal B:p\\in B\\}$ とおく。$\\mathcal T$ は閉 CP 族で、$p$ の任意の開近傍の中に元を持ち、各 $T$ は $T=\\operatorname{cl}(T\\cap O)\\subseteq Z$ を満たす。\n6. `[L-0254]`(1) を $X$ と $D:=O\\subseteq A_H(X)$ に適用して $p\\in A_H(X)$。\n7. $Z$ は `[L-0005]` より $M_3$。$O\\subseteq\\operatorname{int}_X Z$ なので `[L-0188]`(1) より $O\\subseteq A_H(Z)$。$\\mathcal T$ は $Z$ の閉 CP 族で、$Z$ の中でも 5 の条件を満たす。`[L-0254]`(1) を $Z$ と $D:=O$ に適用して $p\\in A_H(Z)$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0051",
+        "relation": "より強い",
+        "proposal": "(1) は、第一可算な場合の `[L-0051]` の結論を、より弱い仮定 $p\\in A_H(\\operatorname{cl}O)$ の下で与える（第一可算性からこの仮定が出ることは `[L-0054]` と `[L-0188]` による）。`[L-0052]` は閉近傍基という強い結論を持つので残す。`[L-0051]` は残したまま、本補題を別に登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "RegularSpace",
+          "closure",
+          "Dense",
+          "Subtype のトポロジー"
+        ],
+        "difficulty": "S",
+        "split": "(1) は依存補題なしで形式化できる。(2) は `[L-0254]`(1) が前提。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-18",
+      "source": "R23-P3/D-L3",
+      "statement": "【定義】部分集合族が CP とは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}S$ となることをいう。$A_H(X)$ は `[L-0188]` の定義とする。【主張】$X$ を $M_3$ 空間（`SPEC.md` §2.6）、$p\\in X$ とする。閉集合の族の列 $\\mathcal B_m$（$m\\in\\mathbb N$、各 $\\mathcal B_m$ は CP、空族を許す）の和 $\\mathcal B=\\bigcup_m\\mathcal B_m$ が、(i) 全ての $B\\in\\mathcal B$ で $p\\in B$、(ii) $p$ の任意の開近傍 $U$ に $B\\subseteq U$ となる $B\\in\\mathcal B$ がある、(iii) 全ての $B\\in\\mathcal B$ で $B=\\operatorname{cl}(B\\cap A_H(X))$、を満たすならば、$p\\in A_H(X)$ である。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間、$p\\in X$。",
+        "$\\mathcal B=\\bigcup_m\\mathcal B_m$（各 $\\mathcal B_m$ は閉集合の CP 族）は上の (i)–(iii) を満たす。"
+      ],
+      "depends_on": [
+        "L-0187",
+        "L-0188",
+        "L-0286"
+      ],
+      "proof": "1. 各 $m$ について、$\\mathcal B_m$ は閉集合の CP 族で全元が (iii) を満たすので、`[L-0187]`(1) より開集合の CP 族 $\\mathcal V_m$ で次を満たすものがある。任意の $B\\in\\mathcal B_m$ と開集合 $U\\supseteq B$ に対し、ある $V\\in\\mathcal V_m$ で $\\operatorname{cl}V\\subseteq U$ かつ $B\\subseteq\\operatorname{cl}V$。\n2. $\\mathcal L_m:=\\{V\\in\\mathcal V_m:p\\in\\operatorname{cl}V\\}$ とおく。$\\mathcal L_m$ は $\\mathcal V_m$ の部分族なので CP である。\n3. $p$ の開近傍 $U$ に対し、(ii) よりある $m$ と $B\\in\\mathcal B_m$ で $B\\subseteq U$。1 の $V$ は $p\\in B\\subseteq\\operatorname{cl}V$（(i)）を満たすので $V\\in\\mathcal L_m$ で、$V\\subseteq\\operatorname{cl}V\\subseteq U$。\n4. よって $\\mathcal L=\\bigcup_m\\mathcal L_m$ は `[L-0286]`(ii) を満たし、$p\\in A_H(X)$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0254",
+        "relation": "より強い",
+        "proposal": "`[L-0254]`(1) の $p\\in A_H(X)$ の部分（単一 CP）を $\\sigma$-CP の局所ネットワークに広げた版。`[L-0254]`(1) の一般の $D\\subseteq A_H(X)$ についても $T=\\operatorname{cl}(T\\cap D)$ から (iii) が出るので含まれる。$C_{\\mathrm{CP}}$ に関する後半と `[L-0254]`(2)(3) は含まないので、`[L-0254]` は残す。草稿の証明は使わず、`[L-0187]` と `[L-0286]` からの短い証明に書き直した（この書き直しは単独検証が未実施）。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "closure",
+          "Set.iUnion"
+        ],
+        "difficulty": "S",
+        "split": "`[L-0187]`(1) と `[L-0286]` の (ii)⇒(i) の形式化が前提。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-20",
+      "source": "R23-P4/D-L1",
+      "statement": "位相空間 $Y$ の部分集合族が CP（閉包保存）であるとは、任意の部分族 $\\mathcal S$ で $\\operatorname{cl}_Y\\bigcup\\mathcal S=\\bigcup_{S\\in\\mathcal S}\\operatorname{cl}_Y S$ となることをいう。$Y$ の $\\sigma$-CP $\\pi$-基とは、開集合の族 $\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は $Y$ で CP）で、$Y$ の全ての空でない開集合 $U$ に対し $\\emptyset\\ne B\\subseteq U$ となる元 $B$ を持つものをいう。$X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$Z\\subseteq X$ を開集合とし、部分空間 $Z$ が $\\sigma$-CP $\\pi$-基を持つとする。このとき次が成り立つ。(1) $X$ の開集合からなる可算個の族 $\\mathcal C_k$（$k\\in\\mathbb N$）で、各 $\\mathcal C_k$ は $X$ で CP、元は全て $Z$ に含まれ、$Z$ の全ての空でない開集合が $\\bigcup_k\\mathcal C_k$ の空でない元を含むものが存在する。(2) とくに $Z$ が $X$ で稠密ならば、$X$ は $\\sigma$-CP $\\pi$-基を持つ。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間",
+        "$Z$ は $X$ の開集合で、部分空間として $\\sigma$-CP $\\pi$-基を持つ",
+        "(2) では $Z$ は $X$ で稠密"
+      ],
+      "depends_on": [],
+      "proof": "1. $Z$ の $\\sigma$-CP $\\pi$-基を $\\bigcup_n\\mathcal B_n$ とする。$S$ を $X$ の層化とする（`SPEC.md` §2.6）。$Z$ は開なので $Z=\\bigcup_m S(Z,m)$ かつ全ての $m$ で $\\operatorname{cl}_X S(Z,m)\\subseteq Z$。\n2. $\\mathcal B_{n,m}:=\\{B\\in\\mathcal B_n: B\\subseteq S(Z,m)\\}$ とおく。$B$ は $Z$ の開集合で $Z$ は $X$ の開集合だから、$B$ は $X$ の開集合で $Z$ に含まれる。\n3. CP 性：$\\mathcal S\\subseteq\\mathcal B_{n,m}$ とする。$\\operatorname{cl}_X\\bigcup\\mathcal S\\subseteq\\operatorname{cl}_X S(Z,m)\\subseteq Z$ なので $\\operatorname{cl}_X\\bigcup\\mathcal S=\\operatorname{cl}_Z\\bigcup\\mathcal S$。$\\mathcal B_n$ は $Z$ で CP だから $\\operatorname{cl}_Z\\bigcup\\mathcal S=\\bigcup_{B\\in\\mathcal S}\\operatorname{cl}_Z B\\subseteq\\bigcup_{B\\in\\mathcal S}\\operatorname{cl}_X B$。逆の包含は常に成り立つ。よって $\\mathcal B_{n,m}$ は $X$ で CP。\n4. $\\emptyset\\ne U\\subseteq Z$ を開集合とする。$x\\in U$ と $x\\in S(Z,m)$ となる $m$ をとる。$U\\cap S(Z,m)$ は $Z$ の空でない開集合なので、ある $n$ と $\\emptyset\\ne B\\in\\mathcal B_n$ で $B\\subseteq U\\cap S(Z,m)$。この $B$ は $\\mathcal B_{n,m}$ の元で $U$ に含まれる。$\\mathbb N^2$ は可算なので $\\{\\mathcal B_{n,m}\\}$ を $\\{\\mathcal C_k\\}$ と番号付けし直せば (1) を得る。\n5. (2)：$Z$ が稠密なら、$X$ の空でない開集合 $U$ に対し $U\\cap Z$ は $Z$ の空でない開集合なので、4 より $\\bigcup_k\\mathcal C_k$ の空でない元が $U\\cap Z\\subseteq U$ に含まれる。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "IsOpen",
+          "closure",
+          "Dense",
+          "部分空間位相（Subtype）",
+          "Topology.IsOpenEmbedding",
+          "Proj.IsM3 の層化",
+          "CP 族の述語"
+        ],
+        "difficulty": "S",
+        "split": "先に「閉包が開部分空間 Z に含まれる部分集合の族は、Z で CP なら X で CP」を補題にする（層化を使わない）。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-21",
+      "source": "R23-P4/D-L2",
+      "statement": "位相空間 $Y$ の $\\sigma$-CP $\\pi$-基とは、開集合の族 $\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は $Y$ で閉包保存、すなわち任意の部分族の和の閉包が各元の閉包の和に等しい）で、$Y$ の全ての空でない開集合が空でない元を含むものをいう。(1) $X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）とする。$X$ の全ての空でない開集合 $U$ が、部分空間として $\\sigma$-CP $\\pi$-基を持つ空でない開集合 $V\\subseteq U$ を含むならば、$X$ は $\\sigma$-CP $\\pi$-基を持つ。(2) 次の 2 命題は同値である。(a) 全ての $M_3$ 空間は $\\sigma$-CP $\\pi$-基を持つ。(b) 全ての空でない $M_3$ 空間は、$\\sigma$-CP $\\pi$-基を持つ空でない開部分空間を含む。（(a)、(b) の真偽は主張しない。）",
+      "hypotheses": [
+        "(1) $X$ は $M_3$ 空間で、全ての空でない開集合が、$\\sigma$-CP $\\pi$-基を持つ空でない開部分集合を含む",
+        "(2) は仮定のない同値"
+      ],
+      "depends_on": [
+        "C-R23-20",
+        "L-0005"
+      ],
+      "proof": "1. (1)：$X=\\emptyset$ なら空族でよい。$X$ の空でない開集合で、部分空間として $\\sigma$-CP $\\pi$-基を持つものからなる互いに素な族のうち、極大なもの $\\mathcal V$ を Zorn の補題でとる。$Z:=\\bigcup\\mathcal V$ とおく（開集合）。\n2. $Z$ は稠密である。そうでなければ $U:=X\\setminus\\operatorname{cl}Z$ は空でない開集合で、仮定より $\\sigma$-CP $\\pi$-基を持つ空でない開集合 $V\\subseteq U$ がある。$V$ は $Z$ と素なので $\\mathcal V\\cup\\{V\\}$ が条件を満たし、極大性に反する。\n3. 各 $V\\in\\mathcal V$ の $\\sigma$-CP $\\pi$-基 $\\bigcup_n\\mathcal B^V_n$ を選び、$\\mathcal B_n:=\\bigcup_{V\\in\\mathcal V}\\mathcal B^V_n$ とおく。\n4. $\\mathcal B_n$ は $Z$ で CP である。$\\mathcal S\\subseteq\\mathcal B_n$、$x\\in\\operatorname{cl}_Z\\bigcup\\mathcal S$、$x\\in V\\in\\mathcal V$ とする。$\\mathcal S_V:=\\mathcal S\\cap\\mathcal B^V_n$ とおく。$V$ は $x$ の開近傍で、他の $V'\\in\\mathcal V$ の部分集合と交わらないので $x\\in\\operatorname{cl}_Z\\bigcup\\mathcal S_V$。よって $x\\in\\operatorname{cl}_V\\bigcup\\mathcal S_V$ で、$V$ での CP 性より、ある $B\\in\\mathcal S_V$ で $x\\in\\operatorname{cl}_V B\\subseteq\\operatorname{cl}_Z B$。逆の包含は常に成り立つ。\n5. $Z$ の空でない開集合 $W$ はある $V\\in\\mathcal V$ と交わり、$W\\cap V$ は $V$ の空でない開集合なので、ある $\\mathcal B^V_n$ の空でない元を含む。よって $\\bigcup_n\\mathcal B_n$ は $Z$ の $\\sigma$-CP $\\pi$-基である。\n6. `C-R23-20`(2) を稠密開集合 $Z$ に使うと、$X$ は $\\sigma$-CP $\\pi$-基を持つ。\n7. (2)：(a)⇒(b) は開部分空間として全体をとる。(b)⇒(a)：$X$ を $M_3$ 空間、$U$ をその空でない開集合とする。$U$ は `[L-0005]` より $M_3$ 空間なので、(b) より $\\sigma$-CP $\\pi$-基を持つ空でない $U$ の開部分空間 $V$ がある。$V$ は $X$ の開集合である。よって (1) の仮定が成り立ち、$X$ は $\\sigma$-CP $\\pi$-基を持つ。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "zorn_subset",
+          "Set.PairwiseDisjoint",
+          "Dense",
+          "closure",
+          "部分空間位相",
+          "CP 族の述語"
+        ],
+        "difficulty": "M",
+        "split": "(i) 互いに素な開集合の上の CP 族の和は和集合の部分空間で CP、(ii) 極大互素族の和は稠密、(iii) C-R23-20 の適用と (2) の同値。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-22",
+      "source": "R23-P4/D-L3",
+      "statement": "$X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）とする。$M\\subseteq X$ が第一類集合であるとは、$X$ の可算個の疎閉集合の和に含まれることをいう。$G\\subseteq X$ を開集合とし、$G$ の空でない開部分集合はどれも $X$ の第一類集合でないとする（部分空間 $G$ が Baire ならばこれを満たす）。このとき、$X$ の開集合の族 $\\mathcal T=\\bigcup_{r\\in\\mathbb N}\\mathcal T_r$ で、各 $\\mathcal T_r$ は $X$ で離散、元は全て $G$ に含まれ、$G$ の全ての空でない開集合が $\\mathcal T$ の空でない元を含むものが存在する。とくに部分空間 $G$ は $\\sigma$-離散な $\\pi$-基（したがって各層が閉包保存な $\\sigma$-CP $\\pi$-基）を持つ。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間",
+        "$G$ は $X$ の開集合で、その空でない開部分集合はどれも $X$ の第一類集合でない"
+      ],
+      "depends_on": [
+        "L-0035"
+      ],
+      "proof": "1. `[L-0035]` の $\\sigma$-離散閉ネットワーク $\\bigcup_r\\mathcal N_r$ をとり、$\\mathcal T_r:=\\{\\operatorname{int}N: N\\in\\mathcal N_r,\\ N\\subseteq G,\\ \\operatorname{int}N\\ne\\emptyset\\}$ とおく。$\\operatorname{int}N\\subseteq N$ で $\\mathcal N_r$ は離散だから、$\\mathcal T_r$ は $X$ で離散な開集合族である。離散族は局所有限なので閉包保存であり、部分空間 $G$ でも離散かつ閉包保存である。\n2. $\\emptyset\\ne U\\subseteq G$ を開集合とし、$F_r:=\\bigcup\\{N\\in\\mathcal N_r: N\\subseteq U\\}$ とおく。離散な閉集合族の和は閉なので $F_r$ は閉。ネットワーク性より $U=\\bigcup_r F_r$。\n3. 全ての $r$ で $\\operatorname{int}F_r=\\emptyset$ なら $F_r$ は疎閉で $U$ は第一類となり、仮定に反する。よってある $r$ と $x\\in\\operatorname{int}F_r$ がある。\n4. $x$ の開近傍 $O_x$ を $\\mathcal N_r$ の高々 1 個の元としか交わらないようにとる。$x\\in F_r$ なので、ある $N\\in\\mathcal N_r$ で $x\\in N\\subseteq U$。$y\\in O_x\\cap\\operatorname{int}F_r$ は $N'\\subseteq U$ となる $N'\\in\\mathcal N_r$ に属し、$N'$ は $O_x$ と交わるので $N'=N$。よって $O_x\\cap\\operatorname{int}F_r\\subseteq N$ で、$x\\in\\operatorname{int}N$。\n5. $N\\subseteq U\\subseteq G$ だから $\\operatorname{int}N\\in\\mathcal T_r$ で、$\\emptyset\\ne\\operatorname{int}N\\subseteq U$。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "interior",
+          "IsNowhereDense",
+          "IsMeagre",
+          "BaireSpace",
+          "LocallyFinite",
+          "LocallyFinite.closure_iUnion",
+          "L-0035 の σ-離散閉ネットワーク"
+        ],
+        "difficulty": "M",
+        "split": "先に「非第一類性を持つ開集合では、σ-離散閉ネットワークの元の内部が π-基になる」を、L-0035 の結論だけを仮定する形で証明する（M_3 はネットワークの存在にのみ使う）。Mathlib の宣言名は未検索。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-23",
+      "source": "R23-P4/D-L5(1)",
+      "statement": "位相空間の $\\sigma$-CP $\\pi$-基とは、開集合の族 $\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は閉包保存）で、全ての空でない開集合が空でない元を含むものをいう。$\\sigma$-離散な集合とは、部分空間として離散な集合の可算和をいう。$X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）で $\\sigma$-CP $\\pi$-基を持たないものとする。このとき $X$ の空でない開集合 $R$ で次を満たすものが存在する。(a) $R$ は（部分空間 $R$ において、同値に $X$ において）第一類集合である。(b) $R$ の空でない開部分集合はどれも、部分空間として $\\sigma$-CP $\\pi$-基を持たない。(c) $R$ の空でない開部分集合はどれも $\\sigma$-離散でない（とくに可算個の閉離散集合の和でなく、$R$ は孤立点を持たない）。（そのような $X$ の存在は主張しない。）",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間",
+        "$X$ は $\\sigma$-CP $\\pi$-基を持たない"
+      ],
+      "depends_on": [
+        "C-R23-21",
+        "C-R23-22",
+        "L-0005",
+        "L-0226",
+        "L-0235"
+      ],
+      "proof": "1. `C-R23-21`(1) の対偶より、$X$ の空でない開集合 $R$ で、その空でない開部分集合がどれも $\\sigma$-CP $\\pi$-基を持たないものがある。これが (b) である。\n2. (c)：$\\emptyset\\ne V\\subseteq R$ を開集合で $\\sigma$-離散とする。$V$ は `[L-0005]` より $M_3$ 空間なので、`[L-0226]`(2) より clopen な $\\sigma$-CP 開基を持つ。開基は $\\pi$-基だから (b) に反する。1 点の開集合は $\\sigma$-離散なので $R$ に孤立点はない。\n3. 開集合 $R$ の部分集合 $A$ については、$R$ で疎であることと $X$ で疎であることは同値である（$\\operatorname{int}_X\\operatorname{cl}_X A$ が空でなければ $A$ と交わり、したがって $R$ とも交わって、$\\operatorname{cl}_R A$ が $R$ の空でない開集合を含む。逆は明らかに $\\operatorname{cl}_R A=R\\cap\\operatorname{cl}_X A$ から出る）。よって第一類性も $R$ と $X$ で一致する。\n4. (a)：$\\emptyset\\ne V\\subseteq R$ を開集合とする。$V$ の空でない開部分集合がどれも $X$ の第一類集合でなければ、`C-R23-22` より $V$ は $\\sigma$-CP $\\pi$-基を持ち、(b) に反する。よって $V$ は空でない第一類の開部分集合を含む。\n5. 4 より、$R$ の第一類な開集合全体の和 $M(R)$ は $R$ で稠密である。`[L-0235]`(1)（Banach の範疇定理）を空間 $R$ に使うと $\\operatorname{cl}_R M(R)=R$ は $R$ の第一類集合である。",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0266",
+        "relation": "より強い",
+        "proposal": "統合せず別補題とする。L-0266 は K_H が非 σ-離散であることと M_1 性の関係を扱い、こちらは σ-CP π-基を持たない場合の開集合の制約を与える（仮定が異なるので直接の含意関係は限定的）。(c) だけなら L-0226 と C-R23-21 の直接の系である。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "IsNowhereDense",
+          "IsMeagre",
+          "部分空間位相",
+          "IsDiscrete / DiscreteTopology",
+          "Banach の範疇定理（L-0235）"
+        ],
+        "difficulty": "S",
+        "split": "C-R23-21、C-R23-22、L-0226、L-0235 の形式化が前提。疎性の開部分空間での同値を小補題にする。"
+      }
+    },
+    {
+      "provisional_id": "C-R23-24",
+      "source": "R23-P4/D-L5(2)",
+      "statement": "$\\sigma$-CP $\\pi$-基とは、開集合の族 $\\bigcup_{n\\in\\mathbb N}\\mathcal B_n$（各 $\\mathcal B_n$ は閉包保存）で、全ての空でない開集合が空でない元を含むものをいう。$A_H(\\cdot)$ は `[L-0188]` の定義による。$\\mathfrak d$ は $\\mathbb N^{\\mathbb N}$ の支配的な族の濃度の最小値、$\\pi_{\\mathrm{cl}}(p,X)$ は、開集合の族 $\\mathcal P$ で「全ての $P\\in\\mathcal P$ で $p\\in\\operatorname{cl}P$、かつ $p$ の任意の開近傍 $O$ に対し $P\\subseteq O$ となる $P\\in\\mathcal P$ がある」を満たすものの濃度の最小値とする（`[L-0284]`）。$X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）、$G\\subseteq X$ を部分空間として Baire である開集合、$W:=\\operatorname{int}\\operatorname{cl}G$ とする。このとき (1) 部分空間 $W$ は $\\sigma$-CP $\\pi$-基を持つ。(2) $p\\in W$ かつ $\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$ ならば $p\\in A_H(X)$ である。",
+      "hypotheses": [
+        "$X$ は $M_3$ 空間",
+        "$G$ は $X$ の開集合で、部分空間として Baire 空間",
+        "(2) では $p\\in\\operatorname{int}\\operatorname{cl}G$ かつ $\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$"
+      ],
+      "depends_on": [
+        "C-R23-20",
+        "C-R23-22",
+        "L-0005",
+        "L-0188",
+        "L-0284"
+      ],
+      "proof": "1. $G$ の空でない開部分集合 $V$ は $X$ の第一類集合でない。$V\\subseteq\\bigcup_m K_m$（$K_m$ は $X$ の疎閉集合）とすると、$G$ は開なので各 $K_m\\cap G$ は $G$ の疎閉集合となり、$V$ は $G$ の第一類集合になる。これは $G$ が Baire であることに反する。\n2. `C-R23-22` より、部分空間 $G$ は $\\sigma$-CP $\\pi$-基を持つ。\n3. $G\\subseteq W$ で、$G$ は $W$ の稠密な開集合である。$W$ は `[L-0005]` より $M_3$ 空間なので、`C-R23-20`(2) を $(W,G)$ に使うと $W$ は $\\sigma$-CP $\\pi$-基を持つ。これで (1)。\n4. (2)：$W$ は $p$ の開近傍で (1) を満たし、$\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$ だから、`[L-0284]`(2) より $p\\in A_H(X)$。",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0284",
+        "relation": "より強い",
+        "proposal": "L-0284(2) の「σ-CP π-基を持つ開近傍がある」という仮定を、「p が Baire な開集合の閉包の内部にある」で満たす系。L-0284 は置き換えず、系として別に登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "BaireSpace",
+          "interior",
+          "closure",
+          "IsMeagre",
+          "Cardinal",
+          "支配数 d（自前定義の可能性。未検索）",
+          "A_H（L-0188）"
+        ],
+        "difficulty": "S",
+        "split": "(1) は C-R23-20 と C-R23-22 だけで形式化できる。(2) は L-0284 の形式化が前提。"
+      }
+    }
+  ],
+  "dead_ends": []
+}

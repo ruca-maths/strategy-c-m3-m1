@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0390",
+  "stmt": "Proj.L0390.Stmt",
+  "stmt_file": "import Proj.Defs\nimport Mathlib.Topology.LocallyFinite\n\n/-!\n# Statement of Lemma `L-0390`\n\nThis file states `Proj.L0390.Stmt`, corresponding to ledger lemma `L-0390`.\n\nLet `X` be an `M₃` space (`X : Type`, per G0 decision; `X = ∅` allowed) and let `G` be\na closed-set neighborhood operator as in `[L-0007]`, i.e. any `G : Set X → ℕ → Set X`\nsatisfying the four conditions of `Proj.L0007.Stmt`. Suppose that for every `i` in an\nindex type `ι` (possibly empty) we are given `n i : ℕ`, a closed set `F i`, an open set\n`U i`, and a closed set `H i ⊆ U i ∩ G (F i) (n i)`, such that for every `m : ℕ` the\nindexed family `{U i : n i = m}` is locally finite. Then for every closed set `K` and\nevery `J ⊆ {i | F i ⊆ K}`, the set `K ∪ ⋃ i ∈ J, H i` is closed.\n\nLedger dependency: `Proj.L0007` (it provides an operator `G` satisfying the four\nconditions assumed here).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0390`: in an `M₃` space `X : Type` with a closed-set neighborhood operator\n`G` as in `[L-0007]` (`Proj.L0007`), let `H i ⊆ U i ∩ G (F i) (n i)` be closed sets, with\n`U i` open, `F i` closed, and each level `{U i : n i = m}` locally finite. Then\n`K ∪ ⋃ i ∈ J, H i` is closed for every closed `K` and every `J ⊆ {i | F i ⊆ K}`. -/\nabbrev L0390.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ G : Set X → ℕ → Set X,\n      ((∀ F : Set X, IsClosed F → ∀ n : ℕ,\n        IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n) ∧\n      (∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ →\n        ∀ n : ℕ, G F₁ n ⊆ G F₂ n) ∧\n      (∀ F : Set X, IsClosed F →\n        F = (⋂ n : ℕ, G F n) ∧\n        F = (⋂ n : ℕ, closure (G F n))) ∧\n      (∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F →\n        ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n))) →\n    ∀ (ι : Type) (n : ι → ℕ) (F U H : ι → Set X),\n      (∀ i : ι, IsClosed (F i)) →\n      (∀ i : ι, IsOpen (U i)) →\n      (∀ i : ι, IsClosed (H i)) →\n      (∀ i : ι, H i ⊆ U i ∩ G (F i) (n i)) →\n      (∀ m : ℕ, LocallyFinite (fun i : {i : ι // n i = m} => U i.val)) →\n      ∀ K : Set X, IsClosed K →\n        ∀ J : Set ι, (∀ i ∈ J, F i ⊆ K) →\n          IsClosed (K ∪ ⋃ i ∈ J, H i)\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` with `G F n := F`, the\none-element index type, and `F i = U i = H i = univ` satisfies all the hypotheses of\n`L0390.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Nonempty X), IsM3 X ∧\n    ∃ G : Set X → ℕ → Set X,\n      ((∀ F : Set X, IsClosed F → ∀ n : ℕ,\n        IsOpen (G F n) ∧ F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n) ∧\n      (∀ F₁ F₂ : Set X, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ →\n        ∀ n : ℕ, G F₁ n ⊆ G F₂ n) ∧\n      (∀ F : Set X, IsClosed F →\n        F = (⋂ n : ℕ, G F n) ∧\n        F = (⋂ n : ℕ, closure (G F n))) ∧\n      (∀ F : Set X, IsClosed F → ∀ x : X, x ∉ F →\n        ∃ n : ℕ, x ∉ closure (⋃ y ∈ F, G {y} n))) ∧\n    ∃ (ι : Type) (_ : Nonempty ι) (n : ι → ℕ) (F U H : ι → Set X),\n      (∀ i : ι, IsClosed (F i)) ∧\n      (∀ i : ι, IsOpen (U i)) ∧\n      (∀ i : ι, IsClosed (H i)) ∧\n      (∀ i : ι, H i ⊆ U i ∩ G (F i) (n i)) ∧\n      (∀ m : ℕ, LocallyFinite (fun i : {i : ι // n i = m} => U i.val)) := by\n  let : TopologicalSpace Unit := ⊥\n  have : DiscreteTopology Unit := ⟨rfl⟩\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, inferInstance,\n    ⟨⟨fun _ => hcl _⟩, fun U _ => U,\n      fun U _ => ⟨fun _ => isOpen_discrete U, (Set.iUnion_const U).symm,\n        by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩,\n      fun _ _ _ _ h _ => h⟩,\n    fun F _ => F, ⟨?_, ?_, ?_, ?_⟩,\n    Unit, inferInstance, fun _ => 0, fun _ => Set.univ, fun _ => Set.univ,\n    fun _ => Set.univ, fun _ => hcl _, fun _ => isOpen_discrete _, fun _ => hcl _,\n    fun _ => by simp, fun _ => locallyFinite_of_finite _⟩\n  · exact fun F _ _ => ⟨isOpen_discrete F, subset_rfl, subset_rfl⟩\n  · exact fun _ _ _ _ h _ => h\n  · exact fun F _ => ⟨(Set.iInter_const F).symm,\n      by dsimp only; rw [(hcl F).closure_eq, Set.iInter_const]⟩\n  · intro F _ x hx\n    exact ⟨0, by rwa [(hcl _).closure_eq, Set.biUnion_of_singleton]⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0390\n\n/-!\n# Proof of Lemma `L-0390`\n\nLedger dependency: `Proj.L0007`. The properties of the operator `G` that it provides are\nalready hypotheses of `Proj.L0390.Stmt`, so `Proj.Lemmas.L0007` is not imported.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0390`. Depends on `Proj.L0007` (through the assumed properties of `G`). -/\ntheorem L0390 : L0390.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "X は M_3 空間",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →"
+    },
+    {
+      "informal": "G は [L-0007] の写像",
+      "lean": "∀ G : Set X → ℕ → Set X, (L0007.Stmt の4条件の連言) →。L-0007 の条件を満たす任意の G に対する全称（L0034.Stmt、L0026.Stmt と同じ流儀）"
+    },
+    {
+      "informal": "添字集合 I（空を許す）",
+      "lean": "∀ (ι : Type)"
+    },
+    {
+      "informal": "n_i ∈ ℕ、閉集合 F_i、開集合 U_i",
+      "lean": "(n : ι → ℕ) (F U H : ι → Set X)、∀ i, IsClosed (F i)、∀ i, IsOpen (U i)"
+    },
+    {
+      "informal": "閉集合 H_i ⊆ U_i ∩ G(F_i,n_i)",
+      "lean": "∀ i, IsClosed (H i)、∀ i, H i ⊆ U i ∩ G (F i) (n i)"
+    },
+    {
+      "informal": "各 n で添字付き族 {U_i : n_i = n} は局所有限",
+      "lean": "∀ m : ℕ, LocallyFinite (fun i : {i : ι // n i = m} => U i.val)"
+    },
+    {
+      "informal": "任意の閉集合 K と任意の J ⊆ {i : F_i ⊆ K}",
+      "lean": "∀ K : Set X, IsClosed K → ∀ J : Set ι, (∀ i ∈ J, F i ⊆ K) →"
+    },
+    {
+      "informal": "K ∪ ⋃_{i∈J} H_i は閉",
+      "lean": "IsClosed (K ∪ ⋃ i ∈ J, H i)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算・ゼロ除算・Finset.range",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: 部分型の添字は U i.val で参照"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: G を固定してから族、その後に K、J を量化（G は族や K に依存しない）"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: TopologicalSpace X のみ。T1 は IsM3 に含まれる"
+    },
+    {
+      "item": "添字族と集合族の区別",
+      "result": "対処済み: 局所有限性は Set (Set X) ではなく添字付き族の LocallyFinite（同じ U_i の重複も数える）"
+    },
+    {
+      "item": "宇宙レベル",
+      "result": "対処済み: X と ι は Type（X は G0 の決定、ι は既存の L0026.Stmt と同じ）"
+    },
+    {
+      "item": "無限大・極限・漸近",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した（1点離散空間、G F n := F、1元の添字集合、F_i=U_i=H_i=univ。主張ファイル内の example がコンパイル済み）",
+  "compile": "ok",
+  "return_reason": null
+}

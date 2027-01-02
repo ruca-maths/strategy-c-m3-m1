@@ -1,0 +1,10 @@
+C_\{\\mathrm\{cw\}\}\^\{\\mathrm\{sub\}\}|C_cw\^\{sub\}
+F_\\infty|F_∞
+\(P3-M\)|P_3\(Y
+0\s*∈\s*C_CP|0\s*\\in\s*C_\{\\mathrm\{CP\}\}
+clopen.{0,20}σ-CP|σ-CP.{0,20}clopen
+劣加法|subaddit
+\\lfloor.{0,10}t/2.{0,10}\\rfloor|⌊t/2⌋
+d\(F_\\infty\)|d\(F_∞\)
+性質.{0,3}\(P\)
+反例候補.{0,20}未決|未決着.{0,20}M_3

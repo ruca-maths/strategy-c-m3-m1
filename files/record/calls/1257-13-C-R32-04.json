@@ -1,0 +1,34 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モード。証明の結論は主張の (a)(b)(c)(α)(β) と一致する。仮定の追加はなく、量化子の順序も正しい（σ、F_k、H は F, V, p, V' より先に固定され、P(F,V) は V' に依存しない）。",
+  "verdict": "前提つき合格",
+  "confidence": 0.93,
+  "issues": [
+    {
+      "location": "ステップ 3「σ⊆τ で (a) が成り立ち」",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "理由が書かれていない。補った内容：e は τ×τ 連続なので各開球は τ-開で、恒等写像 (X,τ)→(X,e) は連続。pr_j も τ-連続なので、始位相 σ は τ に含まれる。(a) は始位相の定義から従う。結論に影響はない。",
+      "counterexample": null,
+      "suggested_fix": "上の一文を足す。"
+    },
+    {
+      "location": "ステップ 8「閉包をとると…局所有限閉被覆 C_{m,r}」",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "閉包で局所有限性が保たれることと直径の評価が省かれている。補った内容：開集合 Q が cl O と交われば O と交わるので、局所有限性は保たれる。半径 2^{-r-2} の球に含まれる集合の直径は 2^{-r-1} 以下で、閉包をとっても直径は変わらない。結論に影響はない。",
+      "counterexample": null,
+      "suggested_fix": "上の一文を足す。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R32-04", "verdict": "前提つき合格", "confidence": 0.93}
+  ],
+  "unverified_premises": [
+    "C-R32-01（同じラウンドの候補。成立と仮定し、証明は確かめていない）",
+    "C-R32-02（同じラウンドの候補。成立と仮定し、証明は確かめていない）"
+  ],
+  "most_suspicious_step": "ステップ 11（P(F,V) の τ-開性）と、ステップ 7（D_m が閉 CP 族であること）。どちらも確かめ、誤りは見つからなかった。",
+  "details": "## 段ごとの確認\n\n1. L-0146 の主張の後半が、閉集合からなる σ-CP 準基 $\\bigcup_n\\mathcal{Q}_n$ を与える。そのまま $C_i$ にできる。\n2. $pr_j$ の連続性と $Z_{j,k}$ の閉性から $K_\\kappa$ は τ-閉。各 $x$ はある $K_\\kappa$ に入る。$N\\ge1$ なので $\\mathbb{N}^N$ は可算無限で、列 $K_1,K_2,\\dots$ に並べられる。\n3. $(X,\\sigma)$ は $x\\mapsto(pr_1x,\\dots,pr_Nx,x)$ により $\\prod W_j\\times(X,e)$ に埋め込まれる（最後の座標で単射）。$K_\\kappa$ の像は有限個の距離化可能空間の積 $\\prod Z_{j,\\kappa_j}\\times(X,e)$ に入る。よって $(K_m,\\sigma)$ と $L_m\\subseteq K_m$ は距離化可能。$W_j$ の分離性は不要。\n4. $g_m$ は e-連続なので σ-連続。$\\bigcap_i \\mathrm{cl}_\\sigma G_{m,i}\\subseteq\\{g_m=0\\}=Y_m$。$Y_m=\\emptyset$ の場合は規約により両辺とも空。\n5. $K_{m,s}$ は σ-閉で $L_m$ に含まれ、和は $Y_m\\setminus Y_{m-1}$。$m=1$ では $G_{0,s}=\\emptyset$, $Y_0=\\emptyset$ で成立。閉性と離散性（$z\\in K_{m,s}$ と $z\\notin K_{m,s}$ の場合分け）は正しい。\n6. $L_m$ は $X$ を分割する。L-0100 と L-0035 で σ-離散閉ネットワークが得られ、(b) が従う。\n7. $z\\in L_m$, $j<m$ なら $z\\notin Y_j$。添字 $j$ は有限個で $G_{j,i}$ は $i$ について減少するので、共通の $k$ がとれる。$i\\ge k$ の元は閉集合 $\\bigcup_{j<m}\\mathrm{cl}_\\sigma G_{j,k}$ に含まれる。$i<k$ の元は有限個の組に分かれ、各組の和は閉。元が閉なので、任意の部分族の和が閉であることが CP と同値。$m=1$ では $\\mathfrak{D}_1=\\emptyset$。\n8. C-R32-02 の仮定（距離空間、直径 $2^{-r}$ 以下の局所有限閉被覆、閉 CP 族）を満たす。$\\mathcal{H}_{L_m}$ は $F_0$ と添字族に依存しないと主張の文にある。5 により $\\mathcal{H}$ は τ-離散閉族の可算和。\n9. $A_m$ は帰納的に定義できる（$x\\in U_j\\subseteq L_j$ で $j$ は一意）。$A_m$ は $L_m$ で閉かつ $V\\cap L_m$ に含まれる。$L_m=Y_m\\setminus Y_{m-1}$ は $Y_m$ で開なので $Y_m\\setminus U_m$ は σ-閉。$x\\in O_x$。$x\\in\\mathrm{int}_\\tau D\\cap G_{m,i}\\subseteq\\mathrm{int}_\\tau D_x$。$D_x\\subseteq V$, $D_x\\cap Y_m\\subseteq U_m$。\n10. $L_m$ は互いに素なので $P\\cap L_m=U_m$。$F\\subseteq P\\subseteq V$。\n11. $y\\in D_x\\cap L_{m'}$ が $m'\\le m$ なら $y\\in D_x\\cap Y_m\\subseteq U_m$。$m'>m$ なら $y\\in A_{m'}\\subseteq U_{m'}$。よって $x\\in\\mathrm{int}_\\tau D_x\\subseteq P$。\n12. $p\\in L_m\\setminus F$ では $p\\in P(F,V)\\iff p\\in U_m^V$。C-R32-02(2) を適用し、$H=E\\cap K_{m,s}\\subseteq E\\cap L_m$ をとると、(α)(β) が出る。$\\mathcal{V}'=\\emptyset$ の場合も、C-R32-02 が $\\Lambda=\\emptyset$ を許すので $p\\in H$ なる $H$ が得られる。\n\n## 端の場合\n$X=\\emptyset$、$K_\\kappa=\\emptyset$、$Y_m=\\emptyset$、$L_m=\\emptyset$、$m=1$、$i=0$、$\\mathcal{V}'=\\emptyset$ を確かめ、問題はなかった。\n\n## 引用の形の突き合わせ\n\n| 引用箇所 | 使う形 | 主張の文にあるか |\n|---|---|---|\n| 1: L-0146 | 閉集合からなる CP 族の可算列で、和が準基 | ある（後半の文） |\n| 3: C-R32-01 | τ×τ 連続な距離 e。各 $\\mathcal{D}\\subseteq C_i$ の和と各 $Y_m,K_m$ が e-閉 | ある（(i)(ii)。$Y_m,K_m$ を可算列 $T_m$ に並べる） |\n| 6: L-0100 | 距離空間は M3（空を含む） | ある |\n| 6: L-0035 | σ-離散な閉ネットワーク | ある |\n| 8: L-0025(a) | 任意の開被覆の局所有限開精密化 | ある |\n| 8: C-R32-02(2) | $\\mathcal{H}_L$ が $\\mathcal{C}_r$ と $\\mathfrak{D}$ だけで決まる | ある |\n| 9: C-R32-02(1) | U(A,W) が開で $A\\subseteq U\\subseteq W$ | ある |\n| 12: C-R32-02(2) | 共通の $F_0$ と任意の添字族についての二つの結論 | ある |\n\n台帳の依存先 L-0025、L-0035、L-0100、L-0146 は、台帳の該当ファイルで主張と状態（非形式検証済み）を確かめた。証明は読み直していない。\n\n## 各仮定を外すと壊れる段\n- X が M3 空間：段 1（L-0146）と段 3（C-R32-01）が使えない。\n- pr_j が連続：段 2 の $K_\\kappa$ の τ-閉性と、段 3 の σ⊆τ が壊れる。\n- $Z_{j,k}$ が閉：段 2 の $K_\\kappa$ の閉性が壊れ、段 3 で $Y_m,K_m$ を C-R32-01 に渡せない。\n- $Z_{j,k}$ が距離化可能：段 3 の $(K_m,\\sigma)$ の距離化可能性が壊れ、段 6 と段 8 が使えない。\n- $W_j=\\bigcup_k Z_{j,k}$：段 2 の被覆が壊れる。\n- $N\\ge1$：段 2 の可算無限列への並べ方にだけ使う。本質的には未使用（N=0 でも番号づけを直せば通る）。"
+}

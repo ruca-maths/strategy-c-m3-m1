@@ -1,0 +1,71 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため、主張 (1)・(2)(a)・(2)(b)・(3)(a)・(3)(b) と証明の対応を照合した。数学的主張はいずれも証明で過不足なく示されており、仮定の追加・量化子の入れ替え・定数の変更はない。なお主張・証明本文に差し替え作業文（行 4 の余分な「」と「（必要に応じて依存欄に L-0219 を追加する。）」、行 9 の「主張 (3) の冒頭を次に差し替える：「…」」、行 21 の「「…」に差し替える。」）が残っている点は軽微な編集不備として issues に記録した。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "ステップ 12（閉性の証明）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "ステップ 12 は「[L-0039](1) より $\\mathbb{P}$ は Hausdorff ゆえ有限集合 $S_{2(m-1)}$ は閉」としているが、[L-0039](1) の主張の文には「$\\mathbb{P}$ は Hausdorff」とは明記されていない（基本円筒 $[s]$ が clopen かつ可算開基をなすことのみが書かれており、Hausdorff 性はそこから 1 行で従う）。",
+      "counterexample": null,
+      "suggested_fix": "相異なる $x, y \\in \\mathbb{P}$ はある座標 $i$ で $x(i) \\neq y(i)$ を満たし、`[L-0039]`(1) より $[x|_{i+1}]$ と $[y|_{i+1}]$ が互いに素な開近傍となるから $\\mathbb{P}$ は Hausdorff であり、ゆえに有限集合 $S_{2(m-1)}$ は閉である。"
+    },
+    {
+      "location": "ステップ 3",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "ステップ 3 は [L-0468](f) の適用結果に「（$K' = \\emptyset$ なら $\\Phi = 0$）」と付記しているが、[L-0468](f) の主張の文は条件を満たす $\\Phi \\in M_+$ の存在のみを述べ、$K' = \\emptyset$ のとき $\\Phi = 0$ とする具体式は主張の文には書かれていない（証明内部の構成）。ステップ 4・5 は $0 \\le \\Phi \\le 1$・$\\Phi(p) = 0$・$K'$ 上 $\\Phi = 1$ のみを使うので、具体式の引用は不要または [L-0468](d) から直接得るべきである。",
+      "counterexample": null,
+      "suggested_fix": "`[L-0468]`(f) を $R, K', J := \\{s\\}, p_s := p$ に適用し、$\\Phi \\in M_+$ で $0 \\le \\Phi \\le 1$、$\\Phi(p) = 0$、$K'$ 上 $\\Phi = 1$ を得る（$K' = \\emptyset$ のときは条件「$K'$ 上 $\\Phi = 1$」が空に真であり、`[L-0468]`(d) から直接 $\\Phi := \\mathbf{0} \\in M_+$ をとってもよい）。"
+    },
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「仮定 (ii) より $[s] \\not\\subseteq \\uparrow K'$」としているが、仮定 (ii) の結論は $[s] \\not\\subseteq \\uparrow(C \\cup K_0)$ なので、コンパクト集合として $C'$ を代入して $C' \\cup K_0 = K'$ とする 1 行を明記すると完全に厳密になる。",
+      "counterexample": null,
+      "suggested_fix": "仮定 (ii) を $s$ とコンパクト集合 $C'$ に適用すれば $K' = C' \\cup K_0$ より $[s] \\not\\subseteq \\uparrow K'$ ゆえ、$p \\in [s] \\setminus \\uparrow K'$ を選ぶ（`Classical.choice`）。"
+    },
+    {
+      "location": "ステップ 11（$A_0$ の可算無限性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「任意の $w \\in T_{\\mathrm{nz}}$ で $4^\\frown w$ は非空・末尾非零」について、$w = \\langle\\rangle$ のとき末尾が $4 \\neq 0$、$w \\neq \\langle\\rangle$ のとき末尾が $w(|w|-1) \\neq 0$ であることの確認、および $T_{\\mathrm{nz}}$ が可算無限であること（[C-R41-07](4)）から可算集合の部分集合かつ可算無限集合からの単射像として $A_0$ が可算無限となる旨が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "任意の $w \\in T_{\\mathrm{nz}}$ で $4^\\frown w$ は非空・末尾非零（$w = \\langle\\rangle$ なら末尾は $4 \\neq 0$、$w \\neq \\langle\\rangle$ なら $w(|w|-1) \\neq 0$）・第 0 座標が $4$（$0^k{}^\\frown j$ の第 0 座標は $0$ または $j \\in \\{1, 2, 3\\}$）ゆえ $4^\\frown w \\in A_0$ で、$w \\mapsto 4^\\frown w$ は単射である。`[C-R41-07]`(4) より $T_{\\mathrm{nz}}$ は可算無限ゆえ、$A_0 \\subseteq T_{\\mathrm{nz}}$ かつ単射像 $4^\\frown T_{\\mathrm{nz}} \\subseteq A_0$ を持つ $A_0$ も可算無限である。"
+    },
+    {
+      "location": "ステップ 13(i)・(iii)",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(i) で全 $S_{2k+1} \\subseteq [0] \\cup [1]$ より $S_{2k+1} \\cap [t] = \\emptyset$ となる旨と $[t]$ が clopen で $\\Phi \\in E$ である旨、(iii) で $\\tau$ が基本円筒 $[0^\\frown u] \\leftrightarrow [1^\\frown u]$ を対応させて同相である旨・$[t] \\subseteq [s] \\subseteq [0]$ から $t = 0^\\frown w$ と書ける旨（$[t] \\neq \\emptyset$ かつ $[\\langle\\rangle] = \\mathbb{P} \\not\\subseteq [0]$）・$[1^\\frown w] \\cap C = \\tau([0^\\frown w] \\cap C_1)$ に $\\tau$ の全単射性を使う旨がそれぞれ 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "(i) 全 $S_{2k+1} \\subseteq [0] \\cup [1]$ と $[t] \\subseteq [s]$ より $S_{2k+1} \\cap [t] = \\emptyset$、また `[L-0039]`(1) より $[t]$ は clopen ゆえ $\\Phi := \\mathbf{1}_{\\mathbb{P}\\setminus[t]} \\in M_+(R_2)$。(iii) `[L-0039]`(1) より基本円筒 $[0^\\frown u]$ と $[1^\\frown u]$ を対応させる $\\tau : [0] \\to [1]$（$0^\\frown x \\mapsto 1^\\frown x$）は同相（逆写像 $1^\\frown x \\mapsto 0^\\frown x$）であり、$[t] \\neq \\emptyset$（`[C-R41-07]`(3)）・$[\\langle\\rangle] = \\mathbb{P} \\not\\subseteq [0]$ より $|t| \\ge 1$ かつ $t(0) = 0$ ゆえ $t = 0^\\frown w$ と書け、$\\tau$ の全単射性から $[1^\\frown w] \\cap C = \\tau([0^\\frown w]) \\cap \\tau(C_1) = \\tau([0^\\frown w] \\cap C_1) = \\emptyset$ となる。"
+    },
+    {
+      "location": "ステップ 14",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$k \\ge r$ で $0^\\frown 0^k{}^\\frown 1^\\frown 0^\\omega \\in [0^r] \\subseteq U_{j_0}$ となる根拠（先頭 $k+1 > r$ 座標が $0$、$r = 0$ なら $[0^0] = \\mathbb{P}$）と $S_{2k} \\subseteq U_{j_0}$ を導く根拠（分割の互いに素性と $\\forall n, \\exists j, S_n \\subseteq U_j$）、および $x = s^\\frown 0^\\omega \\in [0^{r+1}{}^\\frown 4] \\cap D$ で $|s| \\ge r+2$ となる根拠（$|s| \\le r+1$ なら $x(r+1) = 0 \\neq 4$）が 1 行ずつ省略されている。",
+      "counterexample": null,
+      "suggested_fix": "全 $k \\ge r$ で $0^\\frown 0^k{}^\\frown 1^\\frown 0^\\omega$ は先頭 $k+1$（$> r$）座標が $0$ ゆえ $[0^r] \\subseteq U_{j_0}$ に属し（$r = 0$ なら $[0^0] = \\mathbb{P}$）、分割の互いに素性と $\\forall n, \\exists j, S_n \\subseteq U_j$ より $S_{2k} \\subseteq U_{j_0}$（無限個の $n \\in I_3$）。また任意の $x = s^\\frown 0^\\omega \\in [0^{r+1}{}^\\frown 4] \\cap D$ は $|s| \\le r+1$ なら $x(r+1) = 0 \\neq 4$ となるので $|s| \\ge r+2$ であり、$x = 0^{r+1}{}^\\frown 4^\\frown y$（$y \\in D$）と書ける。"
+    },
+    {
+      "location": "主張の行 4・行 9、証明の行 21",
+      "severity": "軽微",
+      "kind": "編集上の不備",
+      "description": "C-R41-12 からの差し替え指示文（「」、`（必要に応じて依存欄に L-0219 を追加する。）`、`主張 (3) の冒頭を次に差し替える：「…」`、`「…」に差し替える。`）が本文にそのまま残っている。数学的な意味は一意で誤りではないが、台帳へ収録する前に整形して除去する必要がある。",
+      "counterexample": null,
+      "suggested_fix": "行 4 末尾を「`Proj.IsM1` は `[L-0464]` の通りとする。」、行 9 を「3. 次はいずれも互いに素な $D$ の非空有限集合列・非零重みで、無限個の $n$ で $|S_n| = 3$ かつ $\\operatorname{int}\\operatorname{cl}(\\bigcup_n S_n) \\neq \\emptyset$ を満たし、$L$ は線形独立な 2 元を持ち（とくに $L \\neq \\{\\mathbf{0}\\}$）かつ `Proj.IsM1(L)`・$\\mathbf{0} \\in C_{\\mathrm{CP}}(L)$ である。」、行 21 後半を「$f \\in L \\subseteq E$ の連続性より $|f|^{-1}([\\varepsilon/3, \\infty))$ は閉なので $C' := \\{c \\in C : |f(c)| \\ge \\varepsilon/3\\}$ はコンパクト集合 $C$ の閉部分集合としてコンパクト（空を許す）、$K' := C' \\cup K_0$ はコンパクト集合 2 個の和としてコンパクト。」に整える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R41-07"
+  ],
+  "most_suspicious_step": "ステップ 12 の閉性証明で [L-0039](1) から直ちに「P は Hausdorff ゆえ有限集合 S_{2(m-1)} は閉」と引いている箇所（実際には [L-0039](1) の主張文に Hausdorff の語はなく、1 行で導ける）、およびステップ 13(iii) で [0^w] と [1^w] を結ぶ τ の全単射性・t の非空性を使う箇所、ステップ 14 の r = 0・w = ⟨⟩ での添字評価。",
+  "details": "verdict は規則 3 による\n\n### 全体判定\n同ラウンド候補 `C-R41-07` を成立と仮定した下で、主張 (1)・(2)(a)・(2)(b)・(3)(a)・(3)(b) の全ステップと全端点を独立に検証した。数学的誤りや反例は見つからず、指摘はいずれも「引用元主張文に明示されない性質の 1 行補足」「1 行の省略補足」「差し替え作業文の整理」に留まる。よって `notes-13.md` 規則 3 により **前提つき合格**（`unverified_premises: [\"C-R41-07\"]`）とする。\n\n### 仮定・依存の確認\n- 依存補題：`L-0039`（非形式検証済み・形式検証済み）、`L-0219`（非形式検証済み・形式未着手；`ledger/proofs/L-0219.md` で $C_{\\mathrm{CP}}(Z)$ の定義一致を確認）、`L-0464`（非形式検証済み・形式未着手）、`L-0468`（非形式検証済み・形式未着手）、`C-R41-07`（同ラウンド候補・成立を仮定）。\n- `[L-0397]`・`[L-0423]` への非依存：直接依存先 (`L-0039`, `L-0219`, `L-0464`, `L-0468`, `C-R41-07`) には含まれない。`L-0219` の依存先は `L-0002, L-0004, L-0007, L-0026`、`L-0464` は `L-0005, L-0039, L-0047, L-0062, L-0267, L-0281`、`L-0468` は `L-0062` であり、いずれも `[L-0397]`・`[L-0423]` とは無関係である（それらのさらなる推移的依存先は今回展開していない）。\n- 選択公理（`Classical.choice`）：ステップ 2 で $p \\in [s] \\setminus \\uparrow K'$ を選ぶ際に使用する（ほかにも (2) の $x_n$ は各 $n$ ごとの存在除去で済み、可算選択は不要）。\n\n### 各仮定を外すとどの段が壊れるか\n- (1)「$L \\subseteq E$ が線形部分空間」を外す：ステップ 6 で `[L-0464]`(2) が適用できず、ステップ 1 で $f$ の連続性（$L \\subseteq E$）も失われる。\n- (1)「$K_0$ がコンパクト」を外す：ステップ 1 で $K' := C' \\cup K_0$ のコンパクト性が壊れ、ステップ 3 の `[L-0468]`(f) が適用できない。\n- (1)(i)「$K_0$ 上 $\\Phi = 1$ なる全 $\\Phi \\in M_+$ と $f \\in L$ で $\\Phi \\cdot f \\in L$」を外す：ステップ 4 で $g := \\Phi \\cdot f \\in L$ が示せない。\n- (1)(ii)「剛でない全 $s$ と全コンパクト $C$ で $[s] \\not\\subseteq \\uparrow(C \\cup K_0)$」を外す：ステップ 2 で $p \\in [s] \\setminus \\uparrow K'$ の存在が示せない。\n- (2)「$(S_n)$ が $D$ の部分集合」を外す：(2)(a)・(2)(b) の証明（ステップ 7・8）では**未使用**（(3) の例の構成要件として課されている）。\n- (2)「$(S_n)$ が互いに素」を外す：(2)(a)・(2)(b) の証明（ステップ 7・8）では**未使用**（(3) の分割の結論や例の構成要件）。\n- (2)「各 $S_n$ が空でない」を外す：ステップ 7・8 で $x_n \\in S_n$ をとる記述がそのままでは書けない（ただし空和 $= 0$ ゆえ結論自体は保たれる）。\n- (2)「各 $S_n$ が有限」を外す：ステップ 7・8 の有限和 $\\sum_{x \\in S_n} \\mu_n(x) f(x)$ および $I_2, I_3$ の定義が壊れる。\n- (2)「$\\mu_n(x) \\neq 0$」を外す：(2)(a)・(2)(b) の証明（ステップ 7・8）では**未使用**（(3) の例で非零重みを課すため）。\n- (2)(a)「剛でない全 $s$ と全コンパクト $C$ で $[s] \\not\\subseteq \\uparrow_R C$」を外す：ステップ 7 で (1)(ii) が満たせない。\n- (2)(b)「$F_3 \\subseteq K_0$ なるコンパクト $K_0$ が存在」を外す：ステップ 8 で $n \\in I_3$ のとき $S_n$ 上 $\\Phi = 1$ が言えず、$\\Phi \\cdot f \\in L$ が壊れる。\n- (2)(b)「剛でない全 $s$ と全コンパクト $C$ で $[s] \\not\\subseteq \\uparrow_{R_2}(C \\cup K_0)$」を外す：ステップ 8 で (1)(ii) が満たせない。\n- (3)(a)「$n \\mapsto u_n$ が単射」を外す：ステップ 9 で $(S_n)$ の互いに素性が壊れる。\n- (3)(a)「$n \\mapsto u_n$ が全射」を外す：ステップ 9 で $\\bigcup_n S_n$ の稠密性（$\\operatorname{cl}(\\bigcup_n S_n) = \\mathbb{P}$）が壊れ得る。\n- (3)(b)「$k \\mapsto v_k$ が単射」を外す：ステップ 11 で $S_{2k+1}$ 同士の互いに素性が壊れる。\n- (3)(b)「$k \\mapsto v_k$ が全射」を外す：ステップ 12 の $[0] \\subseteq \\operatorname{cl}(\\bigcup_n S_n)$ とステップ 14 の $[0^{r+1}{}^\\frown 4] \\cap D \\subseteq \\bigcup_{S_n \\subseteq U_{j_0}} S_n$ が壊れ得る。\n- (3)(b)「分割 $(U_j)$ が互いに素かつ $\\forall n, \\exists j, S_n \\subseteq U_j$」を外す：ステップ 14 で $S_{2k} \\cap U_{j_0} \\neq \\emptyset$ や $S_{2m+1} \\cap U_{j_0} \\neq \\emptyset$ から $S_n \\subseteq U_{j_0}$ を導けない。\n- (3)(b)「$0^\\omega \\in U_{j_0}$」を外す：ステップ 14 で $[0^r] \\subseteq U_{j_0}$ をとれない。\n- 仮定「`Classical.choice`」を外す：ステップ 2 の $p \\in [s] \\setminus \\uparrow K'$ の選択に依存（なお `[L-0464]` 側の証明が使う選択公理は台帳の前提に含まれる）。\n\n### 引用箇所と主張の文の突き合わせ表\n| 箇所 | 引用先 | 使用した性質 | 主張の文に明示されているか |\n|---|---|---|---|\n| ステップ 3 | `[L-0468]`(f) | $0 \\le \\Phi \\le 1, \\Phi(p)=0, \\Phi|_{K'}=1$ なる $\\Phi \\in M_+$ の存在 | はい |\n| ステップ 3 | `[L-0468]`(f) | $K' = \\emptyset$ のとき $\\Phi = 0$ | いいえ（存在のみ。issues に記載） |\n| ステップ 6 | `[L-0464]`(2) | $(\\mathrm{S}_L) \\implies$ `Proj.IsM1(L)` かつ $\\mathbf{0}$ が単一 CP 開近傍基を持つ | はい（`[L-0219]` の $\\mathbf{0} \\in C_{\\mathrm{CP}}(L)$ と定義一致） |\n| ステップ 9・10 | `[L-0039]`(1) | 基本円筒 $[s]$ が clopen・開基 | はい |\n| ステップ 9・10 | `[C-R41-07]`(2)(3) | コンパクト集合は閉・内部空、$[s] \\neq \\emptyset$ | はい |\n| ステップ 11 | `[C-R41-07]`(4) | $T_{\\mathrm{nz}}$ 可算無限、$u \\mapsto u^\\frown 0^\\omega$ が $T_{\\mathrm{nz}} \\to D$ 全単射 | はい |\n| ステップ 11 | `[L-0039]`(1) | $[0], [1], [2]$ が clopen | はい |\n| ステップ 12 | `[L-0039]`(1) | $\\mathbb{P}$ は Hausdorff | いいえ（1 行で導出可能。issues に記載） |\n| ステップ 12 | `[L-0039]`(3) | 閉かつ $K_b$ の部分集合 $\\implies$ コンパクト | はい |\n| ステップ 12 | `[C-R41-07]`(2)(3)(4) | $K_0$ 閉・内部空、$D \\cap [0]$ が $[0]$ で稠密、$u \\mapsto u^\\frown 0^\\omega$ 全単射 | はい |\n| ステップ 13 | `[L-0039]`(1) | 開基性・$[1]$ 閉・$[t], [0^\\frown w], [1^\\frown w]$ が clopen | はい |\n| ステップ 13 | `[C-R41-07]`(2) | コンパクト集合は閉・内部空 | はい |\n| ステップ 14 | `[L-0039]`(1) | 開基性・$[0^{r+1}{}^\\frown 4]$ が開 | はい |\n| ステップ 14 | `[C-R41-07]`(3)(4) | $D \\cap [0^{r+1}{}^\\frown 4]$ が稠密、$[0^{r+1}{}^\\frown 4] \\neq \\emptyset$、$D$ の $T_{\\mathrm{nz}}$ 表示 | はい |\n\n### 端点・退化したケースの確認\n- **$K_0 = \\emptyset$**：(1) で許容。$K' = C'$ でステップ 1〜6 が成立し、ステップ 4 の「$K_0$ 上 $\\Phi = 1$」は空に真。(2)(a) は $K_0 = \\emptyset$ で適用。\n- **$C' = \\emptyset$ かつ $K_0 = \\emptyset$（ゆえに $K' = \\emptyset$）**：$\\uparrow \\emptyset = \\emptyset$ なので $[s] \\setminus \\emptyset = [s] \\neq \\emptyset$。`[L-0468]`(f) は適用可能で、ステップ 5 では全 $c \\in C$ が $c \\notin C'$ となり $|g(c) - f(c)| \\le 2|f(c)| < 2\\varepsilon/3 < \\varepsilon$ で成立。\n- **$L = \\{\\mathbf{0}\\}$**：任意の $s$ が $C_s = \\{0^\\omega\\}, M_s = 0$ で剛になり、(1)(ii) と $(\\mathrm{S}_L)$ は空に真。結論も成立。\n- **$|S_n| = 1$**：$S_n = \\{x_n\\}$ なら $x, y \\in S_n$ は $x = y = x_n$ のみで $\\Phi$ は $S_n$ 上定数、ステップ 7・8 成立。\n- **$I_2 = \\emptyset$ または $I_3 = \\emptyset$**：$I_2 = \\emptyset$ なら $R_2 = \\emptyset$（$x \\succeq_{R_2} y \\iff x = y$）で全 $S_n \\subseteq F_3 \\subseteq K_0$ 上 $\\Phi = 1$；$I_3 = \\emptyset$ なら $F_3 = \\emptyset$ で $K_0 = \\emptyset$ も許容し (2)(a) に一致。\n- **(3)(a) の $u_n = \\langle\\rangle$**：$|u_n| = 0$、$x = k^\\frown 0^\\omega$（$k \\in \\{1,2,3\\}$）で $\\max\\{i : x(i) \\neq 0\\} = 0 = |u_n|$、$x(0) = k \\neq 4$ より $S_n \\cap [4] = \\emptyset$。\n- **(3)(a) の $C = \\emptyset$・$t = \\langle\\rangle$**：$C = \\emptyset$ なら $\\uparrow_R \\emptyset = \\emptyset$ で自明に $p \\notin \\uparrow_R C$。$t = \\langle\\rangle$ なら $t' = \\langle 4 \\rangle$ で $|u| < 0$ は空、$|u| = 0$ は $x(0) = k \\in \\{1,2,3\\} \\neq 4$、$|u| \\ge 1$ は $x(0) = u(0)$ が $k$ 非依存で $S_u \\subseteq [4]$ または $S_u \\cap [4] = \\emptyset$。\n- **(3)(b) の $k = 0$**：$0^0 = \\langle\\rangle$ なので $S_0 = \\{0^\\frown 1^\\frown 0^\\omega, 0^\\frown 2^\\frown 0^\\omega, 0^\\frown 3^\\frown 0^\\omega\\}$。$A_0$ の定義の $\\forall k$ に $k = 0$ が含まれるため $\\langle 1 \\rangle, \\langle 2 \\rangle, \\langle 3 \\rangle \\notin A_0$ となり $S_0$ と $S_{2k'+1}$ は互いに素。\n- **(3)(b) ステップ 11 の $w = \\langle\\rangle$**：$4^\\frown \\langle\\rangle = \\langle 4 \\rangle$ は非空・末尾 $4 \\neq 0$・第 0 座標 $4 \\notin \\{0, 1, 2, 3\\}$ ゆえ $A_0$ に属する。\n- **(3)(b) ステップ 13 の $C = \\emptyset$・$s = \\langle\\rangle$・$s = \\langle 0 \\rangle$・$s = \\langle 1 \\rangle$**：$K_1 = C \\cup K_0$ は $0^\\omega \\in K_0$ より常に非空。$C = \\emptyset$ なら $C_1 = \\emptyset$ で (iii) 成立。$s = \\langle\\rangle$ は (ii) で $s' = \\langle 2 \\rangle$ に帰着。$s = \\langle 1 \\rangle$ は $s_0 = \\langle\\rangle$ で $0^\\frown s_0 = \\langle 0 \\rangle$ に (iii) を適用（$0^\\omega \\in K_0 \\cap [0]$ より $[t] \\subsetneq [0]$ となり $|t| \\ge 2$・$w \\neq \\langle\\rangle$ だが、仮に $w = \\langle\\rangle$ でも $V = [0] \\cup [1]$ で同値性が成立）。\n- **(3)(b) ステップ 14 の $r = 0$・$w = \\langle\\rangle$**：$r = 0$ のとき $0^0 = \\langle\\rangle$、$[0^0] = \\mathbb{P} \\subseteq U_{j_0}$。全 $k \\ge 0$ で $S_{2k} \\subseteq U_{j_0}$。$w = \\langle\\rangle$ のとき $u = 0^r{}^\\frown 4$ は末尾 $u(r) = 4 \\neq 0$・最小非零座標 $u(r) = 4 \\notin \\{1,2,3\\}$ で $u \\in A_0$ となり、$0^{r+1}{}^\\frown 4^\\frown 0^\\omega = 0^\\frown u^\\frown 0^\\omega \\in S_{2m+1} \\cap [0^r] \\subseteq U_{j_0}$ から $S_{2m+1} \\subseteq U_{j_0}$。また $x = s^\\frown 0^\\omega \\in [0^{r+1}{}^\\frown 4] \\cap D$ で $|s| = r+2$ のときは $y = 0^\\omega$（$w = \\langle\\rangle$）として一致する。"
+}

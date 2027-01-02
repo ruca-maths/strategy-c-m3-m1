@@ -1,0 +1,42 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "空間 X の宇宙レベル",
+      "intended": "通常の位相空間 X（SPEC.md §10 の G0 決定 A2 により Lean では X : Type = Type 0 に固定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], ...（Type 0 に固定。IsClosurePreserving・IsM3・HasPropP 自体は Type* で宇宙多相）",
+      "direction": "無関係",
+      "lean_ref": "Statements/L0393.lean:63, SPEC.md:132"
+    },
+    {
+      "element": "M の閉部分集合族 ℬ の閉性・CP 性の定義空間",
+      "intended": "M の閉部分集合からなる（M における）CP 族 ℬ",
+      "lean": "(∀ B ∈ ℬ, B ⊆ M) ∧ (∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ（X の位相での閉性・CP 性）",
+      "direction": "無関係",
+      "lean_ref": "Statements/L0393.lean:67-69"
+    },
+    {
+      "element": "対応 𝒲 の定義域",
+      "intended": "各 B ∈ ℬ に X の閉集合の族 𝒲(B) が対応",
+      "lean": "全域関数 𝒲 : Set X → Set (Set X)（B ∉ ℬ での値は無制約、和集合・全称条件はいずれも B ∈ ℬ に制限）",
+      "direction": "無関係",
+      "lean_ref": "Statements/L0393.lean:70-76"
+    },
+    {
+      "element": "M₃ 空間の層化写像 S の定義域",
+      "intended": "開集合から開集合列への写像 S : τ → τ^ω（SPEC.md §2.6）",
+      "lean": "全域関数 S : Set X → ℕ → Set X（条件は IsOpen U のときのみ課される）",
+      "direction": "無関係",
+      "lean_ref": "Defs.lean:45-50"
+    }
+  ],
+  "suggested_fix": "修正不要。意図した主張と G0 決定（SPEC.md §10）の範囲で厳密に一致している。",
+  "human_attention": [
+    "L0393.Stmt は G0 決定 A2（SPEC.md §10）に従って X : Type（Type 0）に固定されている。もし将来 Type u（宇宙多相）の主張として再利用する必要が生じた場合は、宇宙レベルを Type* に一般化する確認が必要（ただし本プロジェクトの主定理は Type 0 に固定されている）。",
+    "性質 (P)（HasPropP）の条件 (∀ U, IsOpen U → p ∈ U → ∃ B ∈ ℬ₀, p ∈ B ∧ B ⊆ U) は、意図した主張どおり p ∈ B ⊆ U のみを要求しており、p ∈ int(B)（B が p の近傍であること）は要求していない。",
+    "条件 (ii) の closure (interior W) ∩ M = W ∩ M は、意図した主張どおり M 上での一致のみを要求しており、W = closure (interior W) や W ∩ M = B は要求していない。"
+  ],
+  "explanation": "## 要素ごとの照合\n\n### 1. CP 族（`Proj.IsClosurePreserving`、`Defs.lean:15-16`）\n- 意図: 任意の部分族の和の閉包が各元の閉包の和に等しい族。\n- Lean: `∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A`。\n- 判定: **一致**。空部分族 `𝒜' = ∅` のときも両辺とも `∅` となり成立する。`⋃₀ 𝒜'` と `⋃ A ∈ 𝒜', A` は同値。\n\n### 2. $M_3$ 空間（`Proj.IsM3`、`Defs.lean:43-50`）\n- 意図: `SPEC.md` §2.6 の $M_3$ 空間（G0 決定 A3–A5 を含む）。\n- Lean: `T1Space X` と、開集合上で開集合列を与え `U = ⋃ n, S U n = ⋃ n, closure (S U n)` および開集合間の包含単調性を満たす `S : Set X → ℕ → Set X` の存在。\n- 判定: **一致**。`S` の非開集合上の値が無制約な点は論理的に同値。$n$ に関する単調性を課さない点、`T1Space` のみ明示する点は `SPEC.md` §10 の G0 決定と合致する。\n\n### 3. 性質 (P)（`Proj.Aux.L0393.HasPropP`、`Statements/L0393.lean:47-54`）\n- 意図: 全ての開集合 $O$ と全ての $p \\in \\operatorname{cl} O \\setminus O$ に対し、閉集合からなる CP 族 $\\mathcal B_0$ で、$p$ の任意の開近傍 $U$ に対し $p \\in B \\subseteq U$ となる $B \\in \\mathcal B_0$ があり、全ての $B \\in \\mathcal B_0$ が $B = \\operatorname{cl}(B \\cap O)$ を満たすものがある。\n- Lean: `∀ O, IsOpen O → ∀ p ∈ closure O \\ O, ∃ ℬ₀, (∀ B ∈ ℬ₀, IsClosed B) ∧ IsClosurePreserving ℬ₀ ∧ (∀ U, IsOpen U → p ∈ U → ∃ B ∈ ℬ₀, p ∈ B ∧ B ⊆ U) ∧ (∀ B ∈ ℬ₀, B = closure (B ∩ O))`。\n- 判定: **一致**。盲目逆翻訳が指摘するとおり、$p \\in \\operatorname{int} B$ は要求されていないが、意図した主張も $p \\in B \\subseteq U$ としか述べておらず完全に一致する。`B = ∅` が `ℬ₀` に含まれることは両者で許容され、`p ∈ B` の証人にはなり得ない。`closure O \\ O = ∅`（例: $O$ が開閉集合）のとき両者とも空虚に真。\n\n### 4. 主補題 `L0393.Stmt`（`Statements/L0393.lean:62-76`）\n- 空間 $X$: `∀ (X : Type) [TopologicalSpace X]`。`SPEC.md` §10 の G0 決定 A2（`Type 0` 固定）に準拠。もし宇宙多相 `Type u` の意図と比較すれば `Type 0` への制限は弱いが、プロジェクトの確定仕様下では一致と判定する。\n- 仮定 $M$: `IsClosed M` かつ `Dense Mᶜ`。Mathlib の `Dense Mᶜ` は $\\overline{X \\setminus M} = X$ と同値であり一致する。\n- 仮定 $\\mathcal B$: Lean は `∀ B ∈ ℬ, B ⊆ M`、`∀ B ∈ ℬ, IsClosed B`、`IsClosurePreserving ℬ` を $X$ の位相で課している。**$M$ が $X$ で閉集合であるため**、部分空間 $M$ での閉集合性と $X$ での閉集合性は $B \\subseteq M$ について同値（$B = M \\cap F$ で $M, F$ ともに閉）であり、また任意の $A \\subseteq M$ について $\\operatorname{cl}_M(A) = \\operatorname{cl}_X(A) \\cap M = \\operatorname{cl}_X(A)$ が成り立つため、部分空間 $M$ での CP 性と $X$ での CP 性も厳密に同値である。\n- 結論の対応 $\\mathcal W$: `∃ 𝒲 : Set X → Set (Set X)` であり、`B ∉ ℬ` での値は制約されない。任意の $B \\in \\mathcal B$ 上の対応は `B ∉ ℬ` を `∅` で埋めることで全域関数に拡張できるため完全に同値。量化子順序（`M, ℬ` に依存して `𝒲` が存在）も一致。\n- 閉性: `∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, IsClosed W`（$X$ の閉集合）で一致。\n- 条件 (i): `IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B)`（$X$ での CP 性）で一致。\n- 条件 (ii): `∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, B ⊆ W ∧ closure (interior W) ∩ M = W ∩ M`（`closure`, `interior` はいずれも $X$ で取る）で一致。盲目逆翻訳が指摘するとおり $W = \\overline{\\operatorname{int} W}$ や $W \\cap M = B$ は課されていないが、意図した主張とも一致する。\n- 条件 (iii): `∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → B ⊆ U → ∃ W ∈ 𝒲 B, W ⊆ U`（$U$ は $X$ の開集合。$W$ が $X$ の閉集合で (ii) を満たすため、意図した主張の「$B$ を含む任意の開集合 $U$」も $X$ の開集合を指す）で一致。\n\n### 5. 端点・退化ケースの確認\n- $X = \\emptyset$: 両者とも許容し、`M = ∅`, `ℬ ∈ {∅, {∅}}`, `𝒲 _ = {∅}` で真。\n- $M = \\emptyset$: `IsClosed ∅` と `Dense Set.univ` が成り立ち、`ℬ ⊆ {∅}`、`𝒲 _ = {∅}` で真。\n- $M = X$（$X \\neq \\emptyset$）: `Mᶜ = ∅` は稠密でなく仮定が不成立（両者一致）。\n- $\\mathcal B = \\emptyset$: `⋃ B ∈ ∅, 𝒲 B = ∅` は CP であり全称条件が空虚に真（両者一致）。\n- $B = \\emptyset \\in \\mathcal B$: `𝒲 ∅ = {∅}` で `U = ∅` を含む全条件を両者で満たせる。\n- $U = X$: (iii) は両者とも各 `B ∈ ℬ` で `𝒲 B` が非空であることを含意する。\n- 非空虚性: `Statements/L0393.lean:82-273` の `example` は一点コンパクト化 `Option ℕ`、`M = {none}`、`ℬ = {{none}}` で仮定が非自明に満たされることを機械検証している。\n\n### 6. 結論\nすべての定義・仮定・結論・量化子順序・端点での振る舞いが、G0 決定（`SPEC.md` §10）のもとで厳密に一致する。判定は **一致**（確信度 0.95）。"
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0041",
+  "round": "R30",
+  "lemma_id": "L-0009",
+  "provisional_id": "C-R01-09",
+  "decl": "Proj.L0009",
+  "stmt": "Proj.L0009.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0009.lean",
+  "proof_file": "lean/Proj/Lemmas/L0009.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0009.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R30 形式トラック（週の利用枠を考えて L-0050 の代わりの軽い候補）。c20（1203）→ c03（1205）→ c04（1207、一致）→ 凍結 → c21（1208）→ check verified（1回目）。"
+}

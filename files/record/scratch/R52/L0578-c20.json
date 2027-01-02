@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0578",
+  "stmt": "Proj.L0578.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0578` (Open Subspace and Homeomorphism Invariance of `M₁`)\n\nThis file states `Proj.L0578.Stmt`, corresponding to ledger lemma `L-0578`.\n\nLet `(Z, τ_Z)` be a topological space in `Type` (empty spaces allowed) satisfying\n`Proj.IsM1 Z`.\n1. Every open subspace `U : Set Z` (with the subspace topology on `↥U`) satisfies\n   `Proj.IsM1 U`.\n2. For any topological space `(W, τ_W)` in `Type` (empty spaces allowed) and any\n   homeomorphism `h : Z ≃ₜ W`, `Proj.IsM1 W` holds.\n\nLedger dependencies (used in the proof file): none.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0578`:\nIf a topological space `Z : Type` (empty spaces allowed) satisfies `Proj.IsM1 Z`, then:\n1. every open subspace `U : Set Z` (equipped with the subspace topology) satisfies\n   `Proj.IsM1 U`, and\n2. for every topological space `W : Type` (empty spaces allowed) and every\n   homeomorphism `h : Z ≃ₜ W`, `Proj.IsM1 W` holds. -/\nabbrev L0578.Stmt : Prop :=\n  ∀ (Z : Type) [TopologicalSpace Z], IsM1 Z →\n    (∀ (U : Set Z), IsOpen U → IsM1 U) ∧\n    (∀ (W : Type) [TopologicalSpace W], (Z ≃ₜ W) → IsM1 W)\n\n/-- Nonvacuity witness: `Bool` with the discrete topology `⊥` is a nonempty `M₁`\nspace, `U := {true}` is a nonempty proper open subset of `Bool`, and\n`Homeomorph.refl Bool : Bool ≃ₜ Bool` is a homeomorphism. -/\nexample : ∃ (Z : Type) (_ : TopologicalSpace Z) (U : Set Z)\n    (W : Type) (_ : TopologicalSpace W) (_ : Z ≃ₜ W),\n    Nonempty Z ∧ Nonempty U ∧ U ≠ Set.univ ∧ IsOpen U ∧ IsM1 Z := by\n  let : TopologicalSpace Bool := ⊥\n  have : DiscreteTopology Bool := ⟨rfl⟩\n  have hM1 : IsM1 Bool := by\n    refine ⟨inferInstance, inferInstance, Set.univ, ?_, ?_⟩\n    · refine ⟨fun _ _ => isOpen_discrete _, fun x U _ hx => ⟨U, Set.mem_univ U, hx, Set.Subset.rfl⟩⟩\n    · refine ⟨fun _ => Set.univ, (Set.iUnion_const _).symm, fun _ 𝒜' _ => ?_⟩\n      rw [(isClosed_discrete (⋃₀ 𝒜')).closure_eq, Set.sUnion_eq_biUnion]\n      refine Set.iUnion₂_congr fun A _ => ?_\n      exact (isClosed_discrete A).closure_eq.symm\n  have hneU : Nonempty ({true} : Set Bool) := ⟨⟨true, rfl⟩⟩\n  have hU_ne_univ : ({true} : Set Bool) ≠ Set.univ := by\n    intro h\n    have : false ∈ ({true} : Set Bool) := by rw [h]; trivial\n    exact Bool.false_ne_true this\n  exact ⟨Bool, inferInstance, {true}, Bool, inferInstance, Homeomorph.refl Bool,\n    ⟨true⟩, hneU, hU_ne_univ, isOpen_discrete _, hM1⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0578\n\n/-!\n# Proof of Lemma `L-0578`\n\nFormalizes ledger lemma `L-0578` (depends on: none).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0578`:\nIf a topological space `Z : Type` (empty spaces allowed) satisfies `Proj.IsM1 Z`, then:\n1. every open subspace `U : Set Z` (equipped with the subspace topology) satisfies\n   `Proj.IsM1 U`, and\n2. for every topological space `W : Type` (empty spaces allowed) and every\n   homeomorphism `h : Z ≃ₜ W`, `Proj.IsM1 W` holds. -/\ntheorem L0578 : L0578.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "(Z, τ_Z) は Type 0 の位相空間（空空間を許す）",
+      "lean": "∀ (Z : Type) [TopologicalSpace Z]"
+    },
+    {
+      "informal": "(W, τ_W) は Type 0 の位相空間（空空間を許す）",
+      "lean": "∀ (W : Type) [TopologicalSpace W]"
+    },
+    {
+      "informal": "Proj.IsM1(Z)（SPEC.md §2.4）",
+      "lean": "IsM1 Z"
+    },
+    {
+      "informal": "(1) 任意の開部分空間 U ∈ τ_Z（部分空間位相 τ_U := {V ∩ U : V ∈ τ_Z}）は Proj.IsM1(U) を満たす",
+      "lean": "∀ (U : Set Z), IsOpen U → IsM1 U"
+    },
+    {
+      "informal": "(2) h : Z → W が位相同型（連続全単射で逆写像も連続）であるならば Proj.IsM1(W) が成り立つ",
+      "lean": "∀ (W : Type) [TopologicalSpace W], (Z ≃ₜ W) → IsM1 W"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: `IsM1 U` で `U : Set Z` が `↥U` に型強制され、`Subtype` の標準の部分空間位相（`instTopologicalSpaceSubtype`）が `IsM1` に渡される"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: `W` は `Type` で常に非空（例 `Empty`）なため、`∀ Z W, IsM1 Z → (P ∧ Q W)` と `∀ Z, IsM1 Z → (P ∧ ∀ W, Q W)` は論理的に同値であり、後者にして (1) を `W` に依存せず直接適用可能にした"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: `[TopologicalSpace Z]`、`[TopologicalSpace W]` を明示し、`IsM1 U` には `U : Set Z` に対する部分空間位相インスタンスが入る。空空間を排除する `Nonempty` 仮定は含めない"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

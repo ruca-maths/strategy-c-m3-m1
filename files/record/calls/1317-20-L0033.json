@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0033",
+  "stmt": "Proj.L0033.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0033` (`M₁` Criterion via Outer Bases of Closed Networks)\n\nThis file states `Proj.L0033.Stmt`, corresponding to ledger lemma `L-0033`.\n\nFor a subset `S : Set X` of a topological space `(X, τ)`:\n- a *closure-preserving (CP) outer base* of `S` (`Proj.Aux.L0033.IsCPOuterBase S 𝒪`)\n  is a closure-preserving family `𝒪` of open sets such that `S ⊆ O` for every\n  `O ∈ 𝒪` and every open set `W` containing `S` contains some `O ∈ 𝒪` with\n  `S ⊆ O ⊆ W`;\n- a *σ-closure-preserving (σ-CP) outer base* of `S`\n  (`Proj.Aux.L0033.IsSigmaCPOuterBase S 𝒪`) is a σ-closure-preserving family `𝒪`\n  of open sets (equivalently, `𝒪 = ⋃ m : ℕ, 𝒪seq m` with each `𝒪seq m` a CP\n  open family) satisfying the same two outer-base conditions.\n\nA family `𝒩 : Set (Set X)` is a *locally finite closed family*\n(`Proj.Aux.L0033.IsLocallyFiniteClosedFamily 𝒩`) if every `D ∈ 𝒩` is closed and\nevery point `z : X` has an open neighborhood `Q` meeting only finitely many\nmembers of `𝒩` (matching the convention of `Proj.L0025.Stmt` and\n`Proj.L0026.Stmt`).\n\nThe lemma states (with `X : Type`, per G0 decision; `X = ∅` allowed):\n1. If a `T₃` space (`T1Space X ∧ RegularSpace X`) admits a countable closed\n   network `F : ℕ → Set X` such that every `F n` admits a CP outer base, then\n   `IsM1 X`.\n2. If an `M₃` space (`IsM3 X`) admits a σ-locally finite (in particular,\n   σ-discrete) closed network `𝒩 = ⋃ n : ℕ, 𝒩seq n` such that every `D ∈ 𝒩`\n   admits a σ-CP outer base, then `IsM1 X`.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0033\n\n/-- A family `𝒪 : Set (Set X)` is a closure-preserving (CP) outer base of `S : Set X`\nif `𝒪` is a closure-preserving family of open sets such that `S ⊆ O` for all `O ∈ 𝒪`\nand for every open `W` with `S ⊆ W`, there exists `O ∈ 𝒪` with `S ⊆ O ⊆ W`. -/\ndef IsCPOuterBase {X : Type*} [TopologicalSpace X] (S : Set X) (𝒪 : Set (Set X)) : Prop :=\n  (∀ O ∈ 𝒪, IsOpen O) ∧\n  IsClosurePreserving 𝒪 ∧\n  (∀ O ∈ 𝒪, S ⊆ O) ∧\n  (∀ W : Set X, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W)\n\n/-- A family `𝒪 : Set (Set X)` is a σ-closure-preserving (σ-CP) outer base of `S : Set X`\nif `𝒪` is a σ-closure-preserving family of open sets (equivalently,\n`𝒪 = ⋃ m : ℕ, 𝒪seq m` where each `𝒪seq m` is a CP open family) such that `S ⊆ O`\nfor all `O ∈ 𝒪` and for every open `W` with `S ⊆ W`, there exists `O ∈ 𝒪` with\n`S ⊆ O ⊆ W`. -/\ndef IsSigmaCPOuterBase {X : Type*} [TopologicalSpace X] (S : Set X) (𝒪 : Set (Set X)) : Prop :=\n  (∀ O ∈ 𝒪, IsOpen O) ∧\n  IsSigmaClosurePreserving 𝒪 ∧\n  (∀ O ∈ 𝒪, S ⊆ O) ∧\n  (∀ W : Set X, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W)\n\n/-- A family `𝒩 : Set (Set X)` is a locally finite closed family if every member\nis closed and every point `z : X` has an open neighborhood `Q` intersecting only\nfinitely many members of `𝒩`. -/\ndef IsLocallyFiniteClosedFamily {X : Type*} [TopologicalSpace X] (𝒩 : Set (Set X)) : Prop :=\n  (∀ D ∈ 𝒩, IsClosed D) ∧\n  ∀ z : X, ∃ Q : Set X, IsOpen Q ∧ z ∈ Q ∧ {D ∈ 𝒩 | (Q ∩ D).Nonempty}.Finite\n\nend Aux.L0033\n\n/-- Ledger `L-0033`:\n(1) A `T₃` space `X : Type` with a countable closed network whose members each admit\na CP outer base is `M₁`.\n(2) An `M₃` space `X : Type` with a σ-locally finite closed network whose members each\nadmit a σ-CP outer base is `M₁`. -/\nabbrev L0033.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X],\n    ((T1Space X ∧ RegularSpace X) →\n      ∀ F : ℕ → Set X,\n        (∀ n : ℕ, IsClosed (F n)) →\n        (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U → ∃ n : ℕ, x ∈ F n ∧ F n ⊆ U) →\n        (∀ n : ℕ, ∃ 𝒪 : Set (Set X), Aux.L0033.IsCPOuterBase (F n) 𝒪) →\n        IsM1 X) ∧\n    (IsM3 X →\n      ∀ 𝒩seq : ℕ → Set (Set X),\n        (∀ n : ℕ, Aux.L0033.IsLocallyFiniteClosedFamily (𝒩seq n)) →\n        (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →\n          ∃ n : ℕ, ∃ D ∈ 𝒩seq n, x ∈ D ∧ D ⊆ U) →\n        (∀ D ∈ (⋃ n : ℕ, 𝒩seq n), ∃ 𝒪 : Set (Set X), Aux.L0033.IsSigmaCPOuterBase D 𝒪) →\n        IsM1 X)\n\n/-- Nonvacuity witness for both parts (1) and (2): the one-point discrete space `Unit`\nsatisfies both the `T₃` + countable closed network with CP outer bases hypotheses and\nthe `M₃` + σ-locally finite closed network with σ-CP outer bases hypotheses. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Nonempty X),\n    (T1Space X ∧ RegularSpace X ∧\n      ∃ F : ℕ → Set X,\n        (∀ n : ℕ, IsClosed (F n)) ∧\n        (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U → ∃ n : ℕ, x ∈ F n ∧ F n ⊆ U) ∧\n        (∀ n : ℕ, ∃ 𝒪 : Set (Set X), Aux.L0033.IsCPOuterBase (F n) 𝒪)) ∧\n    (IsM3 X ∧\n      ∃ 𝒩seq : ℕ → Set (Set X),\n        (∀ n : ℕ, Aux.L0033.IsLocallyFiniteClosedFamily (𝒩seq n)) ∧\n        (∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →\n          ∃ n : ℕ, ∃ D ∈ 𝒩seq n, x ∈ D ∧ D ⊆ U) ∧\n        (∀ D ∈ (⋃ n : ℕ, 𝒩seq n), ∃ 𝒪 : Set (Set X), Aux.L0033.IsSigmaCPOuterBase D 𝒪)) := by\n  let : TopologicalSpace Unit := ⊥\n  have : DiscreteTopology Unit := ⟨rfl⟩\n  have hcp : IsClosurePreserving ({Set.univ} : Set (Set Unit)) := by\n    intro 𝒜' h𝒜'\n    by_cases h : Set.univ ∈ 𝒜'\n    · have h𝒜eq : 𝒜' = {Set.univ} := by\n        ext A\n        constructor\n        · intro hA; exact h𝒜' hA\n        · intro hA; exact hA.symm ▸ h\n      subst h𝒜eq\n      simp\n    · have h𝒜eq : 𝒜' = ∅ := by\n        ext A\n        simp only [Set.mem_empty_iff_false, iff_false]\n        intro hA\n        have hAu : A = Set.univ := h𝒜' hA\n        exact h (hAu ▸ hA)\n      subst h𝒜eq\n      simp\n  have houter : Aux.L0033.IsCPOuterBase (Set.univ : Set Unit) {Set.univ} := by\n    refine ⟨?_, hcp, ?_, ?_⟩\n    · intro O hO\n      rw [Set.mem_singleton_iff.mp hO]\n      exact isOpen_univ\n    · intro O hO\n      rw [Set.mem_singleton_iff.mp hO]\n    · intro W _ hW\n      exact ⟨Set.univ, Set.mem_singleton _, Set.Subset.rfl, hW⟩\n  have hsouter : Aux.L0033.IsSigmaCPOuterBase (Set.univ : Set Unit) {Set.univ} := by\n    refine ⟨houter.1, ?_, houter.2.2.1, houter.2.2.2⟩\n    exact ⟨fun _ => {Set.univ}, by simp, fun _ => hcp⟩\n  have huniv_of_mem : ∀ (x : Unit) (U : Set Unit), x ∈ U → Set.univ ⊆ U := by\n    intro x U hx y _\n    have : y = x := Subsingleton.elim y x\n    exact this ▸ hx\n  have hM3 : IsM3 Unit :=\n    ⟨inferInstance, fun U _ => U,\n      fun U _ => ⟨fun _ => isOpen_discrete U,\n        (Set.iUnion_const U).symm,\n        by simp only [(isClosed_discrete U).closure_eq, Set.iUnion_const]⟩,\n      fun _ _ _ _ hUV _ => hUV⟩\n  refine ⟨Unit, inferInstance, inferInstance, ?_, ?_⟩\n  · refine ⟨inferInstance, inferInstance, fun _ => Set.univ,\n      fun _ => isClosed_univ,\n      fun x U _ hx => ⟨0, trivial, huniv_of_mem x U hx⟩,\n      fun _ => ⟨{Set.univ}, houter⟩⟩\n  · refine ⟨hM3, fun _ => {Set.univ}, ?_, ?_, ?_⟩\n    · intro _\n      refine ⟨fun D hD => (Set.mem_singleton_iff.mp hD) ▸ isClosed_univ, ?_⟩\n      intro z\n      refine ⟨Set.univ, isOpen_univ, trivial, ?_⟩\n      exact (Set.finite_singleton Set.univ).subset fun D hD => hD.1\n    · intro x U _ hx\n      exact ⟨0, Set.univ, Set.mem_singleton _, trivial, huniv_of_mem x U hx⟩\n    · intro D hD\n      have hDu : D = Set.univ := by\n        obtain ⟨_, ⟨_, rfl⟩, hD'⟩ := hD\n        exact Set.mem_singleton_iff.mp hD'\n      exact ⟨{Set.univ}, hDu ▸ hsouter⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0033\n\n/-!\n# Proof of Lemma `L-0033` (`M₁` Criterion via Outer Bases of Closed Networks)\n\nLedger dependencies (to be imported as private helper lemmas during proof\nformalization, without importing other `Proj.Lemmas.*` modules):\n- `Proj.L0002` (`L-0002`: `M₃ → T₃`)\n- `Proj.L0025` (`L-0025`: paracompactness and locally finite open expansion for `M₃` spaces)\n- `Proj.L0026` (`L-0026`: local gluing of closure-preserving families)\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0033` (depends on `Proj.L0002`, `Proj.L0025`, `Proj.L0026`). -/\ntheorem L0033 : L0033.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0033.IsCPOuterBase",
+    "Proj.Aux.L0033.IsSigmaCPOuterBase",
+    "Proj.Aux.L0033.IsLocallyFiniteClosedFamily"
+  ],
+  "correspondence": [
+    {
+      "informal": "部分集合 S ⊆ X の閉包保存（CP）外開基 𝒪_S",
+      "lean": "Proj.Aux.L0033.IsCPOuterBase S 𝒪: (∀ O ∈ 𝒪, IsOpen O) ∧ IsClosurePreserving 𝒪 ∧ (∀ O ∈ 𝒪, S ⊆ O) ∧ (∀ W : Set X, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W)"
+    },
+    {
+      "informal": "部分集合 S ⊆ X の σ-CP 外開基 𝒪_S = ⋃_{m ∈ ℕ} 𝒪_{S,m}（各 𝒪_{S,m} は CP 開族）",
+      "lean": "Proj.Aux.L0033.IsSigmaCPOuterBase S 𝒪: (∀ O ∈ 𝒪, IsOpen O) ∧ IsSigmaClosurePreserving 𝒪 ∧ (∀ O ∈ 𝒪, S ⊆ O) ∧ (∀ W : Set X, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W)（IsSigmaClosurePreserving の展開により同値）"
+    },
+    {
+      "informal": "局所有限な閉集合族 𝒩_n",
+      "lean": "Proj.Aux.L0033.IsLocallyFiniteClosedFamily 𝒩: (∀ D ∈ 𝒩, IsClosed D) ∧ ∀ z : X, ∃ Q : Set X, IsOpen Q ∧ z ∈ Q ∧ {D ∈ 𝒩 | (Q ∩ D).Nonempty}.Finite（Proj.L0025.Stmt と同流儀）"
+    },
+    {
+      "informal": "(1) T₃ 空間（T₁ かつ正則）X が可算閉ネットワーク F = {F_n : n ∈ ℕ} を持ち各 F_n が CP 外開基を持つならば M₁ 空間",
+      "lean": "(T1Space X ∧ RegularSpace X) → ∀ F : ℕ → Set X, (∀ n, IsClosed (F n)) → (∀ x U, IsOpen U → x ∈ U → ∃ n, x ∈ F n ∧ F n ⊆ U) → (∀ n, ∃ 𝒪, Aux.L0033.IsCPOuterBase (F n) 𝒪) → IsM1 X"
+    },
+    {
+      "informal": "(2) M₃ 空間 X が σ-局所有限（とくに σ-離散）な閉ネットワーク 𝒩 = ⋃_{n ∈ ℕ} 𝒩_n を持ち各 D ∈ 𝒩 が σ-CP 外開基を持つならば M₁ 空間",
+      "lean": "IsM3 X → ∀ 𝒩seq : ℕ → Set (Set X), (∀ n, Aux.L0033.IsLocallyFiniteClosedFamily (𝒩seq n)) → (∀ x U, IsOpen U → x ∈ U → ∃ n, ∃ D ∈ 𝒩seq n, x ∈ D ∧ D ⊆ U) → (∀ D ∈ ⋃ n, 𝒩seq n, ∃ 𝒪, Aux.L0033.IsSigmaCPOuterBase D 𝒪) → IsM1 X（注: 「とくに σ-離散」は説明的注記であり、σ-局所有限の方が一般的な仮定）"
+    },
+    {
+      "informal": "依存補題 L-0002, L-0025, L-0026（8GB RAM 対策のため import せず docstring に明記）",
+      "lean": "Proj.Lemmas.L0033 の docstring に Proj.L0002, Proj.L0025, Proj.L0026 を明記"
+    }
+  ],
+  "pitfalls": [
+    { "item": "自然数の減算", "result": "該当なし" },
+    { "item": "ゼロ除算", "result": "該当なし" },
+    { "item": "Finset.range の範囲", "result": "該当なし" },
+    { "item": "型強制の位置", "result": "該当なし" },
+    { "item": "量化子の順序", "result": "対処済み: 外側に ∀ (X : Type) [TopologicalSpace X] を置き、(1) と (2) の連言として自然言語どおりの量化子順を保持" },
+    { "item": "暗黙の型クラス仮定", "result": "対処済み: [TopologicalSpace X] のみを型クラス引数にし、T1Space X ∧ RegularSpace X と IsM3 X は明示的仮定として配置" },
+    { "item": "Set と Finset", "result": "対処済み: 局所有限性は Proj.L0025.Stmt / Proj.L0026.Stmt と同じ Set.Finite 形式で記述" },
+    { "item": "無限大の扱い", "result": "該当なし" },
+    { "item": "極限や漸近の表現", "result": "該当なし" },
+    { "item": "宇宙レベル", "result": "対処済み: G0 決定に従い L0033.Stmt では X : Type（Type 0）、Aux.L0033 の補助定義は Proj.Defs と同じ X : Type*" }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

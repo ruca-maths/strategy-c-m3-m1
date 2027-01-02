@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0064",
+  "round": "R52",
+  "lemma_id": "L-0578",
+  "provisional_id": "C-R48-10",
+  "decl": "Proj.L0578",
+  "stmt": "Proj.L0578.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0578.lean",
+  "proof_file": "lean/Proj/Lemmas/L0578.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0578.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "(a) Proj 閉包: 3 <= 40; (b) check-ws.ps1 所要時間: 81.7s; (c) 初回パス: あり (2反復・109行・sorry 0・エラー 0・L0578.lean 警告 0); (d) 一時障害による再試行: なし"
+}

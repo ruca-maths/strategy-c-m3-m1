@@ -1,0 +1,12 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は主張の (1) の両方向、(2) の可算部分族の存在、(2) の CP 性の同値をすべて扱っている。仮定の追加、量化子の入れ替え、分離公理の暗黙の使用はない。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [],
+  "lemma_verdicts": [{"id": "C-R26-03", "verdict": "合格", "confidence": 0.98}],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3 の S_0 の可算性と、S が空または {∅} の退化したケース。確かめた結果、問題はない。",
+  "details": "依存する台帳の補題と外部文献はない。使われているのは閉包の単調性、2 個の集合の和の閉包、cl ∅ = ∅、選択公理だけである。\n\n**前置き**：$A\\subseteq\\bigcup\\mathcal S$ と閉包の単調性から $\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A\\subseteq\\operatorname{cl}\\bigcup\\mathcal S$。$\\mathcal S=\\emptyset$ では両辺とも空。\n\n**ステップ 1**：CP の定義を部分族 $\\mathcal A_x$ に適用している。右辺の各 $\\operatorname{cl}A$ は $\\mathcal A_x$ の定義より $x$ を含まない。$\\mathcal A_x=\\emptyset$ でも成り立つ。\n\n**ステップ 2**：$\\mathcal S$ を $\\mathcal S\\cap\\mathcal A_x$ と $\\mathcal S\\setminus\\mathcal A_x$ に分けると、和集合も 2 個の和に分かれ、有限和の閉包の公式が使える。前者の閉包は単調性より $\\operatorname{cl}\\bigcup\\mathcal A_x$ に含まれ、仮定より $x$ を含まない。よって $x$ は後者の閉包に属し、後者の族は空でない。その元 $A$ は $A\\in\\mathcal A$ かつ $A\\notin\\mathcal A_x$ なので $x\\in\\operatorname{cl}A$。これで逆の包含が出る。\n\n**ステップ 3**：$M\\mapsto S_M$ は高々可算な $\\mathcal M'$ から $\\mathcal S_0$ への全射なので、$\\mathcal S_0$ は高々可算。$\\mathcal S_0\\subseteq\\mathcal S$ より $\\bigcup\\mathcal S_0\\subseteq\\bigcup\\mathcal S$（証明では明示されていないが、定義から直ちに従う）。逆の包含は、$S$ が開であることとネットワークの定義から従う。$\\mathcal S=\\emptyset$、$\\mathcal S=\\{\\emptyset\\}$、$Y=\\emptyset$ でも、$\\mathcal S_0$ が空または $\\{\\emptyset\\}$ となり、等式は成り立つ。$\\mathcal M$ の元が開であることは使っていない。\n\n**ステップ 4**：⇒ は定義の特殊化。⇐ は $\\mathcal S\\subseteq\\mathcal A$ の元が開なのでステップ 3 が使え、$\\mathcal S_0\\subseteq\\mathcal S\\subseteq\\mathcal A$ は高々可算なので仮定の等式が使える。最後の包含は $\\mathcal S_0\\subseteq\\mathcal S$ による。\n\n**攻撃**：(1) について、$\\mathbb R$ の一点集合の族 $\\{\\{1/n\\}:n\\ge1\\}$ では、$x=0$ で $\\mathcal A_0$ が全体になり $0\\in\\operatorname{cl}\\bigcup\\mathcal A_0$。CP でないことと一致する。(2) について、開という仮定を外すと、$\\mathbb R$ の一点集合全体の族は可算部分族で覆えない。開の仮定は必要な箇所（ステップ 3）で実際に使われている。分離公理が必要になる箇所はなかった。密着空間でも、空でない集合の閉包は全体なので (1) の両辺は常に真で、矛盾しない。"
+}

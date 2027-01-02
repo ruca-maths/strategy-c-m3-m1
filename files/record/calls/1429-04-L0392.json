@@ -1,0 +1,41 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [
+    {
+      "element": "宇宙レベル（X の型）",
+      "intended": "M_3 空間 X（SPEC.md §2.6 / G0 決定により Type 0 固定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →",
+      "direction": "無関係",
+      "lean_ref": "L0392.lean:35"
+    },
+    {
+      "element": "割当 𝒲 の定義域",
+      "intended": "各 B ∈ ℬ に閉集合の族 𝒲(B) を対応させる",
+      "lean": "全域関数 𝒲 : Set X → Set (Set X) とし、B ∉ ℬ における値は未制約",
+      "direction": "無関係",
+      "lean_ref": "L0392.lean:38"
+    },
+    {
+      "element": "部分空間 X \\ M における閉近傍基の表現",
+      "intended": "{W \\ M : W ∈ 𝒲(B)} は部分空間 X \\ M における B \\ M の閉近傍基である",
+      "lean": "包含写像 Subtype.val : ↥Mᶜ → X による逆像を用い、(1) 各逆像が ↥Mᶜ で閉、(2) B の逆像が各 W の逆像の ↥Mᶜ 内部に含まれる、(3) B の逆像を含む ↥Mᶜ の任意の開集合 U に対し W の逆像 ⊆ U なる W ∈ 𝒲 B がある、の3条件に展開",
+      "direction": "無関係",
+      "lean_ref": "L0392.lean:47-51"
+    },
+    {
+      "element": "IsM3 の層化写像 S の定義域",
+      "intended": "開集合 U への開集合列 S(U)(n) の割当（SPEC.md §2.6）",
+      "lean": "全域関数 S : Set X → ℕ → Set X に IsOpen U を仮定として付した定義（非開集合上は未制約）",
+      "direction": "無関係",
+      "lean_ref": "Defs.lean:43-50"
+    }
+  ],
+  "suggested_fix": "修正は不要。",
+  "human_attention": [
+    "c03 の逆翻訳（1428-03-L0392.md）はファイル読取制約のため IsM3 と IsClosurePreserving を未解釈としていたが、lean/Proj/Defs.lean および problem/SPEC.md を直接突き合わせて両定義が完全に一致することを確認済み。",
+    "L-0392 の主張自体は B の集合族・M の閉集合・部分空間 X \\ M の閉近傍基の各条件で一致しており、L0392.lean には非空・真部分集合・B ∩ M ≠ ∅・B \\ M ≠ ∅ を満たす非自明な具体例（離散空間 Bool）も添付されている。"
+  ],
+  "explanation": "### 1. 定義の照合（`Defs.lean` vs `SPEC.md`）\n- **`Proj.IsClosurePreserving`（`Defs.lean:15-16`）**: `∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A` と定義されており、`SPEC.md` §2.2 および `L-0392.md` の CP 族の定義（任意の部分族の和の閉包が各元の閉包の和に等しい。空部分族 `𝒜' = ∅` も `closure ∅ = ∅` より満たす）と一致する。\n- **`Proj.IsM3`（`Defs.lean:43-50`）**: `T1Space X` と層化写像 `S : Set X → ℕ → Set X`（開集合 `U` に対して各 `S U n` が開で `U = ⋃ n, S U n = ⋃ n, closure (S U n)`、かつ開集合 `U ⊆ V` に対して `S U n ⊆ S V n`）の存在として定義されており、`SPEC.md` §2.6 および §10 の G0 決定（`T_1` のみ仮定し単調増大性を課さず開集合列で定義）と一致する。`S` が全域関数である点は非開集合上の値が未制約であるため、開集合全体からの写像と論理的に同値である。\n\n### 2. 要素ごとの比較（`L-0392.md` vs `L0392.lean`）\n- **空間・仮定（`L0392.lean:35-37`）**: `X : Type`（G0 決定通り `Type 0` 固定）、`IsM3 X`、閉集合 `M : Set X`（`∅` および `X` を許す）、閉集合からなる CP 族 `ℬ : Set (Set X)`（空族を許す）。すべて意図した主張と一致する。\n- **割当と閉性（`L0392.lean:38-39`）**: `∃ 𝒲 : Set X → Set (Set X)` により、各 `B ∈ ℬ` に閉集合の族 `𝒲 B` を割り当てる。`B ∉ ℬ` での値は未制約であり、存在量化であるため `ℬ` 上に制限した割当の存在と論理的に同値である。\n- **(i) 和族の CP 性（`L0392.lean:40`）**: `IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B)` は $\\bigcup_{B \\in \\mathcal{B}} \\mathcal{W}(B)$ が CP 族であることと一致する。\n- **(ii)（`L0392.lean:41-42`）**: 全ての `B ∈ ℬ` と `W ∈ 𝒲 B` に対し `B ⊆ W ∧ W ∩ M = B ∩ M ∧ B \\ M ⊆ interior W`（ここでの `interior` は全体空間 `X` における内部）。意図と完全に一致する。\n- **(iii)（`L0392.lean:43-44`）**: `∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → U ⊆ Mᶜ → B \\ M ⊆ U → ∃ W ∈ 𝒲 B, W \\ M ⊆ U`。`M` が閉であるため `U ⊆ X \\ M` が `X \\ M` で開であることと `X` で開であることは同値であり、意図と一致する。\n- **(iv)（`L0392.lean:45-52`）**: 各 `B ∈ ℬ` について (a) `(𝒲 B).Nonempty`、(b) 各 `W ∈ 𝒲 B` の `Subtype.val : ↥Mᶜ → X` による逆像が `↥Mᶜ` で閉、(c) `B` の逆像が各 `W` の逆像の `↥Mᶜ` 内部に含まれる（すなわち各 `W \\ M` は `X \\ M` における `B \\ M` の近傍）、(d) `B` の逆像を含む任意の `↥Mᶜ`-開集合 `U` に対し `W` の逆像 `⊆ U` なる `W ∈ 𝒲 B` が存在（任意の近傍は開近傍を含むため、近傍基の条件と同値）、(e) `(fun W => W ∩ M) '' 𝒲 B = {B ∩ M}`。`Subtype.val ⁻¹' S` は部分空間 `X \\ M` における `S \\ M` に対応するため、すべて意図と一致する。なお `IsClosed M` により `Subtype.val` は開埋め込みとなるため、(b)–(d) と (a),(e) が `(1)`, `(ii)`, `(iii)` から導かれる点も非形式証明（手順 9）と整合している。\n\n### 3. 端点・退化ケース\n- **$X = \\emptyset$ または $\\mathcal{B} = \\emptyset$**: 残る条件は `IsClosurePreserving ∅` のみであり、`Defs.lean:15-16` の定義より自明に成立する。意図と Lean の双方で一致。\n- **$M = X$**: 双方とも各 `B ∈ ℬ` に対し `𝒲 B = {B}` が強制され、`IsClosurePreserving ℬ` に帰着する。\n- **$M = \\emptyset$**: 双方とも `↥Mᶜ ≃ₜ X` となり、各 `B ∈ ℬ` に対する閉近傍基で和族が CP なものの存在に帰着する。\n- **$B = \\emptyset \\in \\mathcal{B}$ または $B \\subseteq M$**: 双方とも (iii) で `U = ∅` をとることで `B ∈ 𝒲 B` が強制され、その他の元も `W ∩ M = B` かつ閉・CP であれば許容される。\n\n以上より、判定は「一致」である。"
+}

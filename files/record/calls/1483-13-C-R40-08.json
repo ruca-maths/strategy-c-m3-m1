@@ -1,0 +1,27 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の構成は主張 (a)〜(f) と一対一に対応し、仮定の追加や主張のすり替えはない。ただし (f) の証明の第7段は、主張を導く推論として成立していない（issues 参照）。",
+  "verdict": "重大な欠陥",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "証明の第7段（(f)）「$p_s\\notin\\uparrow C'$ なので、$\\succeq$ の定義から $f_s\\in F_R$ で、全ての $c\\in C'$ について $|f_s(p_s)|<|f_s(c)|$ となるものがある」",
+      "severity": "重大",
+      "kind": "論理の飛躍",
+      "description": "量化子の順序が入れ替わっている。$p_s\\notin\\uparrow C'$ を定義どおりに展開すると「$\\forall c\\in C'\\ \\exists f\\in F_R:\\ |f(p_s)|<|f(c)|$」であり、$f$ は $c$ に依存する。証明はこれを「$\\exists f_s\\in F_R\\ \\forall c\\in C':\\ |f_s(p_s)|<|f_s(c)|$」と読み替え、根拠を「$\\succeq$ の定義から」としているが、定義からは出ない。一様な $f_s$ の存在は (f) の $|J|=1$ の場合と実質的に同じ内容で、$C'$ のコンパクト性（有限被覆）と (d) の $\\max$ による閉性を使って示すべき (f) の核心である。第7段の後半の $m_s$、第8段の $a_s,b_s,\\varphi_s$、第9段の $\\Phi$ は全てこの $f_s$ に依存するので、書かれた証明のままでは $J\\ne\\emptyset$、$C'\\neq\\emptyset$ の場合の (f) の結論が出ない。書かれた証明でコンパクト性が使われるのは最小値の存在だけで、点ごとの $f$ を一つにまとめる議論はどこにもない。なお、一様な $f_s$ が存在するという文自体は真であり（suggested_fix で示せる）、主張 (f) は偽ではない。",
+      "counterexample": "主張への反例ではなく、推論への反例：$R=\\emptyset$（このとき $F_R=E$、$\\succeq$ は等号）、相異なる 3 点 $p,c_1,c_2\\in\\mathbb P$、$C'=\\{c_1,c_2\\}$ とする。$f_1(p)=f_1(c_2)=0,\\ f_1(c_1)=1$、$f_2(p)=f_2(c_1)=0,\\ f_2(c_2)=1$ となる連続関数 $f_1,f_2$ は、定義が与える $c_1,c_2$ それぞれの証拠だが、どちらも全ての $c\\in C'$ に共通の証拠にはならない（$f_1$ は $c_2$ で、$f_2$ は $c_1$ で失敗する）。共通の証拠を得るには $\\max(|f_1|,|f_2|)$ のような構成が必要で、$C'$ が無限なら有限被覆も要る。",
+      "suggested_fix": "第7段と第8段を次で差し替える：「$s\\in J$ を固定する。$p_s\\notin\\uparrow C'$ なので、各 $c\\in C'$ に対し $f_c\\in F_R$ で $|f_c(p_s)|<|f_c(c)|$ となるものがある。$|f_c(p_s)|<a_c<b_c<|f_c(c)|$ となる実数をとり、$\\tau_c(t):=\\min(1,\\max(0,(t-a_c)/(b_c-a_c)))$（$[0,\\infty)\\to[0,1]$、連続、非減少）、$\\psi_c:=\\tau_c\\circ|f_c|$ とおくと、(c)(d) より $\\psi_c\\in M_+$、$0\\le\\psi_c\\le1$、$\\psi_c(p_s)=0$ で、$c$ の開近傍 $U_c:=\\{x:|f_c(x)|>b_c\\}$ 上で $\\psi_c=1$ である。$C'$ は空でないコンパクト集合なので、$C'\\subseteq U_{c_1}\\cup\\dots\\cup U_{c_n}$（$n\\ge1$）となる $c_1,\\dots,c_n\\in C'$ がある。$\\varphi_s:=\\max_{i\\le n}\\psi_{c_i}$ とおくと、(d) より $\\varphi_s\\in M_+$、$0\\le\\varphi_s\\le1$、$\\varphi_s(p_s)=0$、$C'$ 上で $\\varphi_s=1$ である。」第9段はそのまま使える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R40-08",
+      "verdict": "重大な欠陥",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "第7段：$\\forall c\\,\\exists f$ から $\\exists f\\,\\forall c$ への入れ替えを「$\\succeq$ の定義から」としている箇所。",
+  "details": "## 結論\n(a)〜(e) の証明は正しい。(f) は第7段に量化子の入れ替えがあり、書かれた証明では結論が出ない。主張 (f) 自体は真で、suggested_fix の差し替え（有限被覆と $\\max$）で証明が完成することを自分で確かめた。書き足し 1 行では済まず、抜けているのが (f) の核心なので severity は「重大」とした。\n\n## ステップごとの検査\n- **第1段 (a)：正しい。** 反射性と推移性は各 $f$ ごとの $\\ge$ から出る。$R\\subseteq\\succeq$ は $F_R$ の定義そのもの。$(x,y)\\mapsto|f(x)|-|f(y)|$ は連続で、閉集合の共通部分は閉。$\\mathbf 0\\in F_R$ なので添字集合は空でない。\n- **第2段 (b)：正しい。** $\\pi_1(\\succeq\\cap(\\mathbb P\\times C'))=\\{x:\\exists c\\in C',\\ x\\succeq c\\}=\\uparrow C'$。コンパクト因子に沿う射影は閉写像（標準）。$C'=\\emptyset$ も扱われている。\n- **第3段 (c)：正しい。** $||g|(x)|=|g(x)|$ なので両方向が出る。\n- **第4段 (d)：正しい。** $\\varphi_i\\ge0$ なので条件は $\\varphi_i(x)\\ge\\varphi_i(y)$ と同じ。max、min、非減少な $\\tau$ はこの不等式を保つ。$\\tau\\circ\\varphi$ は値域が $[0,\\infty)$ に入るので定義でき、連続で非負。\n- **第5段 (e)：正しい。** $\\mathrm{ev}_x^{-1}(U)=M(\\{x\\},U)$ は準開基の元。$R=\\emptyset$ なら共通部分は $E$ と読み、閉である。\n- **第6段：正しい。** $J=\\emptyset$ では $\\Phi=1$（$C'=\\emptyset$ でもよい）、$J\\ne\\emptyset$、$C'=\\emptyset$ では $\\Phi=0$ が条件を満たす。\n- **第7段：不成立。** issues 参照。一様な $f_s$ を認めれば、最小値 $m_s$ の存在と $|f_s(p_s)|<m_s$ は正しい。\n- **第8段：第7段を認めれば正しい。** $0\\le|f_s(p_s)|<a_s$ より $\\varphi_s(p_s)=0$、$C'$ 上で $|f_s|\\ge m_s>b_s$ より $\\varphi_s=1$。\n- **第9段：第8段を認めれば正しい。** $J$ は空でない有限集合なので、(d) より $\\min$ は $M_+$ に入る。$p_s$ に重複があっても問題ない。\n\n## 引用の突き合わせ\n| 使う場所 | 使う形 | 前の段・依存先が与える形 | 判定 |\n|---|---|---|---|\n| 第2段 | $\\succeq$ は $\\mathbb P\\times\\mathbb P$ の閉集合 | (a) の主張にある | 一致 |\n| 第5段 | $B(f;\\{x\\},\\varepsilon)$ は $f$ の近傍 | L-0062(1)（$X=\\mathbb P\\ne\\emptyset$、$M=\\mathbb R$、$K=\\{x\\}$） | 一致。準開基による直接の議論も書かれており、L-0062 は必須ではない |\n| 第7段 | $\\exists f\\,\\forall c\\in C'$ | $\\succeq$ と $\\uparrow$ の定義は $\\forall c\\in C'\\,\\exists f$ | **不一致** |\n| 第8段 | $\\lvert f_s\\rvert\\in M_+$、$\\tau_s\\circ\\lvert f_s\\rvert\\in M_+$ | (c)、(d) | 一致 |\n| 第9段 | 空でない有限個の $\\min$ | (d)（1 個以上） | 一致 |\n\n## 仮定を外すとどこが壊れるか\n- $R$ は任意の関係：制限ではないので、外すものがない。$R=\\emptyset$ でも (a)〜(f) の主張は成り立つ。\n- (b) の $C'$ のコンパクト性：第2段の射影の閉性が壊れる。$R=\\emptyset$ なら $\\uparrow C'=C'$ なので、閉でない $C'$ が反例になる。\n- (f) の $C'$ のコンパクト性：第7段の最小値の存在（修正後は有限被覆）が壊れる。$R=\\emptyset$、$C'$ を $p\\notin C'$ に収束する点列とすると、連続性から $\\Phi(p)=1$ となり (f) は偽になる。\n- (f) の $J$ の有限性：第9段の $\\min$ が壊れる。$R=\\emptyset$、$C'=\\{c\\}$、$p_n\\to c$（$p_n\\neq c$）とすると、連続性から $\\Phi(c)=0$ となり (f) は偽になる。\n- (f) の $p_s\\notin\\uparrow C'$：第7段が壊れる。$p_s\\succeq c$ なら $\\Phi(p_s)\\ge\\Phi(c)=1$ となり (f) は偽になる。\n- (d) の $\\tau$ の非減少性：第4段の $\\tau(\\varphi_1(x))\\ge\\tau(\\varphi_1(y))$ が壊れる。連続性を外すと $\\tau\\circ\\varphi\\in E$ が壊れる。\n- $\\mathbb P=\\mathbb N^{\\mathbb N}$ に固有の性質：未使用（位相空間であることだけを使う。L-0062 を引く場合は空でないことも使う）。\n"
+}

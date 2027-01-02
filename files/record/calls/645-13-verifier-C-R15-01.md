@@ -1,0 +1,14 @@
+```json
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張（M3 空間、閉集合からなる単一の CP 族 B、任意の部分集合 S に対する閉離散集合列 {D_k} の存在、D ⊆ S、および全 B ∈ B に対する cl_X(B ∩ D) = cl_X(B ∩ S)）と証明で示された内容が完全に一致している。3 端点（X = ∅ ∧ B = ∅、X = ∅ ∧ B = {∅}、X ≠ ∅ ∧ B = ∅）も含めて仮定・結論ともに過不足がない。",
+  "verdict": "合格",
+  "confidence": 0.99,
+  "issues": [],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3〜4 の代表点集合 D_{m,r} に対する |(O_1 ∩ O_2) ∩ D_{m,r}| ≤ 1 の評価：任意の y ∈ (O_1 ∩ O_2) ∩ D_{m,r} はある H ∈ H_{m,r}(S) により y = p_H ∈ H と書けるため O_1 ∩ O_2 と H が交わるが、そのような H は高々 1 個 H_0 に限られるため y = p_{H_0} となり、厳密に成立することを確認した。",
+  "details": "## 検証の詳細（C-R15-01）\n\n1. **主張の照合・自己完結性**：\n   - 仮定は $(X, \\tau)$ が $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X = \\emptyset$ を許容）、$\\mathcal{B} \\subseteq \\mathcal{P}(X)$ が閉集合からなる単一の閉包保存（CP）族、$S \\subseteq X$ が任意の部分集合であることの 3 点であり、元の草稿への暗黙の依存はなく完全に自己完結している。\n   - 結論属性は各 $D_k$ が $X$ で閉集合かつ離散部分空間であること、$D = \\bigcup_{k \\in \\mathbb{N}} D_k \\subseteq S$ であること、および $\\forall B \\in \\mathcal{B},\\ \\operatorname{cl}_X(B \\cap D) = \\operatorname{cl}_X(B \\cap S)$ であり、すべて証明で過不足なく示されている。\n\n2. **依存補題と単一 CP / $\\sigma$-CP 仮定型照合**：\n   - `[L-0002]`（非形式検証済み・形式検証済み）：$M_3 \\implies T_3$（特に $T_1$）。ステップ 4 で単元集合 $\\{p\\}$ の閉性に使用。仮定合致。\n   - `[L-0035]`（非形式検証済み・形式検証済み）：$M_3$ 空間における $\\sigma$-離散閉ネットワーク $\\mathcal{N} = \\bigcup_{r \\in \\mathbb{N}} \\mathcal{N}_r$ の存在。ステップ 2 で使用。仮定合致。\n   - `[L-0050]`（非形式検証済み）：$M_3$ 空間と閉集合からなる**単一の** CP 族 $\\mathcal{B}$ に対する $\\sigma$-離散閉被覆 $\\mathcal{F}^* = \\bigcup_{m \\in \\mathbb{N}} \\mathcal{F}_m$（$F \\cap B \\neq \\emptyset \\implies F \\subseteq B$ を満たす）の存在。本補題の仮定も単一の閉 CP 族であり、仮定型は完全に一致している。\n\n3. **3 端点および退化ケースの検査**：\n   - $X = \\emptyset \\land \\mathcal{B} = \\emptyset$、$X = \\emptyset \\land \\mathcal{B} = \\{\\emptyset\\}$、$X \\neq \\emptyset \\land \\mathcal{B} = \\emptyset$ の 3 端点がステップ 1 で明示的に処理され、$D_k := \\emptyset$ により全条件が成立する。\n   - $X \\neq \\emptyset \\land \\mathcal{B} \\neq \\emptyset$ の下で $S = \\emptyset$ あるいは $\\emptyset \\in \\mathcal{B}$ となる退化ケースについても、ステップ 3 で $\\mathcal{H}_{m, r}(\\emptyset) = \\emptyset, D_{m, r} = \\emptyset$ となり、ステップ 4–5 の議論が破綻なく成立することを確認した。\n\n4. **ステップごとの検査**：\n   - **ステップ 2–3**：$\\mathcal{F}_m, \\mathcal{N}_r$ の離散閉性から $\\mathcal{H}_{m, r}(S)$ が離散閉族となることは、開近傍 $O_1 \\cap O_2$ が高々 1 個の $F \\in \\mathcal{F}_m$ と高々 1 個の $N \\in \\mathcal{N}_r$ にしか交わらないことより従う。ZFC 選択公理（`SPEC.md` §3 A8 承認済み）による代表点 $p_H \\in H \\cap S$ の選択も正当。\n   - **ステップ 4**：$|(O_1 \\cap O_2) \\cap D_{m, r}| \\le 1$ から相対開性（離散部分空間性）および `[L-0002]` の $T_1$ 性を用いた閉集合性が正確に導かれている。\n   - **ステップ 5**：全単射 $\\phi : \\mathbb{N} \\to \\mathbb{N} \\times \\mathbb{N}$ による列挙と、$x \\in B \\cap S$・開近傍 $U \\ni x$ に対する $F \\in \\mathcal{F}_m$（$x \\in F \\subseteq B$）および $N \\in \\mathcal{N}_r$（$x \\in N \\subseteq U$）の選択により $p_{F \\cap N} \\in (B \\cap D) \\cap U$ を得る議論は完全に厳密であり、両包含から $\\operatorname{cl}_X(B \\cap D) = \\operatorname{cl}_X(B \\cap S)$ が正しく従う。"
+}
+```

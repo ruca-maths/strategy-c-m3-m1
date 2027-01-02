@@ -1,0 +1,14 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [],
+  "suggested_fix": "修正は不要です。",
+  "recommended_candidate": "",
+  "equivalence_lemmas": [],
+  "human_attention": [
+    "台帳の「主張」は宇宙レベルを書いていません。Lean 版は X : Type で、SPEC.md §10 の G0 決定 (A2) に従っています。宇宙多相の版が必要になる場面では使えません。",
+    "この判定はファイルを読んで行ったもので、Lean のコンパイルはしていません。Statements/L0186.lean の非空虚性の example が通ることは確かめていません。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n| 要素 | 意図した主張 | Lean (Statements/L0186.lean 25-32行) | 結果 |\n|---|---|---|---|\n| 対象 | M_3 空間 (X, τ)。SPEC §2.6 / Proj.IsM3。X = ∅ を許す | ∀ (X : Type) [TopologicalSpace X], IsM3 X | 一致 (宇宙は G0 の決定どおり) |\n| IsM3 | T_1 と単調な層化 | Defs.lean 43-50行。T1Space と S : Set X → ℕ → Set X。条件は開集合だけに課す | SPEC §2.6 と一致 |\n| 族 ℬ | 閉集合からなる単一の CP 族。空族を許す | ∀ ℬ, (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ。非空の仮定はない | 一致 |\n| CP の定義 | 任意の部分族で和の閉包が閉包の和に等しい | Defs.lean 15-16行 | SPEC §2.2 と一致 |\n| S | 任意の部分集合 | ∀ S : Set X | 一致 |\n| 量化子の順序 | ℬ, S を与えた後に列 D_k が存在し、全ての B に共通 | ∀ ℬ, ∀ S, ∃ D, ... ∧ ∀ B ∈ ℬ | 一致 |\n| D_k | 閉集合かつ離散部分空間。k ∈ ℕ | IsClosed (D k) ∧ DiscreteTopology (D k)。部分型の相対位相で離散 | 一致 |\n| 包含 | D = ⋃ D_k ⊆ S | (⋃ k, D k) ⊆ S | 一致 |\n| 結論 | 全ての B ∈ ℬ で cl(B ∩ D) = cl(B ∩ S) | closure (B ∩ ⋃ k, D k) = closure (B ∩ S) | 一致 |\n\n## 端点\n\n- X = ∅ (ℬ = ∅ または {∅}): 両者とも D_k = ∅ で真です。\n- ℬ = ∅: 両者とも結論の B についての条件が空虚になり、D_k = ∅ で真です。\n- S = ∅: 両者とも D_k = ∅ で真です。\n- ∅ ∈ ℬ: 両辺とも空集合の閉包で一致します。\n\n逆翻訳 (1262-03) の内容は、Lean のコードを自分で読んだ結果と食い違いません。追加の仮定、結論の弱化、量化子の入れ替えは見つかりませんでした。なお、この判定は主張の意味の一致についてのもので、補題の真偽や証明の正しさは確かめていません。"
+}

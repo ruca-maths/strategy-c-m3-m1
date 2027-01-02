@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0035",
+  "round": "R23",
+  "lemma_id": "L-0279",
+  "provisional_id": "C-R22-05",
+  "decl": "Proj.L0279",
+  "stmt": "Proj.L0279.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0279.lean",
+  "proof_file": "lean/Proj/Lemmas/L0279.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0279.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R23 形式トラック。CP 開族を切っても閉包が減らない近傍（R22 の主な結果 L-0280・L-0281・L-0285・L-0286 の土台）。c20（949）→ 盲目逆翻訳 c03（950、注釈を除いたコードだけを渡した）→ c04（951、一致 0.97）→ 凍結 → c21（952、ビルドは通ったが 9 モジュールの leanchecker がメモリ確保で 2 回失敗）→ c21（953、L0007・L0024 の使用分を private に取り込み 3 モジュール化）→ check.ps1 -Mode lemma で verified。L-0050 は使わずに証明できた。"
+}

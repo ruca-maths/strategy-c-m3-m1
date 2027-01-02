@@ -1,0 +1,81 @@
+{
+    "mode":  "lemma",
+    "id":  "L0232",
+    "decl":  "Proj.L0232",
+    "statement":  "Proj.L0232.Stmt",
+    "status":  "verified",
+    "files_with_sorry":  [
+
+                         ],
+    "reasons":  [
+
+                ],
+    "time":  "2026-12-22T07:51:27.4929655+09:00",
+    "versions":  {
+                     "lean_toolchain":  "leanprover/lean4:v4.37.0-rc2",
+                     "mathlib_rev":  "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+                 },
+    "checks":  [
+                   {
+                       "name":  "frozen_hashes",
+                       "result":  "PASS",
+                       "files_checked":  41,
+                       "problems":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "syntax_scan",
+                       "result":  "PASS",
+                       "modules":  [
+                                       "Proj.Lemmas.L0232",
+                                       "Proj.Statements.L0232",
+                                       "Proj.Defs"
+                                   ],
+                       "forbidden":  [
+
+                                     ],
+                       "side_effects":  [
+
+                                        ]
+                   },
+                   {
+                       "name":  "lake_build",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  "⚠ [1931/2094] Replayed Proj.Defs\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1932/2094] Ran Proj.Defs:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1933/2094] Replayed Proj.Statements.L0232\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1934/2094] Ran Proj.Statements.L0232:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [2093/2094] Replayed Proj.Lemmas.L0232\nwarning: Proj\\Lemmas\\L0232.lean: imports `Mathlib.SetTheory.Cardinal.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [2094/2094] Ran Proj.Lemmas.L0232:irArts\nwarning: Proj\\Lemmas\\L0232.lean: imports `Mathlib.SetTheory.Cardinal.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (2094 jobs)."
+                   },
+                   {
+                       "name":  "statement_match",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "output_tail":  "MARK-83a86aaa722042e5b53194d2e75abdc6\n\u0027Proj.L0232\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "name":  "axioms",
+                       "result":  "PASS",
+                       "axioms":  [
+                                      "propext",
+                                      "Classical.choice",
+                                      "Quot.sound"
+                                  ],
+                       "disallowed":  [
+
+                                      ]
+                   },
+                   {
+                       "name":  "kernel_replay",
+                       "result":  "PASS",
+                       "fresh":  false,
+                       "modules":  [
+                                       "Proj.Lemmas.L0232",
+                                       "Proj.Statements.L0232",
+                                       "Proj.Defs"
+                                   ],
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  ""
+                   }
+               ]
+}

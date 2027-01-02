@@ -152,6 +152,10 @@ details > summary { cursor: pointer; }
 .round[open] > summary::before { content: "▾"; }
 .files { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; align-items: center; }
 svg text { fill: var(--ink-2); font-size: 11px; }
+.cols { display: flex; align-items: flex-start; }
+.cols > svg { flex: none; }
+.cols-scroll { flex: 1; min-width: 0; overflow-x: auto; }
+.cols-scroll svg { display: block; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
 .empty { color: var(--ink-2); padding: 12px 0; }

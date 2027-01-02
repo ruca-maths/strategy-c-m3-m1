@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0060",
+  "round": "R48",
+  "lemma_id": "L-0254",
+  "provisional_id": "C-R20-07",
+  "decl": "Proj.L0254",
+  "stmt": "Proj.L0254.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0254.lean",
+  "proof_file": "lean/Proj/Lemmas/L0254.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0254.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj 閉包数: 31 モジュール（≤40）；所要時間: 23m58s（check-ws.ps1 1438.3s）；初回パス有無: あり（check-ws.ps1 1回目 verified、c21 4反復・598行・sorry 0・エラー0・L0254.lean警告0・標準3公理のみ）；一時的エラー再試行有無: なし。c20(1752)→盲目c03(1753, 19,410 bytes)→c04(1754, 一致 0.97, 意味的差異0)→凍結→c21(1755)。これにより L-0376（全3依存 L-0188, L-0254, L-0281 verified）が R49 で即着手可能。"
+}

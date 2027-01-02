@@ -1,0 +1,9 @@
+{
+  "status": "完了",
+  "lean_file": "lean/Proj/Lemmas/L0394.lean",
+  "remaining_sorry": 0,
+  "depends_on_unproved": [],
+  "obstacle": null,
+  "iterations_used": 2,
+  "notes": "自然言語の証明のステップ 1〜4 と検証注記にそのまま従った。穴は見つからなかった。Proj.L0393 を跡の族 {B ∩ M | B ∈ ℬ} に適用し、𝒲 B := {B ∪ W | W ∈ 𝒲' (B ∩ M)} とした。(i) では表示 B_α ∪ W_α を選ぶ代わりに、該当する B 全体と W 全体の族をとったので、選択は使っていない。lake build Proj.Lemmas.L0394 は成功。example : Proj.L0394.Stmt := Proj.L0394 は通過。#print axioms は [propext, Classical.choice, Quot.sound] のみ。確認用の一時ファイル record/scratch/L0394_check.lean は削除済み。check.ps1 は実行していない。"
+}

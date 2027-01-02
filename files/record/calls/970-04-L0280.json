@@ -1,0 +1,27 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "空間の宇宙レベル",
+      "intended": "M3 空間 (X, τ)。SPEC §10 の G0 決定 A2 により X : Type に固定",
+      "lean": "∀ (X : Type) [TopologicalSpace X]",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0280.lean 28行"
+    },
+    {
+      "element": "族の列の書き方",
+      "intended": "𝒞 = ⋃_n 𝒞_n ⊆ τ（各 𝒞_n は開集合からなる単一の CP 族、空族を許す）",
+      "lean": "𝒞 を別の変数にせず 𝒞seq : ℕ → Set (Set X) だけを量化し、開性と閉包保存性を n ごとに課して、和を ⋃ n, 𝒞seq n と書く",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0280.lean 29-32行"
+    }
+  ],
+  "suggested_fix": "修正は不要。",
+  "human_attention": [
+    "Lean 版は X : Type（宇宙 0）に限った主張である。G0 決定（SPEC §10 の A2）と一致するが、宇宙多相の版が必要になった場合は別の主張になる。",
+    "結論の C_CP は凍結済みの L-0188 の定義 Proj.Aux.L0188.CCP を流用している。L-0280 の主張を承認する際は、この定義も前提になる。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n| 要素 | 意図した主張（台帳 L-0280） | Lean（Proj.L0280.Stmt） | 結果 |\n|---|---|---|---|\n| 空間 | M3 空間（SPEC §2.6 / Proj.IsM3） | X : Type、IsM3 X | 一致（宇宙は G0 決定どおり） |\n| M3 の定義 | T1 と、開集合の層化 S（開性、U = ⋃ S U n = ⋃ cl(S U n)、単調性） | Defs.lean の IsM3。S は全域関数で、条件は開集合にだけ課す | 一致。開でない集合での S の値は結論に影響しない |\n| 点 | p ∈ X | ∀ p : X | 一致 |\n| 族 | 各 𝒞_n は開集合からなる CP 族、空族を許す | ∀ n, ∀ C ∈ 𝒞seq n, IsOpen C と ∀ n, IsClosurePreserving (𝒞seq n)。非空性は仮定しない | 一致 |\n| CP の定義 | 任意の部分族で cl(⋃) = ⋃ cl（SPEC §2.2） | IsClosurePreserving | 一致 |\n| 局所条件 | p ∈ O ∈ τ なら、ある C ∈ 𝒞 で p ∈ C ⊆ O | ∀ O, IsOpen O → p ∈ O → ∃ C ∈ ⋃ n, 𝒞seq n, p ∈ C ∧ C ⊆ O | 一致。量化子の順序は ∀O ∃C |\n| 𝒞 の元と p | 全ての元が p を含むとは仮定しない | 仮定していない | 一致 |\n| 結論 | p ∈ C_CP(X)（開集合からなる単一の CP 開近傍基を持つ） | p ∈ CCP X。開、CP、全ての W が p を含む、任意の開 O ∋ p にある W ⊆ O | 一致 |\n\nCCP の定義は ledger/proofs/L-0188.md の C_CP（p が単一 CP 開近傍基を持つ点の全体）と照合した。L-0188 は T3 空間で述べられているが、CCP の定義自体は任意の位相空間で意味を持ち、M3 空間は T3 なので食い違いはない。\n\n## 端点と退化した場合\n\n- X が空: p が存在しないので、両者とも空虚に真。\n- 全ての 𝒞_n が空: O = X で局所条件が偽になるので、両者とも空虚に真。\n- 一部の 𝒞_n が空: 空族は CP なので、両者とも許される。\n- O が p を含まない場合: どちらも条件を課さない。\n- 結論の近傍基: O = X を取れるので W は空にならない。\n- p が孤立点: 両者とも {{p}} が近傍基になる。\n\n逆翻訳（record/calls/969-03-L0280.md）は、Lean コードを読んだ上の比較と食い違わない。ファイル内のコメントは判定の根拠にしていない。非空虚性の example は読んだが、コンパイルは実行していない。この判定は主張の意味の一致についてであり、補題の証明の正しさは判定していない。"
+}

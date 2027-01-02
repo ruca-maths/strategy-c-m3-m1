@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0186",
+  "stmt": "Proj.L0186.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0186` (Relatively Dense σ-Closed-Discrete Subsets)\n\nThis file states `Proj.L0186.Stmt`, corresponding to ledger lemma `L-0186`.\n\nLet `(X, τ)` be an M₃ topological space (`X : Type`, per G0 decision; `X = ∅` allowed),\n`ℬ : Set (Set X)` a single closure-preserving family of closed sets (`ℬ = ∅` and, when\n`X = ∅`, `ℬ = {∅}` allowed), and `S : Set X` an arbitrary subset. Then there is a sequence\n`D : ℕ → Set X` such that\n\n1. every `D k` is closed in `X` and discrete as a subspace,\n2. `(⋃ k, D k) ⊆ S`, and\n3. `closure (B ∩ ⋃ k, D k) = closure (B ∩ S)` for every `B ∈ ℬ`.\n\nThe sequence `D` is chosen after `ℬ` and `S`, and is the same for all `B ∈ ℬ`.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0186`: in an M₃ space `X : Type`, for every closure-preserving family `ℬ`\nof closed sets and every `S : Set X`, there are closed discrete sets `D k` (`k : ℕ`)\nwith `⋃ k, D k ⊆ S` and `closure (B ∩ ⋃ k, D k) = closure (B ∩ S)` for all `B ∈ ℬ`. -/\nabbrev L0186.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →\n      ∀ S : Set X,\n        ∃ D : ℕ → Set X,\n          (∀ k : ℕ, IsClosed (D k) ∧ DiscreteTopology (D k)) ∧\n          (⋃ k : ℕ, D k) ⊆ S ∧\n          (∀ B ∈ ℬ, closure (B ∩ ⋃ k : ℕ, D k) = closure (B ∩ S))\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` with the nonempty family\n`ℬ = {Set.univ}` satisfies all hypotheses of `L0186.Stmt` (`S` is arbitrary). -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (ℬ : Set (Set X)),\n    IsM3 X ∧ ℬ.Nonempty ∧ (∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ := by\n  let : TopologicalSpace Unit := ⊥\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, {Set.univ}, ?_, Set.singleton_nonempty _, ?_, ?_⟩\n  · refine ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩\n    intro U hU\n    exact ⟨fun _ => hU, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · rintro B rfl\n    exact hcl _\n  · intro 𝒜' _\n    simp only [IsClosed.closure_eq (hcl _), Set.sUnion_eq_biUnion]\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0186\n\n/-!\n# Proof of Lemma `L-0186` (Relatively Dense σ-Closed-Discrete Subsets)\n\nLedger dependencies: `Proj.L0002` (`M₃ → T₃`), `Proj.L0035` (σ-discrete closed network)\nand `Proj.L0050` (σ-discrete closed cover adapted to a closure-preserving closed family).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0186`. Depends on `Proj.L0002`, `Proj.L0035`, `Proj.L0050`. -/\ntheorem L0186 : L0186.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "(X,τ) は M_3 空間（X=∅ を許す）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → …（非空の仮定なし）"
+    },
+    {
+      "informal": "ℬ は閉集合からなる単一の CP 族（ℬ=∅、ℬ={∅} を許す）",
+      "lean": "∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ → …"
+    },
+    {
+      "informal": "S ⊆ X は任意",
+      "lean": "∀ S : Set X"
+    },
+    {
+      "informal": "集合列 {D_k}（k∈ℕ）が存在（ℬ と S に依存してよく、B には依らない）",
+      "lean": "∃ D : ℕ → Set X（∀ ℬ, ∀ S の後、∀ B の前）"
+    },
+    {
+      "informal": "各 D_k は X で閉集合かつ離散部分空間",
+      "lean": "∀ k : ℕ, IsClosed (D k) ∧ DiscreteTopology (D k)（D k の部分空間位相が離散）"
+    },
+    {
+      "informal": "D := ⋃_k D_k ⊆ S",
+      "lean": "(⋃ k : ℕ, D k) ⊆ S"
+    },
+    {
+      "informal": "全 B∈ℬ で cl(B∩D)=cl(B∩S)",
+      "lean": "∀ B ∈ ℬ, closure (B ∩ ⋃ k : ℕ, D k) = closure (B ∩ S)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算・ゼロ除算・Finset.range・型強制・無限大・極限",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: ∀ℬ, ∀S, ∃D, ∀B の順"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: TopologicalSpace のみ。T1 と正則性は IsM3 と L0002 から得る。Nonempty は仮定しない。X : Type は G0 の決定どおり"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（Set のみ）"
+    },
+    {
+      "item": "離散の意味",
+      "result": "対処済み: 部分空間としての DiscreteTopology（集合族の離散性ではない）"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

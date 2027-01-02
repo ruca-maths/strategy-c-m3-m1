@@ -1,0 +1,72 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張と証明の一致を照合した。(1) 本体・(1) 括弧書き・(2)・(3)・(4) のいずれも、仮定と引用補題の主張（および同ラウンド候補 C-R41-03・C-R41-04 を仮定した場合）から証明に従う。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "証明のステップ 1（離散距離と積・部分空間位相の一致）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$D_n$ の離散距離による距離化可能性と、$Y_1 \\times D_n$ の直積位相と部分空間位相の一致について、距離の定義・開球、および開基一致の 1 行根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「離散距離 $d(y, y') := 0$（$y=y'$）, $1$（$y \\neq y'$）は開球 $B_d(y, 1/2)=\\{y\\}$ より離散位相（$D_n$ の離散性から部分空間位相 $\\tau_{D_n}$ と一致；$D_n = \\emptyset$ でも自明）を誘導する。また $\\{U_1 \\times (U_2 \\cap D_n) : U_1 \\in \\tau_1, U_2 \\in \\tau_2\\}$ は直積位相の開基であり、各元が $(U_1 \\times U_2) \\cap (Y_1 \\times D_n)$ に等しいため部分空間位相の開基と一致する。」に差し替える。"
+    },
+    {
+      "location": "証明のステップ 1（Fréchet–Urysohn 性の確認）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$F_n = \\emptyset$ の空な成立、$q = (a, b) \\in (U_1 \\times W) \\cap F_n$ が $F_n$ の開近傍であること、$a_k \\in \\pi_1(B \\cap (Y_1 \\times \\{b\\}))$ から $(a_k, b) \\in B$ が得られる理由、および $q_k = (a_k, b) \\to q = (a, b)$（$F_n$）の 1 行根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$F_n = \\emptyset$ のときは $\\operatorname{cl}_{F_n}(B)=\\emptyset$ ゆえ空に成り立つ。$q=(a,b)\\in\\operatorname{cl}_{F_n}(B)$ のとき、$(U_1 \\times W) \\cap F_n$ は $q$ の $F_n$ における開近傍で $B \\subseteq Y_1 \\times D_n$ と交わるため、その交点の元 $(u,v)$ は $v \\in W \\cap D_n = \\{b\\}$ より $v=b$ かつ $u \\in U_1 \\cap \\pi_1(B \\cap (Y_1 \\times \\{b\\}))$。$a_k \\in \\pi_1(B \\cap (Y_1 \\times \\{b\\}))$ より $q_k := (a_k, b) \\in B$ であり、任意の $q$ の $F_n$-開近傍は $(U_1 \\times U_2) \\cap F_n$（$a \\in U_1 \\in \\tau_1, b \\in U_2 \\in \\tau_2$）の形を含むので、$a_k \\to a$ より十分大きい $k$ で $q_k \\in (U_1 \\times U_2) \\cap F_n$ となり $q_k \\to q$。」に差し替える。"
+    },
+    {
+      "location": "証明のステップ 1（括弧書きの [L-0436](2) 適用と空集合端処理）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$F_n = \\emptyset$ での $\\{\\emptyset\\}$ の CP 外開基性・`Proj.IsM1(∅)` の 1 行確認が省略されており、$F_n \\neq \\emptyset$ では「単項列」という不自然な表現とともに空集合 $F'_k = \\emptyset$（$k \\ge 1$）を含む列を `[L-0436]`(2) に渡している（定数列 $F'_k := F_n$ とすれば空集合を一切経由しない。また各 $F'_k$ の閉性も明記するとよい）。なお `[L-0433]`・`[L-0432]` は `Proj.IsM1(F_n)` については `[L-0436]`(2) と重複するが誤りではない。",
+      "counterexample": null,
+      "suggested_fix": "「$F_n = \\emptyset$ のときは閉集合が $\\emptyset$ のみで、$\\{\\emptyset\\}$ は任意の部分族 $\\mathcal{A}' \\subseteq \\{\\emptyset\\}$ で $\\operatorname{cl}_\\emptyset(\\bigcup \\mathcal{A}') = \\emptyset = \\bigcup_{A \\in \\mathcal{A}'}\\operatorname{cl}_\\emptyset(A)$ を満たすため CP 外開基であり、`Proj.IsM1(∅)` も $T_3$ が空に成り立ち $\\mathcal{B}_k = \\emptyset$ が $\\sigma$-CP 開基となるため直接成り立つ；$F_n \\neq \\emptyset$ のときは定数列 $F'_k := F_n$（各 $F'_k$ は $F_n$ で閉かつ Fréchet–Urysohn、$\\bigcup_{k \\in \\mathbb{N}} F'_k = F_n$）として `[L-0436]`(2) を適用すれば、`Proj.IsM1(F_n)` かつ $F_n$ の全閉集合が $F_n$ で CP 外開基を持つ。」に差し替える。"
+    },
+    {
+      "location": "証明のステップ 2（単元族の CP 性・細分性の 1 行根拠）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\mathcal{W} := \\{\\{p\\}\\}$ の CP 性と細分性の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「単元族 $\\mathcal{W} := \\{\\{p\\}\\}$ は $\\{p\\} \\in \\tau_Y$・$p \\in \\{p\\} \\subseteq \\operatorname{cl}_Y(\\{p\\})$ を満たし、部分族 $\\mathcal{A}' \\subseteq \\mathcal{W}$ は $\\emptyset$ または $\\{\\{p\\}\\}$ に限られるので CP 性、任意の $O \\in \\tau_Y$（$p \\in O$）に対し $\\{p\\} \\subseteq O$ より細分性も満たすため、`[L-0188]` の定義より $p \\in A_H(Y)$ で矛盾。」に差し替える。"
+    },
+    {
+      "location": "証明のステップ 3（閉部分空間での閉包と点列収束の遺伝）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$F_n$ 閉から $p \\in \\operatorname{cl}_Y(D^* \\cap F_n) \\implies p \\in F_n \\land p \\in \\operatorname{cl}_{F_n}(D^* \\cap F_n)$ となる 1 行根拠、および $F_n$ での点列収束が $Y$ での点列収束を含意する 1 行根拠（さらに $d_k \\in D^* \\cap F_n \\subseteq D^*$）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「(1) より $F_n$ は $Y$ で閉なので $\\operatorname{cl}_Y(D^* \\cap F_n) \\subseteq F_n$ より $p \\in F_n$、さらに $\\operatorname{cl}_{F_n}(D^* \\cap F_n) = \\operatorname{cl}_Y(D^* \\cap F_n) \\cap F_n$ より $p \\in \\operatorname{cl}_{F_n}(D^* \\cap F_n)$。$F_n$ は Fréchet–Urysohn ゆえ $D^* \\cap F_n$（$\\subseteq D^*$）の点列 $(d_k)$ で $F_n$ において $p$ に収束するものがあり、任意の $p \\in U \\in \\tau_Y$ に対し $U \\cap F_n \\in \\tau_{F_n}$ より十分大きい $k$ で $d_k \\in U \\cap F_n \\subseteq U$ となるため $Y$ でも $d_k \\to p$。」に差し替える。"
+    },
+    {
+      "location": "主張の (3)・(4)（変数名 $Y, D^*, F_n$ の再束縛）",
+      "severity": "軽微",
+      "kind": "表記の曖昧さ",
+      "description": "前文で $Y, D^*, F_n$ を固定しているが、(3) は新しい存在量化変数として同じ名前 $Y$ を再束縛し「孤立点全体 $D^*$ が $Y$ で稠密、$K_H(Y) \\neq \\emptyset$、かつ (1)(2) を満たす」と書いており、(4) も前文の $Y$ を使用しない。数学的意味は明確だが、形式化の観点では変数を分離した方が厳密である。",
+      "counterexample": null,
+      "suggested_fix": "(3) の文言を「ある部分空間 $Y' \\subseteq X$（部分空間位相は $Y_1 \\times Y_2$ からのものと一致）が存在して、`Proj.IsM3(Y')`、$Y'$ の孤立点全体 $D'^*$ が $Y'$ で稠密、$K_H(Y') \\neq \\emptyset$、かつ $Y', D'^*, F'_n := Y' \\cap (Y_1 \\times D_n)$ に対して (1)(2) が成り立つ。」に差し替え、前文の $Y, D^*, F_n$ は (1)(2) のみにかかる旨を明記する。"
+    },
+    {
+      "location": "証明のステップ 5（$Y \\in \\mathrm{Type\\ 0}$ の明記）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`(★)` を $Z := Y$ に適用する際に、$Y$ が `Type 0` の部分空間である（$Y \\subseteq X \\subseteq Y_1 \\times Y_2 \\in \\mathrm{Type\\ 0}$）ことの確認 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「`(★)` を $Z := Y$（$Y_1 \\times Y_2 \\in \\mathrm{Type\\ 0}$ の部分空間ゆえ `Type 0`）に適用して `Proj.IsM1(Y)`」に差し替える。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R41-03",
+    "C-R41-04"
+  ],
+  "most_suspicious_step": "証明のステップ 1 括弧書きの `[L-0436]`(2) 適用箇所（$F_n \\neq \\emptyset$ に対し $F'_0 := F_n, F'_k := \\emptyset$ ($k \\ge 1$) と空集合を含む列を渡している点、および $F_n = \\emptyset$ の直接検証を省略している点）。ただし `[L-0436]` の主張は空集合を禁止しておらず、定数列 $F'_k := F_n$ でも置き換え可能であり、欠陥ではない。",
+  "details": "verdict は規則 3 による。\n\n### 規則判定\n- 規則 1: 重大・致命的な issue はなし。\n- 規則 2: 主張・仮定に字義どおり成り立たない箇所や未定義の記号はない（`Fréchet–Urysohn` は `[C-R41-03]`・`[L-0433]`、`CP 外開基` は `[L-0397]`(b)・`[L-0436]`(1) で定義済み。(3) の変数再束縛は標準的な読みで一意に解釈可能であり、軽微な表記修正を提示した）。\n- 規則 3: 指摘事項はすべて 1 行の補足・表現改善で済み、書かれた各段に反例がない。同ラウンド候補 `C-R41-03`, `C-R41-04` を成立と仮定して確認したため `notes-13.md` に従い verdict を「前提つき合格」、`unverified_premises` を `[\"C-R41-03\", \"C-R41-04\"]` とした。\n\n### `[L-0397]` 依存の分離確認\n- (1) 本体: `[L-0005]`・`[L-0100]`・`[L-0188]`・`[L-0453]`・`[C-R41-03]`(2) のみを使用し、`[L-0397]` に依存しない。\n- (1) 括弧書き: 明示的に括弧付きで「さらに `[L-0397]` を仮定すれば」と区別されており、`[L-0433]`（`[L-0397]` 非依存）・`[L-0432]`（`[L-0397]` 依存）・`[L-0436]`(2)（`[L-0397]` 依存）を適用する。\n- (2): (1) 本体とステップ 2 の議論および `[C-R41-03]`(1) のみを使用し、`[L-0397]` に依存しない。\n- (3): 明示的に `（[L-0397](c) 依存）` と記載。\n- (4): 明示的に `（[L-0397] 依存）` と記載（(3) と (1) 括弧書きを経由）。\n- 仮定欄の注記でも `(1) 本体と (2) は [L-0397] に依存しない。(1) 括弧書き・(3)・(4) のみ [L-0397]（非形式検証済み・LLM 検証のみ・形式未着手・文献で既知の定理の書き起こし）に依存する` と正確に区別できている。\n- なお `[C-R41-03]` は選択公理（`Classical.choice`）を使用するが、`SPEC.md` §3 A8 で ZFC / Lean 標準公理が前提とされている。`[C-R41-04]` は主張冒頭の括弧書き（「Lašnev 空間がこの仮定を満たす」）のみで引用され、(1)–(4) の証明自体には使われない。\n\n### 引用補題・候補の突合表\n| 引用 | 使用箇所 | 使用した性質 | 主張の文に含まれるか |\n|---|---|---|---|\n| `[L-0005]` | ステップ 1, 4 | $M_3$ 空間の任意の部分空間は $M_3$ | はい |\n| `[L-0100]` | ステップ 1 | 任意の距離空間（空可）は `Proj.IsM3` | はい |\n| `[L-0188]` | ステップ 2, 3 | 任意の位相空間に対する $A_H, K_H$ の定義 | はい |\n| `[L-0281]`(1) | ステップ 5 | $M_3$ 空間（空可）で `Proj.IsM1(Y)` $\\implies K_H(Y)=\\emptyset$ | はい |\n| `[L-0290]` | ステップ 4 | $M_3$ 空間の開集合 $O$ に $\\operatorname{cl}_X(D)=D\\cup(\\operatorname{cl}_X(O)\\setminus O)$ なる $O$-閉離散 $D$ が存在 | はい |\n| `[L-0317]`(1) | ステップ 4 | $(O,p)$ で (P) 不成立のとき $Y:=\\operatorname{cl}_X(D)$ は孤立点が稠密な $M_3$ で $p\\in K_H(Y)$ | はい |\n| `[L-0370]` | ステップ 4 | 性質 (P) の定義（`[L-0317]` の定義と一字一句一致を確認） | はい |\n| `[L-0397]`(c) | ステップ 4 | (P) を持つ $M_3$ 空間は `Proj.IsM1` | はい |\n| `[L-0432]` | ステップ 1 括弧書き | `Type 0` の WAP $M_3$ 空間（空可）は (P) を持ち `Proj.IsM1` | はい |\n| `[L-0433]` | ステップ 1 括弧書き | `Type 0` の Fréchet–Urysohn $M_3$ 空間（空可）は WAP | はい |\n| `[L-0436]`(2) | ステップ 1 括弧書き | `Type 0` の $M_3$ 空間が閉 Fréchet–Urysohn 集合の可算和なら `Proj.IsM1` かつ全閉集合が CP 外開基を持つ | はい（空集合 $F'_k$ を禁じていない） |\n| `[L-0453]` | ステップ 1, 4 | `Type 0` の $M_3$ 空間 2 つの直積（空可）は `Proj.IsM3` | はい |\n| `[C-R41-03]`(1)(2) | ステップ 2, 3 | 孤立稠密 $D\\subseteq Y\\subseteq Y_1\\times Y_2$、$p=(x,y)\\in Y\\setminus D$ で (1) $D$ の点列が $p$ に収束 $\\implies p\\in A_H(Y)$、(2) $Y_2$ が $y$ で第一可算 $\\implies p\\in A_H(Y)$ | はい（同ラウンド候補） |\n| `[C-R41-04]`(1)(3) | 主張冒頭の括弧書き | Lašnev 空間は $T_3$ かつ $N_{\\mathrm{fc}}\\subseteq\\bigcup_{n\\in\\mathbb{N}} D_n$（閉離散、空可） | はい（同ラウンド候補） |\n\n### 各仮定を外すとどの段が壊れるか\n1. `$(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$`: ステップ 1（`[L-0453]`, `[L-0433]`, `[L-0432]`, `[L-0436]`）・ステップ 2/3（`[C-R41-03]`）・ステップ 4（`[L-0453]`）・ステップ 5（`(★)`）の宇宙制約が壊れる。\n2. `` `Proj.IsM3(Y_1)` ``: ステップ 1 の `Proj.IsM3(Y_1 × D_n)`・`Proj.IsM3(F_n)`・括弧書き、ステップ 2/3 の `[C-R41-03]` 適用、ステップ 4 の `Proj.IsM3(X)` が壊れる。\n3. `$(Y_1, \\tau_1)$ は Fréchet–Urysohn`: ステップ 1 の各 $F_n$ の Fréchet–Urysohn 性（および括弧書き）、ステップ 2 の `[C-R41-03]`(2)、ステップ 3 の点列抽出と `[C-R41-03]`(1) が壊れる。\n4. `$(Y_2, \\tau_2)$ は $T_3$`: ステップ 2 の `[C-R41-03]`(2) とステップ 3 の `[C-R41-03]`(1) が壊れる（(3)(4) では `Proj.IsM3(Y_2)` からも導かれるが、(1)(2) では独立に必要）。\n5. `$N_{\\mathrm{fc}}(Y_2) \\subseteq \\bigcup_{n \\in \\mathbb{N}} D_n$`: ステップ 2 の $y \\in \\bigcup_n D_n$（したがって $K_H(Y) \\subseteq \\bigcup_n F_n$）およびステップ 5 の `(★)` 適用が壊れる。\n6. `各 $D_n$ は $Y_2$ で閉`: ステップ 1 の $F_n$ の閉性、ステップ 3 の $p \\in \\operatorname{cl}_Y(D^* \\cap F_n) \\implies p \\in F_n$、ステップ 5 の `(★)` の閉集合仮定が壊れる。\n7. `各 $D_n$ は $Y_2$ で離散`: ステップ 1 の `Proj.IsM3(D_n)`（`[L-0100]`）・直積位相と部分空間位相の一致・$W \\cap D_n = \\{b\\}$ を使う Fréchet–Urysohn 性の証明（および括弧書き）が壊れる。\n8. `$Y \\subseteq Y_1 \\times Y_2$（部分空間位相）`: ステップ 1 の位相一致と `Proj.IsM3(F_n)`・Fréchet–Urysohn 性、ステップ 2/3 の `[C-R41-03]` 適用が壊れる（前文の $Y$ 自体は (3)(4) では未使用）。\n9. `$\\operatorname{cl}_Y(D^*) = Y$`: ステップ 2 の `[C-R41-03]`(2) およびステップ 3 の `[C-R41-03]`(1) の仮定 (ii) が壊れる（前文の $D^*$ 自体は (3)(4) では未使用）。\n10. `(3)(4) の追加仮定 Proj.IsM3(Y_2)`: ステップ 4 の `[L-0453]` による `Proj.IsM3(Y_1 × Y_2)`・`Proj.IsM3(X)` が壊れる。\n11. `(3) の追加仮定 ¬Proj.IsM1(X)`（(4) の背理法仮定）: ステップ 4 の `[L-0397]`(c) の対偶が壊れる。\n12. `(4) の追加仮定 (★)`: ステップ 5 の `Proj.IsM1(Y)` の導出が壊れる。\n13. `[L-0397]`: ステップ 1 括弧書き（`[L-0432]`, `[L-0436]`(2) の推移依存）、ステップ 4 の `[L-0397]`(c)、ステップ 5 の (3)・(1) 括弧書きの利用が壊れる（(1) 本体と (2) では未使用）。\n\n### 端の場合の確認\n- **$Y_1 = \\emptyset$ または $Y_2 = \\emptyset$**: $Y_1 \\times Y_2 = \\emptyset, Y = \\emptyset, F_n = \\emptyset, K_H(Y) = \\emptyset$。(1) は空に閉・空に Fréchet–Urysohn・`[L-0100]`/`[L-0453]`/`[L-0005]` で `Proj.IsM3(∅)`・$\\emptyset \\subseteq \\emptyset$。括弧書きは `Proj.IsM1(∅)` と $\\{\\emptyset\\}$ の CP 外開基で成立。(2)(3)(4) はすべて空に成立（`Proj.IsM1(∅)` が成り立つため）。\n- **$Y = \\emptyset$（$Y_1, Y_2 \\neq \\emptyset$）**: 上と同様に $D^* = \\emptyset$ は $\\emptyset$ で稠密、$F_n = \\emptyset, K_H(\\emptyset) = \\emptyset$ であり (1)(2) が成立。\n- **ある $n$ で $D_n = \\emptyset$**: $F_n = \\emptyset$。ステップ 1 の位相一致 $U_1 \\times (U_2 \\cap \\emptyset) = \\emptyset = (U_1 \\times U_2) \\cap \\emptyset$、閉性、空な Fréchet–Urysohn 性、`[L-0100]`/`[L-0453]`/`[L-0005]` による `Proj.IsM3(∅)`、括弧書きの $F_n = \\emptyset$ 直接処理がすべて機能。ステップ 3 でも $\\operatorname{cl}_Y(D^* \\cap \\emptyset) = \\emptyset$ より成立。\n- **全ての $n$ で $D_n = \\emptyset$**: $N_{\\mathrm{fc}}(Y_2) = \\emptyset$ ゆえステップ 2 で全点 $p \\notin K_H(Y)$ となり $K_H(Y) = \\emptyset \\subseteq \\emptyset$。(3) と合わせると `[L-0397]` 下で任意の部分空間 $X$ が `Proj.IsM1(X)` となり整合的。\n- **`[L-0436]` の空集合端処理**: $F_n = \\emptyset$ は直接処理し、$F_n \\neq \\emptyset$ では $F'_0 := F_n, F'_k := \\emptyset$（$k \\ge 1$）を渡している。`[L-0436]` の主張は空の $F'_k$ を禁じていないが、定数列 $F'_k := F_n$ にすれば空集合を経由せずさらに明確。\n- **空族・CP 性**: ステップ 1 括弧書きの $\\{\\emptyset\\}$ とステップ 2 の $\\{\\{p\\}\\}$ について、空部分族 $\\mathcal{A}' = \\emptyset$ では $\\operatorname{cl}(\\bigcup \\emptyset) = \\operatorname{cl}(\\emptyset) = \\emptyset = \\bigcup_{A \\in \\emptyset} \\operatorname{cl}(A)$、単元部分族では自明に一致。\n- **$p \\in D^*$（孤立点）**: ステップ 2・3 とも $\\{\\{p\\}\\}$ により $p \\in A_H(Y)$ となって $p \\in K_H(Y)$ と矛盾するため排除されている。\n- **1 点空間 $|Y| = 1$**: $Y = \\{p\\} = D^*$ より $K_H(Y) = \\emptyset$ となり (1)(2) が自明に成立。\n- **$D^* \\cap F_n$ が有限集合**: $Y$ は $T_1$ ゆえ $\\operatorname{cl}_Y(D^* \\cap F_n) = D^* \\cap F_n \\subseteq D^*$ で $p \\in K_H(Y)$（$\\implies p \\notin D^*$）を含み得ず、ステップ 3 の背理法仮定が直ちに破綻（または点列が定常になって矛盾）する。\n- **$D_n$ が第一可算点を含む場合・複数 $n$ で $p \\in F_n$ の場合**: 仮定は $N_{\\mathrm{fc}}(Y_2) \\subseteq \\bigcup_n D_n$ のみであり、証明のどの段も $D_n \\subseteq N_{\\mathrm{fc}}(Y_2)$ や $D_n$ の互いに素性を使っていない。"
+}

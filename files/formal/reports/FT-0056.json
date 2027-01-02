@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0056",
+  "round": "R44",
+  "lemma_id": "L-0182",
+  "provisional_id": "C-R14-07",
+  "decl": "Proj.L0182",
+  "stmt": "Proj.L0182.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0182.lean",
+  "proof_file": "lean/Proj/Lemmas/L0182.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.99,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0182.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj 閉包数: 9 モジュール（≤40）；所要時間: 4m36s（check-ws.ps1 275.5s）；初回パス有無: あり（check-ws.ps1 1回目 verified、c21 2反復・106行・sorry 0・エラー0・警告0・標準3公理のみ）；一時的エラー再試行有無: なし。c20(1633)→盲目c03(1634, 12,343 bytes)→c04(1635, 一致 0.99, 差異0)→凍結→c21(1636)。"
+}

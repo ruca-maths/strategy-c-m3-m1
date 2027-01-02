@@ -1,0 +1,57 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "仮定（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$、$X = C_k(\\mathbb{P}, \\mathbb{R})$、$A_H(X) \\neq \\emptyset$）および `depends_on` の 6 補題（すべて台帳上で「非形式検証済み」）のみから、主張のすべての要素（$l_0 \\in \\mathbb{N}_{\\ge 1}$、$t^* \\in (0, 1/4]$、$(\\mathbb{P}, d)$ 上の非痩集合 $B^* \\subseteq [0^{l_0}]$、$\\mathbf{0}$ の単一 CP 開近傍基 $\\mathcal{W}$、添字族 $\\{W_x \\in \\mathcal{W} : x \\in B^*\\}$、(1)、(2)、および一般方向 $a\\mathbf{1}_{\\mathbb{P}} + tv$ に対する $s^* \\in [0, 1/2]$・非痩集合 $B' \\subseteq B$ の存在）が量化子・定数の変更や仮定の追加なく証明されている。一方向制約（`[L-0192]`(1) は均質かつ $A_H(X) \\neq \\emptyset \\implies C_{\\mathrm{CP}}(X) = X$ の順方向のみ使用、`[L-0224]` は (1) のみ使用、`[L-0151]`・`[L-0161]`・`Q-0019`・`[L-0109]` は不使用）にも完全に適合している。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 1 の冒頭",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "ステップ 1 で $\\mathcal{W}$ がまだ導入される前（実際の導入はステップ 2）に $\\mathcal{W}$ を参照している。任意の単一 CP 族 $\\mathcal{W} \\subseteq \\mathcal{P}(X)$ についての補助主張として読めば完全に成り立つ。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 1 の冒頭に「任意の単一 CP 族 $\\mathcal{W} \\subseteq \\mathcal{P}(X)$ および」を補う。"
+    },
+    {
+      "location": "ステップ 1 の狭義単調増大列 $\\{t_k\\}$ に関する矛盾導出",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "$T_\\gamma(W_k) = t_k$ を満たす $W_k \\in \\mathcal{W}_\\gamma$ を列として選ぶ箇所で `AC_ω` が暗黙に使われている（`unverified_premises` 欄にはステップ 1–4 の `AC_ω / DC` が明記済み）。",
+      "counterexample": null,
+      "suggested_fix": "「`AC_ω` により各 $k$ で $T_\\gamma(W_k) = t_k$ なる $W_k \\in \\mathcal{W}_\\gamma$ を選ぶ」と明記する。"
+    },
+    {
+      "location": "ステップ 1 の $\\sup L_e = e$ の排除",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$\\sup L_e = e$ なら DC で狭義単調増大列が得られ矛盾」と簡略化されているが、$t_0 \\in L_e$ を取り、$t_k < e = \\sup L_e$ から $t_{k+1} \\in L_e$ を $t_k < t_{k+1}$ を満たすよう再帰選択する手順が省略されている（議論自体は正しい）。",
+      "counterexample": null,
+      "suggested_fix": "再帰規則（$t_0 \\in L_e$、$t_k < e = \\sup L_e$ より $t_k < t_{k+1} < e$ なる $t_{k+1} \\in L_e$ を選択）を一行添える。"
+    },
+    {
+      "location": "ステップ 4 の「非痩」の表現",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "「非痩 $B \\subseteq B^*$」「$B'$ が非痩」の母空間が明示されていないが、主張およびステップ 3 の文脈から完備超距離空間 $(\\mathbb{P}, d)$ における非痩性を指すことは一意に定まり、可算個の痩集合の和が痩であることの適用も $(\\mathbb{P}, d)$ 上で完全に正当である。",
+      "counterexample": null,
+      "suggested_fix": "「$(\\mathbb{P}, d)$ で非痩」と明記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R20-12",
+      "verdict": "前提つき合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [
+    "標準事実：完備距離空間 (\\mathbb{P}, d) 上の Baire の範疇定理（ステップ 3）",
+    "標準事実：可算個の痩集合の和は痩集合である（AC_\\omega；ステップ 3・4）",
+    "標準事実：\\mathbb{Q} の可算性および \\mathbb{R} における稠密性（ステップ 1）",
+    "ZFC の選択公理（Classical.choice / AC_\\omega / DC：ステップ 1–4）",
+    "標準事実：実数直線の完備性（有界集合の上限の存在；ステップ 1）、コンパクト集合上の連続実数値関数の最大値の存在（ステップ 4）、および収束点列とその極限からなる集合 \\{0^\\omega\\} \\cup \\{x_l : l \\ge 1\\} のコンパクト性（ステップ 2）"
+  ],
+  "most_suspicious_step": "ステップ 1 における、狭義単調増大列 $\\{t_k\\} \\subseteq E_\\gamma$ に対する上限 $T^* := \\sup_k t_k$ が $\\gamma(T^*) \\in \\operatorname{cl}_X(\\bigcup_k W_k) \\setminus \\bigcup_k \\operatorname{cl}_X(W_k)$ を満たすこと（第一可算でない $C_k(\\mathbb{P}, \\mathbb{R})$ で列の収束から閉包所属が従うか、および端点 $T^* = 1/2$ での挙動）。検査の結果、一般位相空間で $\\gamma(t_k) \\to \\gamma(T^*)$ かつ $\\gamma(t_k) \\in \\operatorname{cl}_X(\\bigcup_j W_j)$ なら $\\gamma(T^*) \\in \\operatorname{cl}_X(\\bigcup_j W_j)$ が成り立ち、また狭義増大性より全 $k$ で $t_k < t_{k+1} \\le T^* \\le 1/2$ となるため $T^* \\in (t_k, 1/2]$ となり $T^* \\notin I_\\gamma(W_k)$ が厳密に成立するため、誤りはない。",
+  "details": "### 1. 依存補題と一方向制約の確認\n- `depends_on` の 6 項目を `ledger/ledger.jsonl` で確認した：\n  - `[L-0039]`（非形式検証済み・形式検証済み）：(1) 基本円筒 $[s]$ の clopen 性。\n  - `[L-0047]`（非形式検証済み）：(2) $C_k(\\mathbb{P}, \\mathbb{R})$ と $C_{\\mathcal{K}(\\mathbb{P})}(\\mathbb{P}, \\mathbb{R})$ の位相一致および $M_3$ 性。\n  - `[L-0184]`（非形式検証済み）：$A_H, C_{\\mathrm{CP}}$ の定義。\n  - `[L-0192]`（非形式検証済み）：(1) 均質かつ $A_H(X) \\neq \\emptyset \\implies C_{\\mathrm{CP}}(X) = X$（および `Proj.IsM1(X)`）。順方向のみ使用している。\n  - `[L-0223]`（非形式検証済み）：(1) $(\\mathbb{P}, d)$ は積位相を誘導する完備超距離空間であり $d(x, y) \\le 2^{-l} \\iff x|_l = y|_l$。\n  - `[L-0224]`（非形式検証済み）：(1) $\\gamma$-上限達成補題。`[L-0224]`(3) は未使用。\n- `[L-0151]`・`[L-0161]`・`Q-0019`・`[L-0109]` はいずれも未使用であり、制約違反はない。\n\n### 2. 主張の照合\n- 仮定（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}, X = C_k(\\mathbb{P}, \\mathbb{R}), A_H(X) \\neq \\emptyset$）のもとで、$\\mathcal{W}$ および $\\{W_x : x \\in B^*\\}$ は $a, v, B$ より前に固定されており、量化子の順序も完全に一致している。\n- `B^*` の非痩性は $(\\mathbb{P}, d)$ 上のものとして明記されており、基本開近傍 $B(f; K, \\varepsilon)$ の厳密不等号定義も `[L-0047]` と整合している。\n\n### 3. ステップごとの検査\n- **ステップ 1（$E_\\gamma$ の高々可算性）**：任意の単一 CP 族 $\\mathcal{W}$ と連続 $\\gamma : [0, 1/2] \\to X$ に対し、各 $W \\in \\mathcal{W}_\\gamma$ で `[L-0224]`(1) を $\\mathcal{A} = \\{W\\}$ に適用すると $T_\\gamma(W) = \\max I_\\gamma(W) \\in [0, 1/2]$ が存在し $\\gamma(T_\\gamma(W)) \\in \\operatorname{cl}_X(W)$。狭義単調増大列 $t_0 < t_1 < \\dots$ が $E_\\gamma$ にあれば、`AC_ω` で $T_\\gamma(W_k) = t_k$ なる $W_k \\in \\mathcal{W}_\\gamma$ を選び $T^* = \\sup_k t_k \\in [0, 1/2]$ とおくと、$\\gamma$ の連続性より $\\gamma(t_k) \\to \\gamma(T^*)$ ゆえ $\\gamma(T^*) \\in \\operatorname{cl}_X(\\bigcup_k W_k)$（第一可算性は不要）。一方、全 $k$ で $t_k < t_{k+1} \\le T^* \\le 1/2$ なので $\\gamma(T^*) \\notin \\operatorname{cl}_X(W_k)$ となり単一 CP 性に矛盾。よって $E_\\gamma$ に狭義単調増大列はなく、各 $e \\in E_\\gamma$ で $L_e = \\{t \\in E_\\gamma : t < e\\}$ が空なら $J_e = (e-1, e)$、非空なら $\\sup L_e < e$（等号なら DC で狭義単調増大列が作れて矛盾）より $J_e = (\\sup L_e, e)$ が非空開区間。$e_1 < e_2$ なら $e_1 \\in L_{e_2}$ ゆえ $u < e_1 \\le \\sup L_{e_2} < v$（$u \\in J_{e_1}, v \\in J_{e_2}$）となり互いに素。$e \\mapsto \\min\\{n \\in \\mathbb{N} : \\rho(n) \\in J_e\\}$ は単射で $E_\\gamma$ は高々可算（$E_\\gamma = \\emptyset$ や $0 \\in E_\\gamma$ の端点も問題なし）。\n- **ステップ 2（対角線化）**：`[L-0047]`(2) より $X$ は $M_3$ かつ $C_{\\mathcal{K}(\\mathbb{P})}(\\mathbb{P}, \\mathbb{R})$ と位相一致。平行移動 $T(g) = g + (f_2 - f_1)$ は全単射で逆写像 $g \\mapsto g + (f_1 - f_2)$ を持ち、$T^{-1}(B(h; K, \\varepsilon)) = B(h - (f_2 - f_1); K, \\varepsilon) \\in \\tau_X$ より双連続（よって $X$ は均質）。$A_H(X) \\neq \\emptyset$ と `[L-0192]`(1) より $C_{\\mathrm{CP}}(X) = X$、とくに $\\mathbf{0} \\in C_{\\mathrm{CP}}(X)$ より $\\mathbf{0}$ の単一 CP 開近傍基 $\\mathcal{W}$ が存在。反証仮定と `AC_ω` で $x_l \\in [0^l]$（$l \\ge 1$）を $\\forall W \\in \\mathcal{W},\\ W \\not\\subseteq B(\\mathbf{0}; \\{x_l\\}, 1/4)$ と選べば、`[L-0223]`(1) より $d(x_l, 0^\\omega) \\le 2^{-l}$ で $x_l \\to 0^\\omega$ となり $K^* = \\{0^\\omega\\} \\cup \\{x_l : l \\ge 1\\}$ はコンパクト（$x_l = 0^\\omega$ の重複があっても問題なし）。$O = B(\\mathbf{0}; K^*, 1/4) \\in \\tau_X$ は $\\mathbf{0}$ を含むので $W \\subseteq O \\subseteq B(\\mathbf{0}; \\{x_1\\}, 1/4)$ なる $W \\in \\mathcal{W}$ が取れて矛盾。よってある $l_0 \\in \\mathbb{N}_{\\ge 1}$ で全 $x \\in [0^{l_0}]$ に $\\mathbf{0} \\in W_x \\subseteq B(\\mathbf{0}; \\{x\\}, 1/4)$ なる $W_x \\in \\mathcal{W}$ が存在（`Classical.choice` で固定）。\n- **ステップ 3（定数方向の一様化）**：$\\gamma(t) = t\\mathbf{1}_{\\mathbb{P}}$ は $[0, 1/2] \\to X$ として連続（$K = \\emptyset$ でも成立）。各 $x \\in [0^{l_0}]$ に対し：(i) $B(\\mathbf{0}; M_x, \\delta_x) \\subseteq W_x$ を取り $t_0 = \\min(\\delta_x/2, 1/2) \\in (0, 1/2]$ とおけば $|t_0| < \\delta_x$ より $\\gamma(t_0) \\in W_x \\subseteq \\operatorname{cl}_X(W_x)$、ゆえに $W_x \\in \\mathcal{W}_\\gamma$ かつ $T_\\gamma(W_x) \\ge t_0 > 0$。(ii) $\\mathrm{ev}_x^{-1}((g(x)-\\varepsilon, g(x)+\\varepsilon)) = B(g; \\{x\\}, \\varepsilon) \\in \\tau_X$（`[L-0047]`(2) と $\\{x\\} \\in \\mathcal{K}(\\mathbb{P})$）より $\\mathrm{ev}_x : X \\to \\mathbb{R}$ は連続。よって閉集合 $\\mathrm{ev}_x^{-1}([-1/4, 1/4])$ は $W_x$ を含み $\\operatorname{cl}_X(W_x) \\subseteq \\mathrm{ev}_x^{-1}([-1/4, 1/4])$ となるため、$t \\in (1/4, 1/2]$ では $\\gamma(t)(x) = t > 1/4$ より $\\gamma(t) \\notin \\operatorname{cl}_X(W_x)$、すなわち $T_\\gamma(W_x) \\le 1/4$。したがって $[0^{l_0}] = \\bigcup_{t \\in E_\\gamma \\cap (0, 1/4]} \\{x \\in [0^{l_0}] : T_\\gamma(W_x) = t\\}$。`[L-0223]`(1)・`[L-0039]`(1) より $[0^{l_0}]$ は完備距離空間 $(\\mathbb{P}, d)$ の非空開集合ゆえ Baire の範疇定理より非痩、$E_\\gamma$ の可算性と可算個の痩集合の和が痩であること（`AC_ω`）よりある $t^* \\in (0, 1/4]$ で $B^* = \\{x \\in [0^{l_0}] : T_\\gamma(W_x) = t^*\\}$ が非痩となり (1)(2) が成立。\n- **ステップ 4（一般方向 $a\\mathbf{1}_{\\mathbb{P}} + tv$）**：$K \\in \\mathcal{K}(\\mathbb{P})$ と $\\varepsilon > 0$ に対し $S = \\max(\\{0\\} \\cup \\{|v(y)| : y \\in K\\}) \\ge 0$、$\\delta = \\varepsilon / (S + 1) > 0$ とおけば $|t - t_0| < \\delta$ で $|(t - t_0)v(y)| \\le |t - t_0|S < \\varepsilon S/(S+1) < \\varepsilon$（$S = 0$ や $K = \\emptyset$ でも成立）。よって $\\gamma_v : [0, 1/2] \\to X$ は連続。仮定より全 $x \\in B$ で $0 \\in I_{\\gamma_v}(W_x)$ ゆえ $W_x \\in \\mathcal{W}_{\\gamma_v}$。ステップ 1 の $E_{\\gamma_v}$ の高々可算性と `AC_ω` による痩集合の可算和の痩性から、非痩 $B \\subseteq B^*$ はある $s^* \\in E_{\\gamma_v} \\subseteq [0, 1/2]$ で非痩部分集合 $B' = \\{x \\in B : T_{\\gamma_v}(W_x) = s^*\\}$ を持つ。端点 $s^* = 0$、$s^* = 1/2$（$(1/2, 1/2] = \\emptyset$ で空に真）、$v = \\mathbf{0}$、$a$ が大きくて非痩 $B$ が存在しない空真の場合もすべて問題なく成立する。\n\n### 4. 判定理由\nすべての推論ステップと端点を検証し、数学的な誤りや致命的・重大な欠陥は見つからなかった。台帳外の標準事実（Baire の範疇定理、痩集合の可算和、$\\mathbb{Q}$ の可算性・稠密性、ZFC の選択公理等）を前提としているため、`前提つき合格`（confidence: 0.95）と判定する。"
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0068",
+  "round": "R56",
+  "lemma_id": "L-0074",
+  "provisional_id": "C-R05-10",
+  "decl": "Proj.L0074",
+  "stmt": "Proj.L0074.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0074.lean",
+  "proof_file": "lean/Proj/Lemmas/L0074.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0074.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "事前見積~21/実測Proj閉包23(L0074込み), 所要551.5s(9m11.5s), ピークメモリ未計測(バックグラウンド実行・起動前空きRAM 1008.9-1024.6MB/総7528.3MB), 初回verified(3段private補助分割・3反復・356行・sorry 0・エラー0・L0074警告0), 再試行0回/環境失敗(failed to allocate)0回"
+}

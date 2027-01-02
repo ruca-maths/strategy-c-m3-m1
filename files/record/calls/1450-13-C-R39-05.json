@@ -1,0 +1,37 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張 (a)(b)(c) の全体（Type 0 の空間、空空間の許容、部分空間位相、性質 (P)・K_H・CP 外開基の定義、および [L-0397] への依存分離注記）が証明で示された内容と完全に一致している。仮定の追加や量化子の入れ替えはない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "証明 ステップ 3（Y = ∅ の場合）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「空族 B = ∅ により Proj.IsM1(∅) が成り立つ」とだけ書かれており、SPEC.md §2.4 の T_3 条件（空に成立）および σ-CP 性（各層 B_n := ∅ ととる）の確認が省かれている。なお Proj.IsM3(∅) と K_H(∅) = ∅ から [L-0281](1) でも直ちに従う。",
+      "counterexample": null,
+      "suggested_fix": "$Y = \\emptyset$ のときは $K_H(\\emptyset) = \\emptyset$ であり、`Proj.IsM3(∅)` と `[L-0281]`(1)（または空に成立する $T_3$ 性と各層 $\\mathcal{B}_n := \\emptyset$ による $\\sigma$-CP 開基 $\\mathcal{B} = \\emptyset$）により `Proj.IsM1(∅)` が成り立つ。"
+    },
+    {
+      "location": "証明 ステップ 3（p ∈ D* の場合）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "単元族 W := {{p}} が p ∈ A_H(Y)（[L-0188]）を証言する理由（開性・CP 性・閉包所属・細分性の 4 条件）が明記されていない。いずれも自明で 1 行で補える。",
+      "counterexample": null,
+      "suggested_fix": "$p \\in D^*$ ならば単元族 $\\mathcal{W} := \\{\\{p\\}\\}$ が $p \\in A_H(Y)$（`[L-0188]`）を証言する（$\\{p\\} \\in \\tau_Y$、部分族は $\\emptyset$ と $\\{\\{p\\}\\}$ のみゆえ CP、$p \\in \\{p\\} \\subseteq \\operatorname{cl}_Y(\\{p\\})$、$p \\in O \\in \\tau_Y \\implies \\{p\\} \\subseteq O$）；"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R39-05",
+      "verdict": "前提つき合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [
+    "C-R39-04"
+  ],
+  "most_suspicious_step": "証明 ステップ 3 の [C-R39-04] 適用（同一ラウンド前提候補であり本検証では証明全体を再検証せず仮定している）、および証明 ステップ 5 の [L-0397](b)(c) 適用（非形式検証済み・LLM 検証のみ・形式未着手・文献で既知の定理の書き起こし）。またステップ 4 における [L-0317](1) の結論（「孤立点が稠密」）と (b) の仮定（「孤立点の全体が稠密」）の読み合わせは、孤立点の部分集合が稠密なら孤立点全体も稠密であることから問題ない。",
+  "details": "## 1. 主張の照合と依存関係\n- 対象補題 `C-R39-05` は、台帳の補題 10 件（`L-0002`, `L-0005`, `L-0100`, `L-0188`, `L-0281`, `L-0290`, `L-0317`, `L-0370`, `L-0397`, `L-0453`）および同一ラウンド候補 `C-R39-04`（単独検証 合格 0.96 済み）に依存している。禁止補題（`L-0161`, `Q-0019`, 非 $M_1$ での `L-0109(iii)`, `L-0246(1)`, `L-0252(2)`）の使用はない。\n- `L-0002`, `L-0005`, `L-0188` は形式検証済み。`L-0100`, `L-0281`, `L-0290`, `L-0317`, `L-0370`, `L-0397`, `L-0453` は非形式検証済み（形式未着手）。なお `L-0397` は LLM 検証のみ・形式未着手・文献で既知の定理の書き起こしであり、`C-R39-05` の主張・仮定・証明にその旨と (a)(b) 非依存の分離が明記されている。\n- 仮定の記述における「$M$ は第一可算な $M_3$ 空間または距離化可能空間」は、どちらの係り受け（第一可算が後者にも掛かるか否か）で読んでも距離化可能空間は第一可算であるため同値であり、ステップ 1 は距離化可能の仮定のみから第一可算性を証明している。\n- `依存` 欄の 11 件は本文での引用 11 件と過不足なく一致している。\n\n## 2. 引用と使用形の突き合わせ表\n| ステップ | 引用 | 台帳/候補の主張が与える形 | 本文での使用形 | 一致 |\n|---|---|---|---|---|\n| 1 | `[L-0100]` | 任意の距離空間 $(X, d)$（$X=\\emptyset$ 可）は `Proj.IsM3(X)` | $(M, d_M)$（$M=\\emptyset$ 可）が `Proj.IsM3(M)` | 一致（注：$L\\text{-}0100$ は `前提つき合格 0.9`、未検証前提は `SPEC.md` 定義一致のみ） |\n| 2 | `[L-0453]` | `Type 0` の $M_3$ 空間 2 つ（空可）の直積位相空間は `Proj.IsM3` | `Proj.IsM3(Y_1 × M)` | 一致 |\n| 2 | `[L-0005]` | $M_3$ 空間の任意の部分集合（部分空間位相、空可）は $M_3$ | 任意の $Z \\subseteq Y_1 \\times M$（とくに $X, Y$）が `Proj.IsM3(Z)` | 一致 |\n| 2 | `[L-0002]` | $M_3$ 空間は $T_3$ 空間（$T_1$ かつ正則） | $M$ は $T_3$ 空間 | 一致 |\n| 3 | `[L-0188]` | $A_H(Z), K_H(Z) = Z \\setminus A_H(Z)$ の定義 | $p \\in A_H(Y)$、$K_H(Y) = \\emptyset$ | 一致 |\n| 3 | `[C-R39-04]` | `Type 0`、$Y_1$ が $M_3$ かつ Fréchet–Urysohn、$M$ が $T_3$ かつ第一可算、$Y \\subseteq Y_1 \\times M$（部分空間位相）、$D \\subseteq Y$ が全点孤立かつ $\\operatorname{cl}_Y(D)=Y$、$p=(x,y) \\in Y \\setminus D$ なら $p \\in A_H(Y)$ | $D := D^*$、$p \\in Y \\setminus D^*$ に適用して $p \\in A_H(Y)$（`Y ⊆ Y_1 × M` より $p$ は対 $(x,y)$） | 一致（同一ラウンド候補） |\n| 3 | `[L-0281]`(1) | $M_3$ 空間（空可）で `Proj.IsM1(Y)` $\\iff C_{\\mathrm{CP}}(Y)=Y \\iff K_H(Y)=\\emptyset$ | `Proj.IsM3(Y)` と $K_H(Y)=\\emptyset$ から `Proj.IsM1(Y)` | 一致 |\n| 4 | `[L-0370]` | `Type 0` での性質 (P) の定義（全開 $O$ と全 $p \\in \\operatorname{cl}O \\setminus O$ で $(O,p)$ が (P)） | 背理法で $(O,p)$ を取り出す | 一致（`[L-0317]` の $(O,p)$ の (P) 定義と逐語一致） |\n| 4 | `[L-0290]` | $M_3$ 空間 $X$ と開集合 $O \\subseteq X$ に対し $O$ で閉離散かつ $\\operatorname{cl}_X(D)=D \\cup (\\operatorname{cl}_X(O) \\setminus O)$ なる $D \\subseteq O$ が存在 | $(X, O)$ に適用して $D$ を得る | 一致 |\n| 4 | `[L-0317]`(1) | $M_3$ 空間 $X$ で $(O,p)$ が (P) でなく、$D \\subseteq O$ が $O$ で閉離散かつ $\\operatorname{cl}_X(D)=D \\cup (\\operatorname{cl}_X(O) \\setminus O)$ なら $Y := \\operatorname{cl}_X(D)$ は孤立点が稠密な $M_3$ 空間で $p \\in K_H(Y)$（かつ非 $M_1$） | $Y$ が孤立点の全体が稠密な $M_3$ 空間かつ $p \\in K_H(Y)$（部分空間位相の一致を明示確認済み） | 一致 |\n| 5 | `[L-0397]`(b)(c) | 性質 (P) を持つ $M_3$ 空間 $X$ で全閉集合が CP 外開基を持ち、かつ `Proj.IsM1(X)` | (a) の $X$ に適用して (c) を得る | 一致（$X=\\emptyset$ でも成立；LLM 検証のみ・形式未着手・文献書き起こし） |\n\n## 3. 各仮定を外すと壊れる段\n- `$(Y_1, \\tau_1), (M, \\tau_M) \\in \\mathrm{Type\\ 0}$`: ステップ 2 の `[L-0453]`、ステップ 3 の `[C-R39-04]`、ステップ 4 の `[L-0370]`（`SPEC.md` §10 の `Type 0` 固定）の宇宙前提が崩れる。\n- `Proj.IsM3(Y_1)`: ステップ 2 の `[L-0453]`（`Proj.IsM3(Y_1 × M)`）およびステップ 3 の `[C-R39-04]` が崩れ、(a)(b)(c) のすべてが止まる。\n- `$Y_1$ は Fréchet–Urysohn 空間`: ステップ 3 の `[C-R39-04]` が崩れ、(b) の $K_H(Y)=\\emptyset$・`Proj.IsM1(Y)`、それに依存する (a) の性質 (P)、および (c) が崩れる（`Proj.IsM3(X)` と `Proj.IsM3(Y)` のみ残る）。\n- `$M$ は第一可算な $M_3$ 空間、または距離化可能空間`: ステップ 1 の「$M$ は第一可算な $M_3$ 空間」が崩れ、ステップ 2 の `[L-0453]`・`[L-0002]` とステップ 3 の `[C-R39-04]` が使えなくなる（第一可算性のみを外すとステップ 3 の `[C-R39-04]` が崩れ、$M_3$ 性のみを外すとステップ 2 の `[L-0453]`・`[L-0002]` と (a)(b) の `Proj.IsM3` が崩れる）。\n- `$X \\subseteq Y_1 \\times M$ は任意の部分空間（$X = \\emptyset$ を許す）`: (a) および (c) の対象空間が失われる（(b) の証明では未使用）。\n- (b) の追加仮定「$Y \\subseteq Y_1 \\times M$ が孤立点の全体が稠密な部分空間」: ステップ 3 で `[C-R39-04]` の条件 (ii) $\\operatorname{cl}_Y(D^*) = Y$ が崩れる。\n\n## 4. 端点・退化ケースの確認\n- $M = \\emptyset$ または $Y_1 = \\emptyset$: $Y_1 \\times M = \\emptyset$ となり $X = Y = \\emptyset$。`[L-0100]`・`[L-0453]`・`[L-0005]` は空を許し、ステップ 1 の第一可算性は空に真、ステップ 3 は $Y = \\emptyset$ で $K_H(\\emptyset) = \\emptyset$ かつ `Proj.IsM1(∅)`（$T_3$ は空に真、各層 $\\mathcal{B}_n := \\emptyset$）、ステップ 4 は $X = \\emptyset$ で性質 (P) が空に真（$\\operatorname{cl}_\\emptyset(\\emptyset) \\setminus \\emptyset = \\emptyset$）、ステップ 5 は `Proj.IsM1(∅)` かつ $\\emptyset$ の CP 外開基 $\\{\\emptyset\\}$ が存在し (c) も成立する。\n- $M$ が 1 点空間（孤立点 $q$ のみ）: 距離化可能なら $\\mathcal{U}_q = \\{\\{q\\}\\}$ が高々可算（有限）な開近傍基となり問題ない。\n- $Y \\neq \\emptyset$ かつ $\\operatorname{cl}_Y(D^*) = Y$: $D^* \\neq \\emptyset$ が自動（$\\operatorname{cl}_Y(\\emptyset) = \\emptyset \\neq Y$）。全点が孤立点（$Y = D^*$）なら全点が $p \\in D^*$ の枝に入り、`[C-R39-04]` は呼ばれない。\n- ステップ 4 の背理法仮定下: $p \\in \\operatorname{cl}_X(O) \\setminus O$ が存在するため $X \\neq \\emptyset$、$O \\neq \\emptyset$、かつ $p \\in D \\cup (\\operatorname{cl}_X(O) \\setminus O) = \\operatorname{cl}_X(D) = Y$ より $Y \\neq \\emptyset$。\n- ステップ 1 の添字: `SPEC.md` §2 より $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ なので $n + 1 \\ge 1 > 0$ でゼロ除算はない。写像 $n \\mapsto B_M(q, 1/(n+1))$ は $\\mathbb{N} \\to \\mathcal{U}_q$ の全射ゆえ $\\mathcal{U}_q$ は高々可算。$d_M(q, z) < 1/(n+1) < r \\implies z \\in B_M(q, r) \\subseteq O$ で細分性も正しい。\n\n## 5. 検証上の軽微な補足\n- ステップ 3 の $Y = \\emptyset$ と $p \\in D^*$ の 2 箇所に自明な 1 行説明の省略があるため、`issues` に `severity: 軽微` として最小の 1 行修正文とともに記録した。数学的本体に欠陥や反例は見つからなかった。\n- 同一ラウンドの前提候補 `C-R39-04` を未検証前提として使用しているため、`verdict` は「前提つき合格」とした。"
+}

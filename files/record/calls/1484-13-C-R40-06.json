@@ -1,0 +1,25 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の結論は、主張の『$M=\\mathbb R$, $F=F_R$, $p=\\mathbf 0$, $n_0=0$ で $(R^G_{\\mathbf 0})$ が成り立ち、$\\mathbf 0\\in C_{\\mathrm{CP}}(F_R)$』と一致する。仮定の追加、量化子の入れ替え、定数の変更はない。括弧内の但し書きは主張しない範囲の説明で、誤りを含まない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "ステップ 4（$t$ の選択）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "[L-0039](1) の開基の性質が直接与えるのは $[t]\\subseteq[s]\\setminus\\uparrow C'$ となる $t$ だけで、$s\\subseteq t$ の理由が書かれていない。検証者が補った内容：点 $x\\in[s]\\setminus\\uparrow C'$ と $x\\in[t']\\subseteq[s]\\setminus\\uparrow C'$ となる $t'$ をとり、$t:=x|_{\\max(|s|,|t'|)}$ とすれば、$s\\subseteq t$ かつ $[t]\\subseteq[t']$ となる。1 行の補足で済み、書かれた段に反例はないので軽微とする。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 4 の「よって $s\\subseteq t$ となる…がある [L-0039](1)」を次に差し替える：「点 $x\\in[s]\\setminus\\uparrow C'$ と、$x\\in[t']\\subseteq[s]\\setminus\\uparrow C'$ となる $t'$ をとり [L-0039](1)、$t:=x|_{\\max(|s|,|t'|)}$ とおくと、$s\\subseteq t$ かつ $[t]\\subseteq[t']\\subseteq[s]\\setminus\\uparrow C'$ である。」"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R40-06", "verdict": "前提つき合格", "confidence": 0.94}
+  ],
+  "unverified_premises": [
+    "C-R40-09（同じラウンドの候補。(a)(b)(c)(d)(e)(f) を使用。渡されたのは主張だけで、その証明は確かめていない）"
+  ],
+  "most_suspicious_step": "ステップ 4：$(\\mathrm S_\\succeq)$ を $C'$ に適用して $p_s\\in D_s\\setminus(C\\cup\\uparrow C')$ を $Q,\\varepsilon$ より前に選ぶ段。確かめた結果、成り立つ。",
+  "details": "## ステップごとの確認\n\n- **1**：$\\lambda=2^{-n}/8<\\theta_0=\\frac34 2^{-n}$。$2^{-(k+3)}=\\frac12 2^{-(k+2)}$ なので係数の順は $1,\\frac34,\\frac12$ で、$\\theta_k<\\eta_k<\\theta_{k+1}<2^{-n}$、$\\theta_k\\to2^{-n}$。$G_n$ は準開基の元で開、$G'_n$ は点評価の連続性から閉集合の共通部分で閉。$\\mathbf 0\\in G_n\\subseteq G'_n$。\n- **2**：$|f|$ は連続なので $C'$ は $C$ の閉部分集合でコンパクト。\n- **3**：$y\\in\\uparrow C'\\cap\\downarrow K$ なら $k\\succeq y\\succeq c$。推移性と $f\\in F_R$ より $\\frac34\\lambda\\le|f(c)|\\le|f(k)|\\le\\frac12\\lambda$ で矛盾。$\\downarrow K$ の向きは主張の定義どおり。\n- **4**：$\\uparrow C'$ は閉で内部が空なので、空でない開集合 $[s]$ は $\\uparrow C'$ に含まれず、差は空でない開集合。$s\\subseteq t$ の理由は補った（issues）。$p_s\\in[t]\\subseteq[s]$、$p_s\\in D$、$p_s(|t|)=\\beta+1$ より $p_s\\notin C$、$p_s\\in[t]$ より $p_s\\notin\\uparrow C'$。選択は $n$ と $K$（と固定した $f,C,J$）にも依るが、$Q,\\varepsilon$ には依らないので、条件の量化子の順序に合う。\n- **5**：$\\psi=\\min(|f|,\\max(A\\Phi,\\mu))$ は (c)（$|f|\\in M_+$）、(d)（$\\tau(t)=At$、定数 $\\mu$、$\\max$、$\\min$）より $M_+$ の元。$C'$ 上では $\\max(A,\\mu)\\ge A\\ge|f|$、$C\\setminus C'$ 上では $|f|<\\mu$ なので、どちらでも $\\psi=|f|$。$\\psi(p_s)\\le\\max(0,\\mu)=\\mu$。\n- **6**：$f\\ge0$ なら $0\\le\\psi\\le f$ で切り詰めは $\\psi$、$f<0$ なら $f\\le-\\psi$ で切り詰めは $-\\psi$。よって $|g|=(1-\\delta)\\psi\\in M_+$（$\\tau(t)=(1-\\delta)t$）、(c) より $g\\in F_R$。\n- **7〜10**：$C$ 上 $g=(1-\\delta)f$ で $|g-f|=\\delta|f|\\le\\delta A\\le\\varepsilon/2$。$|g(p_s)|\\le\\frac34\\lambda<\\lambda$。(3) は $\\delta>0$、$\\sigma>0$ より狭義の不等号が出る。(4') は $(1-\\delta)\\lambda/2<\\lambda/2$。\n- **11**：$\\mathbb R$ は空でない可分距離空間、$\\mathbf 0\\in F_R$ は (e)。[L-0340] の結論（$F$ での開集合からなる単一 CP 近傍基）は [L-0188] の $C_{\\mathrm{CP}}(F_R)$ の定義に合う。$C_{\\mathrm{CP}}(Z)$ は任意の位相空間で定義されているので、$T_3$ の確認は要らない。\n\n## 引用と使う形の突き合わせ\n\n| 引用箇所 | 使う形 | 主張の文にあるか |\n|---|---|---|\n| 3 / C-R40-09(a) | 推移性 | ある |\n| 4 / C-R40-09(b) | コンパクトな $C'$ で $\\uparrow C'$ が閉 | ある |\n| 5, 6 / C-R40-09(c)(d) | $g\\in F_R\\iff\\lvert g\\rvert\\in M_+$、有限 $\\max,\\min$、非減少合成、定数 | ある |\n| 5 / C-R40-09(f) | 有限個の $p_s\\notin\\uparrow C'$ と $C'$ の分離 | ある（$C'=\\emptyset$、$J=\\emptyset$ も除外されていない） |\n| 冒頭, 11 / C-R40-09(e) | $\\mathbf 0\\in F_R$ | ある |\n| 4 / L-0039(1)(3) | 円筒が開基、コンパクト集合の座標の有界性 | ある |\n| 1 / L-0062(1) | $B(f;\\{x\\},\\varepsilon)$ が近傍 | ある |\n| 11 / L-0340 | $(R^G_p)$ から単一 CP 開近傍基 | ある（$F$ は任意の部分集合でよい） |\n\n## 端の場合\n\n- $C=\\emptyset$：$C'=\\emptyset$、$\\uparrow C'=\\emptyset$、$\\beta=0$、$A=1$。(1) は空に成り立つ。\n- $C\\ne\\emptyset$、$C'=\\emptyset$：$C$ 上 $|f|<\\mu$ で $\\psi=|f|$。成り立つ。\n- $J=\\emptyset$：$p_s$ の選択は不要。(f) は有限集合 $J$ として空を含む。\n- $Q=\\emptyset$：(3) は空に成り立つ。\n- 異なる $s$ で $p_s$ が一致しても、どの段も壊れない。\n- $f(q)=0$ は 9 で別に扱われている。$n=0$ でも閾値列は成り立つ。\n\n## 攻撃\n\n- $R=\\emptyset$：$F_R=E$ で、$\\succeq$ は等号。$\\uparrow C'=C'$ は内部が空なので $(\\mathrm S_\\succeq)$ は成り立ち、構成も矛盾しない。\n- $R=\\mathbb P\\times\\mathbb P$：$|f|$ が定数のものだけになる。空でない $C'$ では $\\uparrow C'=\\mathbb P=\\downarrow K$ で共通部分は空でなく、$(\\mathrm S_\\succeq)$ は $C'=\\emptyset$ だけの条件になる。このとき 3 より $f\\in G'_n$ なら必ず $C'=\\emptyset$ で、構成と整合する。\n- 反例は見つからなかった。\n\n## 仮定を外すとどこが壊れるか\n\n- $(\\mathrm S_\\succeq)$：4 で $[s]\\subseteq\\uparrow C'$ となりうるため、$p_s$ が選べない。\n- $K$ のコンパクト性：1 で $G_n$ が開であることが出ない。\n- $K\\ne\\emptyset$：未使用（$K=\\emptyset$ なら $G_n=G'_n=E$ で同じ議論が通る）。\n- $R$ が任意の関係であること：制限の仮定ではない。$F_R$ が $|\\cdot|$ だけの条件で決まるという形は 5・6（(c)(d)）で使う。\n\n## 判定の理由\n\n全ステップを確かめ、欠けていたのは $s\\subseteq t$ の 1 行だけだった。C-R40-09 は成立と仮定して使ったので「前提つき合格」とする。L-0340・L-0039・L-0062・L-0188 は台帳で非形式検証済みであり、主張の文だけを使った（証明は再検証していない）。"
+}

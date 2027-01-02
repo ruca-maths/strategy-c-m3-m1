@@ -1,0 +1,75 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モード。修正後の主張文（4行目）から未定義語（型 𝔅・(Ta)・原論文未読文献の文言）はすべて除去されており、証明（ステップ 1〜10）と完全に一致している。",
+  "verdict": "合格",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "空集合を除いても和集合が変わらないこと（⋃ ℱ'_{n, k} = ⋃ ℱ_{n, k}）の1句が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「空集合を除いても和集合は変わらないため C_{n, k} = ⋃ ℱ'_{n, k} = ⋃ ℱ_{n, k} であり、各 n で ⋃_{k ∈ ℕ} C_{n, k} = X である。」に差し替える。"
+    },
+    {
+      "location": "ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "C_{n, k} ∖ F = ⋃ (ℱ'_{n, k} ∖ {F}) の等式が (3a) の互いに素性から従うことの明記が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「とくに C_{n, k} = ⋃ ℱ'_{n, k} と、(3a) の互いに素性により C_{n, k} ∖ F = ⋃ (ℱ'_{n, k} ∖ {F}) となる各集合（F ∈ ℱ'_{n, k}）は τ-閉。」に差し替える。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "Cantor 対関数が全単射であるため逆写像 ψ : ℕ → ℕ × ℕ が全射となり、すべての C_{n, k} がある T_m として現れることの明記が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「Cantor 対関数 p(n, k) = (n+k)(n+k+1)/2 + k は ℕ × ℕ → ℕ の全単射（s = n+k を固定すると k ∈ {0,…,s} が区間 [s(s+1)/2, (s+1)(s+2)/2 - 1] を重複なく覆う）ゆえ逆写像 ψ : ℕ → ℕ × ℕ は全射である。T_m := C_{ψ(m)}（ステップ 3 より閉）とおき、[L-0419] の (ii) を適用して全 C_{n, k} = T_{p(n, k)} を τ_e-閉にする τ × τ-連続距離 e : X × X → [0, ∞) を得る。」に差し替える。"
+    },
+    {
+      "location": "ステップ 5",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "F ⊆ W_{n, k, F}・W_{n, k, F} ∩ C_{n, k} = F・添字付き族 {W_{n, k, F}} の局所有限性の1行導出が圧縮されている。",
+      "counterexample": null,
+      "suggested_fix": "「F ⊆ O_{n, k, F} かつ F ∩ (C_{n, k} ∖ F) = ∅ より F ⊆ W_{n, k, F}、また W_{n, k, F} ∩ C_{n, k} = O_{n, k, F} ∩ F = F。さらに W_{n, k, F} ⊆ O_{n, k, F} より {F ∈ ℱ'_{n, k} : P_z ∩ W_{n, k, F} ≠ ∅} ⊆ {F ∈ ℱ'_{n, k} : P_z ∩ O_{n, k, F} ≠ ∅} は有限ゆえ添字付き族 {W_{n, k, F} : F ∈ ℱ'_{n, k}} は τ-局所有限である。」を補う。"
+    },
+    {
+      "location": "ステップ 7",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "U_x × U_y 上の各点 (x', y') で S_{n, k}(x', y') ⊆ 𝒮 かつ 𝒮 ∖ S_{n, k}(x', y') 上の項が 0 になること、0 ≤ e_{n, k} ≤ 1（ステップ 8 で使用）、および分離性における y ∉ W_{n, k, F} の根拠（ステップ 5 の W_{n, k, F} ∩ C_{n, k} = F）が簡略化されている。",
+      "counterexample": null,
+      "suggested_fix": "「任意の (x', y') ∈ U_x × U_y で S_{n, k}(x', y') ⊆ 𝒮 かつ F ∈ 𝒮 ∖ S_{n, k}(x', y') なら x', y' ∉ W_{n, k, F} より f_{n, k, F}(x') = f_{n, k, F}(y') = 0 ゆえ、e_{n, k}(x', y') = min(1, ∑_{F ∈ 𝒮} |f_{n, k, F}(x') - f_{n, k, F}(y')|) と固定有限和に一致し τ × τ-連続（有限個の連続関数の和・絶対値・min(1, ·) の合成）。また 0 ≤ e_{n, k} ≤ 1。分離性：x ∈ F ∈ ℱ'_{n, k} かつ y ∈ C_{n, k} ∖ F ならステップ 5 の W_{n, k, F} ∩ C_{n, k} = F より y ∉ W_{n, k, F} となる。」に差し替える。"
+    },
+    {
+      "location": "ステップ 8",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "部分和の τ × τ-連続性、e と級数項の非負性（d_n(x, y) = 0 ⇒ e(x, y) = 0 および d_n ≥ e の根拠）、z ↦ (x, z) の連続性による z ↦ d_n(x, z) の連続性が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「各部分和 ∑_{k=0}^N 2^{-k-1} e_{n, k} は τ × τ-連続であり、0 ≤ 2^{-k-1} e_{n, k} ≤ 2^{-k-1} と ∑_{k=0}^∞ 2^{-k-1} = 1 < ∞ より [標準: Weierstrass の M 判定法（一様収束極限の連続性）] で一様収束し、e ≥ 0 と合わせて d_n は τ × τ-連続。各項非負ゆえ d_n ≥ e であり、d_n(x, y) = 0 ⇒ e(x, y) = 0 ⇒ x = y。また各 x に対し z ↦ (x, z) の連続性より z ↦ d_n(x, z) が連続となり開球 B_{d_n}(x, r) ∈ τ ゆえ τ_{d_n} ⊆ τ。」に差し替える。"
+    },
+    {
+      "location": "ステップ 9",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "B ∩ C_{n, k} = ⋃_{x ∈ B ∩ C_{n, k}} (B_{d_n}(x, 2^{-k-1}) ∩ C_{n, k}) ∈ τ_{d_n}|_{C_{n, k}} という最終1行、および制限距離位相が部分空間位相に一致することの導出（開球の包含）が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「よって B ∩ C_{n, k} = (⋃_{x ∈ B ∩ C_{n, k}} B_{d_n}(x, 2^{-k-1})) ∩ C_{n, k} ∈ τ_{d_n}|_{C_{n, k}}（B ∩ C_{n, k} = ∅ なら空和 ∅）。」と書き、「B_{d_n|_{C_{n, k}}}(x, r) = B_{d_n}(x, r) ∩ C_{n, k}（x ∈ C_{n, k}, r > 0）は τ_{d_n}|_{C_{n, k}} の開基をなす（x ∈ B_{d_n}(y, r') ∩ C_{n, k} に対し r := r' - d_n(x, y) > 0 とおけば x ∈ B_{d_n}(x, r) ∩ C_{n, k} ⊆ B_{d_n}(y, r') ∩ C_{n, k}）ため」と1句補う。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R42-17",
+      "verdict": "合格",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 7 の局所有限和 e_{n, k} の連続性と三角不等式、およびステップ 9 の σ_n|_{C_{n, k}} = τ_{d_n}|_{C_{n, k}} の評価（2^{-k-1} e_{n, k}(x, y) ≤ d_n(x, y) < 2^{-k-1} ⇒ e_{n, k}(x, y) < 1 ⇒ y ∈ F ⊆ B）。いずれも端点（空集合・1 点・ℱ'_{n, k} = ∅・C_{n, k} = ∅・W_{n, k, F} = X・r_α = 0・A = ∅）を含めて確認し、反例なく成立した。",
+  "details": "verdict は規則 3 による\n\n### 1. 主張の照合と依存先の確認\n- 修正後の主張文（4 行目）は、`Type 0` の `M_3` 空間 $(X, \\tau)$（空を許す）と `[L-0378]` の意味での $\\sigma$-mosaical 開基 $\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ から `[L-0472]`(c)(b)(a) を導くもので、未定義語（型 $\\mathfrak{B}$・`(Ta)` 等）は残っていない。\n- 使用禁止補題（`L-0161`、`Q-0019`、非 $M_1$ の `L-0109`(iii)、`L-0246`(1)、`L-0252`(2)）は使われていない。\n- `[L-0397]` および `[L-0423]` への推移的依存はなし（依存先はすべて台帳の `非形式検証済み` 補題で、`L-0013`, `L-0025`, `L-0107`, `L-0146` は `形式検証済み`）。`L-0472` の依存先（`L-0107, L-0146, L-0362, L-0419`）および `L-0362` の依存先 `L-0264` のヘッダでも `L-0397`・`L-0423` は含まれないことを確認済み。\n\n### 2. 引用突き合わせ表\n| 箇所 | 引用補題 | 補題の主張にある性質 | 証明での使用形 | 一致 |\n|---|---|---|---|---|\n| ステップ 1・10 | `L-0472` | `Type 0` の $M_3$ 空間（空を許す）で (a)⇔(b)⇔(c) | (c) から (b)・(a) を導出 | 一致 |\n| ステップ 2 | `L-0378` | mosaical の定義（閉集合被覆 $\\mathcal{F}=\\bigcup_{k\\in\\mathbb N}\\mathcal{F}_k$、各 $\\mathcal{F}_k$ 離散、各 $F$ 上で型写像定数、空族可） | 各 $\\mathcal{B}_n$ に $\\mathcal{F}_{n,k}$ を選択 | 一致 |\n| ステップ 4 | `L-0146`, `L-0107`(1) | $M_3 \\implies M_2$ であり閉集合の $\\sigma$-CP 準基 $\\mathcal{Q}=\\bigcup_i \\mathcal{Q}_i$（$x \\in \\operatorname{int}(Q) \\subseteq Q \\subseteq O$）を持つ | `[L-0419]` の $C_i$ として供給 | 一致 |\n| ステップ 4 | `L-0419` | $M_3$（空可）・閉 CP 族列（準基）・閉集合列 $T_m$ に対し $\\tau\\times\\tau$-連続距離 $e$ で各 $T_m$ を $\\tau_e$-閉にするものが存在 | $T_m := C_{\\psi(m)}$ をすべて $\\tau_e$-閉にする距離 $e$ を取得 | 一致 |\n| ステップ 5 | `L-0025`(b) | 添字付けられた局所有限族 $\\{D_\\alpha : \\alpha \\in A\\}$ に対し局所有限開拡大 $\\{W_\\alpha : \\alpha \\in A\\}$ が存在 | 離散閉族 $\\{F : F \\in \\mathcal{F}'_{n,k}\\}$ に適用 | 一致 |\n| ステップ 6 | `L-0013` | $M_3$ 空間は完全正規（特に正規） | 非空で素な閉集合 $F, X \\setminus W_{n,k,F}$ に Urysohn の補題を適用 | 一致 |\n\n### 3. 各仮定を外すと壊れる段\n- `$(X, \\tau) \\in \\mathrm{Type\\ 0}$`：ステップ 1・10 の `[L-0472]` 適用の前提（および `[L-0472]`(a) の宇宙条件）が崩れる。\n- `$(X, \\tau)$ が $M_3$ 空間`：ステップ 4（`[L-0146]`・`[L-0419]`）、ステップ 5（`[L-0025]`(b)）、ステップ 6（`[L-0013]`）、ステップ 1・10（`[L-0472]`）が崩れる。\n- `各 $\\mathcal{B}_n \\subseteq \\tau$`：ステップ 9(i) の $\\sigma_n \\subseteq \\tau$ と (iii') の $\\bigcup_n \\sigma_n \\subseteq \\tau$ が崩れる。\n- `各 $\\mathcal{B}_n$ が mosaical`：ステップ 2 の $\\sigma$-離散閉被覆と型定数性が得られず、ステップ 3・5〜9(ii) が崩れる。\n- `$\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n$ が $\\tau$ の開基`：ステップ 9(iii') の「$\\bigcup_n \\sigma_n$ は $\\tau$ の開基」が崩れる。\n- `選択公理（Classical.choice）`：ステップ 2（各 $n$ の被覆列選択）、ステップ 5（開拡大選択）、ステップ 6（Urysohn 関数選択）、および `[L-0146]`・`[L-0472]` 内の選択が崩れる。\n- `[標準: Urysohn の補題]`：ステップ 6 の分離関数 $f_{n,k,F}$ の存在が崩れ、ステップ 7〜9(ii) が崩れる。\n- `[標準: Weierstrass の M 判定法（一様収束極限の連続性）]`：ステップ 8 の $d_n$ の $\\tau\\times\\tau$-連続性と $\\tau_{d_n}\\subseteq\\tau$、したがってステップ 9(i) が崩れる。\n\n### 4. 端点・退化ケースの検査\n- `$X = \\emptyset$`：ステップ 1 で全 $n$ に $\\sigma_n := \\tau = \\{\\emptyset\\}$ を与え、(i)(ii)(iii') がすべて成立（空距離は $\\emptyset$ 上の唯一の位相 $\\{\\emptyset\\}$ を誘導し、(iii') は空に成立）。`[L-0472]` も空空間を許す。\n- `$|X| = 1$`（$X = \\{x_0\\}$）：非空な $F$ は $\\{x_0\\}$ のみ、$O_{n,k,F} = X$、$C_{n,k} \\setminus F = \\emptyset$、$W_{n,k,F} = X$ となり、ステップ 6 の分岐 $W_{n,k,F} = X$ により $f_{n,k,F} \\equiv 1$ が選ばれ、$e_{n,k}(x_0, x_0) = 0$、$d_n(x_0, x_0) = 0$、$\\sigma_n = \\{\\emptyset, X\\}$ で成立。\n- `孤立点`：$x$ が孤立点でも各ステップの開近傍・分離・距離評価はそのまま成立。\n- `$\\mathcal{B}_n = \\emptyset$`：型写像は定数 $\\emptyset$、$\\sigma_n = \\tau_{d_n}$ となり、(i)(ii) はそのまま成立。\n- `$\\mathcal{F}'_{n,k} = \\emptyset$（すなわち $C_{n,k} = \\emptyset$）`：ステップ 3 の $\\mathcal{G} = \\emptyset$ は閉、ステップ 4 で $T_m = \\emptyset$ は閉、ステップ 5・6 は空に成立、ステップ 7 で空和 $e_{n,k} \\equiv 0$、ステップ 9 で空集合は $\\sigma_n$-閉かつ空距離で距離化可能、$\\sigma_n|_\\emptyset = \\tau_{d_n}|_\\emptyset = \\{\\emptyset\\}$。\n- `単一元の族 $\\mathcal{F}'_{n,k} = \\{F\\}$`：$C_{n,k} \\setminus F = \\bigcup \\emptyset = \\emptyset$（閉）、分離性は $y \\in \\emptyset$ で空に成立、ステップ 9 の $y \\in B_{d_n}(x, 2^{-k-1}) \\cap F \\implies y \\in F \\subseteq B$ も成立。\n- `空和・0 個交叉・空族和`：ステップ 7 の空和 $= 0$、ステップ 9 の $r_\\alpha = 0$（交叉は $X$、$C_{n,k}$ との交わりは $C_{n,k}$）および $A = \\emptyset$（和は $\\emptyset$）はすべて整合的。\n\n### 5. ステップごとの検査要点\n- ステップ 1〜3：上記の軽微な明記漏れを除き完全に正しい。\n- ステップ 4：Cantor 対関数 $(n, k) \\mapsto \\frac{(n+k)(n+k+1)}{2} + k$ の全単射性は検算済み（$(0,0)\\mapsto 0, (1,0)\\mapsto 1, (0,1)\\mapsto 2, (2,0)\\mapsto 3, (1,1)\\mapsto 4, (0,2)\\mapsto 5$）。\n- ステップ 5〜6：添字集合を $\\mathcal{F}'_{n,k}$ とすることで $O_{n,k,F}$ や $W_{n,k,F}$ の重複による破綻を回避できている。$F \\in \\mathcal{F}'_{n,k}$ は非空・閉で、$W_{n,k,F} \\neq X$ なら $X \\setminus W_{n,k,F}$ も非空・閉・$F$ と素。\n- ステップ 7：不等式 $\\min(1, a+b) \\le \\min(1, a) + \\min(1, b)$（$a, b \\ge 0$）は $a \\ge 1$ または $b \\ge 1$ なら右辺 $\\ge 1 \\ge$ 左辺、$a, b < 1$ なら右辺 $= a+b \\ge \\min(1, a+b)$ より真。\n- ステップ 8：$\\sum_{k=0}^\\infty 2^{-k-1} = 1 < \\infty$。擬距離公理は各部分和で成り立ち極限移行で保たれ、$e$ が距離ゆえ $d_n(x, y) = 0 \\implies e(x, y) = 0 \\implies x = y$。\n- ステップ 9：$\\mathcal{B}_n \\cup \\tau_{d_n}$ の有限交叉族が生成位相の開基になること、$2^{-k-1} > 0$ より $2^{-k-1} e_{n,k}(x, y) \\le d_n(x, y) < 2^{-k-1} \\implies e_{n,k}(x, y) < 1$ となること、対偶から $y \\in F \\subseteq B$ となること、有限交叉・任意和の $C_{n,k}$ への制限で $\\sigma_n|_{C_{n,k}} = \\tau_{d_n}|_{C_{n,k}}$ となること、すべて正しい。\n- ステップ 10：ステップ 9 から `[L-0472]`(c) が得られ、`[L-0472]` により (b)(a) が従う。\n\n以上より、書かれたすべての段に反例はなく、残る指摘はすべて 1 行補足で解消可能な軽微なもののみであるため、規則 3 により **合格** と判定する。"
+}

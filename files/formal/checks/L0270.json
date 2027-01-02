@@ -1,0 +1,87 @@
+{
+    "mode":  "lemma",
+    "id":  "L0270",
+    "decl":  "Proj.L0270",
+    "statement":  "Proj.L0270.Stmt",
+    "status":  "verified",
+    "files_with_sorry":  [
+
+                         ],
+    "reasons":  [
+
+                ],
+    "time":  "2026-12-23T03:41:27.7013057+09:00",
+    "versions":  {
+                     "lean_toolchain":  "leanprover/lean4:v4.37.0-rc2",
+                     "mathlib_rev":  "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+                 },
+    "checks":  [
+                   {
+                       "name":  "frozen_hashes",
+                       "result":  "PASS",
+                       "files_checked":  43,
+                       "problems":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "syntax_scan",
+                       "result":  "PASS",
+                       "modules":  [
+                                       "Proj.Lemmas.L0270",
+                                       "Proj.Statements.L0270",
+                                       "Proj.Lemmas.L0146",
+                                       "Proj.Defs",
+                                       "Proj.Statements.L0146",
+                                       "Proj.Statements.L0107"
+                                   ],
+                       "forbidden":  [
+
+                                     ],
+                       "side_effects":  [
+
+                                        ]
+                   },
+                   {
+                       "name":  "lake_build",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  "To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.\n\nNote: This linter can be disabled with `set_option linter.style.numericProjections false`\nwarning: Proj/Lemmas/L0270.lean:432:27: Numeric projections are disallowed.\n\n  [apply] Instead, use `.property`.\n\nTo allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.\n\nNote: This linter can be disabled with `set_option linter.style.numericProjections false`\nwarning: Proj/Lemmas/L0270.lean:474:18: Numeric projections are disallowed.\n\n  [apply] Instead, use `.property`.\n\nTo allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.\n\nNote: This linter can be disabled with `set_option linter.style.numericProjections false`\n⚠ [1942/1942] Ran Proj.Lemmas.L0270:irArts\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Proj\\Defs.lean: imports `Mathlib.Topology.Separation.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1942 jobs)."
+                   },
+                   {
+                       "name":  "statement_match",
+                       "result":  "PASS",
+                       "exit_code":  0,
+                       "output_tail":  "MARK-c43e41c1dc634d8cacc33890c5bc8550\n\u0027Proj.L0270\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "name":  "axioms",
+                       "result":  "PASS",
+                       "axioms":  [
+                                      "propext",
+                                      "Classical.choice",
+                                      "Quot.sound"
+                                  ],
+                       "disallowed":  [
+
+                                      ]
+                   },
+                   {
+                       "name":  "kernel_replay",
+                       "result":  "PASS",
+                       "fresh":  false,
+                       "modules":  [
+                                       "Proj.Lemmas.L0270",
+                                       "Proj.Statements.L0270",
+                                       "Proj.Lemmas.L0146",
+                                       "Proj.Defs",
+                                       "Proj.Statements.L0146",
+                                       "Proj.Statements.L0107"
+                                   ],
+                       "exit_code":  0,
+                       "timed_out":  false,
+                       "output_tail":  ""
+                   }
+               ]
+}

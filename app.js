@@ -86,22 +86,23 @@ function hbars(rows, color) {
   return s + '</svg>';
 }
 function niceStep(max) { const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return Math.max(1, m * p); return p * 10; }
+// 区分ごとの幅は固定（件数が増えても棒とラベルが潰れないように、はみ出す分は横スクロール）。縦軸はスクロールの外に置く
 function groupedCols(cats, series) {
-  const W = 560, H = 200, B = 22, T = 14, Lp = 30;
+  const H = 200, B = 22, T = 14, Lp = 30, cw = 32, bw = 10, W = Math.max(1, cats.length) * cw;
   const max = Math.max(1, ...series.flatMap(s => s.values)), step = niceStep(max), top = Math.ceil(max / step) * step;
-  const cw = (W - Lp) / cats.length, bw = Math.min(26, (cw - 14) / series.length);
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
-  for (let v = 0; v <= top; v += step) { const y = H - B - (H - B - T) * v / top; s += `<line x1="${Lp}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${Lp - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+  const svg = (w, body) => `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" role="img">${body}</svg>`;
+  let axis = '', s = '';
+  for (let v = 0; v <= top; v += step) { const y = H - B - (H - B - T) * v / top; axis += `<text x="${Lp - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`; }
   cats.forEach((c, i) => {
-    const x0 = Lp + i * cw + (cw - bw * series.length - 2 * (series.length - 1)) / 2;
+    const x0 = i * cw + (cw - bw * series.length - 2 * (series.length - 1)) / 2;
     series.forEach((se, j) => {
-      const v = se.values[i], hh = (H - B - T) * v / top, x = x0 + j * (bw + 2), r = Math.min(4, hh);
+      const v = se.values[i], hh = (H - B - T) * v / top, x = x0 + j * (bw + 2), r = Math.min(3, hh);
       s += `<g data-tip="${esc(c)} ・ ${esc(se.name)}: <b>${v}</b>"><rect x="${x - 1}" y="${T}" width="${bw + 2}" height="${H - B - T}" fill="transparent"/>` + (v ? `<path d="M${x},${H - B}v${-(hh - r)}a${r},${r} 0 0 1 ${r},${-r}h${bw - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${hh - r}z" fill="${se.color}"/>` : '') + `</g>`;
     });
-    s += `<text x="${Lp + i * cw + cw / 2}" y="${H - 6}" text-anchor="middle">${esc(c)}</text>`;
+    s += `<text x="${i * cw + cw / 2}" y="${H - 6}" text-anchor="middle">${esc(c)}</text>`;
   });
-  s += `<line x1="${Lp}" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--ink-3)"/>`;
-  return s + '</svg>' + `<div class="legend">${series.map(se => `<span style="--c:${se.color}">${esc(se.name)}</span>`).join('')}</div>`;
+  s += `<line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--ink-3)"/>`;
+  return `<div class="cols">${svg(Lp, axis)}<div class="cols-scroll">${svg(W, s)}</div></div><div class="legend">${series.map(se => `<span style="--c:${se.color}">${esc(se.name)}</span>`).join('')}</div>`;
 }
 function segBar(parts) {
   const total = parts.reduce((a, p) => a + p.value, 0) || 1;
@@ -148,7 +149,10 @@ function render() {
     let h = '';
     if (waiting && waiting !== 'なし') h += `<div class="banner"><b>人間の対応待ち：</b>${inl(waiting)}</div>`;
     h += ({ overview, rounds, ledger, dead, formal, calls, files, glossary })[tab]();
+    const cs = $('#main .cols-scroll'), keepX = cs && cs.scrollLeft + cs.clientWidth < cs.scrollWidth - 4 ? cs.scrollLeft : null;
     $('#main').innerHTML = h;
+    const ns = $('#main .cols-scroll');
+    if (ns) ns.scrollLeft = keepX ?? ns.scrollWidth;
     for (const d of document.querySelectorAll('#main details[data-id]')) { if (openSet.has(d.dataset.id)) d.open = true; if (openSet.has('closed-' + d.dataset.id)) d.open = false; }
     restoreInputs();
     enrich($('#main'));

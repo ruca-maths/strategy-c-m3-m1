@@ -1,0 +1,28 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.96,
+  "differences": [
+    {
+      "element": "空間の宇宙",
+      "intended": "$X$ は (P) を持つ $M_3$ 空間（L-0370 では位相空間は `Type 0`）",
+      "lean": "`X : Type`",
+      "direction": "無関係",
+      "lean_ref": "L0394.lean:41"
+    },
+    {
+      "element": "対応 $\\mathcal W$ の定義域",
+      "intended": "各 $B\\in\\mathcal B$ に $\\mathcal W(B)$ が対応する",
+      "lean": "`𝒲 : Set X → Set (Set X)`（全域関数）。条件はすべて `B ∈ ℬ` に限られ、ℬ の外の値は無制約。外では空族とおけるので同値",
+      "direction": "無関係",
+      "lean_ref": "L0394.lean:47-53"
+    }
+  ],
+  "suggested_fix": "",
+  "recommended_candidate": "",
+  "equivalence_lemmas": [],
+  "human_attention": [
+    "逆翻訳のファイル record/calls/1464-03-L0394.md は、判定時に読んだところ中身が空だった。この判定は、意図した主張と Lean のコードの直接の比較だけに基づく。逆翻訳による独立の照合は行われていない。"
+  ],
+  "explanation": "逆翻訳は空ファイルだったため使っていない。Lean のコードを直接読んで、要素ごとに比べた。Lean のビルドは行っていない。\n\n**仮定**\n- $M_3$：`IsM3 X`（Defs.lean:43-50）。プロジェクトの凍結された定義である。\n- (P)：`Aux.L0393.HasPropP X`（L0393.lean:47-54）。全ての開集合 $O$ と $p\\in\\operatorname{cl}O\\setminus O$ に対し、閉集合の CP 族で、$p$ の任意の開近傍 $U$ に $p\\in B\\subseteq U$ となる元があり、全ての元が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在する。L-0370 の定義と、量化子の順序（族は $U$ より先に選ぶ）も含めて同じである。\n- $M$ は閉で $X\\setminus M$ は稠密：`IsClosed M`、`Dense Mᶜ`。\n- $\\mathcal B$ は $X$ の閉集合の CP 族：`∀ B ∈ ℬ, IsClosed B` と `IsClosurePreserving ℬ`。L-0393 にある `B ⊆ M` の仮定は、意図どおり入っていない。\n- CP：`IsClosurePreserving`（Defs.lean:15-16）は、任意の部分族の和の閉包が各元の閉包の和に等しいことで、主張の定義と同じである。\n\n**結論**\n- $\\mathcal W(B)$ は閉集合の族：48 行。\n- (i) $\\bigcup_{B\\in\\mathcal B}\\mathcal W(B)$ は CP：49 行。集合族の和であり、点集合の和ではない。\n- (ii) $B\\subseteq W$ かつ $\\operatorname{cl}(\\operatorname{int}W)\\cap M=W\\cap M$：50-51 行。閉包と内部は $X$ でとる。\n- (iii) $B$ を含む任意の開集合 $U$ に $W\\subseteq U$ となる $W\\in\\mathcal W(B)$ がある：52-53 行。\n- $\\mathcal W$ は $U$ より先に選ばれ、$U$ に依存しない。意図と同じである。\n\n**端点**\n- $X=\\varnothing$、$\\mathcal B=\\varnothing$、$M=\\varnothing$ は、両者とも除外していない。\n- $\\varnothing\\in\\mathcal B$ のとき、(iii) で $U=\\varnothing$ とすると、両者とも $\\varnothing\\in\\mathcal W(\\varnothing)$ を要求する。\n- $M=X$ は、両者とも $X=\\varnothing$ のときに限り仮定を満たす。\n\n仮定の追加や欠落、量化子の順序の違いは見つからなかった。"
+}

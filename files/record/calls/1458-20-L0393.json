@@ -1,0 +1,101 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0393",
+  "stmt": "Proj.L0393.Stmt",
+  "stmt_file": "import Proj.Defs\n\n/-!\n# Statement of Lemma `L-0393`\n\nThis file states `Proj.L0393.Stmt`, corresponding to ledger lemma `L-0393`.\n\nRecall that a family `𝒜 : Set (Set X)` is closure-preserving (`Proj.IsClosurePreserving`)\nif for every subfamily `𝒜' ⊆ 𝒜`, `closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A`.\n\nA topological space `X` has property (P) (`Proj.Aux.L0393.HasPropP X`) if for every open\nset `O ⊆ X` and every point `p ∈ closure O \\ O`, there exists a closure-preserving family\n`ℬ₀` of closed subsets of `X` such that:\n- for every open neighborhood `U` of `p`, there exists `B ∈ ℬ₀` with `p ∈ B` and `B ⊆ U`, and\n- every `B ∈ ℬ₀` satisfies `B = closure (B ∩ O)`.\n\nLet `X` be an `M₃` space (`X : Type`, per G0 decision; `X = ∅` allowed) with property (P),\n`M ⊆ X` a closed subset such that `X \\ M` is dense in `X` (`Dense Mᶜ`, equivalently\n`closure Mᶜ = Set.univ`; `M = ∅` is allowed, and `M = X` is allowed only when `X = ∅`),\nand `ℬ` a closure-preserving family of closed subsets of `M` (`ℬ = ∅` allowed; when\n`M` is closed in `X`, a subset `B ⊆ M` is closed in `M` iff it is closed in `X`, and a\nfamily `ℬ` of subsets of `M` is closure-preserving in `M` iff it is closure-preserving\nin `X`).\n\nThen there is an assignment `𝒲 : Set X → Set (Set X)` associating to each `B ∈ ℬ` a\nfamily `𝒲 B` of closed subsets of `X` (values of `𝒲 B` for `B ∉ ℬ` are unconstrained)\nsuch that:\n- (i) `⋃ B ∈ ℬ, 𝒲 B` is closure-preserving in `X`;\n- (ii) for all `B ∈ ℬ` and `W ∈ 𝒲 B`, `B ⊆ W` and\n  `closure (interior W) ∩ M = W ∩ M` (with `closure` and `interior` taken in `X`);\n- (iii) for all `B ∈ ℬ` and every open set `U ⊆ X` with `B ⊆ U`, there exists\n  `W ∈ 𝒲 B` with `W ⊆ U`.\n\nLedger dependencies (to be used in the proof file): `Proj.L0007`, `Proj.L0013`,\n`Proj.L0024`, `Proj.L0186`, `Proj.L0390`, `Proj.L0392`.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0393\n\n/-- Property (P): for every open set `O` and every point `p ∈ closure O \\ O`, there\nexists a closure-preserving family `ℬ₀` of closed subsets of `X` such that:\n1. for every open neighborhood `U` of `p`, there exists `B ∈ ℬ₀` with `p ∈ B` and\n   `B ⊆ U`, and\n2. every `B ∈ ℬ₀` satisfies `B = closure (B ∩ O)`. -/\ndef HasPropP (X : Type*) [TopologicalSpace X] : Prop :=\n  ∀ O : Set X, IsOpen O →\n    ∀ p : X, p ∈ closure O \\ O →\n      ∃ ℬ₀ : Set (Set X),\n        (∀ B ∈ ℬ₀, IsClosed B) ∧\n        IsClosurePreserving ℬ₀ ∧\n        (∀ U : Set X, IsOpen U → p ∈ U → ∃ B ∈ ℬ₀, p ∈ B ∧ B ⊆ U) ∧\n        (∀ B ∈ ℬ₀, B = closure (B ∩ O))\n\nend Aux.L0393\n\n/-- Ledger `L-0393`: in an `M₃` space `X : Type` with property (P), given a closed set\n`M` with `X \\ M` dense (`Dense Mᶜ`, equivalently `closure Mᶜ = Set.univ`) and a\nclosure-preserving family `ℬ` of closed subsets of `M`, each `B ∈ ℬ` can be assigned a\nfamily `𝒲 B` of closed subsets of `X` satisfying (i)–(iii). -/\nabbrev L0393.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    Aux.L0393.HasPropP X →\n      ∀ M : Set X, IsClosed M → Dense Mᶜ →\n        ∀ ℬ : Set (Set X),\n          (∀ B ∈ ℬ, B ⊆ M) →\n          (∀ B ∈ ℬ, IsClosed B) →\n          IsClosurePreserving ℬ →\n            ∃ 𝒲 : Set X → Set (Set X),\n              (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, IsClosed W) ∧\n              IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B) ∧\n              (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B,\n                B ⊆ W ∧ closure (interior W) ∩ M = W ∩ M) ∧\n              (∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → B ⊆ U →\n                ∃ W ∈ 𝒲 B, W ⊆ U)\n\n/-- Nonvacuity witness: the one-point compactification `Option ℕ` of discrete `ℕ` is an\n`M₃` space with property (P) (even with a nonempty boundary `closure O \\ O = {none}`),\n`M = {none}` is a nonempty closed set with dense complement, and `ℬ = {{none}}` is a\nnonempty closure-preserving family of closed subsets of `M`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (M : Set X) (ℬ : Set (Set X)),\n    IsM3 X ∧ Aux.L0393.HasPropP X ∧\n    IsClosed M ∧ M.Nonempty ∧ Dense Mᶜ ∧\n    ℬ.Nonempty ∧ (∀ B ∈ ℬ, B ⊆ M) ∧ (∀ B ∈ ℬ, IsClosed B) ∧\n    IsClosurePreserving ℬ := by\n  classical\n  let τ : TopologicalSpace (Option ℕ) :=\n    { IsOpen := fun U => none ∈ U → ({n : ℕ | some n ∉ U}).Finite\n      isOpen_univ := fun _ => by simp\n      isOpen_inter := fun s t hs ht hst => by\n        have hsub : {n : ℕ | some n ∉ s ∩ t} ⊆\n            {n : ℕ | some n ∉ s} ∪ {n : ℕ | some n ∉ t} := by\n          intro n hn\n          by_cases h1 : some n ∈ s\n          · exact Or.inr fun h2 => hn ⟨h1, h2⟩\n          · exact Or.inl h1\n        exact ((hs hst.1).union (ht hst.2)).subset hsub\n      isOpen_sUnion := fun S hS hmem => by\n        rcases hmem with ⟨U, hU, hnone⟩\n        exact (hS U hU hnone).subset fun n hn h => hn ⟨U, hU, h⟩ }\n  let : TopologicalSpace (Option ℕ) := τ\n  have hopen_iff : ∀ U : Set (Option ℕ), IsOpen U ↔ (none ∈ U → ({n : ℕ | some n ∉ U}).Finite) :=\n    fun _ => Iff.rfl\n  have hcl_iff : ∀ F : Set (Option ℕ), IsClosed F ↔ (none ∉ F → ({n : ℕ | some n ∈ F}).Finite) := by\n    intro F\n    rw [← isOpen_compl_iff, hopen_iff]\n    simp [Set.mem_compl_iff]\n  have hcl_of_none : ∀ {F : Set (Option ℕ)}, none ∈ F → IsClosed F := by\n    intro F hnone\n    rw [hcl_iff]\n    exact fun h => absurd hnone h\n  have hopen_of_not_none : ∀ {U : Set (Option ℕ)}, none ∉ U → IsOpen U := by\n    intro U hnone\n    rw [hopen_iff]\n    exact fun h => absurd h hnone\n  have hT1 : T1Space (Option ℕ) := by\n    refine ⟨fun x => ?_⟩\n    cases x with\n    | none => exact hcl_of_none (Set.mem_singleton none)\n    | some n =>\n      rw [hcl_iff]\n      intro _\n      have : {m : ℕ | some m ∈ ({some n} : Set (Option ℕ))} = {n} := by\n        ext m; simp\n      rw [this]\n      exact Set.finite_singleton n\n  have hM3 : IsM3 (Option ℕ) := by\n    refine ⟨hT1, fun U k => if none ∈ U then U else U ∩ {x : Option ℕ | ∃ n ≤ k, x = some n},\n      ?_, ?_⟩\n    · intro U hU\n      by_cases hnone : none ∈ U\n      · have hclU : IsClosed U := hcl_of_none hnone\n        simp only [ite_eq_left hnone]\n        exact ⟨fun _ => hU, (Set.iUnion_const U).symm,\n          by rw [hclU.closure_eq, Set.iUnion_const]⟩\n      · simp only [ite_eq_right hnone]\n        have hScl : ∀ k : ℕ, IsClosed (U ∩ {x : Option ℕ | ∃ n ≤ k, x = some n}) := by\n          intro k\n          rw [hcl_iff]\n          intro _\n          refine (Set.finite_le_nat k).subset ?_\n          intro n hn\n          rcases hn.2 with ⟨m, hm, heq⟩\n          cases heq\n          exact hm\n        have hSopen : ∀ k : ℕ, IsOpen (U ∩ {x : Option ℕ | ∃ n ≤ k, x = some n}) := by\n          intro k\n          exact hopen_of_not_none fun h => hnone h.1\n        have hunion : U = ⋃ k : ℕ, U ∩ {x : Option ℕ | ∃ n ≤ k, x = some n} := by\n          ext x\n          cases x with\n          | none => simp [hnone]\n          | some n =>\n            simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq, Option.some.injEq]\n            constructor\n            · intro hx; exact ⟨n, hx, n, le_rfl, rfl⟩\n            · rintro ⟨_, hx, _⟩; exact hx\n        refine ⟨hSopen, hunion, ?_⟩\n        conv_lhs => rw [hunion]\n        exact Set.iUnion_congr fun k => (hScl k).closure_eq.symm\n    · intro U V _ _ hUV k\n      by_cases hU : none ∈ U\n      · have hV : none ∈ V := hUV hU\n        simpa [ite_eq_left hU, ite_eq_left hV] using hUV\n      · by_cases hV : none ∈ V\n        · simp only [ite_eq_right hU, ite_eq_left hV]\n          exact Set.inter_subset_left.trans hUV\n        · simp only [ite_eq_right hU, ite_eq_right hV]\n          exact Set.inter_subset_inter_left _ hUV\n  have hP : Aux.L0393.HasPropP (Option ℕ) := by\n    intro O hO p hp\n    have hp_none : p = none := by\n      cases p with\n      | none => rfl\n      | some n =>\n        exfalso\n        have hopen_s : IsOpen ({some n} : Set (Option ℕ)) := hopen_of_not_none (by simp)\n        rcases mem_closure_iff.mp hp.1 {some n} hopen_s rfl with ⟨y, hy1, hy2⟩\n        rw [Set.mem_singleton_iff.mp hy1] at hy2\n        exact hp.2 hy2\n    subst hp_none\n    let B : ℕ → Set (Option ℕ) := fun k => {none} ∪ {x : Option ℕ | ∃ n ≥ k, x = some n ∧ x ∈ O}\n    let ℬ₀ : Set (Set (Option ℕ)) := Set.range B\n    have hBcl : ∀ k : ℕ, IsClosed (B k) := fun k => hcl_of_none (Or.inl rfl)\n    refine ⟨ℬ₀, ?_, ?_, ?_, ?_⟩\n    · rintro _ ⟨k, rfl⟩\n      exact hBcl k\n    · intro 𝒜' h𝒜'\n      by_cases hne : 𝒜'.Nonempty\n      · have hex : ∃ k : ℕ, B k ∈ 𝒜' := by\n          rcases hne with ⟨A, hA⟩\n          rcases h𝒜' hA with ⟨k, rfl⟩\n          exact ⟨k, hA⟩\n        let k₀ := Nat.find hex\n        have hk₀ : B k₀ ∈ 𝒜' := Nat.find_spec hex\n        have hsub : ∀ A ∈ 𝒜', A ⊆ B k₀ := by\n          intro A hA\n          rcases h𝒜' hA with ⟨k, rfl⟩\n          have hle : k₀ ≤ k := Nat.find_min' hex hA\n          rintro x (rfl | ⟨n, hn, rfl, hxO⟩)\n          · exact Or.inl rfl\n          · exact Or.inr ⟨n, hle.trans hn, rfl, hxO⟩\n        have heq : ⋃₀ 𝒜' = B k₀ :=\n          Set.Subset.antisymm (Set.sUnion_subset hsub) (Set.subset_sUnion_of_mem hk₀)\n        rw [heq, (hBcl k₀).closure_eq]\n        apply Set.Subset.antisymm\n        · exact fun x hx => Set.mem_biUnion hk₀ (by rwa [(hBcl k₀).closure_eq])\n        · exact Set.iUnion₂_subset fun A hA => by\n            rcases h𝒜' hA with ⟨k, rfl⟩\n            rw [(hBcl k).closure_eq]\n            exact hsub _ hA\n      · rw [Set.not_nonempty_iff_eq_empty.mp hne]\n        simp\n    · intro U hU hnoneU\n      have hfin : ({n : ℕ | some n ∉ U}).Finite := (hopen_iff U).mp hU hnoneU\n      obtain ⟨N, hN⟩ := hfin.bddAbove\n      refine ⟨B (N + 1), ⟨N + 1, rfl⟩, Or.inl rfl, ?_⟩\n      rintro x (rfl | ⟨n, hn, rfl, _⟩)\n      · exact hnoneU\n      · by_contra hnot\n        have hle : n ≤ N := hN hnot\n        omega\n    · rintro _ ⟨k, rfl⟩\n      apply Set.Subset.antisymm\n      · rintro x (rfl | ⟨n, hn, rfl, hxO⟩)\n        · refine mem_closure_iff.mpr fun V hV hnoneV => ?_\n          have hfin : ({n : ℕ | some n ∉ V}).Finite := (hopen_iff V).mp hV hnoneV\n          let W : Set (Option ℕ) := V \\ {x : Option ℕ | ∃ n < k, x = some n}\n          have hWopen : IsOpen W := by\n            rw [hopen_iff]\n            intro hnoneW\n            have hsubW : {n : ℕ | some n ∉ W} ⊆\n                {n : ℕ | some n ∉ V} ∪ Set.Iio k := by\n              intro n hn\n              by_cases hV' : some n ∈ V\n              · right\n                by_contra hlt\n                exact hn ⟨hV', by rintro ⟨m, hm, heq⟩; cases heq; exact hlt hm⟩\n              · exact Or.inl hV'\n            exact (hfin.union (Set.finite_Iio k)).subset hsubW\n          have hnoneW : none ∈ W := ⟨hnoneV, by rintro ⟨_, _, h⟩; cases h⟩\n          rcases mem_closure_iff.mp hp.1 W hWopen hnoneW with ⟨y, hyW, hyO⟩\n          cases y with\n          | none => exact absurd hyO hp.2\n          | some n =>\n            have hge : n ≥ k := by\n              by_contra hlt\n              exact hyW.2 ⟨n, Nat.lt_of_not_ge hlt, rfl⟩\n            exact ⟨some n, hyW.1, Or.inr ⟨n, hge, rfl, hyO⟩, hyO⟩\n        · exact subset_closure ⟨Or.inr ⟨n, hn, rfl, hxO⟩, hxO⟩\n      · exact closure_minimal Set.inter_subset_left (hBcl k)\n  refine ⟨Option ℕ, τ, {none}, {{none}}, hM3, hP,\n    hcl_of_none (Set.mem_singleton none), Set.singleton_nonempty none, ?_,\n    Set.singleton_nonempty _, ?_, ?_, ?_⟩\n  · intro x\n    cases x with\n    | some n => exact subset_closure (by simp)\n    | none =>\n      refine mem_closure_iff.mpr fun U hU hnoneU => ?_\n      have hfin : ({n : ℕ | some n ∉ U}).Finite := (hopen_iff U).mp hU hnoneU\n      obtain ⟨N, hN⟩ := hfin.bddAbove\n      have hmem : some (N + 1) ∈ U := by\n        by_contra hnot\n        have hle : N + 1 ≤ N := hN hnot\n        omega\n      exact ⟨some (N + 1), hmem, by simp⟩\n  · rintro B rfl\n    exact subset_rfl\n  · rintro B rfl\n    exact hcl_of_none (Set.mem_singleton none)\n  · intro 𝒜' h\n    rcases Set.subset_singleton_iff_eq.mp h with rfl | rfl <;> simp\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0393\n\n/-!\n# Proof of Lemma `L-0393`\n\nFormalizes ledger lemma `L-0393`\n(depends on: `Proj.L0007`, `Proj.L0013`, `Proj.L0024`, `Proj.L0186`, `Proj.L0390`,\n`Proj.L0392`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0393`. -/\ntheorem L0393 : L0393.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0393.HasPropP"
+  ],
+  "correspondence": [
+    {
+      "informal": "CP 族とは、任意の部分族の和の閉包が各元の閉包の和に等しい族",
+      "lean": "Proj.IsClosurePreserving"
+    },
+    {
+      "informal": "空間が性質 (P) を持つ：全ての開集合 O と全ての p ∈ cl O \\ O に対し、閉集合からなる CP 族 ℬ₀ で、p の任意の開近傍 U に対し p ∈ B ⊆ U となる B ∈ ℬ₀ があり、全ての B ∈ ℬ₀ が B = cl(B ∩ O) を満たすものがある",
+      "lean": "Proj.Aux.L0393.HasPropP X := ∀ O : Set X, IsOpen O → ∀ p : X, p ∈ closure O \\ O → ∃ ℬ₀ : Set (Set X), (∀ B ∈ ℬ₀, IsClosed B) ∧ IsClosurePreserving ℬ₀ ∧ (∀ U : Set X, IsOpen U → p ∈ U → ∃ B ∈ ℬ₀, p ∈ B ∧ B ⊆ U) ∧ (∀ B ∈ ℬ₀, B = closure (B ∩ O))"
+    },
+    {
+      "informal": "X は (P) を持つ M₃ 空間（SPEC.md §2.6）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → Aux.L0393.HasPropP X → ..."
+    },
+    {
+      "informal": "M ⊆ X は閉集合で X \\ M は稠密",
+      "lean": "∀ M : Set X, IsClosed M → Dense Mᶜ → ..."
+    },
+    {
+      "informal": "ℬ は M の閉部分集合からなる CP 族（閉集合 M の下では M 上の閉性・CP 性と X 上の閉性・CP 性が同値）",
+      "lean": "∀ ℬ : Set (Set X), (∀ B ∈ ℬ, B ⊆ M) → (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ → ..."
+    },
+    {
+      "informal": "各 B ∈ ℬ に X の閉集合の族 𝒲(B) が対応",
+      "lean": "∃ 𝒲 : Set X → Set (Set X), (∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, IsClosed W) ∧ ..."
+    },
+    {
+      "informal": "(i) ⋃_B 𝒲(B) は CP",
+      "lean": "IsClosurePreserving (⋃ B ∈ ℬ, 𝒲 B)"
+    },
+    {
+      "informal": "(ii) 全ての W ∈ 𝒲(B) で B ⊆ W かつ cl(int W) ∩ M = W ∩ M",
+      "lean": "∀ B ∈ ℬ, ∀ W ∈ 𝒲 B, B ⊆ W ∧ closure (interior W) ∩ M = W ∩ M"
+    },
+    {
+      "informal": "(iii) B を含む任意の開集合 U に対し、W ⊆ U となる W ∈ 𝒲(B) がある",
+      "lean": "∀ B ∈ ℬ, ∀ U : Set X, IsOpen U → B ⊆ U → ∃ W ∈ 𝒲 B, W ⊆ U"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし（すべて Set X 上で記述し、Subtype 変換による齟齬を避けた）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: 𝒲 は X, M, ℬ の後に存在量化し、U は B ∈ ℬ の後で全称量化して W ∈ 𝒲 B を存在量化"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: X : Type（G0 決定通り Type 0）、[TopologicalSpace X] のみ"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（すべて Set）"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    },
+    {
+      "item": "未制約の 𝒲 B (B ∉ ℬ) の混入",
+      "result": "対処済み: (i) を ⋃ B : Set X, 𝒲 B ではなく ⋃ B ∈ ℬ, 𝒲 B とした"
+    },
+    {
+      "item": "M 上の閉性・CP 性と X 上の閉性・CP 性",
+      "result": "対処済み: IsClosed M の下で同値であることを docstring に明記し、∀ B ∈ ℬ, B ⊆ M と ∀ B ∈ ℬ, IsClosed B と IsClosurePreserving ℬ として記述"
+    },
+    {
+      "item": "端の場合（X = ∅, M = ∅, M = X, ℬ = ∅）",
+      "result": "対処済み: すべて主張文と一致（M = X は X = ∅ の場合のみ Dense Mᶜ を満たす）"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

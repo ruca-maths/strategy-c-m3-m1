@@ -1,0 +1,341 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R29-01",
+      "source": "R29-P1/D-L1",
+      "statement": "位相空間は `Type 0` のものとする。CP とは閉包保存（任意の部分族の和の閉包が各元の閉包の和に等しい）をいう。開集合 $O$ と点 $p\\in\\operatorname{cl}O\\setminus O$ について「$(O,p)$ で (P) が成り立つ」とは、閉集合からなる CP 族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に対し $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在することをいう。空間 $X$ が (P) を持つとは、全ての開集合 $O\\subseteq X$ と全ての $p\\in\\operatorname{cl}O\\setminus O$ で $(O,p)$ の (P) が成り立つことをいう。次の 4 命題を考える。\n($\\Phi$) 全ての $M_3$ 空間は $M_1$ 空間である（`SPEC.md` §1 の肯定命題）。\n($\\Psi$) 孤立点の全体が稠密な $M_3$ 空間は全て $M_1$ 空間である。\n($\\Pi$) 全ての $M_3$ 空間は (P) を持つ。\n(H15) (P) を持つ $M_3$ 空間は全て $M_1$ 空間である。\nこのとき次が成り立つ。\n(1) $\\Psi\\iff\\Pi$（(H15) は使わない）。\n(2) $\\Phi\\iff(\\Psi\\text{ かつ (H15)})$。\n(3) (H15) を仮定すれば、$\\Phi\\iff\\Psi$。\n（4 命題の真偽は主張しない。）",
+      "hypotheses": [
+        "位相空間は `Type 0`。",
+        "(1) と (2) は仮定のない同値である。",
+        "(3) だけで (H15)「(P) を持つ $M_3$ 空間は全て $M_1$ 空間である」を仮定する。(H15) は台帳の補題ではない。出典：[文献: Mizokami–Shimane 2000, Topology Appl. 105, Thm 15][要確認]。原論文は未読（literature/requests/Q-0027.md、Q-0029.md の二次資料による）。"
+      ],
+      "depends_on": ["L-0320"],
+      "proof": "1. （(1)）$\\neg\\Psi$ は「孤立点の全体が稠密で、$M_1$ でない $M_3$ 空間がある」で、[L-0320] の (b) そのものである。(P) を持つことの定義は全ての $(O,p)$ についての連言なので、$\\neg\\Pi$ は「ある $M_3$ 空間 $X$ とある $(O,p)$ で (P) が成り立たない」で、[L-0320] の (a) そのものである。[L-0320] の (a)⇔(b) の両辺の否定をとって $\\Pi\\iff\\Psi$。\n2. （(2) の ⇒）$\\Psi$ と (H15) は、どちらも $\\Phi$ を $M_3$ 空間の一部に制限した主張なので、$\\Phi$ から出る。\n3. （(2) の ⇐）$X$ を任意の $M_3$ 空間とする。$\\Psi$ と (1) より $X$ は (P) を持つ。(H15) より $X$ は $M_1$ である。\n4. （(3)）(H15) を仮定すると、(2) の右辺は $\\Psi$ と同値になる。∎\n【補足】(2) の形は、横断検証が勧めた書き方である。草稿の D-L1(1) は (3) に当たる。空空間では (P) は空に真なので、端の場合に問題はない。",
+      "unverified_premises": [
+        "(H15)：Mizokami–Shimane 2000, Topology Appl. 105, Thm 15。原論文は未読。(3) の仮定としてだけ使う。",
+        "文献側の (P) と $M_1$ の定義が原論文でも同じであること（照合できたのは Q-0027・Q-0029 の文言まで）。(1)(2) には影響しない。"
+      ],
+      "overlap": {
+        "with": "L-0320",
+        "relation": "より強い",
+        "proposal": "(1) は [L-0320] (a)⇔(b) の対偶にすぎない。新しいのは、(H15) と合わせて `SPEC.md` の $\\Phi$ とつないだ (2)(3) である。[L-0298] は (H15) 自体の言い換えで、別の主張。統合するなら [L-0320] の系として扱う。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["IsClosed", "closure", "Dense", "命題論理だけ（L-0320 の主張を引数に取る）"],
+        "difficulty": "S",
+        "split": "分割不要。L-0320 が未着手なので、形式化すると条件付きになる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-02",
+      "source": "R29-P1/D-L2",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP とは閉包保存（任意の部分族の和の閉包が各元の閉包の和に等しい）をいう。$Y$ を位相空間、$I$ を $Y$ の孤立点の全体、$M:=Y\\setminus I$ とする。$G$ を、$Y$ の各閉集合 $F$ と $n\\in\\mathbb N$ に開集合 $G(F,n)$ を対応させ、次を満たす写像とする。\n(G1) $F\\subseteq G(F,n+1)\\subseteq G(F,n)$。\n(G2) 閉集合 $F_1\\subseteq F_2$ と全ての $n$ で $G(F_1,n)\\subseteq G(F_2,n)$。\n(G3) $F=\\bigcap_n\\operatorname{cl}G(F,n)$。\n$\\nu:I\\to\\mathbb N$ を、全ての $m\\in\\mathbb N$ で $\\{i\\in I:\\nu(i)<m\\}$ が $Y$ の閉集合になる写像とし、閉集合 $B$ に対し $T_{G,\\nu}(B):=\\{i\\in I:i\\in G(B,\\nu(i))\\}$ とおく。このとき次が成り立つ。\n(1) 閉集合からなる任意の族 $\\mathcal B$（空族を許す）で $K:=\\bigcup\\mathcal B$ が閉であるものに対し、$\\operatorname{cl}\\bigcup_{B\\in\\mathcal B}T_{G,\\nu}(B)\\subseteq\\bigcup_{B\\in\\mathcal B}T_{G,\\nu}(B)\\cup K$。\n(2) $\\mathcal B$ が閉集合の CP 族ならば、全ての部分族 $\\mathcal B'\\subseteq\\mathcal B$ で $M\\cap\\operatorname{cl}\\bigcup_{B\\in\\mathcal B'}T_{G,\\nu}(B)\\subseteq\\bigcup\\mathcal B'$。\n(3) $Y$ が $M_3$ 空間（`SPEC.md` §2.6）ならば、上の条件を満たす $G$ と $\\nu$ が存在する。",
+      "hypotheses": [
+        "(1)(2) では $Y$ は任意の位相空間で、(G1)(G2)(G3) を満たす $G$ と、全ての $m$ で $\\{\\nu<m\\}$ が閉となる $\\nu$ が与えられている。",
+        "(3) でだけ $Y$ が $M_3$ 空間であることを仮定する。"
+      ],
+      "depends_on": ["L-0007", "L-0022"],
+      "proof": "$T(B):=T_{G,\\nu}(B)$、$V_m:=\\{i\\in I:\\nu(i)<m\\}$ と書く。\n1. （(1) の準備）$\\mathcal B=\\emptyset$ なら左辺は空である。$z\\notin\\bigcup_{\\mathcal B}T(B)\\cup K$ をとり、$\\bigcup_{\\mathcal B}T(B)$ と交わらない $z$ の開近傍を作る。\n2. （$z\\in I$ の場合）$\\{z\\}$ は開で、$z\\notin\\bigcup_{\\mathcal B}T(B)$ なので、$\\{z\\}$ でよい。\n3. （$z\\in M$ の場合）$K$ は閉で $z\\notin K$ なので、(G3) より $z\\notin\\operatorname{cl}G(K,N)$ となる $N$ がある。$V:=Y\\setminus(\\operatorname{cl}G(K,N)\\cup V_N)$ とおく。$V_N$ は閉で $V_N\\subseteq I$ なので $z\\notin V_N$。よって $V$ は $z$ の開近傍である。\n4. $i\\in V\\cap T(B)$、$B\\in\\mathcal B$ とする。$i\\notin V_N$ より $\\nu(i)\\ge N$。$B\\subseteq K$ なので (G2) より $G(B,\\nu(i))\\subseteq G(K,\\nu(i))$、(G1) より $G(K,\\nu(i))\\subseteq G(K,N)$。よって $i\\in G(K,N)$ となり、$i\\in V$ に反する。ゆえに $V\\cap\\bigcup_{\\mathcal B}T(B)=\\emptyset$ で、(1) が示された。\n5. （(2)）$\\mathcal B'\\subseteq\\mathcal B$ とする。CP 性と各元の閉性から $\\operatorname{cl}\\bigcup\\mathcal B'=\\bigcup_{B\\in\\mathcal B'}\\operatorname{cl}B=\\bigcup\\mathcal B'$ なので、$\\bigcup\\mathcal B'$ は閉である。(1) を $\\mathcal B'$ に使う。$T(B)\\subseteq I$ は $M$ と交わらないので、結論が出る。\n6. （(3)）$G$ は [L-0007] の写像でよい（(G1)(G2)(G3) は同補題の (1)(2)(3) に含まれる）。[L-0022](2) より、$Y$ で閉な離散集合 $F_k$ で $I=\\bigcup_kF_k$ と書ける。$\\nu(i):=\\min\\{k:i\\in F_k\\}$ とおけば、$\\{\\nu<m\\}=\\bigcup_{k<m}F_k$ は閉集合の有限和で閉である。∎\n【補足】証明が使うのは (G1)〜(G3) と $\\nu$ の条件だけなので、(1)(2) では $M_3$ 性を仮定から外した。",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0036",
+        "relation": "より弱い",
+        "proposal": "関係の語は最も近いものを選んだだけで、含意の上下はない。証明の型は [L-0036] と同じだが、[L-0036] の $S(B)$ は $B\\subseteq M$ のとき空でもよく、$T_{G,\\nu}(B)$ の情報を持たない。統合せず、別の補題として登録するのがよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["closure", "IsClosed", "isOpen_compl_iff", "IsClosed.union", "Set.iUnion"],
+        "difficulty": "S",
+        "split": "(1)(2) は 1 つにまとめられる。(3) は L-0022(2)（未着手）に依存するので、分けるとよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-03",
+      "source": "R29-P1/D-L3",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP とは閉包保存をいう。$A_H$ は [L-0188] の定義（開集合の CP 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a$ の任意の開近傍がある元を含むものがある点 $a$ の全体）とする。$Y$ を $M_3$ 空間（`SPEC.md` §2.6）、$I$ を孤立点の全体、$M:=Y\\setminus I$ とする。$G$ を、各閉集合 $F$ と $n\\in\\mathbb N$ に開集合 $G(F,n)$ を対応させ、(G1) $F\\subseteq G(F,n+1)\\subseteq G(F,n)$、(G2) $F_1\\subseteq F_2\\Rightarrow G(F_1,n)\\subseteq G(F_2,n)$、(G3) $F=\\bigcap_n\\operatorname{cl}G(F,n)$ を満たす写像、$\\nu:I\\to\\mathbb N$ を、全ての $m$ で $\\{\\nu<m\\}$ が $Y$ の閉集合になる写像とし、$T_{G,\\nu}(Q):=\\{i\\in I:i\\in G(Q,\\nu(i))\\}$ とおく。\n(1) $p\\in M$ とし、$Y$ の閉集合の族 $\\mathcal Q=\\bigcup_{n\\in\\mathbb N}\\mathcal Q_n$ が次を満たすとする。(i) 全ての $Q\\in\\mathcal Q$ で $p\\in Q\\subseteq M$。(ii) 各 $\\mathcal Q_n$ は $Y$ で CP。(iii) $p$ の任意の開近傍 $U$ に対し $Q\\subseteq U$ となる $Q\\in\\mathcal Q$ がある。(iv) 全ての $Q\\in\\mathcal Q$ で $Q\\subseteq\\operatorname{cl}T_{G,\\nu}(Q)$。このとき $p\\in A_H(Y)$。\n(2) 部分空間 $M$ が、$M$ の閉集合からなる $\\sigma$-CP 準基 $\\mathcal Q^M=\\bigcup_n\\mathcal Q^M_n$（$x\\in M$ と $x$ の $M$ での開近傍 $U$ に対し $x\\in\\operatorname{int}_MQ\\subseteq Q\\subseteq U$ となる元があり、各 $\\mathcal Q^M_n$ は $M$ で CP）で、全ての $Q\\in\\mathcal Q^M$ が $Q\\subseteq\\operatorname{cl}T_{G,\\nu}(Q)$ を満たすものを持つならば、$Y$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "$Y$ は $M_3$ 空間。",
+        "$G$ は (G1)(G2)(G3) を満たし、$\\nu$ は全ての $m$ で $\\{\\nu<m\\}$ が閉となる写像。",
+        "(1) では (i)〜(iv) を満たす $\\mathcal Q$、(2) では被覆条件 $Q\\subseteq\\operatorname{cl}T_{G,\\nu}(Q)$ を全ての元が満たす $M$ の閉 $\\sigma$-CP 準基が与えられている。"
+      ],
+      "depends_on": ["C-R29-02", "L-0188", "L-0281", "L-0286"],
+      "proof": "$T(Q):=T_{G,\\nu}(Q)$ と書く。\n1. $\\Lambda_n:=\\{(Q,U):Q\\in\\mathcal Q_n,\\ U\\text{ は開},\\ Q\\subseteq U\\}$、$L(Q,U):=T(Q)\\cap U$、$\\mathcal L_n:=\\{L(Q,U):(Q,U)\\in\\Lambda_n\\}$ とおく。$L(Q,U)\\subseteq I$ なので、これは開な一点集合の和で、開である。\n2. $\\operatorname{cl}L(Q,U)=L(Q,U)\\cup Q$ を示す。($\\supseteq$) $b\\in Q$ と $b$ の開近傍 $W$ をとる。$W\\cap U$ は $b$ の開近傍なので、(iv) より $T(Q)$ と交わる。よって $W\\cap L(Q,U)\\ne\\emptyset$。($\\subseteq$) [C-R29-02](1) を族 $\\{Q\\}$ に使うと $\\operatorname{cl}L(Q,U)\\subseteq\\operatorname{cl}T(Q)\\subseteq T(Q)\\cup Q$。$\\operatorname{cl}L(Q,U)$ に属する $I$ の点は、孤立点なので $L(Q,U)$ に属する。$Q\\subseteq M$ と合わせて結論が出る。\n3. $\\mathcal L_n$ は CP である。$\\mathcal L_n$ の部分族の各元に、それを与える添字を 1 つずつ選び、その全体を $\\Lambda'\\subseteq\\Lambda_n$ とする。$\\{Q:(Q,U)\\in\\Lambda'\\}$ は閉集合の CP 族 $\\mathcal Q_n$ の部分族なので、和は閉である。[C-R29-02](1) より $\\operatorname{cl}\\bigcup_{\\Lambda'}L(Q,U)\\subseteq\\bigcup_{\\Lambda'}T(Q)\\cup\\bigcup_{\\Lambda'}Q$。左辺に属する $I$ の点は、孤立点なので $\\bigcup_{\\Lambda'}L(Q,U)$ に属する。左辺に属する $M$ の点は $\\bigcup_{\\Lambda'}Q$ に属する。よって段 2 より $\\operatorname{cl}\\bigcup_{\\Lambda'}L(Q,U)\\subseteq\\bigcup_{\\Lambda'}(L(Q,U)\\cup Q)=\\bigcup_{\\Lambda'}\\operatorname{cl}L(Q,U)$。逆の包含は常に成り立つ。\n4. 全ての $L(Q,U)$ で、$p\\in Q\\subseteq\\operatorname{cl}L(Q,U)$（段 2）。\n5. $p$ の開近傍 $U$ に対し、(iii) より $Q\\subseteq U$ となる $Q\\in\\mathcal Q_n$ があり、$(Q,U)\\in\\Lambda_n$、$L(Q,U)\\subseteq U$。\n6. 段 1、3、4、5 より、$\\bigcup_n\\mathcal L_n$ は [L-0286] の (ii) を満たす。よって $p\\in A_H(Y)$ で、(1) が示された。\n7. （(2)）$I$ は開なので $M$ は $Y$ の閉集合である。したがって、$M$ の閉集合は $Y$ で閉で、$M$ の部分集合の閉包は $M$ と $Y$ で一致し、$M$ での CP 族は $Y$ での CP 族である。$p\\in M$ に対し $\\mathcal Q_n:=\\{Q\\in\\mathcal Q^M_n:p\\in Q\\}$ とおくと、(i)(ii)(iv) は明白に成り立ち（定義と仮定から）、(iii) は準基の条件 $p\\in\\operatorname{int}_MQ\\subseteq Q\\subseteq U\\cap M$ から出る。(1) より $M\\subseteq A_H(Y)$。\n8. $d\\in I$ は、CP 開族 $\\{\\{d\\}\\}$ により $A_H(Y)$ に属する。よって $A_H(Y)=Y$ で、[L-0281](1) より $Y$ は $M_1$ である。$M=\\emptyset$ の場合も段 8 だけで成り立つ。∎",
+      "unverified_premises": ["同じラウンドの候補 C-R29-02（登録時に ID を置き換える）"],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["closure", "IsOpen", "Set (Set Y) の部分族", "L-0286 の Lean 版（形式検証済み）"],
+        "difficulty": "M",
+        "split": "(a) $\\operatorname{cl}L(Q,U)=L(Q,U)\\cup Q$、(b) $\\mathcal L_n$ の CP 性（添字族から集合族への移行を含む）、(c) L-0286 への適用、(d) (2) の導出。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-04",
+      "source": "R29-P1/D-L4",
+      "statement": "$\\mathbb R^2$ にユークリッド距離 $d$ を入れ、部分空間 $Y:=M\\cup I$、$M:=\\mathbb R\\times\\{0\\}$、$I:=\\{(a2^{-k},2^{-k}):a\\in\\mathbb Z,\\ k\\in\\mathbb N,\\ k\\ge1\\}$ を考える。$Y$ の閉集合 $F$ と $n\\in\\mathbb N=\\{0,1,2,\\dots\\}$ に対し、$F\\ne\\emptyset$ なら $G(F,n):=\\{y\\in Y:d(y,F)<2^{-n}\\}$、$G(\\emptyset,n):=\\emptyset$ とする。$\\nu:I\\to\\mathbb N$ に対し $T_\\nu(B):=\\{i\\in I:i\\in G(B,\\nu(i))\\}$ とおく。このとき次が成り立つ。\n(1) $I$ は $Y$ の孤立点の全体で、$\\operatorname{cl}I=Y$。$Y$ は $M_1$ 空間かつ $M_3$ 空間である。\n(2) $G$ は [L-0007] の (1)〜(4) を満たす。\n(3) $\\nu_1(i):=\\min\\{n:2^{-n}\\le d(i,M)\\}$ とおくと、全ての $m$ で $\\{\\nu_1<m\\}$ は $Y$ の閉集合で、$Y$ の全ての閉集合 $B\\subseteq M$ で $T_{\\nu_1}(B)=\\emptyset$。\n(4) $\\nu_2(i):=\\min\\{n:4^{-n}\\le d(i,M)\\}$ とおくと、全ての $m$ で $\\{\\nu_2<m\\}$ は $Y$ の閉集合で、$Y$ の全ての閉集合 $B\\subseteq M$ で $B\\subseteq\\operatorname{cl}T_{\\nu_2}(B)$。",
+      "hypotheses": ["具体的な空間についての主張で、ほかの仮定はない。"],
+      "depends_on": ["L-0007", "L-0150"],
+      "proof": "1. （(1)）$i=(a2^{-k},2^{-k})$ とする。同じ段の他の点との距離は $2^{-k}$ 以上、$l\\ne k$ の段の点との高さの差は $2^{-k-1}$ 以上、$M$ との距離は $2^{-k}$ である。よって $i$ を中心とする半径 $2^{-k-2}$ の球は $Y$ の他の点を含まず、$i$ は孤立点である。$(x,0)\\in M$ に対し、$|a_k2^{-k}-x|\\le2^{-k-1}$ となる $a_k\\in\\mathbb Z$ をとると $(a_k2^{-k},2^{-k})\\to(x,0)$。よって $M$ の点は孤立点でなく、$\\operatorname{cl}I=Y$。$Y$ は距離空間なので、[L-0150](1) より $M_1$ かつ $M_3$ である。\n2. （(2)）$F=\\emptyset$ では全て自明である（$G(\\emptyset,n)=\\emptyset$ で、(2) の単調性も空集合の包含）。$F\\ne\\emptyset$ とする。$d(\\cdot,F)$ は連続なので $G(F,n)$ は開で、$F\\subseteq G(F,n+1)\\subseteq G(F,n)$。$\\emptyset\\ne F_1\\subseteq F_2$ なら $d(\\cdot,F_2)\\le d(\\cdot,F_1)$ なので $G(F_1,n)\\subseteq G(F_2,n)$。$\\operatorname{cl}G(F,n)\\subseteq\\{d(\\cdot,F)\\le2^{-n}\\}$ と $F$ の閉性より $\\bigcap_n\\operatorname{cl}G(F,n)=F$。$x\\notin F$ なら、$2^{-n}<d(x,F)$ となる $n$ で $x\\notin\\operatorname{cl}G(F,n)$ であり、$\\bigcup_{y\\in F}G(\\{y\\},n)\\subseteq G(F,n)$ なので (4) も成り立つ。\n3. （(3)）$i\\in I$ では $d(i,M)>0$ なので $\\nu_1(i)$ は定まる。$\\{\\nu_1<0\\}=\\emptyset$。$m\\ge1$ なら $\\{\\nu_1<m\\}=\\{y\\in Y:d(y,M)\\ge2^{-(m-1)}\\}$（$M$ の点では $d(y,M)=0$ なので入らない）で、連続関数の閉集合の逆像だから閉である。$B=\\emptyset$ なら $G(\\emptyset,n)=\\emptyset$ より $T_{\\nu_1}(B)=\\emptyset$。$\\emptyset\\ne B\\subseteq M$ で $i\\in T_{\\nu_1}(B)$ なら、$d(i,B)<2^{-\\nu_1(i)}\\le d(i,M)\\le d(i,B)$ となり矛盾する。\n4. （(4)）段 3 と同じ理由で、$m\\ge1$ なら $\\{\\nu_2<m\\}=\\{y\\in Y:d(y,M)\\ge4^{-(m-1)}\\}$ は閉、$m=0$ なら空である。$b=(x,0)\\in B$ とし、$k\\ge2$ に対し段 1 の $a_k$ で $i_k:=(a_k2^{-k},2^{-k})$ とおく。$d(i_k,M)=2^{-k}$ なので $\\nu_2(i_k)=\\lceil k/2\\rceil\\le(k+1)/2$、よって $2^{-\\nu_2(i_k)}\\ge2^{-(k+1)/2}$。一方 $d(i_k,B)\\le d(i_k,b)\\le2^{-k}\\sqrt{5/4}<2^{-k}\\cdot2^{(k-1)/2}=2^{-(k+1)/2}$（$k\\ge2$ で $2^{(k-1)/2}\\ge\\sqrt2>\\sqrt{5/4}$）。よって $i_k\\in T_{\\nu_2}(B)$ で、$i_k\\to b$。ゆえに $b\\in\\operatorname{cl}T_{\\nu_2}(B)$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["Metric.infDist", "Metric.ball", "IsClosed.preimage", "ℝ × ℝ の部分型"],
+        "difficulty": "M",
+        "split": "(1)(2) と (3)(4) に分ける。sup 距離に替えると (4) の評価は $2^{-k}<2^{-(k+1)/2}$ になり簡単になるが、主張の距離が変わるので、別の主張として書くこと。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-05",
+      "source": "R29-cross（P1/D-L2・D-L3 への補足）",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP とは閉包保存をいう。$A_H$ は [L-0188] の定義とする。$Y$ を $M_3$ 空間（`SPEC.md` §2.6）、$I$ を孤立点の全体とし、$\\operatorname{cl}I=Y$ とする。$M:=Y\\setminus I$ とおく。次のように定める。\n・**層化写像**とは、$Y$ の各閉集合 $F$ と $n\\in\\mathbb N$ に開集合 $G(F,n)$ を対応させ、(G1) $F\\subseteq G(F,n+1)\\subseteq G(F,n)$、(G2) $F_1\\subseteq F_2\\Rightarrow G(F_1,n)\\subseteq G(F_2,n)$、(G3) $F=\\bigcap_n\\operatorname{cl}G(F,n)$ を満たす写像 $G$ をいう。\n・**段付け**とは、全ての $m\\in\\mathbb N$ で $\\{i\\in I:\\nu(i)<m\\}$ が $Y$ の閉集合になる写像 $\\nu:I\\to\\mathbb N$ をいう。\n・$T_{G,\\nu}(Q):=\\{i\\in I:i\\in G(Q,\\nu(i))\\}$（$Q$ は閉集合）。\nこのとき次が成り立つ。\n(1) 次の 3 条件は同値である。(a) $Y$ は $M_1$ 空間である。(b) ある層化写像 $G$、ある段付け $\\nu$、$M$ の閉集合からなる $M$ のある $\\sigma$-CP 準基 $\\mathcal Q^M$ があって、全ての $Q\\in\\mathcal Q^M$ で $Q\\subseteq\\operatorname{cl}T_{G,\\nu}(Q)$。(c) 段付けは存在し、任意の段付け $\\nu$ に対し、(b) の条件を満たす層化写像 $G$ と $\\mathcal Q^M$ がある。\n(2) $p\\in M$ とする。次の 2 条件は同値である。(a') $p\\in A_H(Y)$。(b') ある層化写像 $G$、ある段付け $\\nu$、$Y$ の閉集合の族 $\\mathcal Q=\\bigcup_n\\mathcal Q_n$ があって、全ての $Q\\in\\mathcal Q$ で $p\\in Q\\subseteq M$ かつ $Q\\subseteq\\operatorname{cl}T_{G,\\nu}(Q)$、各 $\\mathcal Q_n$ は CP で、$p$ の任意の開近傍がある $Q\\in\\mathcal Q$ を含む。\n（$G$ を固定して $\\nu$ だけを動かす形の同値は主張しない。）",
+      "hypotheses": [
+        "$Y$ は $M_3$ 空間で、孤立点の全体 $I$ が稠密である（$Y=\\emptyset$、$M=\\emptyset$ を許す）。"
+      ],
+      "depends_on": ["C-R29-02", "C-R29-03", "L-0002", "L-0007", "L-0188"],
+      "proof": "**A. 共通の構成。** $\\mathcal B=\\bigcup_{k\\in\\mathbb N}\\mathcal B_k$ を $Y$ の開集合の族で、各 $\\mathcal B_k$ が CP（空族を許す）であるものとし、$\\nu$ を任意の段付けとする。$B\\in\\mathcal B$ に対し $Q_B:=\\operatorname{cl}B\\cap M$ とおく（$M$ は閉なので $Q_B$ は閉）。層化写像 $G'$ で、全ての $B\\in\\mathcal B$ について $Q_B\\subseteq\\operatorname{cl}T_{G',\\nu}(Q_B)$ となるものを作る。\n1. $G$ を [L-0007] の写像とする（層化写像である）。閉集合 $F$ に対し\n$E(F,k):=\\bigcup\\{B\\cap I:B\\in\\mathcal B_k,\\ \\operatorname{cl}B\\cap M\\subseteq F\\}$、$H(F):=\\bigcup_k(E(F,k)\\cap G(F,k))$、$G'(F,n):=G(F,n)\\cup\\{i\\in I:\\nu(i)\\ge n,\\ i\\in H(F)\\}$ とおく。\n2. （(G1)）$G'(F,n)$ は、開集合 $G(F,n)$ と、孤立点からなる集合の和なので開である。$F\\subseteq G(F,n+1)\\subseteq G'(F,n+1)$。$G(F,n)$ も条件 $\\nu(i)\\ge n$ も $n$ について減少なので、$G'(F,n+1)\\subseteq G'(F,n)$。\n3. （(G2)）$F_1\\subseteq F_2$ なら、$E(F_1,k)\\subseteq E(F_2,k)$、$G(F_1,k)\\subseteq G(F_2,k)$ なので $H(F_1)\\subseteq H(F_2)$、よって $G'(F_1,n)\\subseteq G'(F_2,n)$。\n4. （(G3)、$z\\in I\\setminus F$）$\\bigcap_nG(F,n)=F$ と減少性から、$n>\\nu(z)$ かつ $z\\notin G(F,n)$ となる $n$ がある。このとき $z\\notin G'(F,n)$ で、$\\{z\\}$ は開なので $z\\notin\\operatorname{cl}G'(F,n)$。\n5. （(G3)、$z\\in M\\setminus F$）$z\\notin\\operatorname{cl}G(F,N)$ となる $N$ をとる。$k\\ge N$ なら $E(F,k)\\cap G(F,k)\\subseteq G(F,N)$ なので、$G'(F,N)\\subseteq G(F,N)\\cup H(F)\\subseteq G(F,N)\\cup\\bigcup_{k<N}E(F,k)$。各 $k$ で、$\\mathcal B_k$ の CP 性より $\\operatorname{cl}E(F,k)\\subseteq\\bigcup\\{\\operatorname{cl}B:B\\in\\mathcal B_k,\\ \\operatorname{cl}B\\cap M\\subseteq F\\}$ なので、$\\operatorname{cl}E(F,k)\\cap M\\subseteq F$、よって $z\\notin\\operatorname{cl}E(F,k)$。有限和の閉包は閉包の和なので、$z\\notin\\operatorname{cl}G'(F,N)$。段 4 と合わせて $\\bigcap_n\\operatorname{cl}G'(F,n)\\subseteq F$ で、逆の包含は段 2 から出る。よって $G'$ は層化写像である。\n6. （被覆）$B\\in\\mathcal B_k$ とする。$i\\in B\\cap I\\cap G(Q_B,k)$ なら、$\\operatorname{cl}B\\cap M\\subseteq Q_B$ より $i\\in E(Q_B,k)\\cap G(Q_B,k)\\subseteq H(Q_B)$ で、$\\nu(i)\\ge\\nu(i)$ なので $i\\in G'(Q_B,\\nu(i))$、すなわち $i\\in T_{G',\\nu}(Q_B)$。$q\\in Q_B$ と $q$ の開近傍 $O$ をとる。$O\\cap G(Q_B,k)$ は $q$ の開近傍で $q\\in\\operatorname{cl}B$ なので、$O\\cap G(Q_B,k)\\cap B$ は空でない開集合である。$\\operatorname{cl}I=Y$ よりこれは $I$ と交わり、その交点は $O\\cap T_{G',\\nu}(Q_B)$ に属する。よって $Q_B\\subseteq\\operatorname{cl}T_{G',\\nu}(Q_B)$（$Q_B=\\emptyset$ なら自明）。\n7. （CP）各 $k$ で $\\{Q_B:B\\in\\mathcal B_k\\}$ は $Y$ の閉集合の CP 族である。部分族の各元に $B$ を 1 つずつ選んで $\\mathcal B'\\subseteq\\mathcal B_k$ とすると、$\\bigcup_{B\\in\\mathcal B'}Q_B=M\\cap\\bigcup_{B\\in\\mathcal B'}\\operatorname{cl}B=M\\cap\\operatorname{cl}\\bigcup\\mathcal B'$ は閉だからである。$M$ は閉なので、$M$ でも CP である。\n**B. (1) の証明。**\n8. (c)⇒(b) は、段付けが存在するという (c) の前半から出る。段付けの存在そのものは [C-R29-02](3) による。\n9. (b)⇒(a) は [C-R29-03](2)。\n10. (a)⇒(c)：$\\nu$ を任意の段付け、$\\mathcal B=\\bigcup_k\\mathcal B_k$ を $Y$ の $\\sigma$-CP 開基とし、A の $G'$ と $\\mathcal Q^M:=\\{Q_B:B\\in\\mathcal B\\}$ をとる。段 6、7 より、残りは $\\mathcal Q^M$ が $M$ の準基であることだけである。$x\\in M$、$U=O\\cap M$（$O$ は $Y$ の開集合、$x\\in O$）とする。$Y$ は正則（[L-0002]）なので、$x\\in O'\\subseteq\\operatorname{cl}O'\\subseteq O$ となる開集合 $O'$ があり、$x\\in B\\subseteq O'$ となる $B\\in\\mathcal B$ がある。$B\\cap M$ は $M$ の開集合で、$x\\in B\\cap M\\subseteq Q_B\\subseteq\\operatorname{cl}O'\\cap M\\subseteq U$。よって $x\\in\\operatorname{int}_MQ_B\\subseteq Q_B\\subseteq U$。\n**C. (2) の証明。**\n11. (b')⇒(a') は [C-R29-03](1)。\n12. (a')⇒(b')：$p\\in A_H(Y)$ の証人（開集合の CP 族で、全ての元の閉包が $p$ を含み、$p$ の近傍を細分するもの）を $\\mathcal W$ とし、$\\mathcal B_0:=\\mathcal W$、$k\\ge1$ で $\\mathcal B_k:=\\emptyset$ とする。[C-R29-02](3) の段付け $\\nu$ をとり、A の $G'$ と $\\mathcal Q:=\\{Q_W:W\\in\\mathcal W\\}$ を考える。$p\\in\\operatorname{cl}W\\cap M=Q_W\\subseteq M$。被覆条件と CP 性は段 6、7。$p$ の開近傍 $U$ に対し、正則性から $p\\in O'\\subseteq\\operatorname{cl}O'\\subseteq U$ をとり、$W\\subseteq O'$ となる $W\\in\\mathcal W$ をとると、$Q_W\\subseteq\\operatorname{cl}O'\\subseteq U$。∎\n【補足】(1) の (a)⇒(b) の骨格は横断検証者の案による。監査役が全ての段を確かめ、CP 性（段 7）、準基になること（段 10）、点ごとの形 (2) の証明（段 11、12）を補った。",
+      "unverified_premises": [
+        "横断検証者の草稿（rounds/R29/verdicts/cross.json の combination_opportunities の 1 件目）に基づく。独立の検証は受けていない。",
+        "(2) の (a')⇒(b') は、横断検証では「同じ議論になる見込み」とだけ書かれていた部分で、証明は監査役が書いた。",
+        "同じラウンドの候補 C-R29-02、C-R29-03（登録時に ID を置き換える）"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["closure", "IsOpen", "Set.iUnion", "T3Space（正則性）", "DiscreteTopology は不要（孤立点は IsOpen {i} で書く）"],
+        "difficulty": "M",
+        "split": "(a) $G'$ が (G1)〜(G3) を満たすこと、(b) 被覆 $Q_B\\subseteq\\operatorname{cl}T_{G',\\nu}(Q_B)$、(c) $\\{Q_B\\}$ の CP 性と準基性、(d) 同値のまとめ。(a) と (b) は一般の CP 開族の列についての補題として独立に書ける。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-06",
+      "source": "R29-P1/D-L5",
+      "statement": "$A_H(Z)$ は [L-0188] の定義（開集合の閉包保存（CP）族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a$ の任意の開近傍がある元を含むものがある点 $a\\in Z$ の全体）とし、$K_H(Z):=Z\\setminus A_H(Z)$ とする。$Y$ を $M_3$ 空間（`SPEC.md` §2.6）、$I$ を孤立点の全体、$E\\subseteq I$ を任意の部分集合（空を許す）とし、$Z:=\\operatorname{cl}E$、$F:=Z\\setminus E$ に部分空間位相を入れる。このとき次が成り立つ。\n(1) $F$ は $Y$ の閉集合で、$F\\subseteq Y\\setminus I$。\n(2) $A_H(Z)\\subseteq A_H(Y)$。\n(3) $A_H(F)\\subseteq A_H(Y)$。\n(4) $p\\in K_H(Y)\\cap\\operatorname{cl}E$ ならば、$p\\in F$ かつ $p\\in K_H(F)$。",
+      "hypotheses": ["$Y$ は $M_3$ 空間。", "$E$ は $Y$ の孤立点からなる任意の集合。"],
+      "depends_on": ["L-0005", "L-0188", "L-0291", "L-0321"],
+      "proof": "1. （(1)）$E$ は開な一点集合の和なので開で、$F=Z\\cap(Y\\setminus E)$ は閉である。$\\operatorname{cl}E$ に属する $I$ の点は、孤立点なので $E$ に属する。よって $F\\cap I=\\emptyset$。\n2. （(2) の準備）$p\\in A_H(Z)$ とし、証人を $\\mathcal W$（$Z$ の開集合の CP 族）とする。$W\\in\\mathcal W$ に対し $W':=W\\cap E$ とおく。$W'\\subseteq I$ なので $W'$ は $Y$ で開である。\n3. $\\operatorname{cl}_YW'=\\operatorname{cl}_ZW$ である。$x\\in W$ と $Z$ での $x$ の開近傍 $N$ に対し、$N\\cap W$ は $Z$ の空でない開集合で、$E$ は $Z$ で稠密なので、$N\\cap W\\cap E\\ne\\emptyset$。よって $W\\subseteq\\operatorname{cl}_ZW'$ で、$\\operatorname{cl}_ZW'=\\operatorname{cl}_ZW$。$Z$ は $Y$ で閉なので、$Z$ の部分集合の閉包は $Y$ と $Z$ で一致する。\n4. $\\{W':W\\in\\mathcal W\\}$ は $Y$ で CP である。部分族の各元に $W$ を 1 つずつ選んで $\\mathcal S\\subseteq\\mathcal W$ とすると、$\\operatorname{cl}_Y\\bigcup_{\\mathcal S}W'\\subseteq\\operatorname{cl}_Z\\bigcup\\mathcal S=\\bigcup_{\\mathcal S}\\operatorname{cl}_ZW=\\bigcup_{\\mathcal S}\\operatorname{cl}_YW'$。\n5. $p\\in\\operatorname{cl}_ZW=\\operatorname{cl}_YW'$。$Y$ での $p$ の開近傍 $U$ に対し、$W\\subseteq U\\cap Z$ となる $W\\in\\mathcal W$ があり、$W'\\subseteq U$。よって $\\{W'\\}$ は $p\\in A_H(Y)$ の証人で、(2) が示された。\n6. （(3)）$F=\\emptyset$ なら自明である。$F\\ne\\emptyset$ とする。$Z$ は $M_3$（[L-0005]）、$F$ は $Z$ の空でない閉集合で、$Z\\setminus F=E$ の点は $Z$ の孤立点である。[L-0291] より、$r|_F=\\mathrm{id}$ となる連続写像 $r:Z\\to F$ がある。[L-0321]（$Y:=Z$、$M:=F$）より $A_H(F)\\subseteq A_H(Z)$。(2) と合わせて (3)。\n7. （(4)）$E$ の点 $d$ は、CP 開族 $\\{\\{d\\}\\}$ により $A_H(Y)$ に属する。$p\\in K_H(Y)$ なので $p\\notin E$、よって $p\\in\\operatorname{cl}E\\setminus E=F$。(3) より $p\\notin A_H(F)$、すなわち $p\\in K_H(F)$。∎\n【補足】段 7 の「$p\\notin E$、よって $p\\in F$」は、草稿に抜けていた理由で、個別判定の指摘に従って補った。",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0322",
+        "relation": "より強い",
+        "proposal": "[L-0322] は、(P) が成り立たない $(O,p)$ と $O$ の閉離散集合 $D$ について $p\\in K_H(\\operatorname{cl}D\\setminus D)$ を言う。本候補は (P) を仮定に使わず、任意の $E\\subseteq I$ と $K_H(Y)$ の点を扱う。仮定の形が違い、一方が他方をそのまま含むわけではないので、別に登録し、相互に参照を付ける。$E=I$ の場合の (3) は [L-0291] と [L-0321] から直ちに出る。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["closure", "Dense", "部分型の位相（Subtype）", "IsOpen {x}"],
+        "difficulty": "M",
+        "split": "(1)(2) は台帳の未着手の補題に依存しないので、先に形式化できる。(3)(4) は L-0291（未着手）に依存する。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-07",
+      "source": "R29-P1/D-L6",
+      "statement": "$A_H(Y)$ は [L-0188] の定義（開集合の閉包保存族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a$ の任意の開近傍がある元を含むものがある点 $a$ の全体）とする。$Y$ を $M_3$ 空間（`SPEC.md` §2.6）、$I$ を孤立点の全体とする。$A\\subseteq Y$ に対し $\\delta(A):=A\\cup\\{p\\in Y:\\exists E\\subseteq A,\\ p\\in\\operatorname{cl}E\\subseteq E\\cup\\{p\\}\\}$ とおき、$A_0:=I$、$A_{\\alpha+1}:=\\delta(A_\\alpha)$、極限順序数 $\\lambda$ で $A_\\lambda:=\\bigcup_{\\alpha<\\lambda}A_\\alpha$ と定める。このとき次が成り立つ。\n(1) 全ての順序数 $\\alpha$ で $A_\\alpha\\subseteq A_H(Y)$。\n(2) ある順序数 $\\alpha$ で $A_\\alpha=Y$ ならば、$Y$ は $M_1$ 空間である。",
+      "hypotheses": ["$Y$ は $M_3$ 空間。", "(2) では、ある順序数 $\\alpha$ で $A_\\alpha=Y$。"],
+      "depends_on": ["L-0188", "L-0254", "L-0281"],
+      "proof": "1. $A\\subseteq A_H(Y)$ ならば $\\delta(A)\\subseteq A_H(Y)$ である。$p\\in\\delta(A)\\setminus A$ とし、$E\\subseteq A$ を $p\\in\\operatorname{cl}E\\subseteq E\\cup\\{p\\}$ となるものとする。$p\\notin A$ より $p\\notin E$ なので、$K:=\\operatorname{cl}E=E\\cup\\{p\\}$ は閉で、$K\\setminus\\{p\\}=E\\subseteq A_H(Y)$、$p\\in\\operatorname{cl}E=\\operatorname{cl}(K\\setminus\\{p\\})$。[L-0254](3) より $p\\in A_H(Y)$。\n2. $d\\in I$ は、閉包保存な開族 $\\{\\{d\\}\\}$ により $A_H(Y)$ に属する。よって $A_0\\subseteq A_H(Y)$（$I=\\emptyset$ なら自明）。\n3. 超限帰納法による。後続段は段 1、極限段は和をとるだけである。よって (1) が成り立つ。\n4. $A_\\alpha=Y$ なら (1) より $A_H(Y)=Y$ で、[L-0281](1) より $Y$ は $M_1$ である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0254",
+        "relation": "より弱い",
+        "proposal": "[L-0254](3) の超限反復による系である。草稿の D-L6 の (1)（$\\delta(A_H(Y))=A_H(Y)$）は [L-0254](3) の言い換え、(3) はその対偶で、点列の部分は [L-0184](4)（$A_H$ は列閉）に含まれるので、候補にしていない。[L-0338] は $K_H$ の側の点列的導集合の反復で、別の主張である。登録の優先度は低く、[L-0254] の系として注記に回してもよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["Ordinal の超限再帰", "または OrderHom.lfp（要確認）"],
+        "difficulty": "S",
+        "split": "順序数を避けるなら、「$I$ を含み $\\delta$ で閉じた最小の集合は $A_H(Y)$ に含まれる」という別の主張にする。元の主張とは別のものとして扱うこと。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-11",
+      "source": "R29-P2/D-L1",
+      "statement": "位相空間は `Type 0` のものとする。$\\mu$-空間とは [L-0069] の定義（高々可算個のパラコンパクトな $F_\\sigma$-距離化可能空間の積に位相埋め込みできる空間）による。次の命題を考える。\n(T) 全ての $M_1$ 空間は $\\mu$-空間である。\n(T3) 全ての $M_3$ 空間は $\\mu$-空間である。\n(H84) $M_3$ かつ $\\mu$ である空間は全て $M_1$ 空間である。\nこのとき次が成り立つ。\n(1) $\\mu$-空間の任意の部分空間は $\\mu$-空間である。\n(2) (T)⇔(T3)。\n(3) (H84) を仮定すれば、(T) から「全ての $M_3$ 空間は $M_1$ 空間である」（`SPEC.md` §1 の肯定命題）が出る。\n（(T)、(T3)、(H84) の真偽は主張しない。）",
+      "hypotheses": [
+        "(1)(2) に仮定はない。",
+        "(3) だけで (H84)「$M_3$ かつ $\\mu$ である空間は全て $M_1$ 空間である」を仮定する。(H84) は台帳の補題ではない。出典：[文献: Mizokami 1984, Topology Appl. 17][要確認]。原論文は未読（literature/requests/Q-0028.md の二次報告による）。"
+      ],
+      "depends_on": ["L-0006", "L-0069", "L-0108", "L-0146"],
+      "proof": "1. （(1)）$e:Y\\to\\prod_{j\\in J}W_j$ が位相埋め込みで $A\\subseteq Y$ なら、$e|_A$ も位相埋め込みである [標準: 埋め込みの制限は埋め込み]。$J$ と $W_j$ は変わらないので、$A$ は $\\mu$-空間である。\n2. （(2) の ⇒）$X$ を $M_3$ 空間とする。[L-0146] より $X$ は $M_2$ 空間なので、[L-0108] より、$M_1$ 空間 $Z$ と、$X$ から $Z$ の閉部分空間への同相写像がある。(T) より $Z$ は $\\mu$-空間で、(1) よりその部分空間も $\\mu$-空間である。同相写像と埋め込みの合成は埋め込みなので、$X$ は $\\mu$-空間である。\n3. （(2) の ⇐）$M_1$ 空間は [L-0006] より $M_3$ 空間なので、(T3) より $\\mu$-空間である。\n4. （(3)）$X$ を $M_3$ 空間とする。(T) と (2) より $X$ は $\\mu$-空間で、(H84) より $X$ は $M_1$ 空間である。∎\n【補足】草稿は $Z$ を [L-0171] と [L-0186] から作っていた。横断検証の指摘に従い、[L-0146] と [L-0108] からの短い証明に取り替えた。$X=\\emptyset$ のとき $Z=\\emptyset$ で問題ない。",
+      "unverified_premises": [
+        "(H84)：Mizokami 1984, Topology Appl. 17。原論文は未読。(3) の仮定としてだけ使う。"
+      ],
+      "overlap": {
+        "with": "L-0108",
+        "relation": "より弱い",
+        "proposal": "関係の語は最も近いものを選んだだけである。「$M_3$ 空間は $M_1$ 空間の閉部分空間と同相」という部分は [L-0146]＋[L-0108] から直ちに出るので、主張に入れていない。新しいのは (T)⇔(T3) と $\\mu$ の遺伝性の記録である。同じ同値は literature/requests/Q-0029.md (2a) に文献の報告があり、新規性は主張しない。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["Topology.IsEmbedding（名前は要確認）", "ParacompactSpace", "Countable"],
+        "difficulty": "S",
+        "split": "μ-空間の定義を Lean で書く必要がある。(1) と (2) を分けてもよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-12",
+      "source": "R29-P2/D-L2",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とする。$X$ を位相空間（分離公理は仮定しない。空を許す）、$\\mathcal A\\subseteq\\mathcal P(X)$（空族を許す）とし、型写像を $\\tau_{\\mathcal A}(x):=\\{A\\in\\mathcal A:x\\in A\\}$ と定める。集合族が離散とは、各点に、その族の高々 1 個の元としか交わらない開近傍があることをいう。$\\mathcal A$ が **mosaical** とは、$X$ の閉集合による被覆 $\\mathcal F=\\bigcup_{k\\in\\mathbb N}\\mathcal F_k$ で、各 $\\mathcal F_k$ が離散であり、各 $F\\in\\mathcal F$ の上で $\\tau_{\\mathcal A}$ が定数であるものが存在することをいう。$\\mathcal A$ が **$\\sigma$-mosaical** とは、$\\mathcal A=\\bigcup_{n\\in\\mathbb N}\\mathcal A_n$ で各 $\\mathcal A_n$ が mosaical と表せることをいう。このとき次が成り立つ。\n(1) $\\mathcal A$ が mosaical であることは、閉集合の列 $(C_k)_{k\\in\\mathbb N}$ で $X=\\bigcup_kC_k$ となり、各 $k$ で $\\tau_{\\mathcal A}|_{C_k}$ が $C_k$ の部分空間位相について局所定数であるものが存在することと同値である。\n(2) $\\tau_{\\mathcal A}$ の値が高々可算個で、各等位集合が $X$ の $F_\\sigma$ 集合ならば、$\\mathcal A$ は mosaical である。\n(3) mosaical な族の部分族は mosaical で、$\\sigma$-mosaical な族の部分族は $\\sigma$-mosaical である。\n(4) 同相写像 $h:X\\to X'$ について、$\\mathcal A$ が mosaical（$\\sigma$-mosaical）ならば、$\\{h(A):A\\in\\mathcal A\\}$ も $X'$ で mosaical（$\\sigma$-mosaical）である。",
+      "hypotheses": ["(1)(3)(4) に仮定はない。(2) では、型写像の値が高々可算個で、等位集合が全て $F_\\sigma$ であることを仮定する。"],
+      "depends_on": [],
+      "proof": "1. （(1) の ⇒）$\\mathcal F=\\bigcup_k\\mathcal F_k$ を定義の閉被覆とし、$C_k:=\\bigcup\\mathcal F_k$ とおく。離散族は局所有限なので、$C_k$ は閉である [標準: 局所有限な閉集合族の和は閉]。$\\bigcup_kC_k=X$。$x\\in C_k$ とし、$\\mathcal F_k$ の高々 1 個の元としか交わらない $x$ の開近傍 $O$ をとる。$x$ は $\\mathcal F_k$ のある元 $F_0$ に属するので、$O$ と交わる元は $F_0$ だけで、$O\\cap C_k\\subseteq F_0$。$\\tau_{\\mathcal A}$ は $F_0$ の上で定数である。\n2. （(1) の ⇐）$\\mathcal F_k$ を、$C_k\\cap\\tau_{\\mathcal A}^{-1}(t)$ の形の空でない集合の全体とする。局所定数性から、各元は $C_k$ で相対開である。$C_k$ の中での補集合は他の元の和なので相対開で、各元は $C_k$ で相対閉、$C_k$ が閉なので $X$ で閉である。離散性：$x\\notin C_k$ なら、開近傍 $X\\setminus C_k$ はどの元とも交わらない。$x\\in C_k$ なら、$\\tau_{\\mathcal A}$ が $O\\cap C_k$ の上で定数となる開近傍 $O$ は、$x$ を含む元としか交わらない。$\\bigcup_k\\mathcal F_k$ は $X$ を覆い、各元の上で $\\tau_{\\mathcal A}$ は定数である。\n3. （(2)）値を $t_i$（$i$ は高々可算集合を動く）とし、$\\tau_{\\mathcal A}^{-1}(t_i)=\\bigcup_{j\\in\\mathbb N}E_{i,j}$（$E_{i,j}$ は閉）と書く。1 元の族 $\\{E_{i,j}\\}$ は離散で、これらは高々可算個ある。足りない添字には空族を置けば、定義の閉被覆になる。各 $E_{i,j}$ の上で $\\tau_{\\mathcal A}$ は定数である。\n4. （(3)）$\\mathcal A'\\subseteq\\mathcal A$ なら $\\tau_{\\mathcal A'}(x)=\\tau_{\\mathcal A}(x)\\cap\\mathcal A'$ なので、$\\tau_{\\mathcal A}$ が定数の集合の上で $\\tau_{\\mathcal A'}$ も定数である。同じ閉被覆が使える。$\\sigma$ の場合は、$\\mathcal A'\\cap\\mathcal A_n$ に使う。\n5. （(4)）$h$ は閉集合を閉集合に、離散族を離散族に、被覆を被覆に移し、$h(x)\\in h(A)\\iff x\\in A$ なので、型写像が定数である集合を同じ性質の集合に移す。$\\sigma$ の場合は各層に使う。∎",
+      "unverified_premises": [
+        "ここでの mosaical の定義は、literature/requests/Q-0028.md に転記された定義（族が誘導する分割を $\\sigma$-離散閉被覆が細分する）と同じ内容である。$\\sigma$-mosaical の明文の定義は Q-0028 になく、「mosaical な族の可算和」と読んだ。原論文は未読。主張は上の定義についてのもので、証明には影響しない。"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["LocallyFinite", "LocallyFinite.isClosed_iUnion（要確認）", "IsLocallyConstant", "Homeomorph"],
+        "difficulty": "S",
+        "split": "(1) と (2)〜(4) に分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-13",
+      "source": "R29-P2/D-L5",
+      "statement": "mosaical、$\\sigma$-mosaical は [C-R29-12] の定義による。すなわち、位相空間 $X$ の部分集合族 $\\mathcal A$ が mosaical とは、$X$ の $\\sigma$-離散な閉被覆で、その各元の上で $x\\mapsto\\{A\\in\\mathcal A:x\\in A\\}$ が定数となるものがあることをいい、$\\sigma$-mosaical とは mosaical な族の可算和であることをいう。$\\operatorname{Bd}_Y(S):=\\operatorname{cl}_YS\\setminus\\operatorname{int}_YS$ とする。Baire 空間とは、可算個の稠密開集合の共通部分が常に稠密である空間をいう（空空間を許す）。$X$ を任意の位相空間、$\\mathcal A=\\bigcup_{n\\in\\mathbb N}\\mathcal A_n$ を $X$ の部分集合族で各 $\\mathcal A_n$ が mosaical であるもの、$Y$ を Baire 空間、$\\Phi:Y\\to X$ を連続写像とする。このとき、各 $n$ で $\\bigcup_{A\\in\\mathcal A_n}\\operatorname{Bd}_Y\\Phi^{-1}(A)$ は $Y$ で疎（閉包の内部が空）であり、$\\bigcup_{A\\in\\mathcal A}\\operatorname{Bd}_Y\\Phi^{-1}(A)$ は $Y$ で痩せている（疎な集合の可算和に含まれる）。（$\\mathcal A$ の元が開集合であることは仮定しない。）",
+      "hypotheses": ["$\\mathcal A$ は $\\sigma$-mosaical（層 $\\mathcal A_n$ を固定する）。", "$Y$ は Baire 空間、$\\Phi:Y\\to X$ は連続。"],
+      "depends_on": ["C-R29-12"],
+      "proof": "1. $n$ を固定し、$\\tau_n(x):=\\{A\\in\\mathcal A_n:x\\in A\\}$ とおく。[C-R29-12](1) より、閉集合の列 $(C_k)_k$ で $X=\\bigcup_kC_k$、各 $\\tau_n|_{C_k}$ が局所定数であるものがある。\n2. $O_n:=\\bigcup_k\\operatorname{int}_Y\\Phi^{-1}(C_k)$ は $Y$ の稠密開集合である。$V\\subseteq Y$ を空でない開集合とする。$V$ は Baire 空間で [標準: Baire 空間の開部分空間は Baire]、$V=\\bigcup_k(V\\cap\\Phi^{-1}(C_k))$ は相対閉集合の可算和なので、ある $k$ で $V\\cap\\Phi^{-1}(C_k)$ が空でない開集合 $V'\\subseteq V$ を含む。$V'\\subseteq\\operatorname{int}_Y\\Phi^{-1}(C_k)$ なので $V\\cap O_n\\ne\\emptyset$。\n3. $y\\in\\operatorname{int}_Y\\Phi^{-1}(C_k)$ とする。$\\tau_n$ が $O\\cap C_k$ の上で定数となる $\\Phi(y)$ の開近傍 $O$ をとり、$N:=\\Phi^{-1}(O)\\cap\\operatorname{int}_Y\\Phi^{-1}(C_k)$ とおく。$N$ は $y$ の開近傍で、$y'\\in N$ なら $\\Phi(y')\\in O\\cap C_k$ より $\\tau_n(\\Phi(y'))=\\tau_n(\\Phi(y))$。よって各 $A\\in\\mathcal A_n$ について、$N\\subseteq\\Phi^{-1}(A)$ または $N\\cap\\Phi^{-1}(A)=\\emptyset$ で、どちらの場合も $y\\notin\\operatorname{Bd}_Y\\Phi^{-1}(A)$。\n4. 段 3 より $\\bigcup_{A\\in\\mathcal A_n}\\operatorname{Bd}_Y\\Phi^{-1}(A)\\subseteq Y\\setminus O_n$。右辺は閉集合で、段 2 より内部が空である。よって左辺は疎で、$n$ について和をとれば痩せている。∎",
+      "unverified_premises": ["同じラウンドの候補 C-R29-12（登録時に ID を置き換える）"],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["BaireSpace", "IsMeagre", "IsNowhereDense", "frontier", "nonempty_interior_of_iUnion_of_closed（要確認）"],
+        "difficulty": "S",
+        "split": "段 2（稠密開集合）と段 3（局所定数性）に分けられる。宣言名は使う前に検索で確かめる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-14",
+      "source": "R29-P2/D-L6",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$X=C_k(\\mathbb P,\\mathbb R)$ とし、$K_b$、$T_b$、$z_s$、$W_b$、$\\mathbb B$（非減少列の全体）は [L-0268] の定義による。$x\\ne y$ なら $\\rho(x,y):=2^{-\\min\\{i:x(i)\\ne y(i)\\}}$、$\\rho(x,x):=0$ とし、$x\\in\\mathbb P$ に対し $g_x(y):=1-\\tfrac12\\rho(x,y)$ とおく。$D=\\{d_0,d_1,\\dots\\}$ と $J=\\{(n,b)\\in\\mathbb N\\times\\mathbb B:d_0,\\dots,d_n\\in K_b\\}$ は [L-0269] の証明の番号づけと添字集合とし、$\\mathcal U:=\\{2^{-n}W_b:(n,b)\\in J\\}$ とする。$\\sigma$-mosaical は [C-R29-12] の定義（mosaical な族の可算和。mosaical とは、$\\sigma$-離散な閉被覆で、その各元の上で「点を含む元の全体」が一定になるものがあること）による。このとき次が成り立つ。\n(1) $x\\mapsto g_x$ は $\\mathbb P$ から $X$ への連続写像である。\n(2) 全ての $x\\in\\mathbb P$、$b\\in\\mathbb B$ で、$g_x\\in W_b\\iff x\\notin K_b$。\n(3) $\\mathbb B'\\subseteq\\mathbb B$ で $\\bigcup_{b\\in\\mathbb B'}K_b$ が $\\mathbb P$ で痩せていないならば、$\\{W_b:b\\in\\mathbb B'\\}$ は $\\sigma$-mosaical でない。\n(4) $\\{W_b:b\\in\\mathbb B\\}$ は $\\sigma$-mosaical でない。\n(5) $\\mathcal U$ は $\\sigma$-mosaical でなく、空でない任意の $D'\\subseteq X$ について $\\{d+U:d\\in D',\\ U\\in\\mathcal U\\}$ も $\\sigma$-mosaical でない。\n（$X$ が $\\mu$-空間かどうかは主張しない。）",
+      "hypotheses": ["具体的な空間と族についての主張で、ほかの仮定はない。"],
+      "depends_on": ["C-R29-12", "C-R29-13", "L-0039", "L-0047", "L-0268", "L-0269"],
+      "proof": "$\\Phi(x):=g_x$ とおく。$\\rho$ は $\\mathbb P$ の積位相を定める超距離で、$\\rho\\le1$ である [標準: Baire 空間の標準超距離]。\n1. （(1)）$g_x$ は連続で、値は $[\\tfrac12,1]$ にある。三角不等式より $|g_x(y)-g_{x'}(y)|\\le\\tfrac12\\rho(x,x')$ なので、$\\rho(x,x')<2\\varepsilon$ なら、全てのコンパクト集合 $K$ で $g_{x'}\\in B(g_x;K,\\varepsilon)$。\n2. （(2)：状態）[L-0268] の $L_s^k$ に属するには、ある点で絶対値が $\\tfrac12$ 未満でなければならない。$|g_x|\\ge\\tfrac12$ なので、どの $s,k$ でも $g_x\\notin L_s^k$。よって $\\kappa_{g_x}\\equiv0$ で、閾値は常に $\\theta_0=1$。これは $D_s$ の番号づけによらない。\n3. （(2)：条件）$0<g_x(y)\\le1$ で、$g_x(y)<1\\iff y\\ne x$。よって (W1) は「全ての $s\\in T_b$ で $z_s\\ne x$」、(W2) は「全ての $y\\in K_b$ で $y\\ne x$」、すなわち $x\\notin K_b$ と同値である。$x\\notin K_b$ なら (W2) が成り立ち、$s\\in T_b$ なら $z_s\\in K_b$（[L-0268] の証明 A）なので (W1) も成り立つ。$x\\in K_b$ なら (W2) が破れる。よって (2)。\n4. （(3)）(2) より $\\Phi^{-1}(W_b)=\\mathbb P\\setminus K_b$。$K_b$ はコンパクトで、空でない開集合はコンパクトでない閉集合 $[u]\\cong\\mathbb P$ を含むので、$K_b$ の内部は空である。よって $\\mathbb P\\setminus K_b$ は稠密開集合で、$\\operatorname{Bd}_{\\mathbb P}\\Phi^{-1}(W_b)=K_b$。$\\mathbb P$ は完備距離化可能なので Baire 空間である [標準: Baire の範疇定理]。$\\{W_b:b\\in\\mathbb B'\\}$ が $\\sigma$-mosaical なら、[C-R29-13] より $\\bigcup_{b\\in\\mathbb B'}K_b$ は痩せていて、仮定に反する。\n5. （(4)）$x\\in\\mathbb P$ に対し $b(i):=\\max_{j\\le i}x(j)$ とおくと、$b\\in\\mathbb B$、$x\\in K_b$。よって $\\bigcup_{b\\in\\mathbb B}K_b=\\mathbb P$ で、これは痩せていない。(3) を使う。\n6. （(5)）$\\mathbb B'_0:=\\{b\\in\\mathbb B:d_0\\in K_b\\}$ とおく。$x\\in\\mathbb P$ に対し $b(i):=\\max_{j\\le i}\\max(x(j),d_0(j))$ とおくと、$b\\in\\mathbb B'_0$、$x\\in K_b$。よって $\\bigcup_{b\\in\\mathbb B'_0}K_b=\\mathbb P$ で、(3) より $\\{W_b:b\\in\\mathbb B'_0\\}$ は $\\sigma$-mosaical でない。$n=0$ の層なので、これは $\\mathcal U$ の部分族である。[C-R29-12](3) より $\\mathcal U$ は $\\sigma$-mosaical でない。$d\\in D'$ をとると、平行移動 $h\\mapsto d+h$ は $X$ の自己同相なので、[C-R29-12](4) より $\\{d+U:U\\in\\mathcal U\\}$ は $\\sigma$-mosaical でない。これは問題の族の部分族なので、再び [C-R29-12](3) より結論が出る。∎\n【補足】草稿の (4) は全ての層 $n$ を扱っていたが、$n=0$ の層だけで足りるので短くした。",
+      "unverified_premises": ["同じラウンドの候補 C-R29-12、C-R29-13（登録時に ID を置き換える）"],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["ContinuousMap（コンパクト開位相）", "PiNat.dist（要確認）", "IsMeagre", "BaireSpace"],
+        "difficulty": "L",
+        "split": "(a) $\\kappa_{g_x}\\equiv0$ と (2)、(b) $K_b$ の内部が空であること、(c) (3)〜(5) の導出。L-0268 が未着手なので、その定義を先に Lean で書く必要がある。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-15",
+      "source": "R29-P2/D-L7",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$X=C_k(\\mathbb P,\\mathbb R)$ とし、$K_b$、$T_b$、$W_b$、$\\mathbb B$ は [L-0268] の定義による。$x\\ne y$ なら $\\rho(x,y):=2^{-\\min\\{i:x(i)\\ne y(i)\\}}$、$\\rho(x,x):=0$ とし、$g_x(y):=1-\\tfrac12\\rho(x,y)$ とおく。$x|_m$ は長さ $m$ の始切片、$[x|_m]$ はそれを始切片に持つ $\\mathbb P$ の点の全体とする。このとき次が成り立つ。\n(1) 全ての $f\\in X$ に対し、有限集合 $F_f\\subseteq\\mathbb N^{<\\mathbb N}$ で $\\{b\\in\\mathbb B:f\\in\\operatorname{cl}W_b\\}=\\{b\\in\\mathbb B:T_b\\cap F_f=\\emptyset\\}$ となるものがある。したがって、$f\\mapsto\\{b\\in\\mathbb B:f\\in\\operatorname{cl}W_b\\}$ の値は高々可算個である。\n(2) 全ての $x\\in\\mathbb P$、$b\\in\\mathbb B$ で $g_x\\in\\operatorname{cl}W_b$ であり、$g_x\\in\\operatorname{cl}W_b\\setminus W_b\\iff x\\in K_b$。\n(3) 全ての $x\\in\\mathbb P$、$m\\in\\mathbb N$ に対し、$x'\\in[x|_m]$ と $b\\in\\mathbb B$ で、$x\\in K_b$ かつ $x'\\notin K_b$ となるものがある（写像 $x\\mapsto\\{b\\in\\mathbb B:g_x\\in\\operatorname{cl}W_b\\setminus W_b\\}$ はどの点でも局所定数でない）。\n(4) $\\{\\operatorname{cl}W_b\\setminus W_b:b\\in\\mathbb B\\}$ は [C-R29-12] の意味で $\\sigma$-mosaical でない。",
+      "hypotheses": ["具体的な空間と族についての主張で、ほかの仮定はない。"],
+      "depends_on": ["C-R29-13", "C-R29-14", "L-0267", "L-0268"],
+      "proof": "[L-0268] の証明の記号 $\\mathrm{Bad}(f)$、$N_s^k$、$\\bar\\kappa_f$、$V_s$、$\\theta_k$、$\\eta_k$ を使う。\n1. （(1)：言い換え）$s\\in T_b\\cap\\mathrm{Bad}(f)$ なら、[L-0268] の段 7、9 より $V_s$ は $f$ の開近傍で $V_s\\cap W_b=\\emptyset$ なので、$f\\notin\\operatorname{cl}W_b$。$T_b\\cap\\mathrm{Bad}(f)=\\emptyset$ なら、[L-0268] の E より $f\\in\\operatorname{cl}W_b$。よって $f\\in\\operatorname{cl}W_b\\iff T_b\\cap\\mathrm{Bad}(f)=\\emptyset$。\n2. （(1)：有限化）[L-0268] の段 25 より $\\mathrm{Bad}(f)$ は [L-0267] の条件 (∗) を満たすので、有限集合 $F_f\\subseteq\\mathrm{Bad}(f)$ で、全ての $b\\in\\mathbb B$ について $T_b\\cap\\mathrm{Bad}(f)\\ne\\emptyset\\Rightarrow T_b\\cap F_f\\ne\\emptyset$ となるものがある。逆は $F_f\\subseteq\\mathrm{Bad}(f)$ から出る。段 1 と合わせて等式が出る。可算集合 $\\mathbb N^{<\\mathbb N}$ の有限部分集合は可算個なので、値は高々可算個である。\n3. （(2)）$0<g_x\\le1<\\tfrac32\\le\\eta_k$ なので、ある点で $|g_x|>\\eta_k$ となることを求める $N_s^k$ に、$g_x$ は属さない。よって $\\bar\\kappa_{g_x}(s)=|s|$ で、$|g_x(z_s)|\\le1\\le\\theta_{|s|}$ より $\\mathrm{Bad}(g_x)=\\emptyset$。段 1 より、全ての $b$ で $g_x\\in\\operatorname{cl}W_b$。[C-R29-14](2) より $g_x\\notin W_b\\iff x\\in K_b$ なので、後半が出る。\n4. （(3)）$b(i):=\\max_{j\\le i}x(j)$ とおくと $b\\in\\mathbb B$、$x\\in K_b$。$x'$ を、$i<m$ で $x'(i)=x(i)$、$x'(m)=b(m)+1$、$i>m$ で $x'(i)=0$ とすると、$x'\\in[x|_m]$ で $x'\\notin K_b$。括弧内は (2) による言い換えである。\n5. （(4)）$\\Phi(x):=g_x$ は連続（[C-R29-14](1)）で、(2) より $\\Phi^{-1}(\\operatorname{cl}W_b\\setminus W_b)=K_b$。$K_b$ は閉で内部が空（[C-R29-14] の証明の段 4）なので $\\operatorname{Bd}_{\\mathbb P}K_b=K_b$。$\\bigcup_{b\\in\\mathbb B}K_b=\\mathbb P$（同段 5）は、Baire 空間 $\\mathbb P$ で痩せていない。よって [C-R29-13] より、この族は $\\sigma$-mosaical でない。∎\n【補足】(4) は草稿の「行き詰まった箇所」3 の主張で、証明は個別判定が示した直接の確認法によって書いた。",
+      "unverified_premises": ["同じラウンドの候補 C-R29-12、C-R29-13、C-R29-14（登録時に ID を置き換える）"],
+      "overlap": {
+        "with": "L-0050",
+        "relation": "より弱い",
+        "proposal": "草稿の D-L7(1) にあった「$\\{\\operatorname{cl}W_b\\}$ は mosaical」は、[L-0268](2) の CP 性と [L-0050] の 3（$F\\cap B\\ne\\emptyset\\Rightarrow F\\subseteq B$）から直ちに出るので、候補から外した。新しいのは、型が高々可算個であること (1) と、境界の側の (2)〜(4) である。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["Set.Finite", "Countable", "closure", "ContinuousMap"],
+        "difficulty": "L",
+        "split": "(1) は L-0268 の C、E、F の部分と L-0267（形式検証済み）だけに依存する。(2)(3) と (4) は C-R29-14 の後に回す。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-16",
+      "source": "R29-P2/D-L4",
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$、$X=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）とする。位相空間が完全不連結とは、空でない連結部分集合が全て 1 点であることをいう。$M_0$ 空間とは、clopen 集合からなる $\\sigma$-閉包保存開基を持つ $T_3$ 空間をいう。このとき次が成り立つ。\n(1) $A$ が完全不連結空間、$B$ が第一可算空間ならば、$X$ は積空間 $A\\times B$ に位相埋め込みできない。\n(2) $\\{A_i\\}_{i\\in S}$ が $M_0$ 空間の任意の族（$S$ は任意の集合）、$B$ が第一可算空間ならば、$X$ は $(\\prod_{i\\in S}A_i)\\times B$ に位相埋め込みできない。",
+      "hypotheses": ["(1) では $A$ は完全不連結、$B$ は第一可算。", "(2) では各 $A_i$ は $M_0$ 空間、$B$ は第一可算。"],
+      "depends_on": ["L-0047"],
+      "proof": "1. $X$ は連結である。$f\\in X$ に対し $t\\mapsto tf$（$t\\in[0,1]$）は連続である：$K$ がコンパクト、$\\varepsilon>0$ のとき、$|t'-t|\\cdot\\sup_K|f|<\\varepsilon$ なら $t'f\\in B(tf;K,\\varepsilon)$（$K=\\emptyset$ なら自明）。よって全ての $f$ は $\\mathbf 0$ と道で結ばれる。\n2. （(1)）$e:X\\to A\\times B$ が位相埋め込みだとする。$\\pi_A(e(X))$ は連結集合の連続像なので、1 点 $\\{a_0\\}$ である。よって $e(X)\\subseteq\\{a_0\\}\\times B\\cong B$ で、$X$ は第一可算空間の部分空間と同相になり、第一可算である。[L-0047](2) より $X$ は $\\mathbf 0$ で第一可算でないので、矛盾する。\n3. （(2)）$M_0$ 空間 $A_i$ は完全不連結である。$C\\subseteq A_i$ が異なる 2 点 $u,v$ を含むとする。$T_1$ 性と clopen 開基より、$u\\in H$、$v\\notin H$ となる clopen 集合 $H$ があり、$C\\cap H$ と $C\\setminus H$ が $C$ を分離するので、$C$ は連結でない。\n4. $\\prod_iA_i$ も完全不連結である。連結部分集合の各射影の像は連結で、1 点以下だからである（$S=\\emptyset$ なら積は 1 点）。(1) を $A:=\\prod_iA_i$ に使えば (2) が出る。∎\n【補足】草稿は $B$ を距離化可能とし、段 3・4 を書いていなかった。個別判定の指摘に従って、第一可算に弱め、理由を補った。強めた形は、まだ独立の検証を受けていない。",
+      "unverified_premises": ["$B$ を「距離化可能」から「第一可算」に弱めた形は、個別判定が提案したもので、独立の検証を受けていない（証明は上に書いた）。"],
+      "overlap": {
+        "with": "L-0174",
+        "relation": "より弱い",
+        "proposal": "関係の語は最も近いものを選んだだけである。[L-0174] は「$M_0$ 空間 × 第一可算 $M_3$ 空間」の部分空間が $M_1$ であることを言う。本候補は、$C_k(\\mathbb P,\\mathbb R)$（[L-0269] より $M_1$）がその型に入らないことを言う。非第一可算性は [L-0047](2) に既にあるので、草稿の証明し直しは使わなかった。[X-0124](ii) の型も含む。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["IsTotallyDisconnected", "TotallyDisconnectedSpace", "FirstCountableTopology", "ContinuousMap", "IsPreconnected.image"],
+        "difficulty": "M",
+        "split": "(1) と (2) に分ける。非第一可算性は L-0047（未着手）に依存するので、その部分だけ先に形式化するとよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-17",
+      "source": "R29-P2/D-L3",
+      "statement": "$\\sigma$-mosaical は [C-R29-12] の定義（mosaical な族の可算和）、$\\mu$-空間は [L-0069] の定義による。次の (Ta) を仮定する。\n(Ta) 全ての $M_3$ 空間 $X$ について、$X$ が $\\mu$-空間であることと、$X$ が $\\sigma$-mosaical な開基を持つことは同値である。\nこのとき次が成り立つ。\n(1) $\\Gamma$ を、可分（高々可算な稠密集合を持つ）な Hausdorff 位相群で、$M_3$ 空間であるものとし、$e$ を単位元とする。$\\Gamma$ が $\\mu$-空間であることと、$e$ の開近傍からなる $\\sigma$-mosaical な族で $e$ の近傍基になるものが存在することは同値である。\n(2) $C_k(\\mathbb P,\\mathbb R)$（$\\mathbb P=\\mathbb N^{\\mathbb N}$、コンパクト開位相）が $\\mu$-空間であることと、$\\mathbf 0$ の開近傍からなる $\\sigma$-mosaical な族で $\\mathbf 0$ の近傍基になるものが存在することは同値である。\n（どちらの条件が成り立つかは主張しない。）",
+      "hypotheses": [
+        "(Ta)：$M_3$ 空間について、$\\mu$-空間 ⇔ $\\sigma$-mosaical な開基を持つ。台帳の補題ではない。出典：[文献: Tamano 1985, On characterizations of stratifiable μ-spaces, Math. Japon. 30, 743–752][要確認]。原論文は未読（literature/requests/Q-0028.md の二次報告による）。",
+        "(1) では $\\Gamma$ は可分な Hausdorff 位相群で、$M_3$ 空間である。"
+      ],
+      "depends_on": ["C-R29-12", "L-0039", "L-0047", "L-0069"],
+      "proof": "1. （(1) の ⇒）(Ta) より $\\sigma$-mosaical な開基 $\\mathcal B$ がある。$\\mathcal U:=\\{B\\in\\mathcal B:e\\in B\\}$ は [C-R29-12](3) より $\\sigma$-mosaical で、開基の定義から $e$ の近傍基である。\n2. （(1) の ⇐：族）$\\mathcal U=\\bigcup_n\\mathcal U_n$（各 $\\mathcal U_n$ は mosaical）を条件の族、$D'$ を高々可算な稠密集合とし、$\\mathcal B:=\\{dU:d\\in D',\\ U\\in\\mathcal U\\}=\\bigcup_{d,n}\\{dU:U\\in\\mathcal U_n\\}$ とおく。左移動は自己同相なので、[C-R29-12](4) より各 $\\{dU:U\\in\\mathcal U_n\\}$ は mosaical で、$\\mathcal B$ は開集合からなる $\\sigma$-mosaical な族である。\n3. （(1) の ⇐：開基）$x\\in O$、$O$ は開とする。$e$ の近傍 $W$ で $xW\\subseteq O$、$e$ の近傍 $V$ で $V^{-1}V\\subseteq W$、$U\\in\\mathcal U$ で $U\\subseteq V$ となるものをとる。$xU^{-1}$ は $x$ を含む開集合なので、$d\\in D'\\cap xU^{-1}$ がある。$d=xu^{-1}$（$u\\in U$）とすると $d^{-1}x=u\\in U$ で $x\\in dU$。また $dU\\subseteq xU^{-1}U\\subseteq xV^{-1}V\\subseteq xW\\subseteq O$。よって $\\mathcal B$ は開基で、(Ta) より $\\Gamma$ は $\\mu$-空間である。\n4. （(2)：位相群と $M_3$）$X:=C_k(\\mathbb P,\\mathbb R)$ は [L-0047](2) より $M_3$ かつ $T_3$（したがって Hausdorff）で、$B(f;K,\\varepsilon)$ が基本近傍系である。$B(f;K,\\varepsilon/2)-B(g;K,\\varepsilon/2)\\subseteq B(f-g;K,\\varepsilon)$ なので、$X$ は加法で位相群になる。\n5. （(2)：可分性）$s\\in\\mathbb N^n$ の円筒を $[s]$ とし、$\\Delta$ を、有限集合 $S\\subseteq\\mathbb N^n$（$n\\in\\mathbb N$）と $q_s\\in\\mathbb Q$ による有限和 $\\sum_{s\\in S}q_s\\mathbf 1_{[s]}$ の全体とする。$\\Delta$ は可算である。$f\\in X$、$K$ をコンパクト集合、$\\varepsilon>0$ とする。$f|_K$ の一様連続性から、$x,y\\in K$、$x|_n=y|_n$ なら $|f(x)-f(y)|<\\varepsilon/2$ となる $n$ がある。[L-0039](3) より $K$ の各座標の値は有界なので、$K$ と交わる $[s]$（$|s|=n$）は有限個である。その各 $s$ に $y_s\\in K\\cap[s]$ と $|q_s-f(y_s)|<\\varepsilon/2$ となる $q_s\\in\\mathbb Q$ をとり、$g:=\\sum_sq_s\\mathbf 1_{[s]}\\in\\Delta$ とする。$x\\in K\\cap[s]$ なら $|g(x)-f(x)|\\le|q_s-f(y_s)|+|f(y_s)-f(x)|<\\varepsilon$。よって $g\\in B(f;K,\\varepsilon)$ で、$\\Delta$ は稠密である。\n6. 段 4、5 より、(1) を $\\Gamma=X$ に使えて (2) が出る。∎",
+      "unverified_premises": [
+        "(Ta)：Tamano 1985, Math. Japon. 30, 743–752。原論文は未読で、Q-0028 の二次報告だけによる。(1)(2) の両方がこの仮定に依存する。",
+        "$\\sigma$-mosaical を「mosaical な族の可算和」と読んだこと（Q-0028 に明文の定義がない）。読みが違えば (Ta) との接続を確かめ直す必要がある。",
+        "同じラウンドの候補 C-R29-12（登録時に ID を置き換える）"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["IsTopologicalGroup", "TopologicalSpace.SeparableSpace", "ContinuousMap", "Homeomorph.mulLeft"],
+        "difficulty": "M",
+        "split": "(Ta) を仮定に置くので、形式化は保留が妥当。(Ta) によらない部分（可分な位相群では、$e$ の $\\sigma$-mosaical な開近傍基の存在と、$\\sigma$-mosaical な開基の存在が同値であること、$C_k(\\mathbb P,\\mathbb R)$ の可分性）は分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-18",
+      "source": "R29-P2/D-L8",
+      "statement": "Baire 空間とは、可算個の稠密開集合の共通部分が常に稠密である空間をいう。$X$ を位相空間、$p\\in X$ とし、$X$ の開集合の列 $(V_k)_{k\\in\\mathbb N}$ で $\\bigcap_kV_k=\\{p\\}$ となるものがあるとする。$Y$ を空でない Baire 空間、$\\Phi:Y\\to X$ を連続写像で $p\\notin\\Phi(Y)$ であるものとする。このとき、$p$ の開近傍からなる $p$ の近傍基 $\\mathcal U$ で、全ての $U\\in\\mathcal U$ について $\\Phi^{-1}(U)$ が $Y$ で稠密であるものは存在しない。（逆像が稠密でない $U$ を含む近傍基については何も主張しない。）",
+      "hypotheses": ["$\\{p\\}$ は $X$ の開集合の可算個の共通部分である。", "$Y$ は空でない Baire 空間、$\\Phi:Y\\to X$ は連続で、$p$ を値にとらない。"],
+      "depends_on": [],
+      "proof": "1. そのような $\\mathcal U$ があるとする。$V_k$ は $p$ の開近傍なので、$U_k\\subseteq V_k$ となる $U_k\\in\\mathcal U$ がある。$\\Phi^{-1}(V_k)$ は開で、稠密集合 $\\Phi^{-1}(U_k)$ を含むので、稠密開集合である。\n2. $Y$ は空でない Baire 空間なので、$y\\in\\bigcap_k\\Phi^{-1}(V_k)$ がある。$\\Phi(y)\\in\\bigcap_kV_k=\\{p\\}$ となり、$p\\notin\\Phi(Y)$ に反する。∎\n【補足】草稿は $X=C_k(\\mathbb P,\\mathbb R)$、$p=\\mathbf 0$、$V_k=\\{f:|f(d_i)|<1/k\\ (i\\le k)\\}$ の場合だけを書いていたが、証明が使うのは $\\{p\\}$ が $G_\\delta$ であることだけなので、その形で書いた。$M_3$ 空間の点は全てこの条件を満たす（[L-0007](3) を閉集合 $\\{p\\}$ に使う）。",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["BaireSpace", "dense_iInter_of_isOpen（要確認）", "Dense.mono", "IsOpen.preimage"],
+        "difficulty": "S",
+        "split": "分割不要。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "（言い換えの記録。候補 C-R29-05 が検証に合格することが条件）孤立点の全体 $I$ が稠密な $M_3$ 空間 $Y$ について、被覆条件 (C-目標)「[L-0007] の (1)(2)(3) を満たす $G$、全ての $m$ で $\\{\\nu<m\\}$ が閉となる $\\nu:I\\to\\mathbb N$、$M=Y\\setminus I$ の閉 $\\sigma$-CP 準基 $\\mathcal Q^M$ で、全ての $Q\\in\\mathcal Q^M$ が $Q\\subseteq\\operatorname{cl}\\{i\\in I:i\\in G(Q,\\nu(i))\\}$ を満たすものがある」は、「$Y$ は $M_1$ である」より真に弱い（残りの困難を減らした）中間目標である。",
+      "counterexample": "否定に証明がある。$\\operatorname{cl}I=Y$ の全ての $M_3$ 空間 $Y$ で、(C-目標) と「$Y$ は $M_1$」は同値である（候補 C-R29-05(1)）。$Y$ が $M_1$ なら、$\\sigma$-CP 開基の各元 $B$ の情報を $G$ に書き込むことで、任意の $\\nu$ について (C-目標) が満たされる。したがって、被覆条件だけを追う方向は、標的の言い換えを追うことになる。[X-0111] と同じ型の記録である。被覆条件を使った証明が不可能だという意味ではなく、標的の真偽についても何も示していない。$G$ を先に固定して $\\nu$ だけを選ぶ形の条件が $M_1$ 性と同値かどうかは分からない。",
+      "how_verified": "横断検証者の草稿に基づき、監査役が各段（$G'$ の (G1)〜(G3)、被覆、CP 性、準基性）を確かめて証明を書いた。独立の検証は未実施で、C-R29-05 が不合格なら、この記録も取り下げること。",
+      "source": "R29-cross（P1/D-L2・D-L3 への補足）"
+    },
+    {
+      "statement": "$M_3$ 空間 $Y$ で孤立点の全体 $I$ が稠密なとき、[L-0007] の (1)〜(4) を満たす任意の $G$ と、全ての $m$ で $\\{\\nu<m\\}$ が閉となる任意の $\\nu:I\\to\\mathbb N$ について、全ての閉集合 $Q\\subseteq Y\\setminus I$ が $Q\\subseteq\\operatorname{cl}\\{i\\in I:i\\in G(Q,\\nu(i))\\}$ を満たす。",
+      "counterexample": "候補 C-R29-04 の $Y=(\\mathbb R\\times\\{0\\})\\cup\\{(a2^{-k},2^{-k}):a\\in\\mathbb Z,\\ k\\ge1\\}\\subseteq\\mathbb R^2$、$G(F,n)=\\{d(\\cdot,F)<2^{-n}\\}$、$\\nu_1(i)=\\min\\{n:2^{-n}\\le d(i,M)\\}$。全ての閉集合 $Q\\subseteq M=\\mathbb R\\times\\{0\\}$ で右辺の集合は空になるので、空でない $Q$ では全て破れる。同じ $Y$ と $G$ でも $\\nu_2(i)=\\min\\{n:4^{-n}\\le d(i,M)\\}$ なら全ての $Q$ で成り立つ。この $Y$ は $M_1$ なので、孤立点が稠密な $M_3$ 空間が $M_1$ かどうかについては何も示さない。",
+      "how_verified": "$i\\in I$ が右辺の集合に入れば $d(i,Q)<2^{-\\nu_1(i)}\\le d(i,M)\\le d(i,Q)$ となり矛盾する。$G$ と $\\nu_1$ の条件は C-R29-04 の証明の段 2、3。個別判定と横断検証で合格。",
+      "source": "R29-P1/D-L4"
+    },
+    {
+      "statement": "$M_3$ 空間 $Y$ の孤立点の全体を $I$、$M=Y\\setminus I$ とし、$G$ を [L-0007] の写像とする。段付けを閉集合 $B$ ごとに変えた管 $T(B)=\\{i\\in I:i\\in G(B,\\nu_B(i))\\}$ の和の閉包の $M$ での跡が、CP 閉族の元 $B$ の和に収まるためには、各 $m$ で $\\{i:\\nu_B(i)<m\\}$ の（$B$ にわたる）和が $M$ に集積しないことが必要である。",
+      "counterexample": "候補 C-R29-04 の $Y$、$G$ と $\\nu_2$ をとり、族を 1 元の $\\{B\\}$、$B=\\{(0,0)\\}$ とする。$d(i,B)\\ge1$ の $i$ では $\\nu_B(i):=0$、それ以外では $\\nu_B(i):=\\nu_2(i)$ とおく。$d(i,B)\\ge1$ の点はどの $G(B,n)$ にも入らないので、管は $\\nu_2$ の管と同じで、候補 C-R29-02 より漏れない。一方 $\\{\\nu_B<1\\}$ は $d(i,B)\\ge1$ となる全ての $i\\in I$ を含み、$(5,0)\\in M$ に集積する。",
+      "how_verified": "個別判定の指摘を監査役が確かめた。$G(B,0)=\\{d(\\cdot,B)<1\\}$ と $G(B,n)\\subseteq G(B,0)$ から管が変わらないことが出る。否定されるのは必要性だけで、「集積しなければ足りる」ことの否定ではない。",
+      "source": "R29-P1（探索の記録、段付け $\\nu_B$ の案）"
+    },
+    {
+      "statement": "[L-0269] の証明で作った $C_k(\\mathbb P,\\mathbb R)$ の $\\mathbf 0$ の CP 開近傍基 $\\mathcal U=\\{2^{-n}W_b:(n,b)\\in J\\}$（または [L-0268] の族 $\\{W_b:b\\in\\mathbb B\\}$）は $\\sigma$-mosaical である（mosaical な族の可算和である）。",
+      "counterexample": "写像 $\\Phi:\\mathbb P\\to C_k(\\mathbb P,\\mathbb R)$、$\\Phi(x)=g_x$、$g_x(y)=1-\\tfrac12\\rho(x,y)$（$\\rho$ は $\\mathbb P$ の標準超距離）。$g_x\\in W_b\\iff x\\notin K_b$ なので $\\operatorname{Bd}\\Phi^{-1}(W_b)=K_b$ で、$\\bigcup_bK_b=\\mathbb P$ は痩せていない。$\\sigma$-mosaical なら、この和は痩せていなければならない。否定されるのはこの特定の族だけで、$\\mathbf 0$ の別の近傍基が $\\sigma$-mosaical かどうか、$C_k(\\mathbb P,\\mathbb R)$ が $\\mu$-空間かどうかは分からない。",
+      "how_verified": "候補 C-R29-14（C-R29-12、C-R29-13 に依存）。個別判定で L-0268 の定義から再計算され、横断検証でも照合された。",
+      "source": "R29-P2/D-L6"
+    },
+    {
+      "statement": "$\\mu$-空間の $\\sigma$-閉包保存開基は常に $\\sigma$-mosaical である（したがって、ある閉包保存な開族や $\\sigma$-閉包保存開基が $\\sigma$-mosaical でないことから、その空間が $\\mu$-空間でないことが分かる）。",
+      "counterexample": "$\\mathbb P=\\mathbb N^{\\mathbb N}$ と $\\mathcal B:=\\{\\mathbb P\\setminus K:K\\subseteq\\mathbb P\\text{ コンパクト}\\}\\cup\\{[s]:s\\in\\mathbb N^{<\\mathbb N}\\}$。$\\mathbb P$ は距離化可能なので $\\mu$-空間である。$\\{\\mathbb P\\setminus K\\}$ は閉包保存で（各元は稠密なので、空でない部分族の和の閉包も閉包の和も $\\mathbb P$）、各 $\\{[s]\\}$ は 1 元の族なので、$\\mathcal B$ は $\\sigma$-閉包保存開基である。",
+      "how_verified": "$\\{\\mathbb P\\setminus K\\}$ が $\\sigma$-mosaical なら、候補 C-R29-13 を恒等写像に使って $\\bigcup_K\\operatorname{Bd}(\\mathbb P\\setminus K)=\\bigcup_KK=\\mathbb P$ が痩せていることになり、Baire の範疇定理に反する。$\\mathcal B$ はこれを部分族に含むので、候補 C-R29-12(3) より $\\sigma$-mosaical でない。可算開基 $\\{[s]\\}$ を加える一行は、個別判定の指摘による補足である。",
+      "source": "R29-P2/D-L6 の注"
+    },
+    {
+      "statement": "空でない Baire 空間 $Y$ と、$\\mathbf 0$ を値にとらない連続写像 $\\Phi:Y\\to C_k(\\mathbb P,\\mathbb R)$ で、$\\mathbf 0$ の全ての開近傍の逆像が $Y$ で稠密になるものが存在する。",
+      "counterexample": "存在しない（否定の証明）。$\\{\\mathbf 0\\}$ は $G_\\delta$ なので、候補 C-R29-18 による。否定されるのは、逆像が全て稠密になる形の $\\Phi$ だけである。候補 C-R29-13 で近傍基 $\\mathcal U$ を退けるのに必要なのは、$\\bigcup_{U\\in\\mathcal U}\\operatorname{Bd}\\Phi^{-1}(U)$ が痩せていないことだけで、逆像の稠密性は要らない（例：$\\mathbb R$ の点 $0$ の近傍基 $\\{(-t,t):t>0\\}$ と包含写像 $\\mathbb R\\setminus\\{0\\}\\to\\mathbb R$ では、どの逆像も稠密でないが、境界の和は全体になる）。$\\mathcal U$ によらない $\\Phi$ 一般で全ての近傍基を退けられるかどうかは未決である。",
+      "how_verified": "候補 C-R29-18 の証明（稠密開集合 $\\Phi^{-1}(V_k)$ の可算共通部分に点があることから矛盾を出す）。個別判定で合格。草稿の広い解釈は、個別判定と横断検証の指摘に従って採用していない。",
+      "source": "R29-P2/D-L8"
+    },
+    {
+      "statement": "$C_k(\\mathbb P,\\mathbb R)$ は、「$M_0$ 空間（clopen 集合からなる $\\sigma$-閉包保存開基を持つ $T_3$ 空間）の積 × 距離化可能空間」に位相埋め込みできる（[L-0174]、[X-0124](ii) の型に入る）。",
+      "counterexample": "$C_k(\\mathbb P,\\mathbb R)$ 自身。連結なので、完全不連結な因子への射影は 1 点になり、残りの因子に埋め込まれて第一可算になるが、$\\mathbf 0$ で第一可算でない（[L-0047](2)）。",
+      "how_verified": "候補 C-R29-16（因子を第一可算まで弱めた形）。距離化可能な因子の場合は個別判定で確かめられた。",
+      "source": "R29-P2/D-L4"
+    },
+    {
+      "statement": "$\\{0,1\\}$ 値の関数 $f\\in C_k(\\mathbb P,\\mathbb R)$ は、[L-0268] の全ての $W_b$（$b\\in\\mathbb B$）に入る。",
+      "counterexample": "定数関数 $\\mathbf 1$。空列 $\\langle\\rangle$ は全ての $T_b$ に入り、$\\kappa_f(\\langle\\rangle)=0$、$\\theta_0=1$ なので、(W1) は $|f(0^\\omega)|<1$ を求める。$f(0^\\omega)=1$ となる $\\{0,1\\}$ 値の関数は、どの $W_b$ にも入らない。",
+      "how_verified": "[L-0268] の定義への代入。個別判定と横断検証で確認済み。$f(0^\\omega)=0$ となる $\\{0,1\\}$ 値の連続関数については、全ての $W_b$ に入ると個別判定が報告している。",
+      "source": "R29-P2（探索の記録、$E^{\\mathbb N}$ の上での型の計算）"
+    }
+  ]
+}

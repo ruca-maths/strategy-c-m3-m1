@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0031",
+  "round": "R19",
+  "lemma_id": "L-0229",
+  "provisional_id": "C-R18-03",
+  "decl": "Proj.L0229",
+  "stmt": "Proj.L0229.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0229.lean",
+  "proof_file": "lean/Proj/Lemmas/L0229.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0229.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R19 形式トラック（FORMAL_SLOTS = 1）。M₃ 空間における回避閉集合列つき重み付き Urysohn 構成（f : X → [0, 1] 連続で f⁻¹({0}) = {x}, f(X \\ O) ⊆ {1}, ∀ n, f(D_n) ⊆ [2^{-n}, 1]）を形式化した。c20（800、Unit 退化・Bool 非退化の 2 証人つき）、盲目逆翻訳 c03（801）、忠実度判定 c04（802：`一致`, confidence 0.98）後に主張ファイルを凍結。Statements/L0229.lean は Proj.Defs と Mathlib.Topology.Algebra.Ring.Real のみ import、Lemmas/L0229.lean は Proj.Statements.L0229 と Mathlib.Topology.UrysohnsLemma のみ import し L-0003/L-0007/L-0013 の必要部分を private theorem としてインライン化。c21（803、2 反復）で sorry なく証明完了し、`check-ws.ps1 -Mode lemma -Ns Proj -Id L0229` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS、2m3s）を取得。"
+}

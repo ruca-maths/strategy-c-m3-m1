@@ -1,0 +1,9 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.98,
+  "differences": [],
+  "suggested_fix": "",
+  "human_attention": [],
+  "explanation": "L-0026 の意図した3つの保存則 (a)(b)(c) と `lean/Proj/Statements/L0026.lean` の `Proj.L0026.Stmt` を要素ごとに比較した結果、両者は完全に一致する。(a) 宇宙は G0 決定通り `Type` に固定され、`W : ι → Set X` の局所有限性は任意の `z : X` に対し `IsOpen Q ∧ z ∈ Q ∧ {i | (Q ∩ W i).Nonempty}.Finite` を満たす `Q` の存在として逐語的に一致し、各 `𝒞 i` の閉包保存性（`Defs.lean` の `IsClosurePreserving`）と包含条件 `∀ C ∈ 𝒞 i, C ⊆ W i`、結論 `IsClosurePreserving (⋃ i, 𝒞 i)` も完全に一致する。(b) `IsM3 X` と閉集合 `F`、および `G : Set X → ℕ → Set X` に課される4条件は `lean/Proj/Statements/L0007.lean` の `L0007.Stmt` の本体と束縛変数名（`F` と `K` など）を除き完全に α-同値である。各 `𝒞 n` の閉包保存性・開性・`U ⊆ G F n`、および `𝒪 := {O | ∃ C : ℕ → Set X, (∀ n, C n ∈ 𝒞 n) ∧ F ⊆ (⋃ n, C n) ∧ O = (⋃ n, C n)}` の定義と結論 `IsClosurePreserving 𝒪 ∧ ∀ O ∈ 𝒪, IsOpen O` も一致する。(c) `Mathlib.Topology.Constructions.SumProd` の直積位相のもと、`{P : Set (X × Y) | ∃ A ∈ 𝒜, ∃ B ∈ ℬ, P = Set.prod A B}` の閉包保存性は意図した直積族 `𝒜 ×_prod ℬ` の閉包保存性と一致する。空空間・空添字集合・空族・`F = ∅`・`∅ ∈ 𝒜` などの端点や退化ケースでも両者の真偽はすべて一致する。"
+}

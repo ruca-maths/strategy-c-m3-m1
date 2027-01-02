@@ -1,0 +1,277 @@
+           PROCEEDINGS of the
+           AMERICAN MATHEMATICAL SOCIETY
+             Volume 87. Number I. January 1983
+
+                           SPACES WHOSE CLOSED IMAGES ARE A/,
+
+                                             MUNEHIKO ITÖ AND KEN-ICHI TAMAÑO
+
+                        Abstract. Almost local finiteness is introduced. The class of all spaces with a
+                        o-almost locally finite base is an intermediate class between that of free ¿-spaces and
+                        that of Mx-spaces. The class is countably productive, hereditary and the closed image
+                        of a space in the class is M¡.
+
+          1. Introduction. The A/(-spaces, i = 1,2,3, were defined in 1961 by J. Ceder [3] as
+       natural generalizations of metrizable spaces. C. R. Borges [1] later showed that the
+       class of A/3-spaces, which he renamed stratifiable spaces, was a particular well-
+       behaved class of spaces. The equivalence of A/3 and A/2 was proved independently by
+       G. Gruenhage [4] and H. Junnila [8].
+
+           The following is one of the most outstanding problems in general topology: "Does
+       A/3 imply A/,?"
+
+           The following are equivalent to this problem by the recent result of R. Heath and
+       H. Junnila [6]:
+
+           "Is the closed (perfect) image of an Mx-space A/,?"
+           "Is every (closed) subspace of an A/,-space A/,?"
+           It is well known that the closed image of an A/3-space is A/3. The perfect
+       irreducible image of an A/,-space was shown to be A/, by C. R. Borges and D. J.
+       Lutzer [2],
+          On the other hand, free L-spaces were introduced by K. Nagami [10] for
+       discussing the dimension theory. A space is a free L-space if and only if it is
+       embedded in the countable product of L-spaces. Every Lasnev space is an L-space
+       and every free L-space is an A/,-space.
+          In this paper we first introduce the notion of almost local finiteness as a
+       generalization of local finiteness. Then the class of all spaces with a o-almost locally
+       finite base is investigated. This new class is an intermediate class between that of
+       free L-spaces and that of A/,-spaces. This class contains every space with a a-closure
+       preserving base of clopen sets which R. Heath and H. Junnila call "A/0-spaces". The
+       class is countably productive, hereditary and, in particular, the closed image of a
+       space in the class is A/,.
+          All spaces are assumed to be regular Tv Neighborhoodsneed not be open. The
+       letter N denotes the set of all natural numbers.
+
+            Received by the editors November 4. 1981 and. in revised form, April I, 1982.
+            1980 Mathematics Subject Classification. Primary 54E20. 54C10: Secondary' 54F45.
+             Key words and phrases. Almost locally finite, a-almost locally finite base. M,-space. free /.-space, closed
+         map.
+
+                                                                                                          P1983 American Mathematical Society
+                                                                                                            0002-9939/82/0OO0-0557/S02.25
+
+                                                                   159
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+160  MUNEHIKO ITO AND KEN-ICHI TAMAÑO
+
+   2. Almost local finiteness. In this section we introduce the notion of almost local
+finiteness as a generalization of local finiteness. The basic properties are studied.
+
+   Definition 2.1. Let A"be a space, x a point of A",and S a family of subsets of X. <$
+is said to be almost locally finite at x if there exist a neighborhood U of x and a finite
+family $ of subsets of A"such that (21U - {A n U: A E (£} E {B n V: B E % and
+K is a neighborhood of x). t? is said to be almost locally finite in X if S is almost
+locally finite at every point of X.
+
+   Definition 2.2. Let A be a space, x a point of A, and & a family of subsets of X. GL
+is said to be closure preserving at x if for any 6P' C éE, xECl U {A: A Et?'}
+implies x E U {Cl A: A E (£'}. & is said to be closure preserving in A"if 6?is closure
+preserving at every point of X.
+
+   Example 2.3. Let A"be a space and x a point of X. The following three are typical
+examples of an almost locally finite family at x:
+
+  (1) a family which is locally finite at x;
+  (2) a family of neighborhoods of jc;
+   (3) a closure preserving open family fcEsuch that for each A E (3, either x E A or
+x E Cl A. (Let U = X\ U {C\ A: x E Cl A, A £ a) and ® = {X}.) In particular, a
+family of clopen sets which is closure preserving at x.
+
+   Proposition 2.4. Let X be a space, x a point of X and & an almost locally finite
+family at x. Then (Í is closure preserving at x.
+
+Proof. Let <£' C g and x E C\ U {A: A E if'}. By Definition 2.1, there exist a
+
+neighborhood U of x and a finite family ui>such that <£\ U E {B n V: B E °J and V
+
+is a neighborhood of x}. Put ®' = {B E %: B n K G tE' | t/ for some neighborhood
+
+K of x). Then jt6ClU{ß: fie °J5'}. Since <£' is finite, x E C\ B0 for some
+
+50 £ %'. By the definition of %', there exist a member A0 of tf·' and a neighborhood
+
+K0 of x such that B0 n K0= /i0 n Í7. Then x E Cl(B0 n F0) = Cl(/10 D (/) C
+
+Cl /10, which completes the proof.
+
+Example 2.5. There exists a closure preserving family which is not almost locally
+
+finite. Let A"=Z)U{oo}bea  one point compactification of an infinite discrete
+
+space D. Then the family (Í = {{d,oo}: d E D) is closure preserving in X but not
+
+almost locally finite at the point so.
+
+   Proposition 2.6. Let X be a space, x E X and <Sxan almost locally finite family at
+x for each X E A. Let Ax D U {A: A E &x). If {Ax: X G A} is locally finite at x,
+then the family {A: A E <ixfor some X G A} is almost locally finite at x.
+
+   Remark. The local finiteness of {Ax: X G A} in this proposition cannot be
+weakened to almost local finiteness. For example let X = D U {oo} be a one point
+compactification of an infinite discrete space D. For each d E D, let &d = {{d},
+X\{d}} and/lrf= A".Then^¿D U (A: A E &d) and {Ad: d G D) is almost locally
+finite in X. But the family {A: A G &d for some d E D) is not closure preserving,
+hence not almost locally finite at oo.
+
+   The proofs of the following two results are straightforward and are thus omitted.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+SPACES WHOSE CLOSED IMAGES ARE A/,                                                                             161
+
+   Proposition 2.7. Let X and Y be spaces, x E X, y E Y and let S, be an almost
+locally finite family at x and % an almost locally finite family at y. Then the product
+&X % = {A X B: A E â, B E $} is almost locallyfinite at (x, y).
+
+   Proposition 2.8. Let X be a space, x E X and (land <$Salmost locally finite families
+at x. Then:
+
+   ( 1) for any subset C of X,â\C is almost locally finite at x;
+   (2) & A <S= {A CIB: A E <&B, E $} is almost locallyfinite at x;
+  (3) let &x E (3f,or each A G A and put Ax - U(£A. Then the family {Ax: X E A) is
+almost locally finite at x.
+
+   3. Spaces with a o-almost locally finite base. Now we are going to study the class of
+all spaces with a a-almost locally finite base. Lemma 2.2 of K. Nagami [11] suggests
+this notion to us. We start with theorems asserting that the class is countably
+productive and hereditary.
+
+   Theorem 3.1. Let Xn be a space with a a-almost locally finite base for each n E N.
+Then the product X = II "=) Xn has a a-almost locally finite base.
+
+   Proof. Let U {%_ m: m E N) be a a-almost locally finite base of Xn. For each
+k EN and («,, w2,. ..,nA) E Nk, put
+
+^(«1.nk)=\BiX---XBkX                                     n Xj-.B, G $,,,,_, \<i<k \.
+                        {                                J=k+\                                              J
+
+Then by Proposition 2.7, each ^tf(n,,...,nA) is almost locally finite in X. Hence
+U {%(«,,...,71 k): (nx,....nk) E Nk, k E N) is a a-almost locally finite base of A".
+
+   Theorem 3.2. Let X be a space with a a-almost locally finite base and Y C X. Then
+the subspace Y has a a-almost locally finite base.
+
+   Proof. This follows immediately from Proposition 2.8(1).
+                                                                                              (D
+
+   Theorem 3.3. The following implications hold: Free L-space --Space with a a-
+
+alImost, lIocalIlty fIi-nit-e, bUase <-2») M\4 ç-space.
+
+   Proof. (2) is obvious from Proposition 2.4.
+   Let us prove (1). Since every free L-space can be embedded into a countable
+product of L-spaces, it is enough to show that every L-space has a a-almost locally
+finite base. (See [9] for the definition of L-spaces.)
+   Let A be an L-space and U{^,: n EN) a a-discrete closed network of X. For
+each n E N, let {D(F): F E \) be a discrete family of open sets such that
+F E D(F). Let °l[F be an approaching anticover of F which is locally finite in X\F.
+Put
+
+  %(F)= (5(Ö?1) = FU (U [U: [/%}):%<=%,,
+
+                                                                B{3lL) C Z)(/r)andB(l3(i)isopen}.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+162  MUNEHIKO lío AND KEN-ICHI TAMAÑO
+
+Then, by Proposition 2.8(3), %{F) is almost locally finite at every point of X\F.
+Since every B E 9>(F) is a neighborhod of F, 6S(F) is almost locally finite at every
+point of F. Therefore °JJ(F) is almost locally finite in X. By Proposition 2.6,
+®,, = U{&LF): F E %} is almost locally finite in X. Hence U{@,,: n E N} is
+a-almost locally finite and is obviously a base of X.
+
+   Theorem 3.4. Let X be a space with a o-almost locally finite base and F a closed
+subset of X. Then F has an almost locally finite neighborhood base of open sets.
+
+Proof. Let U {<$>,,n: EN) be a a-almost locally finite base of X. According to
+
+Theorem 3.3, A" is A/,, which implies that X is perfectly normal. So we can take
+
+a family {G,,: n E N) of open sets such that G, D Cl G2 D G2 D Cl G3 D
+
+D [G,,: n EN) = F. Put % = % | G,,. By Proposition 2.8(1), % is almost locally
+
+finite. Observe that {(?,,: n E N} is locally finite at every point of X\F. By
+
+Proposition 2.6, CY= U {\: n E N) is almost locally finite at every point of X\F.
+
+Put
+
+     <¥ ={W(T)=U{|/:K£T}:  <V'C % F C ^(°V')}.
+
+Then by Proposition 2.8(3), ^llfis almost locally finite at every point of X \ F. Since
+every W E % is a neighborhood of F, % is almost locally finite at every point of F.
+Hence % is almost locally finite in X. Obviously "ÎUconstitutes a neighborhood base
+of open sets of F and the proof is completed.
+
+   Now we are in a position to show that the closed image of a space with a a-almost
+locally finite base is A/,. We need the following theorem of G. Gruenhage.
+
+   Theorem 3.5 [5]. Suppose X is stratifiable and has the following property:
+   (*) Whenever H and K are closed subsets of X with H C K, then H has a a-closure
+preserving outer base in K.
+    Then every closed image of X has the same property and is therefore Af,.
+
+   Theorem 3.6. Let f: X -- Y be a closed onto map and let X have a a-almost locally
+finite base. Then Y is an Mrspace.
+
+   Proof. In the light of Theorem 3.5, it is enough to show that every space X with a
+a-almost locally finite base has property (*). Apply Theorems 3.2, 3.4 and Proposi-
+tion 2.4.
+
+   We do not know the answer to the following question:
+   Question 3.7. Does every perfect (closed) image of a space with a a-almost locally
+finite base have a a-almost locally finite base?
+   However, by Theorem 3.4, we have
+
+   Corollary 3.8. Let X be a space with a a-almost locally finite base and F a closed
+subset. Then X/F has a a-almost locally finite base.
+
+   Now let us ask whether any of the implications of Theorem 3.3 reverse.
+   Example 3.9. There exists a space with a a-almost locally finite base which is not
+free L. In [7], M. Ito constructed a free L-space Y containing a closed set £ such that
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+              SPACES WHOSE CLOSED IMAGES ARE A/,                                                            163
+
+Y/E is not free L. By Corollary 3.8, Y/E has a a-almost locally finite base. Thus
+Y/E is the desired example.
+
+   The following question remains unanswered:
+   Question 3.10. Is there an A/,-space which does not have a a-almost locally finite
+base?
+   Acknowledgements. We would like to thank the referee for his helpful sugges-
+tions.
+
+              References
+
+1.C. J. R. Borges. On stratifiable spaces. Pacific J. Math. 17(1966). 1-16.
+
+2. C. R. Borges and D. J. Lutzer, Characterizations and mappings of MJ-spaces, Topology Conf.
+
+Lecture Notes in Math., vol. 375. Springer-Verlag. Berlin and New York, 1974.pp. 34-40.
+
+3 J. G. Ceder. Some generalizations of metric spaces. Pacific J. Math 11 (1961). 105-125.
+
+4. G. Gruenhage. Stratifiable spaces are M2. Topology Proc. 1 (1976). 221-226.
+
+5._On         the M, -> M, question. Topology Proc. 5 (1980), 77-104.
+
+6. R. W. Heath and H. J. K.. Junnila, Stratifiable spaces as subspaces and continuous images of
+
+Mrspaces. Proc. Amer. Math. Soc. 83 (1981). 146-148.
+
+7. M. Ito. Weak L-spaces are free L-spaces. J. Math. Soc. Japan 34 (1982), 507-514.
+
+8. H. J. K. Junnila. Neighbornets.PacificJ. Math. 76(1978), 83-108.
+
+9 K. Nagami. Theequalityof dimensions.Fund. Math. 106(1980), 239-246.
+
+10_Dimension  offree L-spaces, Fund. Math. 108 (1980), 211-224.
+
+11_Weak       L-structures and dimension. Fund. Math. 112 (1981), 231-240.
+
+Institute of Mathematics. University of Tsukuba, Ibaraki 305, Japan
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+

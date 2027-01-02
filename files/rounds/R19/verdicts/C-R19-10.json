@@ -1,0 +1,64 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張 1（(B3a)/(B3b) 完全二分法）および主張 2（クラス (B) 極小三分岐系）の目標と対象空間・記号は概ね一致している。ただし、2(1) の [C-R19-07](1b)(2b)・[C-R19-08](3) および 2(2) の 𝒬_W・(x, O) に対する全称量化が暗黙になっている点、ならびに証明が [C-R19-08] の stated hypothesis である ¬Proj.IsM1(B) / ¬Proj.IsM1(W) を検証せずに適用している点は欠陥（ただし主張自体は修復可能で反例は確認されない）。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.88,
+  "issues": [
+    {
+      "location": "主張 1(B3a) および証明 1",
+      "severity": "重大",
+      "kind": "仮定の不足",
+      "description": "[C-R19-08] の主張の仮定は対象空間がクラス (B)（とくに ¬Proj.IsM1(X)）であること、かつ U = int_X(cl_X(K_H(X))) であることを要求している。しかし証明 1 では B := G(U) について ¬Proj.IsM1(B) を示さず、「[C-R19-08](1)(2)（および [L-0221](2)）は ¬Proj.IsM1(B) を使わず『A_H(B), K_H(B) 非空・稠密・内部空な Baire M_3』のみから成り立つ」と、参照補題の主張外の内部証明に依存して適用している。補題モードでは [C-R19-08] の主張と仮定のみから結論が従う必要がある。",
+      "counterexample": null,
+      "suggested_fix": "B ∈ τ_U であることを直接利用して [C-R19-08](1)(2) を B 上で自己完結に再構成する：(1) では Baire 性から得る非空開 W_0 ∈ τ_B ∩ τ_{K_{k_0, α_0}} が W_0 ∈ τ_U を満たすため、クラス (B) 空間 X の U に対して [L-0221](2)(i)(ii)（および (iii) は [L-0027]・[L-0188](3)・[L-0218](b4)・[L-0194](2)）を直接適用できる（[L-0230]・[L-0231](1a)(1b)(2a) も K_H(B) 稠密より F = B となり各成分が逐次空間ゆえ (i) に帰着）。(2) も B 上の K_H(B) ⊆ E_{¬CP}(B) 稠密性・孤立点なし（[L-0212](1)）・[L-0021]・[L-0216]・[L-0194](2)・U に対する [L-0221](2)(i) から従う。あるいは [C-R19-08](1)(2) の仮定自体を『¬Proj.IsM1 を要さない形』に一般化しておく。"
+    },
+    {
+      "location": "主張 2(1) および証明 2",
+      "severity": "重大",
+      "kind": "仮定の不足",
+      "description": "主張 2(1) は W := int_B(Z^K(B)) 上で [C-R19-08](1)(2)(3) が成立すると主張するが、¬Proj.IsM1(W) は検証されていない。さらに証明 1(B3a) では [C-R19-08](1)(2) についてしか ¬Proj.IsM1 不要性を述べておらず、証明 2 でも [C-R19-08](3)（とくに (3c) 後半が Z_0(W) = W の下でクラス (B) を仮定する [L-0222](2) を引用している点）について全く正当化していない。",
+      "counterexample": null,
+      "suggested_fix": "(1)(2) は上記と同様に W ∈ τ_B ⊆ τ_U を用いて U 上の [L-0221](2)・[L-0194](2) に帰着させる。(3a)(3b) および (3c) 前半は W が A_H(W), K_H(W) 非空稠密かつ Z^K(W) = W な Baire M_3 であることのみから [C-R19-07](1b)(2a)・[L-0220](2b)・[L-0184](1)・[L-0229]（および [L-0171], [L-0199]）で直接示す。(3c) 後半（Z_0(W) = W の場合）は、K_H(W) ≠ ∅ と [L-0220](2c)（0 次元 M_3 の同値性）から ¬Proj.IsM1(W) が実際に従うことを明記し、その上でクラス (B) 空間 (W, τ_W) に [L-0222](2) を適用する。"
+    },
+    {
+      "location": "主張 1(B3b)(i) および証明 1",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "[L-0221](2)(i) の主張には「逐次空間・Fréchet–Urysohn 空間・第一可算空間・局所コンパクト空間を含む」とあるのみで「σ-局所有限開基」は明記されていない。証明 1 は理由を添えずに [L-0221](2)(i) だけを引用している。",
+      "counterexample": null,
+      "suggested_fix": "次の 1 行を補う：非空開部分空間 (O, τ_O) が σ-局所有限開基 ℬ = ⋃_{n ∈ ℕ} ℬ_n を持つなら、各 x ∈ O と n ∈ ℕ に対し局所有限性より {B ∈ ℬ_n : x ∈ B} は有限であるから {B ∈ ℬ : x ∈ B} は x の可算開近傍基をなし、O は第一可算（よって逐次・k-空間）となるため [L-0221](2)(i) に矛盾する。"
+    },
+    {
+      "location": "主張 1(B3b)(iii) および証明 1",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "「高々可算個の U-閉かつ σ-離散な部分集合の和」には空な被覆と有限被覆（N ≥ 1）が含まれるが、証明 1 は ℕ 添字の可算無限和 U = ⋃_{m ∈ ℕ} F_m のみを扱っている（空な被覆は U ≠ ∅ より不可能、有限被覆は F_m := ∅ のパディングが必要）。また、部分空間離散性による σ-離散性の定義を用いるなら「U-閉」は実際には不要である（一方、単元集合族 {{x} : x ∈ E} の U-離散性を要求する強い定義では U-閉性を使って E_{m, k} を F_m-閉離散にとる [L-0022](1) の議論が有効である）。",
+      "counterexample": null,
+      "suggested_fix": "空被覆は U ≠ ∅ より不可能、有限被覆は空集合 ∅（閉かつ σ-離散）でパディングして ℕ 添字和に帰着できることを 1 行補う。また E_{m, k} の離散性の向きは部分空間位相の同値性により正確であり、必要なら [L-0022](1) により閉離散分解を選ぶ旨を添える。"
+    },
+    {
+      "location": "主張 2(1)・2(2) および証明 2・depends_on",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "(a) 2(1) の [C-R19-07](1b)(2b)・[C-R19-08](3) および 2(2) の 𝒬_W・[C-R19-09](2a)(2b) における全称量化（任意の閉 σ-CP 準基 𝒬_W、および 2(2) における任意の x ∈ G_{good}(𝒬_W) ∩ E_{¬CP}(W) と開近傍 O ∈ τ_W (x ∈ O)）が省略されている。(b) 証明 2(1) で W の Baire 性（開部分空間の Baire 遺伝）および Z^K(W) = W（∂_W(H) = ∂_B(H) ∩ W と K_H(W) = K_H(B) ∩ W）が「[C-R19-09](3) と同じ論証」とのみ書かれており展開されていない。(c) depends_on に [C-R19-01]（定義参照）、[L-0004]（∂_W(H) 計算）、[L-0220]（Z_0(W) = W 下での ¬Proj.IsM1(W) 修復用）が未記載である。(d) 証明 1(B3b)(ii) では [L-0218](b4) が直接 K_H(O) = ∅ を与えるため [L-0184](1) の引用は冗長。",
+      "counterexample": null,
+      "suggested_fix": "量化子（∀ 𝒬_W、∀ x ∈ G_{good}(𝒬_W) ∩ E_{¬CP}(W)、∀ O ∈ τ_W (x ∈ O)）を明示し、W の Baire 性および Z^K(W) = W の 3 行証明を展開し、depends_on に [L-0004]・[L-0220]（および必要に応じ [C-R19-01]）を追加する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R19-10",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.88
+    }
+  ],
+  "unverified_premises": [
+    "未検証の同一ラウンド候補依存：C-R19-01（定義参照）, C-R19-04, C-R19-07, C-R19-08, C-R19-09（ledger/ledger.jsonl 未登録）",
+    "台帳前提つき合格補題 L-0218 の外部前提：Urysohn の補題、Weierstrass の M 判定法と一様収束極限の連続性、|(0, 1)| = 2^{ℵ_0}、ZFC の選択公理（Classical.choice）",
+    "ZFC の選択公理（Classical.choice：証明 1(B3b)(iii) の可算選択 AC_ω、および依存補題経由）",
+    "間接参照（C-R19-08 経由・本盲目検証では未読）：L-0155（冒頭のみ）, L-0164, L-0171, L-0199, L-0222（ledger 行は L-0222 のみ読取）"
+  ],
+  "most_suspicious_step": "証明 1(B3a) および証明 2(1) において、主張の仮定にクラス (B)（とくに ¬Proj.IsM1）を要求している [C-R19-08] を、¬Proj.IsM1(B) / ¬Proj.IsM1(W) を証明せずに B := G(U) および W := int_B(Z^K(B)) へ適用している箇所（とくに [C-R19-08](3c) 後半が Z_0(W) = W の下で [L-0222](2) を経由する点）。",
+  "details": "## 盲目・独立検証の詳細（C-R19-10）\n\n### 1. 依存補題の状態確認\n`ledger/ledger.jsonl` の該当行を確認した：\n- 形式検証済み（かつ非形式検証済み）：`L-0002`, `L-0005`, `L-0021`, `L-0146`, `L-0216`\n- 非形式検証済み（形式化は未着手）：`L-0184`, `L-0188`, `L-0194`, `L-0212`, `L-0218`（前提つき合格）, `L-0221`, `L-0226`\n- 同一ラウンド未登録候補（主張・仮定のみ照合）：`C-R19-01`（定義）, `C-R19-04`, `C-R19-07`, `C-R19-08`, `C-R19-09`\n\n### 2. 主張 1（(B3) 完全二分法）の独立検査\n仮定：$(X, \\tau)$ はクラス (B) の $M_3$ 空間（`[L-0212]`：`U := int_X(cl_X(K_H(X))) ≠ ∅`）であり、$(U, \\tau_U)$ は非 Baire。\n\n- **排他性・網羅性**：$B := G(U)$ が非空か空かによる排中律であり、排他かつ網羅的（各分岐の追加帰結が正しければ問題なし）。\n- **(B3a) $B := G(U) \\neq \\emptyset$**：\n  1. `[C-R19-04]`(2) より $B = G(U)$ は $U$ の空でない Baire 開部分空間。\n  2. `[L-0005]` より $B$ は $M_3$、`[L-0002]` より $U$ は $T_3$、`[L-0188]`(3) より $A_H(B) = A_H(U) \\cap B$, $K_H(B) = K_H(U) \\cap B$。\n  3. `[L-0212]`(1) より $A_H(U), K_H(U)$ は $U$ で稠密・内部空。$B \\in \\tau_U$ が非空開なので、$A_H(B), K_H(B)$ も $B$ で非空・稠密・内部空（$O \\in \\tau_B$ が $O \\subseteq A_H(B)$ なら $O \\in \\tau_U$ かつ $O \\subseteq A_H(U)$ より $O = \\emptyset$；$K_H$ も同様）。よって $G_A(B) = B$。\n  4. `[L-0146]` より $B$ は閉 $\\sigma$-CP 準基 $\\mathcal{Q}_B$ を持ち、`[C-R19-07]`(2) の仮定（$M_3$・閉 $\\sigma$-CP 準基・Baire）をすべて満たす。とくに (2b) より $V_{\\mathrm{reg}}(\\mathcal{Q}_B)$ は稠密 $G_\\delta$ な $M_1$ 部分空間。\n  5. **`[C-R19-08]`(1)(2) の適用（欠陥 1）**：`[C-R19-08]` の主張の仮定には `¬Proj.IsM1(B)` が含まれるが、`¬Proj.IsM1(B)` は未証明。ただし数学的には $B \\in \\tau_U$ であるため独立に証明可能：\n     - (1)：仮定の離散閉層分解 $B = \\bigcup_k \\bigcup_{\\alpha \\in I_k} K_{k, \\alpha}$ があれば、$F_k := \\bigcup_\\alpha K_{k, \\alpha}$ は $B$-閉、$O_k := (B \\setminus F_k) \\cup \\operatorname{int}_B(F_k)$ は $B$-稠密開。$B$ が非空 Baire ゆえ $y \\in \\bigcap_k O_k$ がとれ、ある $k_0, \\alpha_0$ と $B$-離散開近傍 $V_y$ により $W_0 := \\operatorname{int}_B(F_{k_0}) \\cap V_y$ は非空かつ $W_0 \\in \\tau_B \\cap \\tau_{K_{k_0, \\alpha_0}} \\subseteq \\tau_U$。(i) 逐次空間の開部分空間は逐次（ゆえに $k$-空間）なので $U$ に対する `[L-0221]`(2)(i) に矛盾。(ii) `[L-0005]`・`[L-0226]`(2) より $W_0$ は $0$ 次元 $M_1$ で $U$ に対する `[L-0221]`(2)(ii) に矛盾。(iii) `[L-0027]`・`[L-0005]`・`[L-0002]`・`[L-0188]`(3) より $W_0$ は $M_1$ かつ $|K_H(W_0)| \\le |K_H(K_{k_0, \\alpha_0})| < 2^{\\aleph_0}$、`[L-0218]`(b4) で $K_H(W_0) = \\emptyset$ となり `[L-0194]`(2) に矛盾。`[L-0230]`・`[L-0231]`(1a)(1b)(2a) についても $K_H(B)$ 稠密より $F = B$ となり、各構成要素（可算開基・コンパクト $M_3$・第二可算）がすべて逐次空間であるため (i) に矛盾（`(1a)` の $\\sigma$-コンパクト再添字化には `Classical.choice` を要する）。\n     - (2)：$B \\in \\tau_U$ と `[L-0212]`(1)・`[L-0184]`(1) より $B$ は孤立点を持たず $E_{\\neg\\mathrm{CP}}(B)$ は $B$-稠密。非空疎閉 $M \\subseteq B$ に対し、(2a) 非空 $O \\in \\tau_B$ で $O \\setminus M$ が非空開ゆえ $E_{\\neg\\mathrm{CP}}(B) \\setminus M$ 稠密、(2b) $U_0 \\setminus M$ は非空かつ孤立点なし、(2c) $\\operatorname{cl}_B((E_{\\neg\\mathrm{CP}}(B) \\setminus M) \\cap U_0) = \\operatorname{cl}_B(U_0)$ が高々可算なら `[L-0021]`・`[L-0216]`・`[L-0194]`(2) に矛盾、コンパクトなら $U_0$ が局所コンパクト $M_3$（$k$-空間）となり `[L-0221]`(2)(i) に矛盾。なお `[L-0155]`・`[L-0164]` の全文は本検証では未読。\n- **(B3b) $G(U) = \\emptyset$**：\n  1. `[C-R19-04]`(3) より $U$ は第一類空間であり、任意の非空 $O \\in \\tau_U$ も第一類（とくに非 Baire）。\n  2. (i) `[L-0221]`(2)(i) は Baire 仮定不要。逐次・第一可算・局所コンパクトは `[L-0221]`(2)(i) に含まれる。$\\sigma$-局所有限開基 $\\mathcal{B} = \\bigcup_n \\mathcal{B}_n$ については、各点 $x$ と層 $n$ で $x$ を含む元が有限個となるため可算開近傍基（第一可算 $\\implies$ 逐次 $\\implies$ $k$-空間）をなすという 1 行の補足が必要（欠陥 3）。\n  3. (ii) 非空 $O \\in \\tau_U$ が $M_1$ かつ $|K_H(O)| < 2^{\\aleph_0}$ なら `[L-0218]`(b4) より $K_H(O) = \\emptyset$、`[L-0194]`(2) より $K_H(O) = K_H(U) \\cap O \\neq \\emptyset$ で矛盾。$0$ 次元 $M_1$ は `[L-0216]` より $K_H(O) = \\emptyset$、可算な $O$ は `[L-0005]`・`[L-0021]`・`[L-0216]` より $M_1$ かつ $K_H(O) = \\emptyset$（または $|K_H(O)| \\le \\aleph_0 < 2^{\\aleph_0}$）。\n  4. (iii) 前半：非空 $\\sigma$-離散 $O \\in \\tau_U$ は `[L-0005]`・`[L-0226]`(2) より clopen $\\sigma$-CP 開基を持つ（よって $0$ 次元 $M_1$）ため (ii) に矛盾。後半：空被覆は $U \\neq \\emptyset$ より不可能、有限被覆は $\\emptyset$ でパディングして $U = \\bigcup_{m \\in \\mathbb{N}} F_m$（各 $F_m$ が $U$-閉かつ $\\sigma$-離散）とする。`Classical.choice`（添字 $\\mathbb{N}$）で各 $F_m = \\bigcup_{k \\in \\mathbb{N}} E_{m, k}$（$E_{m, k}$ は $F_m$-離散）を選ぶ。$x \\in E_{m, k}$ に対し $O \\in \\tau_U$ で $(O \\cap F_m) \\cap E_{m, k} = \\{x\\}$ なら $E_{m, k} \\subseteq F_m$ より $O \\cap E_{m, k} = \\{x\\}$ ゆえ $E_{m, k}$ は $U$-離散。$\\mathbb{N} \\times \\mathbb{N} \\cong \\mathbb{N}$ より $U$ が $\\sigma$-離散となり前半（$O := U$）に矛盾。（$U$-閉性は部分空間離散の定義では実は冗長で、強い単元族離散性の定義を用いる場合は `[L-0022]`(1) により各 $E_{m, k}$ を $F_m$-閉離散に選ぶことで $U$-閉離散となる。）\n\n### 3. 主張 2（極小三分岐系）の独立検査\n$B := U$（$U$ が Baire）または $B := G(U)$（$U$ が非 Baire）とするとき：\n- **排他性・網羅性**：$B = \\emptyset$ か否か、および $B \\neq \\emptyset$ の下で $\\operatorname{int}_B(Z^K(B)) = \\emptyset$ か否かの 3 分割であり完全に排他・網羅的（$U$ が Baire のときは $B = U \\neq \\emptyset$ ゆえ (3) は起こらない）。\n- **(3) $B = \\emptyset$**：$U$ が非 Baire かつ $G(U) = \\emptyset$ のケースであり、主張 1(B3b) そのもの。\n- **(1) $B \\neq \\emptyset \\land \\operatorname{int}_B(Z^K(B)) \\neq \\emptyset$**：\n  - $W := \\operatorname{int}_B(Z^K(B)) \\in \\tau_B \\subseteq \\tau_U$ は非空。\n  - Baire 性：$W$-稠密開列 $\\{D_n\\}$ を $E_n := D_n \\cup (B \\setminus \\operatorname{cl}_B(W)) \\in \\tau_B$ へ拡張すれば各 $E_n$ は $B$-稠密開（$V \\in \\tau_B$ が $V \\cap W = \\emptyset$ なら $V \\cap \\operatorname{cl}_B(W) = \\emptyset$ ゆえ $V \\subseteq E_n$）、$B$ の Baire 性より $W \\cap \\bigcap_n E_n = \\bigcap_n D_n$ は $W$-稠密。\n  - $M_3$ 性・$A_H(W), K_H(W)$ 非空稠密内部空：`[L-0005]`・`[L-0002]`・`[L-0188]`(3) と $B$ の性質より直ちに従う。\n  - $Z^K(W) = W$：$x \\in W$, $O \\in \\tau_W$ ($x \\in O$) に対し $O \\in \\tau_B$ かつ $x \\in Z^K(B)$ より $H \\in \\tau_B$ で $x \\in H \\subseteq O$ かつ $\\partial_B(H) \\cap K_H(B) = \\emptyset$。`[L-0004]`(1) より $\\partial_W(H) = (\\operatorname{cl}_B(H) \\cap W) \\setminus H = \\partial_B(H) \\cap W$、`[L-0188]`(3) より $K_H(W) = K_H(B) \\cap W$ ゆえ $\\partial_W(H) \\cap K_H(W) = \\emptyset$。\n  - `[C-R19-07]`(1b)(2b)：$W$ が Baire $M_3$ ゆえ任意の閉 $\\sigma$-CP 準基 $\\mathcal{Q}_W$ に対し成立（量化子は明示が望ましい）。\n  - **`[C-R19-08]`(1)(2)(3)（欠陥 2）**：`¬Proj.IsM1(W)` が未確認で、かつ証明 2 に (3) に関する論証がない。ただし数学的には (1)(2) は上記 B3a と同様、(3a)(3b) と (3c) 前半は `[C-R19-07]`(1b)(2a)・`[L-0220]`(2b)・`[L-0184]`(1)・`[L-0229]` 等で `¬Proj.IsM1(W)` 不要、(3c) 後半（$Z_0(W) = W$）は $K_H(W) \\neq \\emptyset$ と `[L-0220]`(2c) から **`¬Proj.IsM1(W)` が導ける**ため $W$ 自体がクラス (B) となり `[L-0222]`(2) が適用可能。\n- **(2) $B \\neq \\emptyset \\land \\operatorname{int}_B(Z^K(B)) = \\emptyset$**：\n  - $W := B \\in \\tau_U$ は非空 Baire $M_3$ で $A_H(W), K_H(W)$ 非空稠密内部空、$\\operatorname{int}_W(Z^K(W)) = \\emptyset$（とくに $Z^K(W) \\subsetneq W$）。\n  - 非空 $O \\in \\tau_W$ に対し $|K_H(W) \\cap O| < 2^{\\aleph_0}$ なら `[C-R19-09]`(1a) より $O \\subseteq Z^K(W)$ で $\\operatorname{int}_W(Z^K(W)) = \\emptyset$ に矛盾。よって $|K_H(W) \\cap O| \\ge 2^{\\aleph_0}$。\n  - 任意の閉 $\\sigma$-CP 準基 $\\mathcal{Q}_W$ に対し `[C-R19-07]`(1b) より $Z^K(W) \\cap G_{\\mathrm{good}}(\\mathcal{Q}_W) \\subseteq C_{\\mathrm{CP}}(W)$、対偶で $G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W) \\subseteq W \\setminus Z^K(W)$。\n  - 任意の $x \\in G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W)$ と開近傍 $O \\in \\tau_W$ ($x \\in O$) に対し、`[C-R19-09]`(2)（一般 $M_3$ 空間で成立し `¬Proj.IsM1(W)` 不要）より (2a)(2b) が成立（全称量化子の明示と空集合端点での空な成立に留意）。\n\n### 4. 端点チェックまとめ\n- $U = \\emptyset$：クラス (B) 定義で除外。\n- $B = \\emptyset$：分岐 (B3b) / 2(3) で明示処理。\n- $Z^K(B) = B$：2(1) に入り $W = B$ で成立。\n- $Z^K(B) = \\emptyset$：2(2) に入り $W = B$ で成立。\n- $G_{\\mathrm{good}}(\\mathcal{Q}_W) \\cap E_{\\neg\\mathrm{CP}}(W) = \\emptyset$：2(2) の包含と全称命題は空に真。\n- 非可算 / 有限被覆：1(B3b)(iii) の有限被覆はパディング補足が必要（空被覆は $U \\neq \\emptyset$ より不可）。\n\n### 5. 総評\n反例は見当たらず、主張自体はすべて数学的に成立する見通しが高い（`C-R19-04/07/08/09` の検証完了が前提）。ただし、補題モードの厳密な基準では **`[C-R19-08]` の仮定 `¬Proj.IsM1(B)` / `¬Proj.IsM1(W)` を検証せずに適用している点**（特に 2(1) の `[C-R19-08]`(3)）および `σ`-局所有限開基・有限被覆・量化子・不足依存（`[L-0004]`, `[L-0220]`）の補筆が必要であるため、判定は **`軽微な欠陥`**（確信度 `0.88`）とする。"
+}

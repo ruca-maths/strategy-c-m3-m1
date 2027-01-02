@@ -1,0 +1,56 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張 (1)(2) のすべての内容（U ⊆ Z^K(X)、点ごとの形、任意閉 σ-CP 準基 𝒬 に対する T^{bi}_n / T^{tri}_n 局在化、単調増大層での ⋃_{n≥N} 置換、|U|<2^{ℵ_0} での U ⊆ Z_0(X) と 0 次元 M_3 性および 4 条件 (a)-(d) の同値性）が証明の目標と一致している。ただし proof 第 1 項末尾の括弧書きに主張外・台帳外の [C-R18-04](3a) および未定義記号 F_n への言及が混入している。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "proof 第 1 項末尾（括弧書きのなお書き）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "「（なお [L-0208](1) により $T^{\\mathrm{bi}}_n(\\mathcal{Q}_n) \\subseteq F_n \\cap \\operatorname{cl}_X(M_n^{(\\alpha)}(\\mathcal{Q}_n))$ であるから、[C-R18-04](3a) の前半は同一層の交わりに精密化される）」という記述は、元の草稿文脈の遺物である。`[C-R18-04]` は `depends_on` にも台帳 `ledger.jsonl` にもなく（`rounds/R18/` は禁止のため未参照）、記号 $F_n$ も本補題・`[L-0208]`・`[L-0220]` のいずれでも未定義である。また `[L-0208]` はこの括弧書き以外では証明内で一切使用されていない。ただしこの括弧書きは本補題の主張の証明には全く不要であり、削除しても主張・主証明とも完全に保たれる。",
+      "counterexample": null,
+      "suggested_fix": "proof 第 1 項末尾の「（なお [L-0208](1) により … 精密化される）」を丸ごと削除し、不要となる \"L-0208\" を depends_on から除外する。"
+    },
+    {
+      "location": "statement 冒頭（記号定義の参照）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "主張文で使用される $A_H(X), K_H(X), C_{\\mathrm{CP}}(X), E_{\\neg\\mathrm{CP}}(X), Z_0(X), Z^K(X), G_A, T^{\\mathrm{bi}}_n(\\mathcal{Q}_n), T^{\\mathrm{tri}}_n(\\mathcal{Q}_n), \\partial_X(H)$ の定義元が主張文内に明記されていない。単独での自己完結性を保つため参照先を明示すべきである（なお数学的な定義は `depends_on` の `[L-0188]`, `[L-0220]` および `ledger.jsonl` 上の `[L-0216]` と完全に一致している）。",
+      "counterexample": null,
+      "suggested_fix": "主張冒頭に「記号 $A_H, K_H, C_{\\mathrm{CP}}, E_{\\neg\\mathrm{CP}}, Z_0, Z^K, G_A, \\partial_X, T^{\\mathrm{bi}}_n, T^{\\mathrm{tri}}_n$ は `[L-0188]`, `[L-0220]`（および $Z_0$ は `[L-0216]`/`[L-0203]`）の通りとする」と明記する。"
+    },
+    {
+      "location": "statement (1) 括弧書き（点ごとの一般化）",
+      "severity": "軽微",
+      "kind": "表記の曖昧さ",
+      "description": "「（より一般に、各点 $x \\in X$ が $|K_H(X) \\cap U_x| < 2^{\\aleph_0}$ を満たす開近傍 $U_x \\ni x$ を持つならば $x \\in Z^K(X)$）」は、全称「各点 $x \\in X$」と帰結の自由変数風の「$x \\in Z^K(X)$」が混在している。意図は $\\forall x \\in X,\\ (\\exists U_x \\in \\tau,\\ x \\in U_x \\land |K_H(X) \\cap U_x| < 2^{\\aleph_0}) \\implies x \\in Z^K(X)$ であり、証明（各 $x$ ごとに $U := U_x$ を適用し、和集合はとらない）はこの意図通りに成り立つ。",
+      "counterexample": null,
+      "suggested_fix": "「（より一般に、任意の $x \\in X$ について $x \\in U_x \\in \\tau$ かつ $|K_H(X) \\cap U_x| < 2^{\\aleph_0}$ を満たす開近傍 $U_x$ が存在するならば $x \\in Z^K(X)$）」のように表現を整える。"
+    },
+    {
+      "location": "proof 第 2 項（$U \\subseteq Z_0(X) \\implies Z_0(U) = U$）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「$X$-clopen 集合の $U$ への制限から $Z_0(U) = U$」と略記されている。厳密には、$U \\in \\tau$ ゆえ任意の $x \\in W \\in \\tau_U$ は $W \\in \\tau$（あるいは $W = O \\cap U$, $O \\in \\tau$）であり、$x \\in U \\subseteq Z_0(X)$ から得る $X$-clopen 集合 $H$（$x \\in H \\subseteq W$）に対し $H' := H \\cap U$ が $H' \\in \\tau_U$ かつ $U \\setminus H' = (X \\setminus H) \\cap U \\in \\tau_U$（よって $U$-clopen）および $x \\in H' \\subseteq W$ を満たす旨を 1 行添えるべきである。",
+      "counterexample": null,
+      "suggested_fix": "上記 1 行の確認を proof 第 2 項に追記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R18-05",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.94
+    }
+  ],
+  "unverified_premises": [
+    "標準事実：Urysohn の補題（正規空間上の互いに素な非空閉集合を分離する連続関数 [0, 1] 値写像の存在）",
+    "標準事実：連続体濃度の等式 |(0, 1)| = 2^{\\aleph_0}",
+    "ZFC の選択公理（Classical.choice：非可算集合（例：\\neg CH 下の |A| = \\aleph_1 < 2^{\\aleph_0}）を許容する像濃度不等式 |g(A)| \\le |A| は可算/従属選択では足らず Classical.choice と添字濃度が一致する。また Urysohn 分離関数の構成および [L-0220] 経由での Classical.choice）",
+    "証明第 1 項末尾の括弧書きにある [C-R18-04](3a) および未定義記号 F_n（台帳外・rounds/R18/ 未読のため未検証；主証明本体には不要）"
+  ],
+  "most_suspicious_step": "proof 第 1 項末尾の括弧書き「（なお [L-0208](1) により T^{bi}_n(\\mathcal{Q}_n) \\subseteq F_n \\cap \\operatorname{cl}_X(M_n^{(\\alpha)}(\\mathcal{Q}_n)) であるから、[C-R18-04](3a) の前半は同一層の交わりに精密化される）」（未定義記号 F_n と台帳外参照 [C-R18-04] を含む文脈遺物）。数学的主証明で最も慎重な点検を要した点は (1) における |g(K_H(X) \\cap O')| < |(0,1)| と Classical.choice の強度整合、および (2) における X-clopen 集合と U-clopen 集合の対応・U=∅ や 3 端点での成立確認だが、これらはいずれも完全に成立している。",
+  "details": "## 検証サマリー\n\n`C-R18-05` を元の文脈から切り離して単独検証した。主張の数学的内容は (1)(2) とも正しく、必要な依存台帳補題はすべて利用可能な状態（`非形式検証済み`）にある。一方で、proof 第 1 項末尾の括弧書きに未定義記号 $F_n$ および台帳外の `[C-R18-04](3a)` への言及が混入しており、表記・略記にも軽微な不備があるため、判定は **軽微な欠陥** とした。\n\n### 1. 依存補題の状態確認（`ledger/ledger.jsonl`）\n\n| 補題 | 非形式状態 | 形式状態 | 備考 |\n|---|---|---|---|\n| `L-0002` | 非形式検証済み | 形式検証済み | $M_3 \\implies T_3$（$T_1$・正則） |\n| `L-0005` | 非形式検証済み | 形式検証済み | $M_3$ 性の任意部分空間遺伝性 |\n| `L-0013` | 非形式検証済み | 形式検証済み | $M_3 \\implies$ 完全正規・単調正規 |\n| `L-0146` | 非形式検証済み | 形式検証済み | $M_3 \\implies M_2$（閉 $\\sigma$-CP 準基の存在） |\n| `L-0188` | 非形式検証済み | 未着手 | 開部分空間で $A_H(U) = A_H(X) \\cap U$ 等（仮定: $T_3$, $U \\in \\tau$, $X=\\emptyset$ 可） |\n| `L-0208` | 非形式検証済み | 未着手 | 主証明本体では未使用（問題のある括弧書きでのみ引用） |\n| `L-0220` | 非形式検証済み | 未着手 | $Z^K(X)$ と $T^{\\mathrm{bi}}_n, T^{\\mathrm{tri}}_n$ 局在化、(2c) の 5 条件同値。R17 検証注記で未登録とされていた `[L-0216]` は現在の `ledger.jsonl`（216 行目）に `非形式検証済み` として登録済み |\n\n### 2. ステップごとの検査\n\n#### (1) 前半：$|K_H(X) \\cap U| < 2^{\\aleph_0} \\implies U \\subseteq Z^K(X)$\n- **端点 $U = \\emptyset$（$X = \\emptyset$ を含む）**：空に真。\n- **$x \\in U$, $O \\in \\tau$ ($x \\in O$), $O' := O \\cap U \\in \\tau$**：\n  - **$O' = X$ の場合**：$U = O = X$ に限られ、$H := X \\in \\tau$ は $x \\in H \\subseteq O$ および $\\partial_X(X) = X \\setminus X = \\emptyset$ を満たし、$\\partial_X(H) \\cap K_H(X) = \\emptyset$。\n  - **$O' \\subsetneq X$ の場合**：`[L-0002]` より $\\{x\\}$ は閉、$O' \\in \\tau$ かつ $O' \\subsetneq X$ より $X \\setminus O'$ は非空閉、$x \\in O'$ より互いに素。`[L-0013]` より $(X, \\tau)$ は正規ゆえ、Urysohn の補題により $g(x) = 0, g(X \\setminus O') \\subseteq \\{1\\}$ なる連続写像 $g : X \\to [0, 1]$ が存在。\n  - **濃度評価**：$K_H(X) \\cap O' \\subseteq K_H(X) \\cap U$ より $|g(K_H(X) \\cap O')| \\le |K_H(X) \\cap O'| \\le |K_H(X) \\cap U| < 2^{\\aleph_0} = |(0, 1)|$（$K_H(X) \\cap O' = \\emptyset$ のときも $0 < 2^{\\aleph_0}$ で成立）。よって $(0, 1) \\setminus g(K_H(X) \\cap O') \\neq \\emptyset$ から $t$ を選べる。\n  - **境界回避**：$H := g^{-1}([0, t))$ は $0 < t < 1$ と連続性より開集合。$g(x) = 0 < t$ より $x \\in H$。$[0, t]$ の閉性と連続性より $\\operatorname{cl}_X(H) \\subseteq g^{-1}([0, t])$。$t < 1$ と $g(X \\setminus O') \\subseteq \\{1\\}$ より $g^{-1}([0, t]) \\subseteq O' \\subseteq O$。よって $\\partial_X(H) = \\operatorname{cl}_X(H) \\setminus H \\subseteq g^{-1}([0, t]) \\setminus g^{-1}([0, t)) = g^{-1}(\\{t\\})$。もし $y \\in \\partial_X(H) \\cap K_H(X)$ なら $g(y) = t < 1 \\implies y \\in O' \\implies t \\in g(K_H(X) \\cap O')$ で矛盾。したがって $\\partial_X(H) \\cap K_H(X) = \\emptyset$（なお $K_{\\mathrm{cl}} \\setminus K_H(X)$ と交わる可能性は問題にならない；$Z^K(X)$ の定義が要求するのは $\\partial_X(H) \\cap K_H(X) = \\emptyset$ のみ）。\n  - **点ごとの一般化**：各 $x \\in X$ に $U := U_x$ を個別に適用すれば $x \\in U_x \\subseteq Z^K(X)$ が成り立つ（和集合をとる誤りはない）。表記のみ軽微に曖昧。\n\n#### (1) 後半：閉 $\\sigma$-CP 準基に対する局在化\n- `[L-0220]` の仮定（$X$ は $M_3$、$X=\\emptyset$ 可、$\\mathcal{Q} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{Q}_n$ は閉 $\\sigma$-CP 準基）がすべて満たされている。3 端点（$X=\\emptyset$、$X\\neq\\emptyset \\land \\mathcal{Q}_n=\\emptyset$、$X\\neq\\emptyset \\land \\mathcal{Q}_n=\\{\\emptyset\\}$）は `[L-0220]` の証明ステップ 1 で明示処理されている。\n- `[L-0220]`(2a) の $Z^K(X)$ を $U \\subseteq Z^K(X)$ と交わらせれば所望の包含が得られ、単調増大層 $\\forall n, \\mathcal{Q}_n \\subseteq \\mathcal{Q}_{n+1}$ の場合は `[L-0220]`(2b) から任意の $N \\in \\mathbb{N}$ で $\\bigcup_{n \\ge N}$ に置き換えられる（$U=\\emptyset$ のときも空に真）。\n- **欠陥箇所**：proof 第 1 項末尾の「（なお `[L-0208]`(1) により … `[C-R18-04]`(3a) …）」は未定義記号 $F_n$ と台帳外参照を含む文脈遺物であるため削除が必要。\n\n#### (2) $|U| < 2^{\\aleph_0}$ の場合\n- **端点 $U = \\emptyset$**：$\\emptyset \\subseteq Z_0(X)$、$Z_0(\\emptyset) = \\emptyset$、$(\\emptyset, \\tau_\\emptyset)$ は $M_3$ かつ $M_1$（空開基）、正則閉 $\\sigma$-CP 準基 $\\emptyset$ を持ち、$\\emptyset \\subseteq C_{\\mathrm{CP}}(X)$、$\\emptyset \\subseteq A_H(X)$（$\\emptyset \\cap K_H(X) = \\emptyset$）の 4 条件すべてが真で同値。\n- **端点 $U = \\{x\\}$（孤立点）**：$T_1$ 性より $\\{x\\}$ は clopen、4 条件すべて真。\n- **一般の $U \\neq \\emptyset$**：$x \\in U$, $O \\in \\tau$ ($x \\in O$), $O' := O \\cap U$ に対し、$O' = X$ なら $H := X$ が clopen；$O' \\subsetneq X$ なら Urysohn の補題で $g(x)=0, g(X\\setminus O')\\subseteq\\{1\\}$ をとり、$|g(O')| \\le |O'| \\le |U| < 2^{\\aleph_0} = |(0,1)|$ から $t \\in (0,1) \\setminus g(O')$ を選ぶ。$g(y) = t < 1 \\implies y \\in O'$ より $t \\notin g(X)$ となり、$H := g^{-1}([0, t)) = g^{-1}([0, t])$ は $X$-clopen かつ $x \\in H \\subseteq O' \\subseteq O$。よって $U \\subseteq Z_0(X)$。\n- **$Z_0(U) = U$ と $M_3$ 性**：$X$-clopen 集合 $H$（$x \\in H \\subseteq W \\in \\tau_U \\subseteq \\tau$）の制限 $H \\cap U$ が $U$-clopen かつ $x \\in H \\cap U \\subseteq W$ となることで従う（本文はやや略記）。`[L-0005]` より $(U, \\tau_U)$ は $M_3$ ゆえ $0$ 次元 $M_3$ 空間。\n- **4 条件の同値性**：`[L-0220]`(2c) を $(U, \\tau_U)$ に適用すると (a) `Proj.IsM1(U, τ_U)` $\\iff$ (b) $(U, \\tau_U)$ が正則閉 $\\sigma$-CP 準基を持つ $\\iff C_{\\mathrm{CP}}(U) = U \\iff A_H(U) = U$ を得る。`[L-0002]` より $(X, \\tau)$ は $T_3$ かつ $U \\in \\tau$ ゆえ `[L-0188]`(3) が適用でき、$C_{\\mathrm{CP}}(U) = C_{\\mathrm{CP}}(X) \\cap U$ および $A_H(U) = A_H(X) \\cap U$ となるため、$C_{\\mathrm{CP}}(U) = U \\iff U \\subseteq C_{\\mathrm{CP}}(X)$、$A_H(U) = U \\iff U \\subseteq A_H(X) \\iff U \\cap K_H(X) = \\emptyset$ を得る。\n\n### 3. 選択公理の強度確認\n\n$|g(A)| \\le |A|$ の適用先である $A = K_H(X) \\cap O'$（および $A = O'$）は仮定 $|A| < 2^{\\aleph_0}$ のもとで非可算（例：$\\neg\\mathrm{CH}$ 下で $|A| = \\aleph_1$）となり得るため、可算選択・従属選択では不十分であり、ZFC の全選択公理 `Classical.choice` を要する。これは `unverified_premises` の記載強度と正確に一致している。"
+}

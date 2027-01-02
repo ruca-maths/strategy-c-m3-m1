@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0055",
+  "round": "R43",
+  "lemma_id": "L-0281",
+  "provisional_id": "C-R22-07",
+  "decl": "Proj.L0281",
+  "stmt": "Proj.L0281.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0281.lean",
+  "proof_file": "lean/Proj/Lemmas/L0281.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0281.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "Proj 閉包数: 31 モジュール（≤40）；所要時間: 23m01s（c20〜c21 9m21s + check-ws.ps1 13m41s）；初回パス有無: あり（check-ws.ps1 1回目 verified、c21 3反復・sorry 0・標準3公理のみ）；一時的エラー再試行有無: なし。c20(1593)→盲目c03(1594)→c04(1595, 一致 0.96)→凍結→c21(1596, 886行, private補題 l0166_1 / ix_compl_of_isClosed_subset_ccp / interior_ah_subset_ccp / ccp_subset_ah)。"
+}

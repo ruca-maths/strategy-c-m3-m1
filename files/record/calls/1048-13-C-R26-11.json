@@ -1,0 +1,14 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明が示すのは (a) 各 Ω_n が離散部分空間、(b) X∖T_s(X) ⊆ ⋃Ω_n、(c) X∖T_s(X) が σ-離散、の3点で、主張と一致する。仮定の追加、量化子や定数の変更はない。",
+  "verdict": "合格",
+  "confidence": 0.98,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "C-R26-11", "verdict": "合格", "confidence": 0.98}
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 1 の、[L-0034](3) の適用。点列の添字と g の第1引数が同じ n で動くこと、選んだ点列が X∖{y} に入ることが要点だが、どちらも満たされている。",
+  "details": "## 依存\n- [L-0007]、[L-0034] はどちらも 非形式検証済み/形式検証済み（ledger/proofs と台帳一覧で確認）。候補ファイルに写された主張は台帳の主張と一致する。使用禁止の補題は使われていない。\n- [L-0034] の仮定は $M_3$ 空間であることだけで、主張の仮定と同じ。$g(n,x)=G(\\{x\\},n)$ の定義も同じ。[L-0034](3) の証明（(2) で $y_n:=x_n$ とする）も読み直し、正しいことを確かめた。\n\n## ステップごとの検査\n1. **包含**：$y\\notin\\bigcup_n\\Omega_n$ なら、$\\Omega_n$ の定義の否定から、各 $n$ で $x_n\\in X\\setminus\\{y\\}$ かつ $y\\in g(n,x_n)$ となる $x_n$ がある。可算選択で列にする。[L-0034](3) を $p:=y$ に使うと $x_n\\to y$。全ての項が $X\\setminus\\{y\\}$ にあるので、$T_s(X)$ の定義どおり $y\\in T_s(X)$。対偶で包含が出る。\n2. **離散性**：$y,z\\in\\Omega_n$、$z\\ne y$ とする。$z\\in\\Omega_n$ は「全ての $x\\ne z$ で $z\\notin g(n,x)$」なので、$x:=y$ として $z\\notin g(n,y)$。[L-0034](1) より $g(n,y)$ は $y$ を含む開集合なので、$g(n,y)\\cap\\Omega_n=\\{y\\}$ は $\\Omega_n$ で開。引数の順序（$z\\notin g(n,y)$ であって $y\\notin g(n,z)$ ではない）も正しい。\n3. **結論**：$A\\subseteq\\Omega_n$、$y\\in A$ なら $g(n,y)\\cap A=\\{y\\}$ なので $A$ も離散。1 より $X\\setminus T_s(X)=\\bigcup_n(\\Omega_n\\setminus T_s(X))$ で、可算個の離散部分空間の和になる。\n\n## 端点と退化したケース\n- $X=\\emptyset$：全て空集合で成り立つ。\n- $X=\\{y\\}$：$X\\setminus\\{y\\}=\\emptyset$ なので $T_s(X)=\\emptyset$、$\\Omega_n=X$（空な条件）。成り立つ。\n- 孤立点 $y$：$X\\setminus\\{y\\}$ の点列は $y$ に収束しないので $y\\notin T_s(X)$。1 の対偶で、ある $\\Omega_n$ に入る。\n- $\\Omega_n=\\emptyset$：空集合は離散なので問題ない。\n\n## 攻撃\n- $X=\\mathbb R$、$g(n,x)=(x-2^{-n},x+2^{-n})$ という形の割当では、$\\Omega_n=\\emptyset$、$T_s(X)=X$ で主張と合う。\n- $X=\\{0\\}\\cup\\{1/k:k\\ge1\\}$ で同じ形の割当では、$T_s(X)=\\{0\\}$。各 $1/k$ は、$2^{-n}$ が隣の点との距離以下になる $n$ で $\\Omega_n$ に入り、$0$ はどの $\\Omega_n$ にも入らない。主張と合う。\n- 主張は $\\Omega_n$ が閉であることも、$\\Omega_n\\cap T_s(X)=\\emptyset$ であることも述べていない。証明もそれらを使っていない（3 で $T_s(X)$ を除いているので、$\\Omega_n$ が $T_s(X)$ と交わっても問題ない）。\n\n全てのステップを確かめ、誤りや穴は見つからなかった。"
+}

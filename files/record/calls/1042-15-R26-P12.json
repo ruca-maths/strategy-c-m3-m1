@@ -1,0 +1,191 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R26-01",
+      "source": "R26-P1/D-L1（(d) は R26-P1/D-L2 のステップ 4 で使われた形）",
+      "statement": "位相空間 $Z$ の可算ネットワークとは、$Z$ の部分集合の高々可算な族 $\\mathcal M$ で、任意の開集合 $O\\subseteq Z$ と $p\\in O$ に対し $p\\in M\\subseteq O$ となる $M\\in\\mathcal M$ があるものをいう（元が閉であることは求めない）。空間が可分とは、高々可算な稠密部分集合を持つことをいう。$(Y,\\tau)$ を可分な $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$Y=\\emptyset$ を許す）とする。このとき次が成り立つ。\n(a) $Y$ の任意の開被覆は高々可算な部分被覆を持つ。\n(b) $Y$ は閉集合だけからなる可算ネットワークを持つ。\n(c) $Y$ の任意の部分空間 $A$ は可算ネットワークを持ち、可分である。\nまた、次は $M_3$ 性を仮定せずに成り立つ。\n(d) 可算ネットワークを持つ任意の位相空間 $Z$ について、$Z$ の任意の部分空間は可算ネットワークを持ち、可分である。",
+      "hypotheses": [
+        "(a)(b)(c) では $(Y,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$Y=\\emptyset$ を許す）で、高々可算な稠密部分集合を持つ。",
+        "(d) では $Z$ は可算ネットワークを持つ任意の位相空間である（分離公理は仮定しない）。"
+      ],
+      "depends_on": ["L-0025", "L-0035"],
+      "proof": "$D$ を $Y$ の高々可算な稠密部分集合とする。\n1. （(a)）$\\mathcal W$ を $Y$ の開被覆とする。[L-0025](a) より、局所有限な開精密化 $\\mathcal O$（$\\bigcup\\mathcal O=Y$、各 $O\\in\\mathcal O$ はある $W\\in\\mathcal W$ に含まれる）がある。$\\mathcal O^+:=\\{O\\in\\mathcal O:O\\neq\\emptyset\\}$ とおく。\n2. $O\\in\\mathcal O^+$ は空でない開集合なので、$D$ の稠密性より $O\\cap D\\neq\\emptyset$。局所有限性より、各 $d\\in D$ は有限個の $O\\in\\mathcal O$ としか交わらない開近傍を持つので、$\\{O\\in\\mathcal O:d\\in O\\}$ は有限である。よって $\\mathcal O^+=\\bigcup_{d\\in D}\\{O\\in\\mathcal O:d\\in O\\}$ は、高々可算個の有限集合の和として高々可算である。\n3. 各 $O\\in\\mathcal O^+$ に $O\\subseteq W_O$ となる $W_O\\in\\mathcal W$ を一つ選ぶ。任意の $y\\in Y$ はある $O\\in\\mathcal O^+$ に属し、$y\\in W_O$。よって $\\{W_O:O\\in\\mathcal O^+\\}$ は高々可算な部分被覆である。\n4. （(b)）[L-0035] の $\\sigma$-離散閉ネットワーク $\\mathcal N=\\bigcup_{r\\in\\mathbb N}\\mathcal N_r$ をとる。$r$ を固定する。$\\mathcal N_r$ の離散性より、各 $z\\in Y$ に、$\\mathcal N_r$ の高々 1 個の元としか交わらない開近傍 $O_z$ がある。(a) を開被覆 $\\{O_z:z\\in Y\\}$ に使い、部分被覆 $\\{O_{z_j}:j\\in J\\}$（$J\\subseteq\\mathbb N$）をとる。\n5. 空でない $N\\in\\mathcal N_r$ に対し、$N$ の点はある $O_{z_j}$ に属するので、$\\{j\\in J:N\\cap O_{z_j}\\neq\\emptyset\\}\\neq\\emptyset$。その最小元を $j(N)$ とする。$j(N)=j(N')$ なら $N$ と $N'$ はともに $O_{z_{j(N)}}$ と交わるので、$O_z$ の選び方より $N=N'$。よって $N\\mapsto j(N)$ は単射で、$\\mathcal N_r$ の空でない元は高々可算個である。\n6. $\\mathcal N':=\\{N\\in\\bigcup_r\\mathcal N_r:N\\neq\\emptyset\\}$ は高々可算で、元は閉集合である。$p\\in O\\in\\tau$ に対し、[L-0035] の与える $N$（$p\\in N\\subseteq O$）は空でないので $\\mathcal N'$ に属する。よって $\\mathcal N'$ は閉集合からなる可算ネットワークである。\n7. （(d)）$\\mathcal M$ を $Z$ の可算ネットワーク、$A\\subseteq Z$ とし、$\\mathcal M_A:=\\{M\\cap A:M\\in\\mathcal M\\}$ とおく（高々可算）。$A$ の開集合 $V=O\\cap A$（$O$ は $Z$ の開集合）と $p\\in V$ に対し、$p\\in M\\subseteq O$ となる $M\\in\\mathcal M$ があり、$p\\in M\\cap A\\subseteq V$。よって $\\mathcal M_A$ は $A$ の可算ネットワークである。\n8. $\\mathcal M_A$ の空でない各元 $L$ から点 $a_L\\in L$ を一つ選び、$E:=\\{a_L\\}\\subseteq A$ とおく（高々可算。$A=\\emptyset$ なら $E=\\emptyset$）。$V$ を $A$ の空でない開集合、$p\\in V$ とすると、7 より $p\\in L\\subseteq V$ となる $L\\in\\mathcal M_A$ があり、$a_L\\in V$。よって $E$ は $A$ で稠密で、$A$ は可分である。\n9. （(c)）(b) の $\\mathcal N'$ に (d) を使う。$Y=\\emptyset$ の場合、(a)〜(c) は空の族と空集合で成り立つ。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "可分性、稠密集合、Lindelöf 性、局所有限族、可算集合の可算和（Mathlib の宣言名は検索で確かめていない）",
+          "可算ネットワークは自前で定義する（Mathlib にあるかは確かめていない）"
+        ],
+        "difficulty": "M",
+        "split": "依存先の L-0025 と L-0035 はどちらも形式検証済み。(i) 局所有限開被覆の可算性から (a)、(ii) 離散閉族の可算性から (b)、(iii) ネットワークの制限と可分性 (d)（依存なし、S）の 3 つに分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-02",
+      "source": "R26-P1/D-L2",
+      "statement": "位相空間は `Type 0` のものとする。空間 $Z$ に対し、$A_H(Z)$、$K_H(Z)=Z\\setminus A_H(Z)$ は [L-0188] の定義による。空間が可分とは高々可算な稠密部分集合を持つこと、可算ネットワークを持つとは、部分集合の高々可算な族 $\\mathcal M$ で、任意の開集合 $O$ と $p\\in O$ に対し $p\\in M\\subseteq O$ となる $M\\in\\mathcal M$ があるものを持つことをいう。\n(1) $X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とする。$X$ の空でない全ての閉部分空間 $C$ で $A_H(C)\\neq\\emptyset$ ならば、$X$ は $M_1$ 空間（`Proj.IsM1`）である。\n(2) 次の 3 命題は互いに同値である。(T) 空でない全ての可分な $M_3$ 空間 $Y$ で $A_H(Y)\\neq\\emptyset$。(S) 全ての可分な $M_3$ 空間は $M_1$ 空間である。(N) 可算ネットワークを持つ全ての $M_3$ 空間は $M_1$ 空間である。\n（(T)、(S)、(N) の真偽は主張しない。）",
+      "hypotheses": [
+        "(1) では $X$ は $M_3$ 空間（$X=\\emptyset$ を許す）で、空でない全ての閉部分空間 $C$ が $A_H(C)\\neq\\emptyset$ を満たす。",
+        "(2) は仮定のない同値である（位相空間は `Type 0` に固定する）。"
+      ],
+      "depends_on": ["C-R26-01", "L-0005", "L-0188", "L-0281", "L-0285"],
+      "proof": "1. （(1)）$K_H(X)\\neq\\emptyset$ と仮定し、$s\\in K_H(X)$ をとる。[L-0285](1) より、$X$ の閉集合 $C$ で $s\\in C\\subseteq K_H(X)$、$A_H(C)=\\emptyset$ となるものがある。$s\\in C$ なので $C$ は空でない閉部分空間であり、仮定に反する。よって $K_H(X)=\\emptyset$ で、[L-0281](1) より $X$ は $M_1$ 空間である。\n2. （(T)⇒(S)）$X$ を可分な $M_3$ 空間とする。$X$ の空でない閉部分空間 $C$ は、[L-0005] より $M_3$ 空間で、C-R26-01(c) より可分である。(T) より $A_H(C)\\neq\\emptyset$。よって (1) より $X$ は $M_1$ 空間である（$X=\\emptyset$ なら (1) の仮定は空に成り立つ）。\n3. （(S)⇒(T)）$Y$ を空でない可分な $M_3$ 空間とする。(S) より $Y$ は $M_1$ 空間なので、[L-0281](1) より $K_H(Y)=\\emptyset$、すなわち $A_H(Y)=Y\\neq\\emptyset$。\n4. （(S)⇒(N)）可算ネットワークを持つ $M_3$ 空間は、C-R26-01(d) より可分なので、(S) より $M_1$ 空間である。\n5. （(N)⇒(S)）可分な $M_3$ 空間は、C-R26-01(b) より可算ネットワークを持つので、(N) より $M_1$ 空間である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0285",
+        "relation": "より弱い",
+        "proposal": "(1) は L-0285(2) の (b)⇒(a) を $X$ 自身に使ったもので、そこから直ちに出る（L-0285 のほうが強い）。新しい内容は (2) の「可分な空間だけに制限した同値」で、L-0285(3) は可分性を扱っていない。統合せず別の補題として登録し、(1) は (2) の証明の中の一段とみなしてよい。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["可分性、部分空間位相", "`Proj.IsM1`、`Proj.IsM3`、L-0188 の `A_H`"],
+        "difficulty": "S",
+        "split": "分割は不要。L-0281 と L-0285 が形式未着手なので、それらが形式化されるまでは「条件付き」になる。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-03",
+      "source": "R26-P1/D-L3",
+      "statement": "位相空間 $Y$ の部分集合族 $\\mathcal A$ が CP（閉包保存）とは、任意の部分族 $\\mathcal S\\subseteq\\mathcal A$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A$ となることをいう。$Y$ を任意の位相空間（分離公理は仮定しない）とする。\n(1) $\\mathcal A$ を $Y$ の任意の部分集合族とし、$x\\in Y$ に対し $\\mathcal A_x:=\\{A\\in\\mathcal A:x\\notin\\operatorname{cl}A\\}$ とおく。$\\mathcal A$ が CP であることと、全ての $x\\in Y$ で $x\\notin\\operatorname{cl}\\bigcup\\mathcal A_x$ が成り立つことは同値である。\n(2) $Y$ が可算ネットワーク（部分集合の高々可算な族 $\\mathcal M$ で、任意の開集合 $O$ と $p\\in O$ に対し $p\\in M\\subseteq O$ となる $M\\in\\mathcal M$ があるもの）を持つとする。$Y$ の開集合からなる任意の族 $\\mathcal S$ に対し、高々可算な $\\mathcal S_0\\subseteq\\mathcal S$ で $\\bigcup\\mathcal S_0=\\bigcup\\mathcal S$ となるものがある。したがって、開集合の族 $\\mathcal A$ が CP であることと、全ての高々可算な部分族 $\\mathcal S_0\\subseteq\\mathcal A$ で $\\operatorname{cl}\\bigcup\\mathcal S_0=\\bigcup_{A\\in\\mathcal S_0}\\operatorname{cl}A$ となることは同値である。",
+      "hypotheses": [
+        "(1) では $Y$ は任意の位相空間、$\\mathcal A$ は任意の部分集合族である。",
+        "(2) では $Y$ は可算ネットワークを持つ位相空間で、$\\mathcal S$ と $\\mathcal A$ の元は全て $Y$ の開集合である。"
+      ],
+      "depends_on": [],
+      "proof": "包含 $\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A\\subseteq\\operatorname{cl}\\bigcup\\mathcal S$ は常に成り立つので、CP 性では逆の包含だけを確かめればよい。\n1. （(1) ⇒）$\\mathcal A$ が CP なら、$\\operatorname{cl}\\bigcup\\mathcal A_x=\\bigcup_{A\\in\\mathcal A_x}\\operatorname{cl}A$ で、右辺は $\\mathcal A_x$ の定義より $x$ を含まない。\n2. （(1) ⇐）$\\mathcal S\\subseteq\\mathcal A$、$x\\in\\operatorname{cl}\\bigcup\\mathcal S$ とする。$\\bigcup\\mathcal S=\\bigcup(\\mathcal S\\cap\\mathcal A_x)\\cup\\bigcup(\\mathcal S\\setminus\\mathcal A_x)$ で、2 個の集合の和の閉包は閉包の和なので、$x$ はどちらかの閉包に属する。$\\operatorname{cl}\\bigcup(\\mathcal S\\cap\\mathcal A_x)\\subseteq\\operatorname{cl}\\bigcup\\mathcal A_x\\not\\ni x$ なので、$x\\in\\operatorname{cl}\\bigcup(\\mathcal S\\setminus\\mathcal A_x)$。空集合の閉包は空なので $\\mathcal S\\setminus\\mathcal A_x\\neq\\emptyset$ であり、その元 $A$ は $A\\in\\mathcal S$ かつ $x\\in\\operatorname{cl}A$ を満たす。\n3. （(2)：可算部分族）$\\mathcal M':=\\{M\\in\\mathcal M:\\exists S\\in\\mathcal S,\\ M\\subseteq S\\}$ とし、各 $M\\in\\mathcal M'$ に $M\\subseteq S_M$ となる $S_M\\in\\mathcal S$ を一つ選ぶ。$\\mathcal S_0:=\\{S_M:M\\in\\mathcal M'\\}$ は高々可算である。$v\\in\\bigcup\\mathcal S$ なら $v\\in S$ となる $S\\in\\mathcal S$ があり、$S$ は開なので $v\\in M\\subseteq S$ となる $M\\in\\mathcal M$ がある。$M\\in\\mathcal M'$ で $v\\in M\\subseteq S_M$。よって $\\bigcup\\mathcal S_0=\\bigcup\\mathcal S$。\n4. （(2)：CP 性）CP なら可算部分族でも等式が成り立つ（定義）。逆に、全ての高々可算な部分族で等式が成り立つとし、$\\mathcal S\\subseteq\\mathcal A$ に 3 の $\\mathcal S_0$ をとると、$\\operatorname{cl}\\bigcup\\mathcal S=\\operatorname{cl}\\bigcup\\mathcal S_0=\\bigcup_{A\\in\\mathcal S_0}\\operatorname{cl}A\\subseteq\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["閉包と有限和", "`Proj` の閉包保存族の定義", "可算集合の像"],
+        "difficulty": "S",
+        "split": "(1) と (2) は独立なので、別々に形式化できる。どちらも依存する補題はない。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-04",
+      "source": "R26-P1/D-L4",
+      "statement": "部分集合族が CP とは、任意の部分族の和の閉包が各元の閉包の和に等しいことをいい、$A_H(Y)$ は [L-0188] の定義による（$p\\in A_H(Y)$ とは、$Y$ の開集合の CP 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $p\\in\\operatorname{cl}_YW$ を満たし、$p$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものが存在することをいう。このような $\\mathcal W$ を $p$ の証人と呼ぶ）。$Y$ を正則空間（`SPEC.md` §2.1 の正則性。$T_1$ は仮定しない）、$D\\subseteq Y$ を稠密集合（部分空間位相を入れる。可算性は仮定しない）、$p\\in Y$ とする（$p\\in D$ でも $p\\notin D$ でもよい）。$D$ の開集合 $U$ に対し $E(U):=Y\\setminus\\operatorname{cl}_Y(D\\setminus U)$ とおく。\n(0) $E(U)$ は $Y$ の開集合で、$U\\subseteq E(U)$、$E(U)\\cap D=U$、$E(U)\\subseteq\\operatorname{cl}_YU$、$\\operatorname{cl}_YE(U)=\\operatorname{cl}_YU$ が成り立つ。\n(1) 次の 2 条件は同値である。\n(i) $p\\in A_H(Y)$。\n(ii) $D$ の開集合の族 $\\mathcal U$ で次の (a)〜(d) を満たすものがある。(a) 全ての $U\\in\\mathcal U$ で $p\\in\\operatorname{cl}_YU$。(b) $p$ の $Y$ での任意の開近傍 $O$ に対し、$U\\subseteq O$ となる $U\\in\\mathcal U$ がある。(c) $\\mathcal U$ は空間 $D$ の族として CP である。(d) 全ての $x\\in Y\\setminus(D\\cup\\{p\\})$ で $x\\notin\\operatorname{cl}_Y\\bigcup\\{U\\in\\mathcal U:x\\notin\\operatorname{cl}_YU\\}$。\n(2) $\\mathcal U$ が (a)〜(d) を満たせば、$\\{E(U):U\\in\\mathcal U\\}$ は $p$ の証人である。逆に $\\mathcal W$ が $p$ の証人ならば、$\\mathcal U:=\\{W\\cap D:W\\in\\mathcal W\\}$ は (a)〜(d) を満たし、(d) の式は全ての $x\\in Y$ で成り立つ。",
+      "hypotheses": [
+        "$Y$ は正則空間（$T_1$ は仮定しない）、$D\\subseteq Y$ は $\\operatorname{cl}_YD=Y$ を満たす部分集合、$p\\in Y$ である。",
+        "$U$ と $\\mathcal U$ の元は、部分空間 $D$ の開集合である。"
+      ],
+      "depends_on": ["C-R26-03", "L-0004", "L-0188", "L-0250"],
+      "proof": "$\\operatorname{cl}$ は $Y$ での閉包とする。$A\\subseteq D$ なら $\\operatorname{cl}_DA=\\operatorname{cl}A\\cap D$（[L-0004](1)）。$W$ が $Y$ で開なら $\\operatorname{cl}(W\\cap D)=\\operatorname{cl}W$（[L-0250](1)）。\n1. （(0)）[L-0004](2) より、$E(U)$ は $Y$ の開集合で $E(U)\\cap D=U$、したがって $U\\subseteq E(U)$。$E(U)$ は開で $D$ は稠密なので、$E(U)\\subseteq\\operatorname{cl}E(U)=\\operatorname{cl}(E(U)\\cap D)=\\operatorname{cl}U$。よって $\\operatorname{cl}E(U)=\\operatorname{cl}U$。\n2. （(ii)⇒(i)。証人の候補）$\\mathcal U$ を (ii) の族とし、$\\mathcal W:=\\{E(U):U\\in\\mathcal U\\}$ とおく。$E(U)\\cap D=U$ より $U\\mapsto E(U)$ は単射なので、$\\mathcal W$ の部分族はちょうど $\\{E(U):U\\in\\mathcal S\\}$（$\\mathcal S\\subseteq\\mathcal U$）の形である。(0) より元は開集合で、(0) と (a) より $p\\in\\operatorname{cl}U=\\operatorname{cl}E(U)$。\n3. （近傍性）$p\\in O$、$O$ は開とする。正則性より、開集合 $O'$ で $p\\in O'\\subseteq\\operatorname{cl}O'\\subseteq O$ となるものがある。(b) より $U\\subseteq O'$ となる $U\\in\\mathcal U$ があり、(0) より $E(U)\\subseteq\\operatorname{cl}U\\subseteq\\operatorname{cl}O'\\subseteq O$。\n4. （CP 性の準備）$\\mathcal S\\subseteq\\mathcal U$ とする。$\\bigcup_{\\mathcal S}U\\subseteq\\bigcup_{\\mathcal S}E(U)\\subseteq\\bigcup_{\\mathcal S}\\operatorname{cl}U\\subseteq\\operatorname{cl}\\bigcup_{\\mathcal S}U$ なので、$\\operatorname{cl}\\bigcup_{\\mathcal S}E(U)=\\operatorname{cl}\\bigcup\\mathcal S$。$x$ をこの集合の点とし、$x\\in\\operatorname{cl}U$（$=\\operatorname{cl}E(U)$）となる $U\\in\\mathcal S$ があることを示す。閉包が空でないので $\\mathcal S\\neq\\emptyset$ である。\n5. （$x\\in D$）$x\\in\\operatorname{cl}\\bigcup\\mathcal S\\cap D=\\operatorname{cl}_D\\bigcup\\mathcal S=\\bigcup_{\\mathcal S}\\operatorname{cl}_DU$（(c)）なので、ある $U\\in\\mathcal S$ で $x\\in\\operatorname{cl}_DU\\subseteq\\operatorname{cl}U$。\n6. （$x=p$）(a) より、任意の $U\\in\\mathcal S$ で $p\\in\\operatorname{cl}U$。\n7. （$x\\in Y\\setminus(D\\cup\\{p\\})$）$\\mathcal U_x:=\\{U\\in\\mathcal U:x\\notin\\operatorname{cl}U\\}$ とおく。$\\bigcup\\mathcal S$ は $\\bigcup(\\mathcal S\\cap\\mathcal U_x)$ と $\\bigcup(\\mathcal S\\setminus\\mathcal U_x)$ の和で、前者の閉包は $\\operatorname{cl}\\bigcup\\mathcal U_x$ に含まれ、(d) より $x$ を含まない。よって $x\\in\\operatorname{cl}\\bigcup(\\mathcal S\\setminus\\mathcal U_x)$ で、とくに $\\mathcal S\\setminus\\mathcal U_x\\neq\\emptyset$。その元 $U$ は $x\\in\\operatorname{cl}U$ を満たす。\n8. 5〜7 の場合分けは $Y$ を尽くす。よって $\\mathcal W$ は CP で、2、3 と合わせて $p$ の証人である。これで (ii)⇒(i) と (2) の前半が示された。\n9. （(i)⇒(ii)）$\\mathcal W$ を $p$ の証人とし、$\\mathcal U:=\\{W\\cap D:W\\in\\mathcal W\\}$ とおく。元は $D$ の開集合である。$\\operatorname{cl}(W\\cap D)=\\operatorname{cl}W\\ni p$ より (a)。$W\\subseteq O$ なら $W\\cap D\\subseteq O$ なので (b)。\n10. （$Y$ での CP 性）$\\mathcal S\\subseteq\\mathcal U$ とし、各 $U\\in\\mathcal S$ に $W_U\\cap D=U$ となる $W_U\\in\\mathcal W$ を一つ選ぶ。$\\bigcup\\mathcal S=(\\bigcup_{U\\in\\mathcal S}W_U)\\cap D$ で、$\\bigcup_UW_U$ は $Y$ で開なので、$\\operatorname{cl}\\bigcup\\mathcal S=\\operatorname{cl}\\bigcup_UW_U=\\bigcup_U\\operatorname{cl}W_U=\\bigcup_{U\\in\\mathcal S}\\operatorname{cl}U$（2 つめの等号は $\\mathcal W$ の CP 性）。よって $\\mathcal U$ は $Y$ の部分集合族として CP である。\n11. 10 の等式の両辺を $D$ と交わらせると、[L-0004](1) より $\\operatorname{cl}_D\\bigcup\\mathcal S=\\bigcup_{\\mathcal S}\\operatorname{cl}_DU$、すなわち (c)。10 に C-R26-03(1) を使うと、(d) の式が全ての $x\\in Y$ で成り立つ。これで (i)⇒(ii) と (2) の後半が示された。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0250",
+        "relation": "より強い",
+        "proposal": "L-0250(2)(3) は、$Y$ の証人を $D$ に制限する向き（$A_H(Y)\\cap D\\subseteq A_H(D)$）だけを述べる。本候補は $p\\notin D$ も扱い、$D$ の族から $Y$ の証人を作る逆向きを、条件 (d) を加えた同値として与える。ただし正則性を仮定するので、L-0250 を置き換えるものではない（L-0250 は分離公理なしで、$C_{\\mathrm{CP}}$ と第一類の結論も含む）。統合せず別の補題として登録し、L-0250 を引用する。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["部分空間の開集合と閉包の対応", "正則空間", "稠密集合", "`Proj` の閉包保存族と L-0188 の `A_H`"],
+        "difficulty": "M",
+        "split": "(0)（L-0004(2) からほぼ直ちに出る。S）、(ii)⇒(i)、(i)⇒(ii) の 3 つ。依存のうち L-0250 は (1) の閉包の等式だけを使い、これは数行で直接示せるので、形式化では L-0250 を通さなくてよい。$D$ の部分集合は、部分型の集合ではなく「$D$ に含まれ、ある開集合と $D$ の交わりである $Y$ の部分集合」として書くと扱いやすい。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-11",
+      "source": "R26-P2/D-L2（判定と横断検証の指摘に従い、$g$ 関数を R26-P2/D-L1 のものから [L-0034] のものに替えた）",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とする。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、\n$$T_s(X):=\\{y\\in X:\\ X\\setminus\\{y\\}\\text{ の点列 }(x_n)_{n\\in\\mathbb N}\\text{ で }y\\text{ に収束するものがある}\\}$$\nとおく。$g(n,x):=G(\\{x\\},n)$ を [L-0034] の関数（$G$ は [L-0007] の写像）とし、$n\\in\\mathbb N$ に対し\n$$\\Omega_n:=\\{y\\in X:\\ \\text{全ての }x\\in X\\setminus\\{y\\}\\text{ で }y\\notin g(n,x)\\}$$\nとおく。このとき、各 $\\Omega_n$ は部分空間として離散で、$X\\setminus T_s(X)\\subseteq\\bigcup_{n\\in\\mathbb N}\\Omega_n$ である。とくに $X\\setminus T_s(X)$ は $\\sigma$-離散（高々可算個の、部分空間として離散な集合の和）である。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。"
+      ],
+      "depends_on": ["L-0007", "L-0034"],
+      "proof": "[L-0034](1) より、$g(n,x)$ は $x$ を含む開集合である。[L-0034](3) より、全ての $n$ で $y\\in g(n,x_n)$ となる点列 $(x_n)$ は $y$ に収束する。\n1. （包含）$y\\in X\\setminus\\bigcup_n\\Omega_n$ とする。各 $n$ で $y\\notin\\Omega_n$ なので、$x_n\\neq y$ かつ $y\\in g(n,x_n)$ となる $x_n$ を選べる（可算選択）。[L-0034](3) より $x_n\\to y$ なので、$y\\in T_s(X)$。対偶をとると $X\\setminus T_s(X)\\subseteq\\bigcup_n\\Omega_n$。\n2. （$\\Omega_n$ は離散）$y\\in\\Omega_n$ とする。$g(n,y)$ は $y$ を含む開集合である。$z\\in\\Omega_n$、$z\\neq y$ なら、$z\\in\\Omega_n$ の条件を $x:=y\\in X\\setminus\\{z\\}$ に使って $z\\notin g(n,y)$。よって $g(n,y)\\cap\\Omega_n=\\{y\\}$。$y\\in\\Omega_n$ は任意なので、$\\Omega_n$ は離散部分空間である。\n3. （結論）離散部分空間の部分集合は離散部分空間である（2 の開集合 $g(n,y)$ がそのまま使える）。1 より $X\\setminus T_s(X)=\\bigcup_n\\bigl(\\Omega_n\\setminus T_s(X)\\bigr)$ なので、$X\\setminus T_s(X)$ は $\\sigma$-離散である。$X=\\emptyset$ なら全て空集合で成り立つ。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["点列の収束（`Filter.Tendsto`、`Filter.atTop`、`nhds`）", "離散部分空間（「各 $y\\in L$ に開集合 $W$ で $W\\cap L=\\{y\\}$」の形で書くのが安全）"],
+        "difficulty": "S",
+        "split": "分割は不要。依存先の L-0007 と L-0034 は形式検証済みなので、「条件付き」にならずに形式化できる。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-12",
+      "source": "R26-P2/D-L3(1)(2)(4)",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$ と $K_H(Z)=Z\\setminus A_H(Z)$ は [L-0188] の定義による。$T_s(Z)$ は、$Z\\setminus\\{y\\}$ の点列で $y$ に収束するものがある点 $y\\in Z$ の全体とする。$\\sigma$-離散とは、高々可算個の、部分空間として離散な集合の和であることをいう（[L-0266]）。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とする。\n(1) `Proj.IsM1(X)` であることと、$T_s(X)\\subseteq A_H(X)$ は同値である。\n(2) $A_H(X)=\\emptyset$ ならば、$X$ の全ての空でない開集合 $O$ で、$O\\cap T_s(X)$ は $\\sigma$-離散でない（とくに非可算である）。\n(3) $X$ の全ての高々可算な部分集合が $X$ で閉ならば、$T_s(X)=\\emptyset$ で、`Proj.IsM1(X)` が成り立つ。\n（$T_s(X)\\not\\subseteq A_H(X)$ となる $M_3$ 空間や、$A_H(X)=\\emptyset$ となる空でない $M_3$ 空間が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "(2) では $A_H(X)=\\emptyset$、(3) では $X$ の全ての高々可算な部分集合が閉である。"
+      ],
+      "depends_on": ["C-R26-11", "L-0188", "L-0266", "L-0281"],
+      "proof": "C-R26-11 より $X\\setminus T_s(X)$ は $\\sigma$-離散である。離散部分空間の部分集合は離散なので、$\\sigma$-離散集合の部分集合は $\\sigma$-離散である。高々可算個の $\\sigma$-離散集合の和は $\\sigma$-離散である（添字 $\\mathbb N\\times\\mathbb N$ を並べ直す）。\n1. （(1) ⇒）$X$ が $M_1$ 空間なら、[L-0281](1) より $K_H(X)=\\emptyset$、すなわち $A_H(X)=X\\supseteq T_s(X)$。\n2. （(1) ⇐）$S:=X\\setminus T_s(X)$ は $\\sigma$-離散で、仮定より $X\\setminus S=T_s(X)\\subseteq A_H(X)$。[L-0266](2) より `Proj.IsM1(X)`。\n3. （(2)）$A_H(X)=\\emptyset$ とし、開集合 $O$ について $O\\cap T_s(X)$ が $\\sigma$-離散だと仮定する。$O\\setminus T_s(X)\\subseteq X\\setminus T_s(X)$ も $\\sigma$-離散なので、$O=(O\\cap T_s(X))\\cup(O\\setminus T_s(X))$ は $\\sigma$-離散である。$K_H(X)=X$ より $K_H(X)\\cap O=O$ が $\\sigma$-離散なので、[L-0266](1) より $O=K_H(X)\\cap O=\\emptyset$。対偶をとると (2) が出る。高々可算集合は単元集合の高々可算個の和で $\\sigma$-離散なので、空でない開集合 $O$ で $O\\cap T_s(X)$ は非可算である。\n4. （(3)）$y\\in T_s(X)$ と仮定し、$x_n\\neq y$、$x_n\\to y$ となる点列をとる。$C:=\\{x_n:n\\in\\mathbb N\\}$ は高々可算なので仮定より閉で、$y\\notin C$。よって $X\\setminus C$ は $y$ の開近傍だが、どの $x_n$ も含まない。これは $x_n\\to y$ に反する。したがって $T_s(X)=\\emptyset\\subseteq A_H(X)$ で、(1) より `Proj.IsM1(X)`。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0266",
+        "relation": "より弱い",
+        "proposal": "(1) の ⇐ は、L-0266(2) を $S:=X\\setminus T_s(X)$ に使った場合である（L-0266(2) のほうが一般的）。ただし $X\\setminus T_s(X)$ が常に $\\sigma$-離散であること（C-R26-11）は L-0266 にはなく、組み合わせた (1)〜(3) は台帳にない。統合せず、L-0266 の応用として別に登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["点列の収束", "`Proj.IsM1`、`Proj.IsM3`、L-0188 の `A_H`"],
+        "difficulty": "S",
+        "split": "分割は不要。ただし L-0266（難しさ L）と L-0281 が形式未着手なので、それまでは「条件付き」になる。(3) の前半（$T_s(X)=\\emptyset$）だけなら、どの補題にも依存せず、位相空間一般で示せる。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-13",
+      "source": "R26-P2/D-L3(3)",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$ と $K_H(Z)=Z\\setminus A_H(Z)$ は [L-0188] の定義による。$T_s(Z)$ は、$Z\\setminus\\{y\\}$ の点列で $y$ に収束するものがある点 $y\\in Z$ の全体とする。$\\sigma$-離散とは、高々可算個の、部分空間として離散な集合の和であることをいう。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、順序数 $\\alpha<\\omega_1$ に対し $K^{(\\alpha)}\\subseteq X$ を次で定める。$K^{(0)}:=K_H(X)$、$K^{(\\alpha+1)}:=T_s(K^{(\\alpha)})$（$T_s$ は部分空間 $K^{(\\alpha)}$ でとる）、極限順序数 $\\lambda<\\omega_1$ で $K^{(\\lambda)}:=\\bigcap_{\\alpha<\\lambda}K^{(\\alpha)}$。このとき次が成り立つ。\n(1) 全ての $\\alpha<\\omega_1$ で $K_H(X)\\setminus K^{(\\alpha)}$ は $X$ の $\\sigma$-離散な部分集合である。\n(2) $X$ が $M_1$ 空間でないならば、全ての $\\alpha<\\omega_1$ で $K^{(\\alpha)}$ は $\\sigma$-離散でない（とくに非可算である）。\n（$M_1$ でない $M_3$ 空間が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "(2) では $X$ は $M_1$ 空間でない。"
+      ],
+      "depends_on": ["C-R26-11", "L-0005", "L-0188", "L-0266"],
+      "proof": "$K^{(\\alpha)}$ は $\\alpha$ について減少する。$L\\subseteq K^{(\\alpha)}$ が部分空間として離散であることは、$L$ を $K^{(\\alpha)}$ の部分空間とみても $X$ の部分空間とみても同じである（$L$ に入る位相が同じだから）。よって $K^{(\\alpha)}$ の中で $\\sigma$-離散な集合は、$X$ の中でも $\\sigma$-離散である。\n1. （(1)：$\\alpha=0$）$K_H(X)\\setminus K^{(0)}=\\emptyset$ は $\\sigma$-離散である。以下、$\\alpha<\\omega_1$ についての超限帰納法による。\n2. （(1)：後続段）$K_H(X)\\setminus K^{(\\alpha)}$ が $\\sigma$-離散だとする。部分空間 $K^{(\\alpha)}$ は [L-0005] より $M_3$ 空間（空でもよい）なので、C-R26-11 をこの空間に使うと $K^{(\\alpha)}\\setminus T_s(K^{(\\alpha)})$ は $\\sigma$-離散である。よって $K_H(X)\\setminus K^{(\\alpha+1)}=(K_H(X)\\setminus K^{(\\alpha)})\\cup(K^{(\\alpha)}\\setminus T_s(K^{(\\alpha)}))$ は $\\sigma$-離散集合 2 つの和で、$\\sigma$-離散である。\n3. （(1)：極限段）$\\lambda<\\omega_1$ を極限順序数とし、全ての $\\alpha<\\lambda$ で主張が成り立つとする。$K_H(X)\\setminus K^{(\\lambda)}=\\bigcup_{\\alpha<\\lambda}(K_H(X)\\setminus K^{(\\alpha)})$ で、$\\lambda$ は可算なので、これは高々可算個の $\\sigma$-離散集合の和である。各 $\\alpha$ の分解を選べば（可算選択）、高々可算個の離散部分空間の和になるので、$\\sigma$-離散である。\n4. （(2)）$X$ が $M_1$ 空間でなく、ある $\\alpha<\\omega_1$ で $K^{(\\alpha)}$ が $\\sigma$-離散だと仮定する。(1) より $K_H(X)=(K_H(X)\\setminus K^{(\\alpha)})\\cup K^{(\\alpha)}$ は $\\sigma$-離散である。$S:=K_H(X)$ とおくと $X\\setminus S=A_H(X)$ なので、[L-0266](2) より $X$ は $M_1$ 空間となり、矛盾する。高々可算集合は $\\sigma$-離散なので、$K^{(\\alpha)}$ は非可算である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0266",
+        "relation": "より強い",
+        "proposal": "(2) の $\\alpha=0$ の場合が L-0266(2)（$S:=K_H(X)$）の対偶に当たり、本候補はそれを $T_s$ の可算回の反復に広げる。L-0266 を使って示しているので統合せず、別の補題として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["可算順序数上の超限帰納法", "点列の収束", "離散部分空間"],
+        "difficulty": "L",
+        "split": "優先度は低い。有限回の反復 $K^{(n)}$（$n\\in\\mathbb N$）と $K^{(\\omega)}=\\bigcap_nK^{(n)}$ だけに限れば、順序数を使わずに M 程度になる見込み（別の主張になるので、使うときは明記する）。L-0266 が形式未着手なので「条件付き」になる。"
+      }
+    },
+    {
+      "provisional_id": "C-R26-14",
+      "source": "R26-P2 の「目標の証明」4 の (S_T) を、R26-P2 の個別判定（issues 1 件目）と横断検証（contradictions 2 件目）に従って訂正したもの。草稿の番号付き補題ではなく、補題単位の判定は受けていない。S と (S_T) の同値は、個別判定と横断検証がそれぞれ確かめた。",
+      "statement": "位相空間は `Type 0` のものとする。空間 $Z$ に対し、$A_H(Z)$ は [L-0188] の定義により、$T_s(Z)$ は、$Z\\setminus\\{y\\}$ の点列で $y$ に収束するものがある点 $y\\in Z$ の全体とする。空間が可分とは高々可算な稠密部分集合を持つことをいう。次の 3 命題は互いに同値である。\n(S) 空でない $M_3$ 空間 $X$ が $A_H(X)=\\emptyset$ を満たすならば、$X$ の空でない閉集合 $E$ で、部分空間 $E$ が可分かつ $A_H(E)\\neq E$ となるものがある。\n(S') $M_3$ 空間 $X$ の可分な閉部分空間が全て $M_1$ 空間ならば、$X$ は $M_1$ 空間である。\n(S_T) $M_3$ 空間 $X$ の可分な閉部分空間が全て $M_1$ 空間ならば、$T_s(X)\\subseteq A_H(X)$。\n（3 命題はどれも全ての $X$ についての全称命題として読む。真偽は主張しない。個々の $X$ についての同値は、(S') と (S_T) の間だけで主張できる。）",
+      "hypotheses": [
+        "仮定のない同値である（位相空間は `Type 0` に固定する。$M_3$、$M_1$ は `SPEC.md` §2.6、§2.4 の定義による）。"
+      ],
+      "depends_on": ["C-R26-12", "L-0005", "L-0188", "L-0281", "L-0285"],
+      "proof": "1. （(S')⇔(S_T)）2 命題の仮定は同じである。結論は、C-R26-12(1) より $M_3$ 空間 $X$ ごとに同値である。\n2. （(S')⇒(S)）$X$ を空でない $M_3$ 空間で $A_H(X)=\\emptyset$ とする。$K_H(X)=X\\neq\\emptyset$ なので、[L-0281](1) より $X$ は $M_1$ 空間でない。(S') の対偶より、$X$ の可分な閉部分空間 $E$ で $M_1$ 空間でないものがある。$E$ は [L-0005] より $M_3$ 空間なので、[L-0281](1) より $K_H(E)\\neq\\emptyset$。よって $E\\neq\\emptyset$ かつ $A_H(E)\\neq E$。\n3. （(S)⇒(S')）$X$ を $M_3$ 空間で、可分な閉部分空間が全て $M_1$ 空間であるものとし、$X$ が $M_1$ 空間でないと仮定する。[L-0281](1) より $K_H(X)\\neq\\emptyset$。$s\\in K_H(X)$ をとると、[L-0285](1) より、$X$ の閉集合 $C$ で $s\\in C$、$A_H(C)=\\emptyset$ となるものがある。\n4. $C$ は空でなく、[L-0005] より $M_3$ 空間なので、(S) を $C$ に使うと、$C$ の空でない閉集合 $E$ で、部分空間 $E$ が可分かつ $A_H(E)\\neq E$ となるものがある。$C$ は $X$ で閉なので $E$ も $X$ で閉で、$E$ の部分空間位相は $C$ から入れても $X$ から入れても同じである。\n5. $E$ は $X$ の可分な閉部分空間なので、仮定より $M_1$ 空間であり、[L-0281](1) より $A_H(E)=E$ となって 4 に矛盾する。よって $X$ は $M_1$ 空間である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["可分性、部分空間の部分空間", "`Proj.IsM1`、`Proj.IsM3`、L-0188 の `A_H`"],
+        "difficulty": "S",
+        "split": "(S)⇔(S') は C-R26-12 に依存しないので、先に分けて形式化できる。L-0281 と L-0285 が形式未着手なので「条件付き」になる。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "$Y$ を $M_3$ 空間、$D\\subseteq Y$ を可算な稠密集合、$p\\in D$ とし、$D$ の開集合の族 $\\mathcal U$ が、全ての $U\\in\\mathcal U$ で $p\\in\\operatorname{cl}_YU$、$p$ の任意の開近傍がある $U\\in\\mathcal U$ を含む、$\\mathcal U$ は $D$ で CP（閉包保存）、の 3 条件を満たすとする。このとき、各 $U$ に $W_U\\cap D=U$ となる $Y$ の開集合 $W_U$ をうまく選べば、$\\{W_U:U\\in\\mathcal U\\}$ は $Y$ で CP になる。",
+      "counterexample": "$Y=\\mathbb R$（通常の位相）、$D=\\mathbb Q$、$p=0$。$n\\ge1$ に対し $b_n:=\\sqrt2/n$、$\\alpha:=2\\sqrt2$、$a_n:=\\alpha+\\sqrt2/n$ とし、$U_n:=(-b_n,b_n)\\cap\\mathbb Q$、$V_n:=((-b_1,b_1)\\cup(a_{n+1},a_n))\\cap\\mathbb Q$、$\\mathcal U:=\\{U_n\\}\\cup\\{V_n\\}$ とする。どの延長 $W_{V_n}$ でも $\\alpha\\in\\operatorname{cl}\\bigcup_nW_{V_n}\\setminus\\bigcup_n\\operatorname{cl}W_{V_n}$ となる。\n（範囲の限定：否定されるのは、与えられた族をそのまま延長する手順だけである。この例は可算族なので、族を [L-0286] の方法で切り取れば $0\\in A_H(\\mathbb R)$ の証人になる。$\\mathbb R$ は $M_1$ で、「空でない可分な $M_3$ 空間は $A_H\\neq\\emptyset$」の反例ではない。延長できるための必要十分条件は候補 C-R26-04 の (d) である。）",
+      "how_verified": "手計算（R26-P1 の個別判定で合格、確信度 0.97）。(CP 性) $\\mathcal U$ の部分族の和は、区間 $(-b_m,b_m)$ と $(a_{n+1},a_n)$ の和である開集合 $T$ によって $T\\cap\\mathbb Q$ と書ける。$\\operatorname{cl}_{\\mathbb R}T\\setminus T$ の点は区間の端点か $\\alpha$ で、全て無理数なので、$\\operatorname{cl}_{\\mathbb Q}(T\\cap\\mathbb Q)=T\\cap\\mathbb Q$。(延長) $W$ が開で $W\\cap\\mathbb Q=V_n$ なら、[L-0250](1) より $\\operatorname{cl}W=\\operatorname{cl}V_n=[-b_1,b_1]\\cup[a_{n+1},a_n]$ で、$b_1<\\alpha<a_{n+1}$ より $\\alpha$ を含まない。一方 $a_n\\to\\alpha$ なので $\\alpha\\in\\operatorname{cl}\\bigcup_nV_n$。",
+      "source": "R26-P1/D-E1（延長の選び方によらないことは R26-P1/D-L4(0) と「探索の記録」）"
+    },
+    {
+      "statement": "$X$ を $M_3$ 空間、$p\\in X$ を孤立点でない点とすると、$X$ の可分な閉部分空間 $E\\ni p$ で、$p$ が $E$ の孤立点でないものがある（とくに、任意の $M_3$ 空間は可算緊密である。すなわち $p\\in\\operatorname{cl}A$ なら、高々可算な $C\\subseteq A$ で $p\\in\\operatorname{cl}C$ となるものがある）。",
+      "counterexample": "$D:=\\omega_1\\times\\mathbb N$、$D_n:=\\omega_1\\times\\{0,\\dots,n\\}$、$\\mathcal I:=\\{A\\subseteq D:\\exists n,\\ A\\setminus D_n\\text{ は高々可算}\\}$ とし、$X:=D\\cup\\{p\\}$ で、$D$ の点は孤立点、$p$ の近傍基は $\\{\\{p\\}\\cup(D\\setminus A):A\\in\\mathcal I\\}$ とする。$p$ は孤立点でなく $p\\in\\operatorname{cl}D$ だが、$X$ の可分な閉部分空間はどれも高々可算な離散空間である。\n（範囲の限定：この $X$ は候補 C-R26-12(3) より $M_1$ で、$p\\in A_H(X)$ である。したがって「$p\\in K_H(X)$ なら、可分な閉集合 $E\\ni p$ で $p\\in K_H(E)$ となるものがある」という点ごとの反映の反例ではない。その主張の真偽は示されていない。）",
+      "how_verified": "手計算（R26-P2 の番号なしの注。個別判定が例の正しさを確かめた）。(1) $\\mathcal I$ は部分集合と有限和で閉じ、高々可算集合と各 $D_n$ を含み、$D\\notin\\mathcal I$。(2) $M_3$ 性：$T_1$ は $\\{d\\}\\in\\mathcal I$ による。層化は、$p\\in U$ なら $S(U)(n):=U$、$p\\notin U$ なら $S(U)(n):=U\\cap D_n$。$p$ を含む開集合の補集合は $D$ の部分集合で開なので、前者は閉でもある。後者は $\\mathcal I$ に属するので閉で、和は $U$ になる。単調性は 3 つの場合に分けて確かめる。(3) 高々可算な $C$ について $C\\cap D\\in\\mathcal I$ なので、$C$ は閉である。同じことが $C$ の全ての部分集合で成り立つので、$C$ は離散である。よって可分な閉部分空間 $E$ は、可算な稠密集合に等しく、離散である。(4) $D\\notin\\mathcal I$ なので $p$ は孤立点でない。",
+      "source": "R26-P2（番号なしの注、「行き詰まった箇所」3）"
+    },
+    {
+      "statement": "高々可算な部分集合が全て閉であるような $M_3$ 空間の中に、$M_1$ でないものがある。",
+      "counterexample": "存在しない（否定の証明）。そのような $M_3$ 空間 $X$ では、自分以外の点からなる点列の極限になる点がない（$T_s(X)=\\emptyset$）ので、$X$ は $M_1$ である（候補 C-R26-12(3)）。したがって、「$A_H(X)=\\emptyset$ で、可分な閉部分空間が全て $M_1$ の空でない $M_3$ 空間」（主張 S の反例）も、この型からは得られない。可算集合の一部だけが閉である場合については、何も示していない。",
+      "how_verified": "候補 C-R26-12 の証明のステップ 4（R26-P2/D-L3 は個別判定で合格、確信度 0.96）。依存は C-R26-11、[L-0266](2)。",
+      "source": "R26-P2/D-L3(4)"
+    },
+    {
+      "statement": "(S_T)「$M_3$ 空間 $X$ の可分な閉部分空間が全て $M_1$ ならば、$X\\setminus\\{y\\}$ の点列の極限になる点 $y$ は全て $A_H(X)$ に属する」は、主張 S「$A_H(X)=\\emptyset$ である空でない $M_3$ 空間 $X$ は、$A_H(E)\\neq E$ となる空でない可分な閉部分空間 $E$ を持つ」と同値でない（S より真に強い）。",
+      "counterexample": "否定に証明がある。両者は、全ての $M_3$ 空間についての命題として同値である（候補 C-R26-14）。したがって、判定する点を点列の極限点に限っても、S とは別の標的にはならない。",
+      "how_verified": "S ⇒ (S_T)：$X$ の可分な閉部分空間が全て $M_1$ で、$X$ が $M_1$ でないとする。[L-0281](1) と [L-0285](1) より、空でない閉集合 $C$ で $A_H(C)=\\emptyset$ となるものがある。S を $C$ に使って得る $E$ は $X$ の可分な閉部分空間なので $M_1$ で、$A_H(E)=E$ となり矛盾する。逆は候補 C-R26-12(1) による。R26-P2 の個別判定（issues 1 件目）と横断検証（contradictions 2 件目）がそれぞれ確かめた。",
+      "source": "R26-P2（「目標の証明」4、「行き詰まった箇所」1）"
+    }
+  ]
+}

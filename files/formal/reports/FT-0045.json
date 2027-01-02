@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0045",
+  "round": "R34",
+  "lemma_id": "L-0033",
+  "provisional_id": "C-R03-02",
+  "decl": "Proj.L0033",
+  "stmt": "Proj.L0033.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0033.lean",
+  "proof_file": "lean/Proj/Lemmas/L0033.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0033.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R34 形式トラック（(H15)＝L-0397 と (H84)＝L-0423 の共通の依存鎖の下の段）。c20（1317）→ c03（1318）→ c04（1319、一致 0.95）→ 凍結 → c21（1320、2 反復、L-0002/L-0025/L-0026 を private 補題として自己完結化）→ check verified（54 frozen hashes PASS、kernel replay PASS、標準 3 公理のみ）。"
+}

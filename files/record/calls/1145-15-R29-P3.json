@@ -1,0 +1,168 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R29-21",
+      "source": "R29-P3/D-L1",
+      "statement": "$X$ を空でない位相空間（分離公理は仮定しない）、$A_a(X)$ を集合 $X$ 上の自由 Abel 群、$\\eta:X\\to A_a(X)$ を標準的な写像とする。$\\mathcal W(X)$ を、$X\\times X$ の対角線 $\\Delta_X$ を含む開集合の列 $W=(W_i)_{i\\ge1}$ の全体とする。$R\\subseteq X\\times X$ に対し $R^{-1}:=\\{(b,a):(a,b)\\in R\\}$、$R^{\\pm}:=\\{\\eta(a)-\\eta(b):(a,b)\\in R\\cup R^{-1}\\}$ とし、$W\\in\\mathcal W(X)$ に対し $$U(W):=\\bigcup_{n\\ge1}(W_1^{\\pm}+W_2^{\\pm}+\\dots+W_n^{\\pm})\\subseteq A_a(X)$$ とおく。このとき次が成り立つ。\n(1) $A_a(X)$ 上の群位相 $\\tau_T$ で、$\\{U(W):W\\in\\mathcal W(X)\\}$ を $0$ の近傍基とするものがただ1つある。各 $U(W)$ は $\\tau_T$ で開で、$U(W)=-U(W)$ である。\n(2) $\\eta:X\\to(A_a(X),\\tau_T)$ は連続である。\n(3) $H$ を Abel 位相群（分離公理は仮定しない）、$f:X\\to H$ を連続写像とすると、$f$ を延ばす準同型 $\\hat f:A_a(X)\\to H$（$\\hat f\\circ\\eta=f$）は $\\tau_T$ について連続である。\n(4) $\\tau_T$ は、$\\eta$ を連続にする $A_a(X)$ 上の群位相のうち最も細かいものである。\n(5) Abel 位相群 $G$ が $X$ を部分空間として含み、「$X$ から任意の Abel 位相群 $H$ への連続写像は、連続準同型 $G\\to H$ に一意に延びる」を満たすならば、包含 $X\\subseteq G$ を延ばす準同型 $(A_a(X),\\tau_T)\\to G$ は位相群の同型である。\n(6) $\\mathcal O$ を、$\\Delta_X$ を含む $X\\times X$ の開集合の族で、$\\Delta_X$ を含む任意の開集合が $\\mathcal O$ のある元を含むものとする。このとき $\\{U(W):W\\in\\mathcal O^{\\mathbb N_{\\ge1}}\\}$ も $\\tau_T$ での $0$ の近傍基である。",
+      "hypotheses": [
+        "$X$ は空でない位相空間である（$X=\\emptyset$ なら $U(W)=\\emptyset$ となり $0$ を含まないので除く）。",
+        "(3) の $H$ は Abel 位相群である。",
+        "(5) の $G$ は Abel 位相群である（Abel を外すと (5) は偽である）。"
+      ],
+      "depends_on": [],
+      "proof": "1. （$0\\in W_k^{\\pm}$）$z\\in X$ をとると $(z,z)\\in W_k$ なので $0=\\eta(z)-\\eta(z)\\in W_k^{\\pm}$。よって $0\\in U(W)$。また $R^{\\pm}=-R^{\\pm}$ なので $-U(W)=U(W)$。\n2. （共通部分）$W,W'\\in\\mathcal W(X)$ に対し $W\\wedge W':=(W_i\\cap W_i')_i\\in\\mathcal W(X)$ で、$(W_i\\cap W'_i)^{\\pm}\\subseteq W_i^{\\pm}\\cap W_i'^{\\pm}$ より $U(W\\wedge W')\\subseteq U(W)\\cap U(W')$。\n3. （和）$W'_i:=W_{2i-1}\\cap W_{2i}$ とおくと $U(W')+U(W')\\subseteq U(W)$。実際、$g=\\sum_{i\\le n}a_i$、$h=\\sum_{i\\le m}b_i$（$a_i,b_i\\in W_i'^{\\pm}$）に対し、$a_i$ を番号 $2i-1$、$b_i$ を番号 $2i$ に置き、使わない番号 $k$ には $0\\in W_k^{\\pm}$（ステップ 1）を置くと、$g+h\\in\\sum_{k\\le2\\max(n,m)}W_k^{\\pm}\\subseteq U(W)$。\n4. （ずらし）$u\\in\\sum_{i\\le n}W_i^{\\pm}$ とし、$W^{[n]}:=(W_{n+1},W_{n+2},\\dots)$ とおくと、$u+\\sum_{j\\le m}W_{n+j}^{\\pm}\\subseteq\\sum_{i\\le n+m}W_i^{\\pm}$ なので $u+U(W^{[n]})\\subseteq U(W)$。\n5. （(1)。監査役の補足：草稿が引用していた「近傍基から群位相を作る標準定理」の代わりに、直接証明する）$\\tau_T:=\\{O\\subseteq A_a(X):\\forall g\\in O\\ \\exists W\\in\\mathcal W(X),\\ g+U(W)\\subseteq O\\}$ とおく。$\\emptyset$、全体、任意の和が属することは定義から、有限個の共通部分が属することはステップ 2 から出るので、$\\tau_T$ は位相である。ステップ 4 より $g+U(W)\\in\\tau_T$（全ての $g$、$W$）。よって $\\{g+U(W)\\}_W$ は $g$ の開集合からなる近傍基である。加法の連続性：ステップ 3 の $W'$ で $(g+U(W'))+(h+U(W'))\\subseteq g+h+U(W)$。逆元の連続性：$-(g+U(W))=-g+U(W)$（ステップ 1）。よって $\\tau_T$ は群位相である。群位相は $0$ の近傍基から平行移動で定まるので、ただ1つである。\n6. （(2)）$x\\in X$、$W\\in\\mathcal W(X)$ とする。$W_1$ は $(x,x)$ を含む開集合なので、開集合 $V\\ni x$ で $V\\times V\\subseteq W_1$ となるものがある。$y\\in V$ なら $\\eta(y)-\\eta(x)\\in W_1^{\\pm}\\subseteq U(W)$。よって $\\eta(V)\\subseteq\\eta(x)+U(W)$。\n7. （(3)：近傍の列）$O$ を $H$ の $0$ の近傍とする。$H$ の $0$ の対称な開近傍 $O_k$（$k\\ge1$）を $O_1\\subseteq O$、$O_{k+1}+O_{k+1}\\subseteq O_k$ となるようにとる。$2\\le k\\le n$ なら $O_k+O_{k+1}+\\dots+O_n\\subseteq O_{k-1}$ であることを、$n$ を固定し $k$ について下向きの帰納法で示す。$k=n$ では、$0\\in O_n$ より $O_n\\subseteq O_n+O_n\\subseteq O_{n-1}$。$k+1$ で成り立てば $O_k+(O_{k+1}+\\dots+O_n)\\subseteq O_k+O_k\\subseteq O_{k-1}$。とくに全ての $n\\ge1$ で $O_2+\\dots+O_{n+1}\\subseteq O_1\\subseteq O$。\n8. （(3)：結論）$W_i:=\\{(x,y)\\in X\\times X:f(x)-f(y)\\in O_{i+1}\\}$ とおく。$(x,y)\\mapsto f(x)-f(y)$ は連続なので $W_i$ は開で、$\\Delta_X$ を含む。$O_{i+1}$ は対称なので $W_i=W_i^{-1}$ で、$\\hat f(W_i^{\\pm})\\subseteq O_{i+1}$。$H$ は Abel 群で $\\hat f$ は準同型だから、ステップ 7 より $\\hat f(U(W))\\subseteq O$。よって $\\hat f$ は $0$ で連続で、準同型なので平行移動により全ての点で連続である。\n9. （(4)）(1)(2) より $\\tau_T$ は $\\eta$ を連続にする群位相である。$\\tau'$ を $\\eta$ を連続にする任意の群位相とし、(3) を $H=(A_a(X),\\tau')$、$f=\\eta$ に使うと、$\\hat f=\\mathrm{id}$ が $\\tau_T$ から $\\tau'$ へ連続、すなわち $\\tau'\\subseteq\\tau_T$。\n10. （(5)）$\\iota:X\\to G$ を包含とする。$G$ は Abel 位相群なので、(3) より連続準同型 $\\psi:(A_a(X),\\tau_T)\\to G$ で $\\psi\\circ\\eta=\\iota$ となるものがある。$G$ の性質を連続写像 $\\eta:X\\to(A_a(X),\\tau_T)$ に使い、連続準同型 $\\varphi:G\\to(A_a(X),\\tau_T)$ で $\\varphi\\circ\\iota=\\eta$ となるものを得る。$\\varphi\\circ\\psi$ は生成元 $\\eta(x)$ を動かさないので恒等写像である。$\\psi\\circ\\varphi$ と $\\mathrm{id}_G$ はどちらも $\\iota:X\\to G$ を延ばす連続準同型 $G\\to G$ なので、一意性（$H=G$ に使う。ここでも $G$ が Abel であることを使う）より $\\psi\\circ\\varphi=\\mathrm{id}_G$。よって $\\psi$ は位相群の同型である。\n11. （(6)）$\\mathcal O$ の元は $\\Delta_X$ を含む開集合なので、$W\\in\\mathcal O^{\\mathbb N_{\\ge1}}$ なら $U(W)$ は $0$ の近傍である。逆に $W\\in\\mathcal W(X)$ に対し、$O_i\\in\\mathcal O$ を $O_i\\subseteq W_i\\cap W_i^{-1}$ ととる（右辺は $\\Delta_X$ を含む開集合）。$O_i\\cup O_i^{-1}\\subseteq W_i$ なので $O_i^{\\pm}\\subseteq W_i^{\\pm}$、よって $U((O_i)_i)\\subseteq U(W)$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "自由 Abel 群",
+          "加法的位相群",
+          "0 の近傍基からの群位相の構成",
+          "群位相の間の細かさの順序",
+          "（宣言名は検索で確かめていない）"
+        ],
+        "difficulty": "M",
+        "split": "(a) (1)(2)：U(W) の代数的な性質と群位相の構成、(b) (3)(4)：普遍性、(c) (5)、(d) (6) に分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-22",
+      "source": "R29-P3/D-L2",
+      "statement": "(1) $X$ を集合、$A_a(X)$ を $X$ 上の自由 Abel 群とし、$X$ の点とその生成元を同じ文字で書く。$x\\ne y$ を $X$ の点、$n\\ge1$、$(a_s,b_s)_{s=1}^{L}$ を $X\\times X$ の有限列とし、$A_a(X)$ で $n(x-y)=\\sum_{s=1}^{L}(a_s-b_s)$ とする。このとき、$\\{1,\\dots,L\\}$ の互いに素な空でない部分集合 $\\Sigma_1,\\dots,\\Sigma_n$ と、各 $\\Sigma_k$ の元の並べ方 $s^k_1,\\dots,s^k_{L_k}$（$\\Sigma_k$ の各元がちょうど1回現れる）で、$a_{s^k_1}=x$、$b_{s^k_l}=a_{s^k_{l+1}}$（$1\\le l<L_k$）、$b_{s^k_{L_k}}=y$ を満たすものがある。\n(2) $G$ を Abel 位相群（加法で書く）、$S\\subseteq G$、$\\mathcal N$ を $V=-V$ を満たす集合からなる $0$ の近傍基とすると、$\\operatorname{cl}S=\\bigcap_{V\\in\\mathcal N}(S+V)$ である。",
+      "hypotheses": [
+        "(1) では $x\\neq y$、$n\\ge1$ とし、$a_s=b_s$ となる $s$ や、同じ組の繰り返しを許す。",
+        "(2) の $\\mathcal N$ の元は対称である。"
+      ],
+      "depends_on": [],
+      "proof": "1. （グラフ）$X$ の点を頂点、$s\\in\\{1,\\dots,L\\}$ を $a_s$ から $b_s$ への辺とする有限の有向多重グラフを考える。点 $v$ から出る辺の数を $\\mathrm{out}(v)$、$v$ に入る辺の数を $\\mathrm{in}(v)$ とする（$a_s=b_s=v$ の辺は両方に1ずつ数える）。$A_a(X)$ は自由なので、仮定の等式で $v$ の係数を比べて $\\mathrm{out}(v)-\\mathrm{in}(v)=n[v=x]-n[v=y]$ を得る（$[\\cdot]$ は成り立てば $1$、そうでなければ $0$）。\n2. （1本の道）$n\\ge1$ とする。$x$ から始め、まだ使っていない辺を1本ずつたどり、初めて $y$ に着いたところで止める。$y$ 以外の点で行き止まりにならないことを示す。$v\\ne x,y$ に着いたとき、使った入る辺は使った出る辺より1本多く、$\\mathrm{out}(v)=\\mathrm{in}(v)$ なので、未使用の出る辺がある。$x$ にいるとき（開始時を含む）、使った出る辺の数は使った入る辺の数に等しく、それは $\\mathrm{in}(x)$ 以下で、$\\mathrm{in}(x)<\\mathrm{in}(x)+n=\\mathrm{out}(x)$ なので、未使用の出る辺がある。辺は有限個なので、歩みは有限回で終わり、終点は $y$ である。使った辺の集合を $\\Sigma_1$、たどった順を並べ方とする。$x\\ne y$ なので $\\Sigma_1\\ne\\emptyset$。\n3. （帰納法）$\\Sigma_1$ の辺を除くと、$x$ での $\\mathrm{out}-\\mathrm{in}$ は1減り、$y$ では1増え、ほかの点では変わらないので、残りの辺は $n-1$ についてステップ 1 の等式を満たす。$n-1\\ge1$ ならステップ 2 を繰り返す。$n$ 回で $\\Sigma_1,\\dots,\\Sigma_n$ を得る。(1) が示された。\n4. （(2)）$g\\in\\operatorname{cl}S$ であることは、全ての $V\\in\\mathcal N$ で $(g+V)\\cap S\\ne\\emptyset$ となることと同値で、これは $g\\in S-V=S+V$（$V=-V$）と同値である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "自由 Abel 群の係数（有限台関数）",
+          "有限集合についての強い帰納法",
+          "位相群の閉包"
+        ],
+        "difficulty": "M",
+        "split": "(1) と (2) は独立である。(1) は n=1 の場合と、道を除く帰納法に分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-23",
+      "source": "R29-P3/D-L3",
+      "statement": "$X$ を空でない Tychonoff 空間（$T_1$ かつ完全正則）、$A(X)$ を、$X$ 上の自由 Abel 群 $A_a(X)$ に、標準写像 $\\eta:X\\to A_a(X)$ を連続にする最も細かい群位相を入れたもの（C-R29-21 の $\\tau_T$）とする。$X$ の点とその生成元を同じ文字で書く。$g\\in A(X)$ の既約表示 $g=\\sum_{i\\le m}n_ix_i$（$x_i$ は相異なり、$n_i\\in\\mathbb Z\\setminus\\{0\\}$。$g=0$ なら $m=0$）に対し、$\\operatorname{supp}g:=\\{x_1,\\dots,x_m\\}$、$\\deg g:=\\sum_in_i$ とし、$n\\ge0$ に対し $S_{\\le n}:=\\{g:|\\operatorname{supp}g|\\le n\\}$ とおく。このとき次が成り立つ。\n(1) $A(X)$ は Hausdorff である。\n(2) $\\eta$ は位相的埋め込みで、$\\eta(X)$ は $A(X)$ の閉集合である。\n(3) 全ての $n\\ge0$ で $S_{\\le n}$ は $A(X)$ の閉集合である。\n(4) $\\deg:A(X)\\to\\mathbb Z$（離散位相）は連続である。\n(5) $X$ が孤立点を持たないならば、全ての $n\\ge0$ で $S_{\\le n}$ の内部は空であり、$A(X)=\\bigcup_nS_{\\le n}$ は第一類空間（それ自身の中で内部が空な閉集合の可算和）で、Baire 空間でない。",
+      "hypotheses": [
+        "$X$ は空でない Tychonoff 空間である。",
+        "(5) だけで、$X$ が孤立点を持たないことを仮定する。"
+      ],
+      "depends_on": [
+        "C-R29-21"
+      ],
+      "proof": "1. （$\\hat f$）連続関数 $f:X\\to\\mathbb R$ に対し、$\\hat f:A(X)\\to\\mathbb R$、$\\hat f(\\sum n_ix_i)=\\sum n_if(x_i)$ は連続準同型である（C-R29-21(3)）。\n2. （(1)）$g\\ne h$ とし、$g-h=\\sum_{i\\le m}n_ix_i$ を既約表示とする（$m\\ge1$）。$X$ は Tychonoff なので、$f(x_1)=1$、$f(x_i)=0$（$i\\ge2$）となる連続な $f:X\\to[0,1]$ がある。$\\hat f(g)-\\hat f(h)=n_1\\ne0$ なので、$\\hat f$ による互いに素な開集合の逆像で $g$ と $h$ を分離できる。\n3. （(2)：埋め込み）$\\eta$ は単射で、連続である（C-R29-21(2)）。$x\\in V$、$V$ を $X$ の開集合とする。$f(x)=1$、$V$ の外で $0$ となる連続な $f:X\\to[0,1]$ をとると、$\\{h:\\hat f(h)>1/2\\}\\cap\\eta(X)=\\eta(\\{y:f(y)>1/2\\})\\subseteq\\eta(V)$ で、これは $\\eta(x)$ を含む $\\eta(X)$ の開集合である。よって $\\eta$ は埋め込みである。\n4. （(3)）$g\\notin S_{\\le n}$ とし、既約表示を $g=\\sum_{i\\le m}n_ix_i$（$m>n$、よって $m\\ge1$）とする。互いに素な開集合 $U_i\\ni x_i$ と、$f_i(x_i)=1$、$U_i$ の外で $0$ となる連続な $f_i:X\\to[0,1]$ をとる。$l\\ne i$ なら $f_i(x_l)=0$ なので $\\hat f_i(g)=n_i\\ne0$。$N:=\\bigcap_{i\\le m}\\hat f_i^{-1}(\\mathbb R\\setminus\\{0\\})$ は $g$ の開近傍である。$h\\in N$ なら、各 $i$ で $\\hat f_i(h)\\ne0$ なので $\\operatorname{supp}h\\cap U_i\\ne\\emptyset$。$U_i$ は互いに素なので $|\\operatorname{supp}h|\\ge m>n$。よって $N\\cap S_{\\le n}=\\emptyset$。\n5. （(4)）$f\\equiv1$ なら $\\hat f=\\deg$ で、値は整数である。$\\deg^{-1}(d)=\\hat f^{-1}((d-\\tfrac12,d+\\tfrac12))$ は開なので、$\\deg$ は連続である。\n6. （(2)：閉）$\\eta(X)=S_{\\le1}\\cap\\deg^{-1}(1)$ である（台が1点以下で次数が $1$ の元は $1\\cdot x$ だけである）。(3)(4) より閉である。\n7. （(5)：内部が空）$X$ は $T_1$ で孤立点を持たないので、$X$ の空でない開集合は無限集合である（有限なら、1点以外の点を除いて1点の開集合ができる）。$S_{\\le n}$ が空でない開集合を含むとすると、ある $g$ と、$\\Delta_X$ を含む $X\\times X$ の開集合の列 $W=(W_i)$ で $g+U(W)\\subseteq S_{\\le n}$ となる（C-R29-21(1)）。$M:=n+1$ とし、$i=1,\\dots,M$ の順に、$F_i:=\\operatorname{supp}g\\cup\\{a_l,b_l:l<i\\}$（有限集合）、$a_i\\in X\\setminus F_i$、$V\\times V\\subseteq W_i$ となる $a_i$ の開近傍 $V$、$b_i\\in V\\setminus(F_i\\cup\\{a_i\\})$ をとる。$h:=\\sum_{i\\le M}(a_i-b_i)\\in U(W)$ で、$a_i,b_i$（$i\\le M$）は相異なる $2M$ 個の点で $\\operatorname{supp}g$ の外にあるので、$|\\operatorname{supp}(g+h)|\\ge2M>n$。これは $g+h\\in S_{\\le n}$ に反する。\n8. （(5)：結論）元の台は有限なので $A(X)=\\bigcup_nS_{\\le n}$ で、(3) とステップ 7 より第一類である。$A(X)\\setminus S_{\\le n}$ は稠密開集合で、その共通部分は空であり、$A(X)\\neq\\emptyset$ なので Baire 空間でない。∎",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R29-21（ステップ 1・3・7 で使う）"
+      ],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "自由 Abel 群の台と次数",
+          "完全正則空間の連続関数による分離",
+          "閉埋め込み",
+          "第一類集合"
+        ],
+        "difficulty": "M",
+        "split": "(1)(2)(4)、(3)、(5) に分けられる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-24",
+      "source": "R29-P3/D-L6",
+      "statement": "$X$ を空でない $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）とし、$A(X)$ を、$X$ 上の自由 Abel 群に、標準写像を連続にする最も細かい群位相を入れたもの（C-R29-21 の $\\tau_T$）とする。$\\operatorname{supp}$、$\\deg$、$S_{\\le n}$（台が $n$ 点以下の元の全体）は C-R29-23 の通りとする。$\\Delta_X$ は $X\\times X$ の対角線、$\\mathbb N_{\\ge1}$ は離散空間、$C_{\\mathrm{CP}}(\\cdot)$ は [L-0188] の定義（単一 CP 開近傍基を持つ点の全体）による。\n$$T_0:=S_{\\le2}\\cap\\deg^{-1}(0)=\\{0\\}\\cup\\{n(x-y):n\\ge1,\\ x,y\\in X,\\ x\\ne y\\}$$ とおき、部分空間位相を入れる。このとき次が成り立つ。\n(1) $T_0$ は $A(X)$ の閉集合である。$Z_0:=\\mathbb N_{\\ge1}\\times X\\times X$、$F:=\\mathbb N_{\\ge1}\\times\\Delta_X$ とし、$F$ を1点 $p_F$ につぶした商空間を $Z_0/F$（[L-0140] の構成）とすると、$(n,x,y)\\mapsto n(x-y)$ は同相写像 $Z_0/F\\to T_0$ を導き、$p_F$ は $0$ に移る。\n(2) $X\\times X$ が $M_3$ 空間で $C_{\\mathrm{CP}}(X\\times X)=X\\times X$ ならば、$T_0$ は $M_1$ 空間（`Proj.IsM1`）で、$C_{\\mathrm{CP}}(T_0)=T_0$ である（$0$ を含む全ての点が、部分空間 $T_0$ で単一 CP 開近傍基を持つ）。\n(3) $S_{\\le1}$ は、1点空間と $(\\mathbb Z\\setminus\\{0\\})\\times X$（$\\mathbb Z\\setminus\\{0\\}$ は離散）の直和と同相である。$X$ が $M_1$ 空間ならば $S_{\\le1}$ も $M_1$ 空間である。\n(4) $X=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$（コンパクト開位相）は (2) と (3) の仮定を満たす。したがって $T_0$ と $S_{\\le1}$ は $M_1$ 空間である。",
+      "hypotheses": [
+        "$X$ は空でない $M_3$ 空間である。",
+        "(2) では、$X\\times X$ が $M_3$ 空間で、その全ての点が単一 CP 開近傍基を持つ。",
+        "(3) の後半では、$X$ が $M_1$ 空間である。",
+        "結論は部分空間 $T_0$、$S_{\\le1}$ についてのもので、$A(X)$ の開集合の族の CP 性については何も主張しない。$A(X)$ が $M_3$ であることは仮定しない。"
+      ],
+      "depends_on": [
+        "C-R29-21",
+        "C-R29-22",
+        "C-R29-23",
+        "L-0002",
+        "L-0013",
+        "L-0025",
+        "L-0047",
+        "L-0140",
+        "L-0151",
+        "L-0188",
+        "L-0261",
+        "L-0269"
+      ],
+      "proof": "（監査役の補足：草稿は $X=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$ の場合だけを述べている。その証明が (1)(3) で使うのは、$X$ が空でない $M_3$ 空間であることだけなので、その範囲で書き直した。）\n1. （準備）$X$ は $M_3$ なので $T_3$（[L-0002]）、正規（[L-0013]）、パラコンパクト（[L-0025](a)）で、とくに Tychonoff である [標準: Urysohn の補題]。よって C-R29-23 が使え、$S_{\\le1}$、$T_0$ は閉である。$|\\operatorname{supp}g|\\le2$、$\\deg g=0$、$g\\ne0$ ならば、$g=n(x-y)$（$n\\ge1$、$x\\ne y$）と一意に書ける（自由性）。連続な $f:X\\to\\mathbb R$ を延ばす連続準同型を $\\hat f:A(X)\\to\\mathbb R$ と書く（C-R29-21(3)）。関係 $R,R'\\subseteq X\\times X$ の合成を $R\\circ R':=\\{(a,b):\\exists c,\\ (a,c)\\in R,\\ (c,b)\\in R'\\}$ とする。\n2. （対角線の近傍の縮小。監査役の補足：草稿が引用した開星細分の定理の代わりに、必要な形を直接示す）$Q\\supseteq\\Delta_X$ を開集合とする。$\\Delta_X$ を含む対称な開集合 $V$ で $V\\circ V\\subseteq Q$ となるものがある。証明：各 $x$ に、$G_x\\times G_x\\subseteq Q$ となる開集合 $G_x\\ni x$ をとり、正則性より $x\\in G'_x\\subseteq\\operatorname{cl}G'_x\\subseteq G_x$ となる開集合 $G'_x$ をとる。$\\{G'_x\\}$ の局所有限な開細分 $\\{O_\\alpha\\}$ で $X$ を覆うものをとり、$\\operatorname{cl}O_\\alpha\\subseteq G_{x(\\alpha)}$ となる $x(\\alpha)$ を選ぶ。$\\{\\operatorname{cl}O_\\alpha\\}$ も局所有限である。$z\\in X$ に対し $V_z:=\\bigcap\\{G_{x(\\alpha)}:z\\in\\operatorname{cl}O_\\alpha\\}\\setminus\\bigcup\\{\\operatorname{cl}O_\\alpha:z\\notin\\operatorname{cl}O_\\alpha\\}$ とおくと、共通部分は有限個、除く和は局所有限な閉集合族の和で閉なので、$V_z$ は $z$ を含む開集合である。$c\\in X$ とし、$c\\in\\operatorname{cl}O_\\alpha$ となる $\\alpha$ を1つとる。$c\\in V_z$ ならば $z\\in\\operatorname{cl}O_\\alpha$（そうでなければ $c\\notin V_z$）なので $V_z\\subseteq G_{x(\\alpha)}$。$V:=\\bigcup_zV_z\\times V_z$ は $\\Delta_X$ を含む対称な開集合で、$(a,c),(c,b)\\in V$ ならば、$c$ を含む $V_z,V_{z'}$ で $a\\in V_z$、$b\\in V_{z'}$ となるものがあり、$a,b\\in G_{x(\\alpha)}$、よって $(a,b)\\in Q$。\n3. （列）$O\\supseteq\\Delta_X$ を開集合とする。$\\Delta_X$ を含む対称な開集合の列 $V_0:=O\\cap O^{-1}$、$V_{k+1}\\circ V_{k+1}\\circ V_{k+1}\\subseteq V_k$ がある。ステップ 2 を2回使って $V_{k+1}^{4}\\subseteq V_k$（$4$ 個の合成）とし、$\\Delta_X\\subseteq V_{k+1}$ より $V_{k+1}^{3}\\subseteq V_{k+1}^{4}$ とすればよい。$V_{k+1}\\subseteq V_{k+1}^{3}\\subseteq V_k$ なので列は減少する。\n4. （相異なる番号の合成）ステップ 3 の列と $k\\ge0$ について、$i_1,\\dots,i_m\\ge k+1$ が相異なれば（順序は任意）$V_{i_1}\\circ\\dots\\circ V_{i_m}\\subseteq V_k$。$m\\ge1$ についての帰納法で示す（$k$ は全てを同時に扱う）。$m=1$ は減少性による。$m\\ge2$ とし、最小の番号を $j=i_p$ とする。$V_j$ の左側の合成 $L$ と右側の合成 $R$（空なら $\\Delta_X$）は、番号が $j+1$ 以上で長さが $m$ 未満なので、帰納法の仮定（$k$ を $j$ に替える）より $L,R\\subseteq V_j$。よって全体は $V_j^{3}\\subseteq V_{j-1}\\subseteq V_k$ に含まれる（$j-1\\ge k$）。\n5. （商からの写像）$X$ は Hausdorff なので $F$ は $Z_0$ の空でない閉集合である。$q:Z_0\\to Z_0/F$ を商写像とする。$\\Phi:Z_0\\to T_0$、$\\Phi(n,x,y):=n(x-y)$ は連続で、$F$ 上で $0$ である。ステップ 1 の一意性より、$\\Phi$ は連続な全単射 $\\bar\\Phi:Z_0/F\\to T_0$ を導き、$\\bar\\Phi(p_F)=0$。\n6. （$\\bar\\Phi^{-1}$ の $0$ での連続性）$G$ を $p_F$ を含む $Z_0/F$ の開集合とし、$q^{-1}(G)\\cap(\\{n\\}\\times X\\times X)=\\{n\\}\\times O_n$ と書く。$O_n$ は $\\Delta_X$ を含む開集合である。各 $n\\ge1$ について $O:=O_n$ としてステップ 3 の列 $(V^{(n)}_k)_{k\\ge0}$ をとり、$i\\ge1$ に対し $W_i:=\\bigcap_{1\\le n\\le i}V^{(n)}_{i-n+1}$ とおく。$W_i$ は $\\Delta_X$ を含む対称な開集合である。$U(W)\\cap T_0\\subseteq\\bar\\Phi(G)$ を示す。$h\\in U(W)\\cap T_0$、$h\\neq0$ とし、$h=n(x-y)$（$n\\ge1$、$x\\ne y$）と書く。$W_i$ は対称なので、$h=\\sum_{i=1}^{N}(a_i-b_i)$、$(a_i,b_i)\\in W_i$ と書ける。C-R29-22(1) より、$x$ から $y$ への $n$ 本の道で、使う番号の集合が互いに素で空でないものがある。各道の最小の番号は相異なる $n$ 個の正の整数なので、その最大は $n$ 以上である。そこで、番号が全て $n$ 以上の道を1本とる。その番号 $i$ について $W_i\\subseteq V^{(n)}_{i-n+1}$ で、$i-n+1\\ge1$ は相異なるので、ステップ 4（$k=0$）より $(x,y)\\in V^{(n)}_0\\subseteq O_n$。よって $h=\\Phi(n,x,y)\\in\\bar\\Phi(G)$。$U(W)$ は $0$ の近傍なので（C-R29-21(1)）、$\\bar\\Phi^{-1}$ は $0$ で連続である。\n7. （$\\bar\\Phi^{-1}$ のほかの点での連続性）$n\\ge1$、$x\\ne y$ とし、$T_0$ の有向点族 $h_\\alpha\\to n(x-y)$ をとる。$y\\notin U'$ となる $x$ の開近傍 $U'$ を任意にとり、$\\varphi(x)=1$、$U'$ の外で $0$ の連続な $\\varphi:X\\to[0,1]$ をとると、$\\hat\\varphi(h_\\alpha)\\to n>0$。よって十分先で $h_\\alpha\\ne0$ であり、$h_\\alpha=m_\\alpha(a_\\alpha-b_\\alpha)$（$m_\\alpha\\ge1$、$a_\\alpha\\neq b_\\alpha$）と書くと、$m_\\alpha(\\varphi(a_\\alpha)-\\varphi(b_\\alpha))>0$ より $\\varphi(a_\\alpha)>0$、$a_\\alpha\\in U'$。よって $a_\\alpha\\to x$。同じ議論を、$x\\notin U''$ となる $y$ の開近傍 $U''$ と、$\\psi(y)=1$、$U''$ の外で $0$ の $\\psi$ に使うと、$\\hat\\psi(h_\\alpha)\\to-n<0$ より $\\psi(b_\\alpha)>0$、よって $b_\\alpha\\to y$。次に $f_0(x)=1$、$f_0(y)=0$ の連続な $f_0:X\\to[0,1]$ をとり、$f:=\\max(0,\\min(1,3f_0-1))$ とおくと、$f$ は $x$ の近傍で $1$、$y$ の近傍で $0$ である。十分先で $\\hat f(h_\\alpha)=m_\\alpha$ なので $m_\\alpha\\to n$、整数なので十分先で $m_\\alpha=n$。よって $(m_\\alpha,a_\\alpha,b_\\alpha)\\to(n,x,y)$ が $Z_0$ で成り立ち、$q$ の連続性より $\\bar\\Phi^{-1}(h_\\alpha)=q(m_\\alpha,a_\\alpha,b_\\alpha)\\to q(n,x,y)$。ステップ 5・6 と合わせて $\\bar\\Phi$ は同相である。(1) が示された。\n8. （(2)）$X\\times X$ は $M_3$ で $C_{\\mathrm{CP}}(X\\times X)=X\\times X$ なので、[L-0151](1) より $M_1$ である。$Z_0$ は $X\\times X$ と同相な開閉集合 $\\{n\\}\\times X\\times X$ の可算個の直和である。$T_3$ であり、各複製の σ-CP 開基の各層は $Z_0$ でも CP なので、それらを合わせて $Z_0$ は σ-CP 開基を持つ。よって $Z_0$ は $M_1$、したがって $M_3$（[L-0006]）である。同じ理由で、各点の単一 CP 開近傍基は $Z_0$ でも単一 CP 開近傍基なので $C_{\\mathrm{CP}}(Z_0)=Z_0$。$F$ は空でない閉集合で $Z_0\\setminus C_{\\mathrm{CP}}(Z_0)=\\emptyset\\subseteq F$ だから、[L-0261](2a) より $Z_0/F$ は $M_1$ で $C_{\\mathrm{CP}}(Z_0/F)=Z_0/F$。(1) の同相で $T_0$ に移す。\n9. （(3)）$S_{\\le1}\\cap\\deg^{-1}(d)$ は $S_{\\le1}$ の開閉集合で（C-R29-23(4)）、$d=0$ なら $\\{0\\}$、$d\\ne0$ なら $\\{dx:x\\in X\\}$ である。$d\\neq0$ のとき $x\\mapsto dx$ は連続な単射である。$X$ の位相は連続関数 $f:X\\to\\mathbb R$ の全体による始位相で、$f(x)=\\hat f(dx)/d$ は $dx$ について連続なので、逆写像も連続である。よって主張の同相を得る。$X$ が $M_1$ ならば、ステップ 8 と同じく、$M_1$ 空間の可算個の直和と1点の直和は $M_1$ である。\n10. （(4)）$\\mathbb P:=\\mathbb N^{\\mathbb N}$、$E:=C_k(\\mathbb P,\\mathbb R)$ とする。$E$ は $M_3$（[L-0047](2)）で、$C_{\\mathrm{CP}}(E)=E$ かつ $M_1$（[L-0269](2)）である。$x\\mapsto(x(0)\\bmod2,\\ (\\lfloor x(0)/2\\rfloor,x(1),x(2),\\dots))$ は同相 $\\mathbb P\\to\\{0,1\\}\\times\\mathbb P$ である（全単射で、両向きとも座標ごとに連続）。$\\{0,1\\}\\times\\mathbb P$ のコンパクト集合はあるコンパクト集合 $K\\subseteq\\mathbb P$ による $\\{0,1\\}\\times K$ に含まれるので、$f\\mapsto(f(0,\\cdot),f(1,\\cdot))$ は同相 $C_k(\\{0,1\\}\\times\\mathbb P,\\mathbb R)\\to E\\times E$ である。よって $E\\cong E\\times E$ で、$E\\times E$ は $M_3$、$C_{\\mathrm{CP}}(E\\times E)=E\\times E$。(2)(3) が使える。∎",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R29-21、C-R29-22、C-R29-23"
+      ],
+      "overlap": {
+        "with": "L-0261",
+        "relation": "より弱い",
+        "proposal": "(2) は、(1) の同相を通して [L-0261](2a) を $Z_0/F$ に使ったものである。新しいのは (1) の同相なので、統合せずに別の補題として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "商位相",
+          "パラコンパクト空間の局所有限細分",
+          "自由 Abel 群の位相",
+          "関係の合成",
+          "コンパクト開位相の同相（(4) だけ）"
+        ],
+        "difficulty": "L",
+        "split": "(a) ステップ 2〜4（対角線の近傍の列と、相異なる番号の合成）、(b) ステップ 5〜7（商との同相）、(c) ステップ 8（L-0261 の適用）、(d) ステップ 9（S_{≤1}）、(e) ステップ 10（C_k の場合）に分けられる。(a) は自由 Abel 群によらない独立した補題にできる。"
+      }
+    },
+    {
+      "provisional_id": "C-R29-25",
+      "source": "R29-P3/D-L4",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$、$\\mathbb P=\\mathbb N^{\\mathbb N}$、$E:=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）とし、$A(E)$ を、$E$ 上の自由 Abel 群に、標準写像を連続にする最も細かい群位相を入れたもの（C-R29-21 の $\\tau_T$）とする。位相空間が $F_\\sigma$-距離化可能とは、部分空間として距離化可能な閉集合（空集合を許す）の可算和で表されることをいう（[L-0265]）。$k_\\omega$ 空間とは、コンパクト集合の増大列 $(K_n)$ の和で、全ての $K_n$ との共通部分が $K_n$ で閉である集合が閉になる空間をいう。このとき次が成り立つ。\n(1) $E$ は $F_\\sigma$-距離化可能でない。\n(2) $A(E)$ は第一類空間で、Baire 空間でない。\n(3) $A(E)$ は $F_\\sigma$-距離化可能でない。\n(4) $A(E)$ は $\\sigma$-コンパクトでなく、$k_\\omega$ 空間でもない。\n(5) $A(E)$ はどの点でも第一可算でない。\n(6) $A(E)$ は、有限個の $F_\\sigma$-距離化可能空間と高々可算個の距離化可能空間の積に位相埋め込みできない。",
+      "hypotheses": [
+        "ほかの仮定はない（ZFC）。$A(E)$ が $M_3$ であることは仮定しない。"
+      ],
+      "depends_on": [
+        "C-R29-21",
+        "C-R29-23",
+        "L-0002",
+        "L-0013",
+        "L-0039",
+        "L-0047",
+        "L-0362"
+      ],
+      "proof": "以下、$B(f;K,\\varepsilon)$ は [L-0047] の基本開近傍、$\\mathbf 0$ は零関数、$[s]$ は有限列 $s$ を始切片に持つ点の全体とする。$\\mathbb P$ のコンパクト集合は各座標で有界である（[L-0039]）。ステップ 2〜7 は、行き止まり [X-0097] に書かれている理由を証明として書き直したもので、[X-0097] を前提には使わない。\n1. （準備）$E$ は $M_3$（[L-0047](2)）なので $T_3$（[L-0002]）かつ正規（[L-0013]）で、Tychonoff である [標準: Urysohn の補題]。$f\\in E$ に対し $f+\\tfrac1k\\mathbf 1\\to f$、$f+\\tfrac1k\\mathbf 1\\ne f$（$k\\ge1$）なので、$E$ は孤立点を持たない。C-R29-23 より、$E$ は $A(E)$ の閉部分空間と同相である。\n2. （扇）$C_{k,j}:=[0^k{}^\\frown(j+1)]$（$k,j\\in\\mathbb N$）は互いに素な空でない clopen 集合で、和は $\\mathbb P\\setminus\\{0^\\omega\\}$ である。$P_{\\mathrm{fan}}:=\\{\\mathbf 0\\}\\cup\\{\\mathbf 1_{C_{k,j}}:k,j\\in\\mathbb N\\}\\subseteq E$ とおく。\n3. （$P_{\\mathrm{fan}}$ は $E$ で閉）$f\\in E\\setminus P_{\\mathrm{fan}}$ とする。$f(x)\\notin\\{0,1\\}$ となる $x$ があれば、$\\delta:=\\min(|f(x)|,|f(x)-1|)$ として $B(f;\\{x\\},\\delta)$ は $P_{\\mathrm{fan}}$ と交わらない。そうでなければ $f=\\mathbf 1_U$、$U$ は空でない clopen 集合である。$0^\\omega\\in U$ なら、$P_{\\mathrm{fan}}$ の元は $0^\\omega$ で $0$ なので、$B(f;\\{0^\\omega\\},\\tfrac12)$ は $P_{\\mathrm{fan}}$ と交わらない。$0^\\omega\\notin U$ なら、ある $x\\in U\\cap C_{k,j}$ がある。$U\\ne C_{k,j}$ なので、$U$ と $C_{k,j}$ の一方だけに属する点 $y$ がある。$g\\in P_{\\mathrm{fan}}\\cap B(f;\\{x,y\\},\\tfrac12)$ なら、$g(x)>\\tfrac12$ より $g=\\mathbf 1_{C_{k,j}}$ だが、$y$ で $|g(y)-f(y)|=1$ となり矛盾する。\n4. （孤立点と、第一可算でないこと）$x\\in C_{k,j}$ をとると $B(\\mathbf 1_{C_{k,j}};\\{x\\},\\tfrac12)\\cap P_{\\mathrm{fan}}=\\{\\mathbf 1_{C_{k,j}}\\}$ なので、$\\mathbf 0$ 以外の点は $P_{\\mathrm{fan}}$ の孤立点である。$P_{\\mathrm{fan}}$ が $\\mathbf 0$ で可算な近傍基を持つとすると、各元に含まれる基本近傍を選んで、$B(\\mathbf 0;K_n,\\varepsilon_n)\\cap P_{\\mathrm{fan}}$（$n\\in\\mathbb N$、$K_n$ はコンパクト、$\\varepsilon_n>0$）の形の近傍基がとれる。$K_n$ の第 $n$ 座標は有界なので、$C_{n,j_n}\\cap K_n=\\emptyset$ となる $j_n$ がある。$y_n:=0^n{}^\\frown(j_n+1)^\\frown0^\\omega\\in C_{n,j_n}$ とおくと $y_n\\to0^\\omega$ なので、$L:=\\{0^\\omega\\}\\cup\\{y_n:n\\in\\mathbb N\\}$ はコンパクトである。$B(\\mathbf 0;K_n,\\varepsilon_n)\\cap P_{\\mathrm{fan}}\\subseteq B(\\mathbf 0;L,\\tfrac12)$ となる $n$ があるが、$\\mathbf 1_{C_{n,j_n}}$ は左辺に属し、$y_n$ で $1$ なので右辺に属さない。矛盾。よって $P_{\\mathrm{fan}}$ は $\\mathbf 0$ で第一可算でなく、距離化可能でない。とくに $\\mathbf 0$ は $P_{\\mathrm{fan}}$ の孤立点でない。\n5. （可算冪）$x\\mapsto(x(0),(x(1),x(2),\\dots))$ は同相 $\\mathbb P\\to\\mathbb N\\times\\mathbb P$ で、$\\mathbb N\\times\\mathbb P$ のコンパクト集合は有限個の $\\{n\\}\\times K_n$（$K_n$ はコンパクト）の和に含まれるので、$f\\mapsto(f(n,\\cdot))_n$ により $E\\cong C_k(\\mathbb N\\times\\mathbb P,\\mathbb R)\\cong E^{\\mathbb N}$。ステップ 3 より $P_{\\mathrm{fan}}^{\\mathbb N}$ は $E^{\\mathbb N}$ で閉なので、$E$ は $P_{\\mathrm{fan}}^{\\mathbb N}$ と同相な閉部分空間 $Y$ を持つ。\n6. （$Y$ は Baire で、空でない開集合は距離化可能でない）$D:=P_{\\mathrm{fan}}\\setminus\\{\\mathbf 0\\}$ は離散で、$P_{\\mathrm{fan}}$ で稠密である（ステップ 4）。$D^{\\mathbb N}$ は離散空間の可算積なので完備距離化可能で、Baire 空間であり [標準: Baire の範疇定理]、$P_{\\mathrm{fan}}^{\\mathbb N}$ で稠密である。$O_n$ を $P_{\\mathrm{fan}}^{\\mathbb N}$ の稠密開集合とすると、$O_n\\cap D^{\\mathbb N}$ は $D^{\\mathbb N}$ の稠密開集合なので、$\\bigcap_nO_n\\cap D^{\\mathbb N}$ は $D^{\\mathbb N}$ で、したがって $P_{\\mathrm{fan}}^{\\mathbb N}$ で稠密である。よって $Y$ は空でない Baire 空間である。$P_{\\mathrm{fan}}^{\\mathbb N}$ の空でない開集合は、有限個の座標だけを制限する空でない基本開集合を含む。制限のない座標を1つ選び、ほかの座標を固定すると、$P_{\\mathrm{fan}}$ と同相な部分空間が含まれる。ステップ 4 より、空でない開集合は距離化可能でない。\n7. （(1)）$E=\\bigcup_kY_k$、$Y_k$ は閉で距離化可能とする。$Y=\\bigcup_k(Y\\cap Y_k)$ で $Y$ は空でない Baire 空間なので、ある $k$ で $Y\\cap Y_k$ は $Y$ で空でない内部を持つ。その内部は $Y$ の空でない開集合で距離化可能なので、ステップ 6 に反する。\n8. （(2)）ステップ 1 と C-R29-23(5) による。\n9. （(3)）$A(E)$ が距離化可能な閉集合の可算和なら、閉部分空間 $E$ もそうである。(1) に反する。\n10. （(4)）$C_j:=[\\langle j\\rangle]$（$j\\in\\mathbb N$）は $\\mathbb P$ の互いに素な clopen 被覆である。$\\Theta:\\mathbb R^{\\mathbb N}\\to E$、$\\Theta(a):=\\sum_ja_j\\mathbf 1_{C_j}$ は、コンパクト集合が有限個の $C_j$ としか交わらないので連続である。像は $\\{f\\in E:\\forall j\\ \\forall x,y\\in C_j,\\ f(x)=f(y)\\}$ で、点での評価の連続性より閉である。像の上の逆写像 $f\\mapsto(f(\\langle j\\rangle^\\frown0^\\omega))_j$ も連続である。よって $\\mathbb R^{\\mathbb N}$ は $E$ の、したがって $A(E)$ の閉部分空間と同相である。$\\mathbb R^{\\mathbb N}$ は $\\sigma$-コンパクトでない：コンパクト集合 $K_n$（$n\\in\\mathbb N$）に対し、第 $n$ 座標が $K_n$ の第 $n$ 座標の像（有界集合）に属さない点 $a$ をとると $a\\notin\\bigcup_nK_n$。$\\sigma$-コンパクト空間の閉部分空間は $\\sigma$-コンパクトなので、$A(E)$ は $\\sigma$-コンパクトでない。$k_\\omega$ 空間は定義から $\\sigma$-コンパクトなので、$A(E)$ は $k_\\omega$ でない。\n11. （(5)）[L-0047](2) より $E$ は $\\mathbf 0$ で第一可算でない。$E$ は $A(E)$ の部分空間なので、$A(E)$ は $\\mathbf 0$ に対応する点で第一可算でない。平行移動は $A(E)$ の自己同相なので、どの点でも第一可算でない。\n12. （(6)）そのような埋め込みがあれば、[L-0362](1) より $A(E)$ は $F_\\sigma$-距離化可能になり、(3) に反する。∎",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R29-21、C-R29-23"
+      ],
+      "overlap": {
+        "with": "L-0047",
+        "relation": "より強い",
+        "proposal": "統合はしない。重なりは次の通り。(i) (5) のうち $E$ が零関数で第一可算でないことは [L-0047](2) に既にあるので、そのまま引用した。(ii) (1) は行き止まり [X-0097] の否定で、台帳の補題としてはまだない。[X-0097] の理由を証明に書き直した。(iii) $E$ 自身が第一類であることは [L-0237](1) にある。(iv) R29-P3/D-L5(1)(2)(4)（(S93) を仮定した $A(E)$ についての言い換え）は、[L-0281](1)、[L-0192](1)、[L-0286]、[L-0361](2) と候補 C-R29-21、C-R29-23 の系なので、候補にしなかった。(v) R29-P3/D-L5(3) のうち [L-0362] の項は (6) に置き換えた（仮定を満たさないので使えない）。[L-0357]・[L-0358](3) の項は、層の列 $\\{S_{\\le n}\\}$ にそのまま使っても $M_1$ 性は出ない、というところまでしか示されていないので、外した。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "コンパクト開位相と定義域の直和",
+          "Baire 空間",
+          "距離化可能性と第一可算性",
+          "σ-コンパクト",
+          "自由 Abel 群の位相"
+        ],
+        "difficulty": "L",
+        "split": "(a) ステップ 2〜7（E が F_σ-距離化可能でないこと。自由 Abel 群によらない）、(b) ステップ 10 の埋め込みと ℝ^ℕ の非 σ-コンパクト性、(c) A(E) への移行、に分けられる。(a) は単独で登録してもよい。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$、$E=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）とし、$A(E)$ を $E$ 上の自由 Abel 位相群とする。$\\Delta_E$ を含む $E\\times E$ の開集合の列 $W=(W_i)_{i\\ge1}$ に対し、$W_i^{\\pm}:=\\{a-b:(a,b)\\in W_i\\cup W_i^{-1}\\}$、$U(W):=\\bigcup_n(W_1^{\\pm}+\\dots+W_n^{\\pm})$ とおく。主張：$\\Delta_E$ の任意の CP 開外開基 $\\mathcal O$（$\\Delta_E$ を含む開集合の閉包保存族で、$\\Delta_E$ を含む任意の開集合がある元を含むもの）に対し、$\\{U(W):W\\in\\mathcal O^{\\mathbb N_{\\ge1}}\\}$ は $A(E)$ で CP である。【偽なのはこの全称の主張だけである。$A(E)$ が $M_1$ かどうかは未決着で、この反例は $A(E)$ が $M_1$ でないことの根拠にならない。$\\mathcal O$ をうまく選べば CP になるかどうかも、何も示していない。】",
+      "counterexample": "$k_0\\ne t$ を $\\mathbb P$ の点、$\\varphi\\in E$ を $\\varphi(k_0)=0$、$\\varphi(t)=1$ とし、$d_0(z,z'):=|z(k_0)-z'(k_0)|$、$o$ を零関数とする。$A:=\\{d_0<1\\}$、$N:=\\{d_0<\\tfrac12\\}$、$N_m:=\\{d_0<2^{-m}\\}$（$m\\ge1$）。$i\\ge1$ に対し $p_i:=(1+\\tfrac1i)\\mathbf 1+i\\varphi$、$x_i:=\\tfrac2i\\mathbf 1$、$r:=10\\cdot\\mathbf 1$、$G_i:=\\{z:|z(k_0)-p_i(k_0)|<\\tfrac1{2i},\\ |z(t)-p_i(t)|<\\tfrac13\\}$、$H:=\\{z:|z(k_0)-10|<1\\}$、$B_i:=N\\cup(G_i\\times H)$ とする。$\\mathcal O_0:=\\{A\\}\\cup\\{B_i:i\\ge1\\}\\cup\\{N_m:m\\ge1\\}$ とし、$\\mathcal O_1$ を $\\Delta_E$ の任意の CP 開外開基、$\\mathcal O:=\\mathcal O_0\\cup\\mathcal O_1$ とする。$2^{-m_i}\\le\\tfrac1{8i}$ となる $m_i$ をとり、$W^{(i)}:=(A,B_i,N_{m_i+1},N_{m_i+2},\\dots)\\in\\mathcal O^{\\mathbb N_{\\ge1}}$ とおく。部分族 $\\{U(W^{(i)}):i\\ge1\\}$ の CP 性は、点 $o-r$（$o$ と $r$ は $E$ の点としての生成元）で壊れる。",
+      "how_verified": "手による証明。個別検証で前提つき合格（confidence 0.96）、横断検証で支持。計算機による検算はしていない。候補 C-R29-21（$\\{U(W)\\}$ が $0$ の対称な近傍基であること）と C-R29-22（道の補題と閉包の判定）を使うので、確定はその2つの検証に依存する。\n1. （$\\mathcal O$ は CP 開外開基）$\\mathcal O_0$ の元は $\\Delta_E$ を含む開集合である。$p_{i+1}(t)-p_i(t)=1+\\tfrac1{i+1}-\\tfrac1i\\ge\\tfrac12$ なので $\\{G_i\\}$ は $E$ で局所有限、$\\{G_i\\times H\\}$ は $E\\times E$ で局所有限である。よって空でない $I$ に対し $\\operatorname{cl}\\bigcup_{i\\in I}B_i=\\operatorname{cl}N\\cup\\bigcup_{i\\in I}\\operatorname{cl}(G_i\\times H)=\\bigcup_{i\\in I}\\operatorname{cl}B_i$。$\\{N_m\\}$ は減少列なので CP、$\\{A\\}$ も CP である。有限個の CP 族の和は CP なので、$\\mathcal O$ は CP である。$\\mathcal O_1$ は、$E\\times E\\cong E$、[L-0047](2)、[L-0269](2)、[L-0261](2b) より存在する。\n2. （和の閉包に入る）$d_0(x_i,p_i)=1-\\tfrac1i<1$ より $(x_i,p_i)\\in A$、また $(p_i,r)\\in G_i\\times H\\subseteq B_i$。よって $x_i-r=(x_i-p_i)+(p_i-r)\\in U(W^{(i)})$。$x_i\\to o$ なので $o-r\\in\\operatorname{cl}\\bigcup_iU(W^{(i)})$。\n3. （各元の閉包に入らない）$i$ を固定し、$W':=(N_{m_i+1},N_{m_i+2},\\dots)$ とする。C-R29-22(2) より $o-r\\notin U(W^{(i)})+U(W')$ を示せばよい。属するとすると、C-R29-22(1)（$n=1$）より $o$ から $r$ への道があり、その各段は、$W^{(i)}$ と $W'$ の番号を合わせたもののうち相異なる番号の関係（またはその逆）に属する。同じ $N_m$ が両方の列に現れても、番号としては別に数える。$N_m$ の段の $d_0$ の合計は $2\\cdot2^{-m_i}\\le\\tfrac1{4i}$ より小さく、$A$ の段は高々1回で $1$ より小さい。$B_i$ の段は高々1回である。(a) $B_i$ の段がないか、$N$ に属するなら、$10=d_0(o,r)<1+\\tfrac12+\\tfrac1{4i}$ となり矛盾する。(b) $B_i$ の段が $G_i\\times H$ に属するなら、その始点 $z$ は $d_0(o,z)<1+\\tfrac1{4i}$ かつ $z(k_0)>1+\\tfrac1{2i}$ を満たし矛盾する。(c) $H\\times G_i$ に属するなら、始点 $z$ は $d_0(o,z)<1+\\tfrac1{4i}$ かつ $z(k_0)>9$ を満たし矛盾する。\n4. （限定）構成は評価写像 $z\\mapsto(z(k_0),z(t))$ を通してしか $E$ を使わないので、$E$ を $\\mathbb R^2$ に替えても（$p_i=(1+\\tfrac1i,\\ i+1+\\tfrac1i)$、$x_i=(\\tfrac2i,\\tfrac2i)$、$r=(10,10)$）同じ壊れ方が起きる。距離化可能な $X$ では $A(X)$ が $M_1$ であるという報告（Q-0029 (3b)。二次資料で、原論文は未読。上の反例の証明では使わない）によれば $A(\\mathbb R^2)$ は $M_1$ なので、この壊れ方は非 $M_1$ 性の根拠にならない。壊れるのは、2 項の和で中間の点 $p_i$ が打ち消され、$p_i$ が無限遠に逃げる段であり、[X-0125] と同じ型である。",
+      "source": "R29-P3/D-L7"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0073",
+  "round": "R61",
+  "lemma_id": "L-0126",
+  "provisional_id": "C-R08-19",
+  "decl": "Proj.L0126",
+  "stmt": "Proj.L0126.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0126.lean",
+  "proof_file": "lean/Proj/Lemmas/L0126.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0126.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "所要847.7s, 空きRAM 起動前1178792KB/実行中の最小217248KB/完了直後1060976KB(5秒ごとに計測。ほかのサブエージェントは停止中), 初回verified(c21は反復2回・205行・sorry 0), 再試行0回/環境失敗(failed to allocate)0回. 実行中の最小が、報告の目安300000KBを下回った. 一致判定は1回やり直した(1回目の2045は、進行役が逆翻訳の保存に失敗し、読めないまま判定したので破棄). Lean の証明が直接使う台帳の補題はL-0022,L-0027,L-0029,L-0037,L-0107(21の自己申告。依存欄のL-0004は使っていない)"
+}

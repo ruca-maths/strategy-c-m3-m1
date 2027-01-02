@@ -1,0 +1,69 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題 C-R42-09 の主張（M_3 空間上の τ-局所有限開集合族の mosaical 性、系としての τ-離散開集合族の mosaical 性、および σ-局所有限開基から σ-mosaical 開基への帰結）と証明の到達点は一致している。仮定の追加・量化子の入替・定数緩和はない。",
+  "verdict": "合格",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "段 4",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "[L-0013] の主張の文は「すべての開集合が F_σ 集合、すなわち閉集合の可算和」とのみ述べており、ℕ 添字列 U = ⋃_{r ∈ ℕ} A_{U, r} の形を明記していない。空集合が τ-閉であることから空和・有限和は ∅ で埋め、可算無限和は ℕ からの全射で添字付ける必要がある。",
+      "counterexample": null,
+      "suggested_fix": "[L-0013] より各 U ∈ 𝒰 は F_σ 集合（閉集合の可算和）であるから、∅ が τ-閉であることに注意して空和・有限和を ∅ で埋め（可算無限和は ℕ からの全射で添字付け）、Classical.choice で U = ⋃_{r ∈ ℕ} A_{U, r}（各 A_{U, r} は τ-閉）を固定する。"
+    },
+    {
+      "location": "段 5（K の添字付け）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「各 K ∈ 𝒦_m に対し」と書いて全射 φ_K を固定しているが、m ≠ m' で K ∈ 𝒦_m ∩ 𝒦_{m'} となる可能性があるため、m ごとに選ぶと段 7 の記号 φ_K(j)（m を含まない）がウェルディファインドでない恐れがある。𝒰_K と 𝒫_K は K のみに依存するので、𝒦 := ⋃_{m ∈ ℕ} 𝒦_m の各元 K ∈ 𝒦 ごとに 1 度だけ固定すべきである。",
+      "counterexample": null,
+      "suggested_fix": "𝒦 := ⋃_{m ∈ ℕ} 𝒦_m の各 K ∈ 𝒦 に対し 𝒫_K := {(S, f) : S ⊆ 𝒰_K, f ∈ ℕ^S}（S = ∅ のとき f は唯一の空写像 ∅ → ℕ）とおき、φ_K : ℕ → 𝒫_K を K ごとに 1 つ固定する。"
+    },
+    {
+      "location": "段 5（𝒫_K の可算性と φ_K の構成）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「高々可算集合 ℕ^S の和」は厳密には非交和 ⋃_{S ⊆ 𝒰_K} ({S} × ℕ^S) であり、有限非空時の全射構成「有限なら余りを (∅, ∅) へ送る」も |𝒫_K| = N ≥ 1 のときの {0, …, N-1} からの全単射の拡張であることを明記すると曖昧さがない。",
+      "counterexample": null,
+      "suggested_fix": "𝒰_K が有限ゆえ部分集合 S ⊆ 𝒰_K も有限個（2^{|𝒰_K|} 個）であり、𝒫_K = ⋃_{S ⊆ 𝒰_K} ({S} × ℕ^S) は (∅, ∅) を含む非空かつ高々可算な集合である。Classical.choice により全射 φ_K : ℕ → 𝒫_K（|𝒫_K| = N ≥ 1 の有限集合なら {0, …, N-1} → 𝒫_K の全単射を j ≥ N で (∅, ∅) へ送ったもの）を固定する。"
+    },
+    {
+      "location": "段 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "E_{K, S, f} の τ-閉性に空交叉 X が τ-閉であることと U ∈ τ ⇒ X \\ U が τ-閉であることの 1 行根拠、および τ_𝒰(x) = S の導出に x ∈ K から U ∉ 𝒰_K ⇒ K ∩ U = ∅ ⇒ x ∉ U となること・S ⊆ 𝒰_K ⊆ 𝒰 より U ∈ S ⇒ U ∈ 𝒰 かつ x ∈ A_{U, f(U)} ⊆ ⋃_{r ∈ ℕ} A_{U, r} = U となることを補うと完全に厳密になる。",
+      "counterexample": null,
+      "suggested_fix": "有限個の τ-閉集合（K、各 A_{U, f(U)}、U ∈ τ ゆえ τ-閉な各 X \\ U、空交叉は τ-閉な X）の交わりゆえ τ-閉であり、任意の x ∈ E_{K, S, f} ⊆ K と U ∈ 𝒰 について、U ∉ 𝒰_K ⇒ K ∩ U = ∅ ⇒ x ∉ U、U ∈ S ⇒ x ∈ A_{U, f(U)} ⊆ ⋃_{r ∈ ℕ} A_{U, r} = U、U ∈ 𝒰_K \\ S ⇒ x ∉ U より τ_𝒰(x) = {U ∈ 𝒰 : x ∈ U} = S（S ⊆ 𝒰_K ⊆ 𝒰）が定数となる。"
+    },
+    {
+      "location": "段 7",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の 4 点が省略されている：(1) 略記 E_{K, φ_K(j)}（φ_K(j) = (S, f) のとき E_{K, S, f}）の明示、(2) 離散性遺伝の 1 行展開（O_z ∩ E_{K, φ_K(j)} ≠ ∅ ⇒ O_z ∩ K ≠ ∅ より O_z と交わる K ∈ 𝒦_m は高々 1 個なので、対応する E_{K, φ_K(j)} ∈ ℱ_{m, j} も高々 1 個）、(3) 各 U ∈ S で x ∈ U = ⋃_r A_{U, r} から f ∈ ℕ^S を選ぶ根拠（Classical.choice または S の有限性）、および x ∈ K・S での所属・𝒰_K \\ S での非所属から x ∈ E_{K, φ_K(j)} ≠ ∅ となること、(4) ℱ_{m, j} の各元上で τ_𝒰 が定数であること（段 6 による）。",
+      "counterexample": null,
+      "suggested_fix": "φ_K(j) = (S, f) に対し E_{K, φ_K(j)} := E_{K, S, f} と略記して ℱ_{m, j} := {E_{K, φ_K(j)} : K ∈ 𝒦_m, E_{K, φ_K(j)} ≠ ∅} とおく。各元は段 6 より τ-閉かつ τ_𝒰 が定数であり、任意の z ∈ X に対し高々 1 個の K ∈ 𝒦_m としか交わらない開近傍 O_z を取れば O_z ∩ E_{K, φ_K(j)} ≠ ∅ ⇒ O_z ∩ K ≠ ∅ より O_z と交わる ℱ_{m, j} の元も高々 1 個ゆえ離散である。任意の x ∈ X に対し x ∈ K ∈ 𝒦_m、S := {U ∈ 𝒰_K : x ∈ U} とおき、各 U ∈ S で x ∈ U = ⋃_r A_{U, r} より（S の有限性または Classical.choice で）x ∈ A_{U, f(U)} なる f ∈ ℕ^S を選んで φ_K(j) = (S, f) なる j を取れば、x ∈ K・各 U ∈ S で x ∈ A_{U, f(U)}・各 U ∈ 𝒰_K \\ S で x ∉ U より x ∈ E_{K, φ_K(j)} かつ E_{K, φ_K(j)} ≠ ∅ ゆえ E_{K, φ_K(j)} ∈ ℱ_{m, j} である。"
+    },
+    {
+      "location": "段 8",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "Cantor 対関数の逆写像 ψ : ℕ → ℕ × ℕ が全単射（特に全射）であるために ⋃_{t ∈ ℕ} ⋃ ℱ_{ψ(t)} = ⋃_{(m, j) ∈ ℕ × ℕ} ⋃ ℱ_{m, j} = X となることと、閉性・離散性・τ_𝒰 の定数性がそのまま保たれることが 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "Cantor 対関数の逆写像 ψ : ℕ → ℕ × ℕ は全単射（特に全射）ゆえ、𝒢_t := ℱ_{ψ(t)}（t ∈ ℕ）とおけば各 𝒢_t は段 7 より離散閉集合族、⋃_{t ∈ ℕ} ⋃ 𝒢_t = ⋃_{(m, j)} ⋃ ℱ_{m, j} = X、かつ各元上で τ_𝒰 が定数となるので、[L-0378] の意味で 𝒰 は mosaical である。"
+    },
+    {
+      "location": "段 9",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "σ-局所有限開基 ℬ = ⋃_{n ∈ ℕ} ℬ_n（各 ℬ_n は τ-局所有限）において、開基であることから ℬ_n ⊆ ℬ ⊆ τ が従い、ゆえに各 ℬ_n が前半の仮定（τ-局所有限な開集合族）を満たすことが明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "最後に τ-離散開集合族（[L-0378] の意味で各点に高々 1 個の元としか交わらない開近傍がある開集合族）は高々 1 個が有限ゆえ τ-局所有限となり mosaical である。また σ-局所有限開基 ℬ = ⋃_{n ∈ ℕ} ℬ_n（各 ℬ_n は τ-局所有限）では開基の定義より ℬ_n ⊆ ℬ ⊆ τ ゆえ各 ℬ_n が前半より mosaical となり、ℬ は σ-mosaical 開基である。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "段 7 の「E_{K, φ_K(j)} ⊆ K より 𝒦_m の離散性を遺伝する」（異なる K_1, K_2 ∈ 𝒦_m から同一集合 E が生じても、O_z が E と交われば K_1, K_2 両方と交わるので離散性より K_1 = K_2 となり問題ないことを確認済み）および段 5 の φ_K の添字付け（m ≠ m' で K ∈ 𝒦_m ∩ 𝒦_{m'} となり得るため、𝒦 := ⋃_m 𝒦_m 上で K ごとに 1 度だけ選ぶ必要がある）。",
+  "details": "verdict は規則 3 による\n\n### 1. 全体評価\n主張の文は正しく、反例は見つからなかった。依存先の `[L-0013]`（非形式検証済み/形式検証済み）、`[L-0023]`（非形式検証済み/形式検証済み）、`[L-0378]`（非形式検証済み/未着手）はいずれも前提として使用可能であり、証明の骨格・各段の論証・端ケースすべてにおいて数学的本体は成立する。指摘した 7 件はいずれも証明中の 1 行補足で解消でき、書かれた段に反例がないため、規則 3 に従い **合格** とする。\n\n### 2. 各仮定・依存を外すと壊れる段\n- `選択公理（Classical.choice）`：段 2（各 x に対する Q_x の選択）、段 4（各 U ∈ 𝒰 に対する閉集合列 (A_{U, r})_{r ∈ ℕ} の選択）、段 5（各 K ∈ 𝒦 に対する全射 φ_K : ℕ → 𝒫_K の選択）が壊れる（段 7 の f ∈ ℕ^S の選択も Classical.choice を使えば影響するが、S が有限ゆえ有限選択で足りる。また段 1, 6, 7 の排中律は Diaconescu 経由で Classical.choice から従う）。\n- `(X, τ)` が $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`）：段 3（`[L-0023]` の適用）と段 4（`[L-0013]` の適用）が壊れる（実際、$F_\\sigma$ でない開集合 $U$ を持つ空間では単元族 $\\{U\\}$ ですら mosaical にならない）。\n- `$\\mathcal{U} \\subseteq \\tau$`（開集合族）：段 4（`[L-0013]` は開集合に対してのみ $F_\\sigma$ を与える）と段 6（$X \\setminus U$ の $\\tau$-閉性）が壊れる。\n- `$\\mathcal{U}$` が $\\tau$-局所有限：段 2（有限となる $Q_x$ の存在）、段 3（$\\mathcal{U}_K$ の有限性）、段 5（$\\mathcal{P}_K$ の高々可算性）、段 6（有限交叉による $E_{K, S, f}$ の $\\tau$-閉性）が壊れる（実際、$\\mathbb{R}$ の開集合族全体 $\\tau$ は mosaical でない）。\n- `$X \\in \\mathrm{Type\\ 0}$`：証明自体は宇宙レベルに依らないため、証明の論理上は未使用（Lean の `Problem.lean` / 仕様上の宇宙固定条件）。\n- 依存 `[L-0013]`：段 4（各 $U \\in \\mathcal{U}$ の $F_\\sigma$ 表示）が壊れる。\n- 依存 `[L-0023]`：段 3（$\\mathcal{W}$ の $\\sigma$-離散閉細分 $(\\mathcal{K}_m)_{m \\in \\mathbb{N}}$ の存在）が壊れる。\n- 依存 `[L-0378]`：段 1, 6, 8, 9 における型写像 $\\tau_{\\mathcal{U}}$・離散・mosaical・$\\sigma$-mosaical の定義が未定義になる（`[L-0378]` の命題 (1)〜(4) 自体は未使用）。\n\n### 3. 引用突き合わせ表\n| 箇所 | 引用先 | 引用先が主張する形 | 証明が実際に使う形 | 状態 |\n|---|---|---|---|---|\n| 段 3 | `[L-0023]` | $M_3$ 空間 $(X, \\tau)$ の任意の開被覆 $\\mathcal{W} \\subseteq \\tau$（$\\bigcup \\mathcal{W} = X$）に対し、離散閉集合族列 $\\{\\mathcal{F}_n\\}_{n \\in \\mathbb{N}}$ で $\\bigcup_n \\bigcup \\mathcal{F}_n = X$ かつ各 $F \\in \\mathcal{F}_n$ に対しある $W \\in \\mathcal{W}$ で $F \\subseteq W$ | 同じ形（$\\mathcal{K}_m$ に改名） | 一致 |\n| 段 4 | `[L-0013]` | 任意の $M_3$ 空間の全開集合は $F_\\sigma$ 集合（閉集合の可算和） | 各 $U \\in \\mathcal{U} \\subseteq \\tau$ が $\\mathbb{N}$ 添字の閉集合列の和 $U = \\bigcup_{r \\in \\mathbb{N}} A_{U, r}$ と書ける | 軽微（$\\emptyset$ パディングと $\\mathbb{N}$ 全射添字の 1 行補足、issue 1） |\n| 段 1, 6, 8, 9 | `[L-0378]` | $\\tau_{\\mathcal{A}}(x) = \\{A \\in \\mathcal{A} : x \\in A\\}$、離散、mosaical、$\\sigma$-mosaical の定義（$X = \\emptyset$・$\\mathcal{A} = \\emptyset$ を許す） | 左記の定義のみ（(1)〜(4) は未使用） | 一致 |\n\n### 4. 端ケース検査\n- $X = \\emptyset$：段 1 で全 $k \\in \\mathbb{N}$ に対し $\\mathcal{F}_k = \\emptyset$。閉性・被覆・離散性・定数性すべて空に成立。段 9 も $\\mathcal{D} = \\emptyset$、$\\mathcal{B} = \\emptyset$ で成立。\n- $X \\neq \\emptyset,\\ \\mathcal{U} = \\emptyset$：段 1 で $\\mathcal{F}_0 = \\{X\\}$、$\\mathcal{F}_k = \\emptyset$（$k \\ge 1$）。$X$ は閉、1 元族・空族は離散、被覆は $X$、$\\tau_\\emptyset \\equiv \\emptyset$ で定数。\n- $\\mathcal{U} = \\{\\emptyset\\}$（$X \\neq \\emptyset$）：$\\mathcal{U}(Q_x) = \\emptyset$、$\\mathcal{U}_K = \\emptyset$、$\\mathcal{P}_K = \\{(\\emptyset, \\emptyset)\\}$（1 点）、$\\varphi_K$ は定数写像、$E_{K, \\emptyset, \\emptyset} = K$、$\\tau_{\\mathcal{U}} \\equiv \\emptyset$。成立。\n- $\\mathcal{U} = \\{X\\}$（$X \\neq \\emptyset$）：$\\mathcal{U}_K = \\{X\\}$（$K \\neq \\emptyset$）、$E_{K, \\emptyset, \\emptyset} = K \\cap (X \\setminus X) = \\emptyset$（段 7 で除外）、$E_{K, \\{X\\}, X \\mapsto r} = K \\cap A_{X, r}$。任意の $x \\in X$ はある $K, r$ で $x \\in K \\cap A_{X, r}$ に入り $\\tau_{\\mathcal{U}} \\equiv \\{X\\}$。成立。\n- 1 点空間 $X = \\{p\\}$・孤立点 $x$：$\\tau$-閉・$\\tau$-開ともに問題なく、全段成立。\n- $K = \\emptyset \\in \\mathcal{K}_m$：$\\mathcal{U}_\\emptyset = \\emptyset$、$E_{\\emptyset, S, f} = \\emptyset$ は段 7 で除外される。\n- $\\mathcal{U}_K = \\emptyset$：$\\mathcal{P}_K = \\{(\\emptyset, \\emptyset)\\}$、空交叉規則より $E_{K, \\emptyset, \\emptyset} = K \\cap X \\cap X = K$、$\\tau_{\\mathcal{U}}(x) = \\emptyset$。成立。\n- $S = \\emptyset$（$\\mathcal{U}_K \\neq \\emptyset$）：$f$ は唯一の空写像、$\\bigcap_{U \\in \\emptyset} A_{U, f(U)} = X$、$E_{K, \\emptyset, \\emptyset} = K \\cap \\bigcap_{U \\in \\mathcal{U}_K} (X \\setminus U)$、任意の $x \\in E_{K, \\emptyset, \\emptyset}$ で $\\tau_{\\mathcal{U}}(x) = \\emptyset$。成立。\n- $S = \\mathcal{U}_K$：$\\mathcal{U}_K \\setminus S = \\emptyset$、$\\bigcap_{U \\in \\emptyset} (X \\setminus U) = X$、$E_{K, \\mathcal{U}_K, f} = K \\cap \\bigcap_{U \\in \\mathcal{U}_K} A_{U, f(U)}$、任意の $x \\in E_{K, \\mathcal{U}_K, f}$ で $\\tau_{\\mathcal{U}}(x) = \\mathcal{U}_K$。成立。\n- $|\\mathcal{P}_K| = 1$：$|\\mathcal{P}_K| = N = 1$ として全 $j \\in \\mathbb{N}$ を $(\\emptyset, \\emptyset)$ へ送る定数写像が全射。\n- $\\mathcal{K}_m \\cap \\mathcal{K}_{m'} \\neq \\emptyset$：issue 2 の通り $\\mathcal{K} := \\bigcup_m \\mathcal{K}_m$ 上で $\\varphi_K$ を 1 つ固定すれば整合（$\\mathcal{U}_K, \\mathcal{P}_K$ は $m$ に非依存）。\n- $E_{K_1, \\varphi_{K_1}(j)} = E_{K_2, \\varphi_{K_2}(j)} \\neq \\emptyset$（$K_1, K_2 \\in \\mathcal{K}_m$）：$O_z$ がこれと交われば $K_1, K_2$ 両方と交わり、$\\mathcal{K}_m$ の離散性から $K_1 = K_2$。よって離散性は完全に遺伝する。\n- 非可算 $\\mathcal{U}$（例：非可算離散空間の単元族）：各 $\\mathcal{U}_K$ は有限ゆえ段 5 の可算性は壊れない。\n- 0 個／1 個（$\\tau$-離散族）：高々 1 個（0 個または 1 個）は有限ゆえ $\\tau$-局所有限。段 9 成立。\n\n### 5. 具体例チェック\n$X = \\mathbb{R}$、$\\mathcal{U} = \\{(n, n+2) : n \\in \\mathbb{Z}\\}$、$Q_x = (x-1/2, x+1/2)$、$A_{(n,n+2), r} = [n + 1/(r+2), n + 2 - 1/(r+2)]$、$K = [0.6, 1.4]$ では $\\mathcal{U}_K = \\{(-1, 1), (0, 2), (1, 3)\\}$。たとえば $S = \\{(-1, 1), (0, 2)\\}$ の $E_{K, S, f}$ は閉区間 $[0.6, 1 - 1/(r_1+2)]$（非空のとき）で、その上の全点 $x$ が $(-1,1), (0,2)$ に属し $(1,3)$ および他の全元に属さないため $\\tau_{\\mathcal{U}}(x) = S$。$x = 1$ も $E_{K, \\{(0,2)\\}, (0 \\mapsto 0)}$ に回収される。期待通りに機能する。\n\n### 6. 注記\n- 主張文の「$\\sigma$-局所有限開基」は `SPEC.md` §6 でも使われている標準用語であり、定義されていない独自記号ではないため規則 2 ではなく規則 3 を適用した。\n- 証明では $\\mathcal{U} = \\emptyset$ の場合を段 1 で分けているが、分けなくても $\\mathcal{U}_K = \\emptyset$ で通る（分けておく方が見通しが良く誤りはない）。\n- 形式化時の注意：`IsSigmaLocallyFinite` との接続と、$\\mathcal{P}_K$ の非交和の `Countable` 証明（`Fintype` な `S` 上の `S → ℕ` の可算性）、および `𝒦 := ⋃ m, 𝒦_m` 上で `φ_K` を選択する形にすれば直接 Lean に翻訳できる。"
+}

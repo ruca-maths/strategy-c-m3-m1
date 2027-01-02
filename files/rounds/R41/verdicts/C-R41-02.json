@@ -1,0 +1,59 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードで C-R41-02 の主張と証明を照合した。主張と仮定は一致しており、仮定の追加や量化子の変更はない。ただし推移依存注記（[L-0459] → [L-0458](c) → [L-0397]）は仮定欄とステップ 6 に記載されており、すべて非形式検証済みの台帳補題である。",
+  "verdict": "合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "ステップ 6（およびステップ 5）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "ステップ 5 で `[L-0459]` から得られる `Proj.IsM1(X_m)` は $Y_1 \\times T_m$（直積位相）からの部分空間位相に対するものであるため、$X_m$ が $X$ の部分空間として $M_1$ であると言うにはステップ 4（二つの部分空間位相の一致）が必須である。しかしステップ 6 は「ステップ 1・2・3・5 より」と列挙してステップ 4 の参照が抜けている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 6 の冒頭を「ステップ 1・2・3・4・5 より、`Proj.IsM3(X)` である $X$ は高々可算個の局所閉な $M_1$ 部分空間 $\\{X_m : m \\in \\mathbb{N}\\}$ で覆われるため（$X_m$ 上の $X$ からの部分空間位相はステップ 4 より $Y_1 \\times T_m$ からの部分空間位相と一致する）、`[L-0441]`(iv) より `Proj.IsM1(X)` である」に差し替える。"
+    },
+    {
+      "location": "ステップ 1（ステップ 6 での [L-0441](iv) 適用の前提確認）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "`[L-0441]`(iv) は対象空間 $X$ が `Type 0` に属することを仮定している（`L-0441` 冒頭「位相空間は `Type 0` とする」）。証明のステップ 5 は $T_m \\in \\mathrm{Type\\ 0}$ を明記しているが、$Y_1 \\times Y_2, X \\in \\mathrm{Type\\ 0}$ の明記が抜けている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 1 の第 1 文を「$(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$ より直積空間 $Y_1 \\times Y_2$ およびその部分空間 $X$ も `Type 0` に属し、`[L-0453]` より `Proj.IsM3(Y_1 × Y_2)`、`[L-0005]` より `Proj.IsM3(X)` である。」に差し替える。"
+    },
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$(Y_1 \\times Y_2) \\setminus (Y_1 \\times C_m) = Y_1 \\times (Y_2 \\setminus C_m) \\in \\tau_{\\mathrm{prod}}$ から直接「$X \\cap (Y_1 \\times C_m)$ は $X$ で閉」と飛んでいる。$Y_1 \\times C_m$ が $Y_1 \\times Y_2$ で閉であること（および $X \\setminus (X \\cap (Y_1 \\times C_m)) = X \\cap ((Y_1 \\times Y_2) \\setminus (Y_1 \\times C_m)) \\in \\tau_X$）の 1 行が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「$(Y_1 \\times Y_2) \\setminus (Y_1 \\times C_m) = Y_1 \\times (Y_2 \\setminus C_m) \\in \\tau_{\\mathrm{prod}}$ ゆえ $Y_1 \\times C_m$ は $Y_1 \\times Y_2$ で閉、したがって $X \\setminus (X \\cap (Y_1 \\times C_m)) = X \\cap ((Y_1 \\times Y_2) \\setminus (Y_1 \\times C_m)) \\in \\tau_X$ より $X \\cap (Y_1 \\times C_m)$ は $X$ で閉であり、」に差し替える。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "「任意和が共通部分と交換するため」の段で、$\\{U_1 \\times U_2 : U_1 \\in \\tau_1, U_2 \\in \\tau_2\\}$ が $\\tau_{\\mathrm{prod}}$ の開基であり、$\\{U_1 \\times (U_2 \\cap T_m) : U_1 \\in \\tau_1, U_2 \\in \\tau_2\\}$ が $Y_1 \\times T_m$ 上の直積位相の開基である（すなわち両位相の開集合がこれらの開矩形の任意和（空和を含む）として表される）ことが暗黙に使われている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 4 の第 1 文を「各 $m \\in \\mathbb{N}$ について、$\\{U_1 \\times U_2 : U_1 \\in \\tau_1, U_2 \\in \\tau_2\\}$ および $\\{U_1 \\times (U_2 \\cap T_m) : U_1 \\in \\tau_1, U_2 \\in \\tau_2\\}$ はそれぞれ $\\tau_{\\mathrm{prod}}$ および $Y_1 \\times T_m$ 上の直積位相の開基であり、任意の $U_1 \\in \\tau_1, U_2 \\in \\tau_2$ で $U_1 \\times (U_2 \\cap T_m) = (U_1 \\times U_2) \\cap (Y_1 \\times T_m)$ が成り立ち、任意和（空和を含む）が共通部分と交換するため、$Y_1 \\times T_m$ 上の直積位相と $Y_1 \\times Y_2$ からの部分空間位相は一致する。」に差し替える。"
+    },
+    {
+      "location": "ステップ 5・6（端点 $T_m = \\emptyset$ / $X_m = \\emptyset$）",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "数学的には、`[L-0459]` は $M$ に非空性を課しておらず $\\emptyset$ は空虚に第一可算 $M_3$ かつ距離化可能であり、`[L-0441]`(iv) でも $\\emptyset = \\emptyset \\cap \\emptyset$ は局所閉かつ $M_1$ である。ただし両主張文にはそれぞれ「$M = \\emptyset$ を許す」「(iv) で空部分空間を許す」と明記されてはいないため、1 行で空集合の場合をステップ 1 に逃がす方が端点の扱いが明確になる。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 5 の末尾に「（$T_m = \\emptyset$ なら $X_m = \\emptyset$ ゆえステップ 1 より直接 `Proj.IsM1(X_m)`）」を補い、ステップ 6 の適用前に「（$X = \\emptyset$ はステップ 1 で済んでいるため、$X \\neq \\emptyset$ では非空な元のみからなる高々可算族 $\\{X_m : m \\in \\mathbb{N}, X_m \\neq \\emptyset\\}$ をとればよい）」を 1 行添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R41-02",
+      "verdict": "合格",
+      "confidence": 0.9
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 4 とステップ 5–6 の接続（$X_m$ を $Y_1 \\times T_m$ の直積位相からの部分空間として `[L-0459]` に渡し、その後 $X$ の部分空間として `[L-0441]`(iv) に渡す際に二つの部分空間位相の一致が必要だが、ステップ 6 でステップ 4 の参照が抜けている点）、および端点 $T_m = \\emptyset$ / $X_m = \\emptyset$ の明示。",
+  "details": "verdict は規則 3 による。\n\n## 規則の適用確認\n1. severity が「重大」または「致命的」の issue は存在しない（全 5 件とも「軽微」で、書かれた段に反例はない）。\n2. 主張の文・仮定の文に字義どおり偽となる箇所や未定義記号はない（`$(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$`、`局所閉`、`Fréchet–Urysohn`、`Proj.IsM3`、`Proj.IsM1` はすべて `SPEC.md` / `Defs.lean` および既存台帳補題と整合）。\n3. すべての issue は証明文に 1 行ずつ足せば解消する軽微な省略・参照漏れ・端点明記であり、同じラウンドの候補は一切引用していない（直接依存 `L-0005, L-0441, L-0453, L-0459` はいずれも台帳で非形式検証済み以上）。したがって **規則 3 により verdict は「合格」** とする。\n\n## 引用箇所の突き合わせ表（依存の鎖の確認）\n| ステップ | 引用 | 証明が要求する形 | 引用補題の主張が与える形 | 判定 |\n|---|---|---|---|---|\n| 1 | `[L-0453]` | $(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$ が `Proj.IsM3`（空可） $\\implies$ `Proj.IsM3(Y_1 × Y_2)`（直積位相） | 完全に同一の主張 | 一致 |\n| 1 | `[L-0005]` | `Proj.IsM3(Y_1 × Y_2)` かつ $X \\subseteq Y_1 \\times Y_2$（部分空間位相、空可） $\\implies$ `Proj.IsM3(X)` | 任意の部分集合 $Y \\subseteq X$ に遺伝（`形式検証済み`） | 一致 |\n| 5 | `[L-0005]` | `Proj.IsM3(Y_2)` かつ $T_m \\subseteq Y_2$（部分空間位相、空可） $\\implies$ `Proj.IsM3(T_m)` | 任意の部分集合 $Y \\subseteq X$ に遺伝（`形式検証済み`） | 一致 |\n| 5 | `[L-0459]` | $(Y_1, \\tau_1), (T_m, \\tau_{T_m}) \\in \\mathrm{Type\\ 0}$、`Proj.IsM3(Y_1)`、$Y_1 = \\bigcup_k S_k$（局所閉・部分空間 Fréchet–Urysohn・空可）、$T_m$ は第一可算 $M_3$ または距離化可能、$X_m \\subseteq Y_1 \\times T_m$（直積位相からの部分空間、空可） $\\implies$ `Proj.IsM1(X_m)` | 完全に一致（$M = \\emptyset$ にも非空性仮定なし。明示のため空集合はステップ 1 に逃がす 1 行を issue に記録） | 一致 |\n| 6 | `[L-0441]`(iv) | $X \\in \\mathrm{Type\\ 0}$、`Proj.IsM3(X)`（空可）、$X$ が高々可算個の局所閉な $M_1$ 部分空間で覆われる $\\implies$ `Proj.IsM1(X)` | 完全に一致（$X \\in \\mathrm{Type\\ 0}$ の明記とステップ 4 の参照、空集合除去の 1 行を issue に記録） | 一致 |\n| 注記（推移依存） | `[L-0459] → [L-0458](c) → [L-0397]` | 本証明では直接引用せず注記のみ | `[L-0459]` の推移依存注記と一致（`[L-0397]` は非形式検証済み・LLM 検証のみ・形式未着手・文献書き起こし） | 整合 |\n\n注：推移依存先の `[L-0397]` は台帳上で「非形式検証済み」だが LLM 検証のみ・形式未着手であり、形式化時には `[L-0397]` 側（および `[L-0441]`, `[L-0453]`, `[L-0458]`, `[L-0459]`）の検証強度を引き継ぐ点に留意。\n\n## 各仮定を外すとどの段が壊れるか\n- `$(Y_1, \\tau_1), (Y_2, \\tau_2) \\in \\mathrm{Type\\ 0}$`: ステップ 1（`[L-0453]` の宇宙条件、`[L-0441]`(iv) の $X \\in \\mathrm{Type\\ 0}$）およびステップ 5（$T_m \\in \\mathrm{Type\\ 0}$ と `[L-0459]` の宇宙条件）が壊れる。\n- `Proj.IsM3(Y_1)`: ステップ 1（`[L-0453]` の適用）およびステップ 5（`[L-0459]` の適用）が壊れる。\n- `Proj.IsM3(Y_2)`: ステップ 1（`[L-0453]` の適用）およびステップ 5（`[L-0005]` による `Proj.IsM3(T_m)` の導出）が壊れる。\n- `$Y_1 = \\bigcup_{k \\in \\mathbb{N}} S_k$（各 $S_k$ は局所閉かつ部分空間として Fréchet–Urysohn、空可）`: ステップ 5（`[L-0459]` の適用）が壊れる。\n- `$Y_2 = \\bigcup_{m \\in \\mathbb{N}} T_m$`: ステップ 3（$\\bigcup_{m \\in \\mathbb{N}} X_m = X$）およびステップ 6（$X$ の被覆条件）が壊れる。\n- `各 $T_m$ は $Y_2$ の局所閉集合（空可）`: ステップ 2（$T_m = C_m \\cap O_m$ による $X_m$ の局所閉性）およびステップ 6（`[L-0441]`(iv) の局所閉性条件）が壊れる。\n- `各 $T_m$ は部分空間として第一可算空間または距離化可能空間`: ステップ 5（`[L-0459]` の $M$ に対する条件）が壊れる。\n- `$X \\subseteq Y_1 \\times Y_2$（部分空間位相 $\\tau_X$、空可）`: ステップ 1（`[L-0005]` の適用）およびステップ 2・3・4（$X_m$ の構成・被覆・部分空間位相の一致）が壊れる。\n（未使用の仮定はない。）\n\n## ステップごとの検証と端点チェック\n- **ステップ 1**: `[L-0453]` で `Proj.IsM3(Y_1 × Y_2)`、`[L-0005]` で `Proj.IsM3(X)`。$X = \\emptyset$ のとき $\\mathcal{B}_n := \\emptyset$（ゆえに $\\mathcal{B} = \\bigcup_{n \\in \\mathbb{N}} \\mathcal{B}_n = \\emptyset$）とおくと、$T_1$・正則性・開基条件はいずれも空虚に成立し、任意の $\\mathcal{A}' \\subseteq \\emptyset$ は $\\mathcal{A}' = \\emptyset$ ゆえ $\\operatorname{cl}(\\bigcup \\emptyset) = \\operatorname{cl}(\\emptyset) = \\emptyset = \\bigcup_{A \\in \\emptyset} \\operatorname{cl}(A)$ で CP。`Defs.lean` の `Proj.IsM1` 定義と完全一致。\n- **ステップ 2**: $T_m = C_m \\cap O_m$（$T_m = \\emptyset$ なら $C_m = O_m = \\emptyset$ 可）に対し $Y_1 \\times (C_m \\cap O_m) = (Y_1 \\times C_m) \\cap (Y_1 \\times O_m)$ が点ごとに成り立ち、$(Y_1 \\times Y_2) \\setminus (Y_1 \\times C_m) = Y_1 \\times (Y_2 \\setminus C_m) \\in \\tau_{\\mathrm{prod}}$、$Y_1 \\times O_m \\in \\tau_{\\mathrm{prod}}$ も正しい（$Y_1, C_m, O_m$ のいずれかが空でも成立）。$X$ での閉集合と開集合の共通部分として $X_m$ は $X$ の局所閉集合。\n- **ステップ 3**: 集合の分配律より $\\bigcup_{m \\in \\mathbb{N}} (X \\cap (Y_1 \\times T_m)) = X \\cap \\bigcup_{m \\in \\mathbb{N}} (Y_1 \\times T_m) = X \\cap (Y_1 \\times \\bigcup_{m \\in \\mathbb{N}} T_m) = X \\cap (Y_1 \\times Y_2) = X$。空空間や空の $T_m$ でも成立。\n- **ステップ 4**: 任意の $U_1 \\in \\tau_1, U_2 \\in \\tau_2$ で $U_1 \\times (U_2 \\cap T_m) = (U_1 \\times U_2) \\cap (Y_1 \\times T_m)$。開矩形族がそれぞれの位相の開基であることと任意和（空和含む）と共通部分の分配律より、$Y_1 \\times T_m$ 上の直積位相と $Y_1 \\times Y_2$ からの部分空間位相は一致する。さらに $X_m \\subseteq X$ および $X_m \\subseteq Y_1 \\times T_m$ より、任意の $W \\in \\tau_{\\mathrm{prod}}$ で $(W \\cap X) \\cap X_m = W \\cap X_m = (W \\cap (Y_1 \\times T_m)) \\cap X_m$ ゆえ、$X_m$ 上の二つの部分空間位相は完全に一致する。\n- **ステップ 5**: $T_m \\in \\mathrm{Type\\ 0}$ に対し `[L-0005]` で `Proj.IsM3(T_m)`。仮定「第一可算または距離化可能」と合わせて「第一可算な $M_3$ 空間または距離化可能空間」が従う（$(M_3 \\land (FC \\lor Met)) \\implies ((FC \\land M_3) \\lor Met)$）。$X_m \\subseteq Y_1 \\times T_m$ について `[L-0459]` を適用して `Proj.IsM1(X_m)`（$Y_1 \\times T_m$ の直積位相からの部分空間位相）を得る。$T_m = \\emptyset$ でも $\\emptyset$ は第一可算 $M_3$ かつ距離化可能であり $X_m = \\emptyset$。\n- **ステップ 6**: ステップ 1–5 より、$X \\in \\mathrm{Type\\ 0}$ は `Proj.IsM3(X)` を満たし、高々可算族 $\\{X_m : m \\in \\mathbb{N}\\}$（重複があっても像の濃度は $\\le \\aleph_0$）の各元は $X$ で局所閉かつ $X$ からの部分空間位相で $M_1$ であり、和は $X$ に等しい。よって `[L-0441]`(iv) より `Proj.IsM1(X)`。\n- **その他の端点**: 1 点空間・離散空間・孤立点・$S_k$ や $T_m$ の重複や非排反性・$Y_1 = \\emptyset$・$Y_2 = \\emptyset$・$X = \\emptyset$ のいずれでも破綻しない。"
+}

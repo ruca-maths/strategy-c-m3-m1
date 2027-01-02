@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0072",
+  "round": "R60",
+  "lemma_id": "L-0022",
+  "provisional_id": "C-R02-03",
+  "decl": "Proj.L0022",
+  "stmt": "Proj.L0022.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0022.lean",
+  "proof_file": "lean/Proj/Lemmas/L0022.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0022.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "所要459.9s, 空きRAM 起動前1113704KB/実行中の最小402240KB/完了直後1168408KB(5秒ごとに計測。ほかのサブエージェントは停止中), 初回verified(c21は反復3回・284行・sorry 0), 再試行0回/環境失敗(failed to allocate)0回. 証明が直接使う台帳の補題はL-0002,L-0003,L-0013,L-0024(21の自己申告。L-0024は台帳の依存欄にない追加分)"
+}

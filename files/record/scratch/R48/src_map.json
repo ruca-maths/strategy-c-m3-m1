@@ -1,0 +1,62 @@
+{
+  "C-R48-01": {
+    "raw_len": 9354,
+    "norm_len": 3563,
+    "steps": 6
+  },
+  "C-R48-02": {
+    "raw_len": 3778,
+    "norm_len": 1962,
+    "steps": 4
+  },
+  "C-R48-03": {
+    "raw_len": 10486,
+    "norm_len": 4696,
+    "steps": 8
+  },
+  "C-R48-04": {
+    "raw_len": 5516,
+    "norm_len": 2289,
+    "steps": 8
+  },
+  "C-R48-05": {
+    "raw_len": 9607,
+    "norm_len": 3494,
+    "steps": 9
+  },
+  "C-R48-06": {
+    "raw_len": 4137,
+    "norm_len": 2107,
+    "steps": 7
+  },
+  "C-R48-07": {
+    "raw_len": 3492,
+    "norm_len": 1770,
+    "steps": 8
+  },
+  "C-R48-08": {
+    "raw_len": 5510,
+    "norm_len": 2561,
+    "steps": 7
+  },
+  "C-R48-09": {
+    "raw_len": 3118,
+    "norm_len": 1549,
+    "steps": 4
+  },
+  "C-R48-10": {
+    "raw_len": 2582,
+    "norm_len": 813,
+    "steps": 2
+  },
+  "C-R48-11": {
+    "raw_len": 4536,
+    "norm_len": 2214,
+    "steps": 4
+  },
+  "C-R48-12": {
+    "raw_len": 5815,
+    "norm_len": 2131,
+    "steps": 3
+  }
+}

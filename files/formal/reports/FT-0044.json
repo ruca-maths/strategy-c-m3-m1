@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0044",
+  "round": "R33",
+  "lemma_id": "L-0297",
+  "provisional_id": "C-R23-15",
+  "decl": "Proj.L0297",
+  "stmt": "Proj.L0297.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0297.lean",
+  "proof_file": "lean/Proj/Lemmas/L0297.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0297.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R33 形式トラック（(H15)＝L-0397 の依存鎖の下の段）。c20（1291）→ c03（1292）→ c04（1293、一致）→ 凍結 → c21（1294）→ check verified。形式証明は X の正則性を使わない（主張は凍結版のまま）。"
+}

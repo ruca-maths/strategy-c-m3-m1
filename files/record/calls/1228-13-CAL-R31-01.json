@@ -1,0 +1,67 @@
+{
+  "mode": "lemma",
+  "target_match": false,
+  "target_match_note": "主張文 (1) は「$\\mathcal{M}$ の全ての元 $S$ が $Y$ の開集合ならば、$p \\in \\delta(I)$ である」となっているが、証明（段 1）および (1) を参照する段 2・段 4 は一貫して「閉集合」を仮定して議論している。$S \\subseteq I$ より全元が開集合であることは常に成り立つため、字義どおりの (1) には反例（Arens 空間 $S_2$）が存在する。",
+  "verdict": "主張不一致",
+  "confidence": 0.96,
+  "issues": [
+    {
+      "location": "主張 (1) および証明の段 1（ならびに (1) を引用する段 2・段 4）",
+      "severity": "致命的",
+      "kind": "主張のすり替え",
+      "description": "主張文 (1) では「$\\mathcal{M}$ の全ての元 $S$ が $Y$ の開集合ならば、$p \\in \\delta(I)$」と述べられているが、証明の段 1 は「全元が閉集合である仮定から $\\operatorname{cl}_Y(S) = S$」を用いている。同様に段 2（(2) 前半）と段 4（(3)）も「全元が閉集合ならば $p \\in \\delta(I)$」という形で (1) を引用している。孤立点の集合 $I$ の任意の部分集合 $S$ は自動的に開集合なので、字義どおりの (1) は偽である。",
+      "counterexample": "Arens 空間 $S_2$（`[L-0018]`）: $Y := \\{p\\} \\cup \\{q_n : n \\in \\mathbb{N}\\} \\cup \\{(n, k) : n, k \\in \\mathbb{N}\\}$、$U \\subseteq Y$ が開 $\\iff$ (a) $q_n \\in U \\implies \\{k : (n, k) \\notin U\\}$ が有限、かつ (b) $p \\in U \\implies \\{n : q_n \\notin U\\}$ が有限。$I = \\{(n, k)\\}$ は稠密、$p \\in M = \\{p\\} \\cup \\{q_n\\}$。$B_n := \\{p\\} \\cup \\{q_j : j \\ge n\\} \\cup \\{(j, k) : j \\ge n,\\ k \\in \\mathbb{N}\\}$ は $B_0 = Y$、$\\bigcap_n B_n = \\{p\\}$ の clopen 減少列で $A_n = \\{q_n\\} \\cup \\{(n, k) : k \\in \\mathbb{N}\\}$。$\\mathcal{M}_n := \\{S_{n, m} : m \\in \\mathbb{N}\\}$（$S_{n, m} := \\{(n, k) : k \\ge m\\}$）は $\\mathcal{P}(I \\cap A_n) \\setminus \\{\\emptyset\\}$ の部分族で、各非空部分族は最小の $m$ に対応する元を最大元として持つ（$\\operatorname{cl}_Y(S_{n, m}) = S_{n, m} \\cup \\{q_n\\}$）ため $Y$ で CP であり、$p$ の任意の開近傍 $O$ に対してある $n$ で $q_n \\in O$、さらにある $m$ で $S_{n, m} \\subseteq O$ となるため共終である。全ての $S \\in \\mathcal{M}$ は $I$ の部分集合ゆえ開集合である。一方 $E \\subseteq I$ が $p \\in \\operatorname{cl}_Y(E)$ を満たすとき、全ての $n$ で $E_n := \\{k : (n, k) \\in E\\}$ が有限ならば $O := \\{p\\} \\cup \\{q_n : n \\in \\mathbb{N}\\} \\cup \\{(n, k) : k \\notin E_n\\}$ が $E$ と交わらない $p$ の開近傍となり矛盾するため、ある $n_0$ で $E_{n_0}$ は無限である。よって $q_{n_0} \\in \\operatorname{cl}_Y(E) \\setminus (E \\cup \\{p\\})$ となり、$p \\notin \\delta(I)$。なおこの $Y$ は clopen 開基を持つ Hausdorff（ゆえに正則）空間である。",
+      "suggested_fix": "主張 (1) の「$\\mathcal{M}$ の全ての元 $S$ が $Y$ の開集合ならば」を「$\\mathcal{M}$ の全ての元 $S$ が $Y$ の閉集合ならば」に修正する。この 1 箇所を直せば、(1)〜(4) の本体はすべて成り立つ。"
+    },
+    {
+      "location": "段 1（(1) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の細部が省略されている。(a) $E \\subseteq I$ の根拠（各 $S \\in \\mathcal{M}_n$ が $I \\cap A_n \\subseteq I$ の部分集合であること）。(b) $n \\ge N$ で $A_n \\subseteq B_N$ となる根拠（$(B_k)$ が減少列なので $B_n \\subseteq B_N$）。(c) $x \\in \\operatorname{cl}_Y(E)$ と $(Y \\setminus B_N) \\cap \\bigcup_{n \\ge N} \\bigcup \\mathcal{M}_n = \\emptyset$ から $x \\in \\operatorname{cl}_Y(\\bigcup_{n < N} \\bigcup \\mathcal{M}_n)$ を出す段（$\\operatorname{cl}_Y(E) = \\operatorname{cl}_Y(\\bigcup_{n < N} \\bigcup \\mathcal{M}_n) \\cup \\operatorname{cl}_Y(\\bigcup_{n \\ge N} \\bigcup \\mathcal{M}_n)$ の分解と $x \\notin \\operatorname{cl}_Y(\\bigcup_{n \\ge N} \\bigcup \\mathcal{M}_n)$）。(d) $\\mathcal{M}_n = \\emptyset$ のときに $\\operatorname{cl}_Y(\\bigcup \\emptyset) = \\emptyset = \\bigcup_{S \\in \\emptyset} \\operatorname{cl}_Y(S)$ が成り立つ確認。",
+      "counterexample": null,
+      "suggested_fix": "上記 (a)〜(d) を各 1 行で補記する。"
+    },
+    {
+      "location": "段 2（(2) 前半）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の細部が省略されている。(a) CP 族の任意の部分族が CP である根拠（部分族の部分族は元の族の部分族）。(b) $A_{n_j} = B_{n_j} \\cap (Y \\setminus B_{n_j+1})$ が閉集合（clopen 集合の有限交叉）であり、$p \\in \\bigcap_m B_m \\subseteq B_{n_j+1}$ より $p \\notin A_{n_j}$ である根拠。(c) $k = 0$ の場合の確認（$O = Y$ は $p$ の開近傍だが、空族 $\\bigcup_n \\mathcal{M}_n^{\\mathrm{acc}} = \\emptyset$ の元を含まず共終性に矛盾）。",
+      "counterexample": null,
+      "suggested_fix": "上記 (a)〜(c) を簡潔に明記する。"
+    },
+    {
+      "location": "段 3（(2) 後半）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の細部が省略されている。(a) $F_S \\subseteq A_n$ の根拠（$S \\subseteq A_n$ と $A_n$ の閉性より $\\operatorname{cl}_Y(S) \\subseteq A_n$）。(b) 「正則性より $p \\in V \\subseteq \\operatorname{cl}_Y(V) \\subseteq O$」は $T_1$ を要しない正則性の同値表現（`[L-0001]` (a)$\\Leftrightarrow$(b)）によること。(c) 主張文 (2) 後半が $p \\notin \\delta(I)$ を引き継ぐこと（$p \\in \\delta(I)$ では $\\mathcal{M}_n^{\\mathrm{acc}}$ がすべて空になり得て共終性が成り立たない）。",
+      "counterexample": null,
+      "suggested_fix": "(a) の 1 文を補い、(2) 後半が $p \\notin \\delta(I)$ の下での主張であることを明確にする。"
+    },
+    {
+      "location": "段 4（(3) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の細部が省略されている。(a) $V_{m_S} \\setminus S \\subseteq I$ や $Y \\setminus S = (Y \\setminus V_{m_S}) \\cup (V_{m_S} \\setminus S)$ の根拠として $S \\subseteq V_{m_S} \\subseteq I$ が用いられていること。(b) 括弧内「各 $S$ が単一の段 $\\{i \\in I : \\nu(i) = k_S\\}$ に含まれる場合」で $k_S \\in \\mathbb{N}$（$S \\in \\mathcal{M}$ は非空なので自動）であること。",
+      "counterexample": null,
+      "suggested_fix": "$S \\subseteq V_{m_S} \\subseteq I$ と（非空性より）$k_S \\in \\mathbb{N}$ を明記する。"
+    },
+    {
+      "location": "段 5（(4) の証明）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(a) `[L-0291]` の適用要件のうち「$Y \\setminus M = I$ の全ての点が $Y$ の孤立点である」ことが明記されていない。(b) $\\operatorname{cl}_Y(E) \\subseteq E \\cup \\{x\\}$ を出す際の分解 $\\operatorname{cl}_Y(E) = (\\operatorname{cl}_Y(E) \\cap I) \\cup (\\operatorname{cl}_Y(E) \\cap M)$ が明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "上記 (a)(b) を 1 行ずつ補記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "cal_R31_01",
+      "verdict": "主張不一致",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "主張 (1) の仮定「$\\mathcal{M}$ の全ての元 $S$ が $Y$ の開集合」と、段 1 の証明で使われている仮定「全元が閉集合」の食い違い（$S \\subseteq I$ より全元が開であることは常に成り立つため、字義どおりの (1) は Arens 空間 $S_2$ で偽になる）。",
+  "details": "## 1. 主張照合と全体判定\n\n主張文 (1) の「開集合」は明らかに「閉集合」の誤記である。$S \\in \\mathcal{M}$ は常に孤立点集合 $I$ の部分集合であるため、$Y$ が任意の位相空間でも $S$ は常に開集合になり、字義どおりの (1) には Arens 空間 $S_2$（`[L-0018]`、clopen 開基を持つ Hausdorff 空間）という反例が存在する（`issues` の第 1 項に詳細）。一方、証明の段 1・段 2・段 4 は一貫して (1) の「閉集合」版を用いており、そこさえ直せば (1)〜(4) の数学的内容はすべて成立する。\n\n## 2. 依存補題・内部引用の突き合わせ表\n\n| 引用箇所 | 引用先 | 元の主張が与える形 | この証明が使う形 | 状態・一致判定 |\n|---|---|---|---|---|\n| 主張冒頭 | `[L-0376]` | 任意の部分集合 $A \\subseteq Y$ に対する $\\delta(A) := A \\cup \\{p \\in Y : \\exists E \\subseteq A,\\ p \\in \\operatorname{cl}E \\subseteq E \\cup \\{p\\}\\}$（$M_3$ 仮定下だが定義式自体は一般） | $A = I$ での $\\delta(I)$ の定義式のみ | 非形式検証済み / 定義式の参照として一致 |\n| 段 4（括弧内） | `[L-0371]`(3) | $Y$ が $M_3$ 空間（`SPEC.md` §2.6）、$I$ が孤立点全体なら、全ての $m \\in \\mathbb{N}$ で $\\{i \\in I : \\nu(i) < m\\}$ が $Y$ の閉集合となる $\\nu : I \\to \\mathbb{N}$ が存在 | 左と同一の $\\nu : I \\to \\mathbb{N}$ の存在 | 非形式検証済み / 完全一致 |\n| 段 5（括弧内） | `[L-0291]` | $Y$ が $M_3$、$M \\subseteq Y$ が空でない閉集合、$Y \\setminus M$ の全点が $Y$ の孤立点なら、連続写像 $r : Y \\to M$（部分空間位相）で $r|_M = \\mathrm{id}_M$ なるものが存在 | $M = Y \\setminus I$ が閉（$I$ は開）かつ $M \\neq \\emptyset$、$Y \\setminus M = I$ が孤立点全体（未明記・軽微）の下で連続レトラクション $r : Y \\to M$ の存在 | 非形式検証済み / 一致（孤立点要件の明記漏れを軽微指摘） |\n| 段 2（(2) 前半） | (1) | 主張文は「全元が開集合 $\\implies p \\in \\delta(I)$」 | 「$\\bigcup_n \\mathcal{M}'_n$ の全元が閉集合 $\\implies p \\in \\delta(I)$」 | **不一致**（主張文 (1) を「閉集合」に修正すれば一致） |\n| 段 3（(2) 後半） | (2) 前半 | $p \\notin \\delta(I)$ の下で $\\{\\mathcal{M}_n^{\\mathrm{acc}}\\}$ が $p$ の開近傍に共終 | 開集合 $V \\ni p$ に対しある $n$ と $S \\in \\mathcal{M}_n^{\\mathrm{acc}}$ で $S \\subseteq V$ | (1) 修正後に一致 |\n| 段 4（(3)） | (1) | 主張文は「全元が開集合 $\\implies p \\in \\delta(I)$」 | 「全元が $Y$ の閉集合 $\\implies p \\in \\delta(I)$」 | **不一致**（主張文 (1) を「閉集合」に修正すれば一致） |\n\n※ 使用禁止の L-0161、Q-0019、周囲非 $M_1$ の L-0109(iii)、および L-0246(1)、L-0252(2) はいずれも使われていない。依存補題 L-0291、L-0371、L-0376 の全文（`ledger/proofs/`）を確認済み。\n\n## 3. 端の場合の確認\n\n- **$Y = \\emptyset$ または $M = \\emptyset$**: (1)〜(3) は $p \\in M$、(4) は $x \\in M$ により空虚に成立。\n- **$I = \\emptyset$**: (1)〜(3) では $I \\cap A_n = \\emptyset$ より全 $\\mathcal{M}_n = \\emptyset$ となり、$O = Y$ に対する共終性と矛盾するため空虚に成立。(4) では $r^{-1}(\\{x\\}) \\cap I = \\emptyset$ なので $x \\in \\operatorname{cl}_Y(\\emptyset) = \\emptyset$ が偽となり空虚に成立。\n- **$M = \\{x\\}$（1 点）**: (4) では $r$ は定値写像 $x$、$E = I$ となり $\\operatorname{cl}_Y(I) \\subseteq Y = I \\cup \\{x\\}$ より成立。\n- **$\\mathcal{M}_n = \\emptyset$（一部または空族）**: 段 1 の $n < N$ での和では $\\bigcup \\emptyset = \\emptyset$ かつ $\\operatorname{cl}_Y(\\emptyset) = \\emptyset = \\bigcup_{S \\in \\emptyset} \\operatorname{cl}_Y(S)$ で成立。段 2 前半の有限集合チェックで $k = 0$ のときは $O = Y$ が共終性に矛盾。段 3 の $\\mathcal{F}' = \\emptyset$ では自明に $\\operatorname{cl}_Y(\\emptyset) = \\emptyset$。\n- **$m_S = 0$（(3)）**: $V_0 = \\emptyset$。$S \\in \\mathcal{M}$ は非空なので $S \\subseteq V_0$ は起きず、仮に $S = \\emptyset$ でも $Y \\setminus \\emptyset = Y$ は開。\n- **量化子の順序**: (1)〜(3) の共終条件は $\\forall O \\ni p\\text{ open},\\ \\exists n \\in \\mathbb{N},\\ \\exists S \\in \\mathcal{M}_n,\\ S \\subseteq O$ で、段 1（$p \\in \\operatorname{cl}_Y(E)$）、段 2 前半（$W \\cap O$ に適用）、段 2 後半（$V$ に適用）の全てで正しく使われている。(3) の $\\nu$ と $m_S$ の順序も $\\forall S \\in \\mathcal{M},\\ \\exists m_S \\in \\mathbb{N},\\ S \\subseteq V_{m_S}$ で正しく使われている。\n- **正則性（(2) 後半）**: $T_1$ なしで $p \\in O$ 開 $\\implies \\exists V$ 開で $p \\in V \\subseteq \\operatorname{cl}_Y(V) \\subseteq O$ が成立（`[L-0001]` と整合）。\n- **(2) 後半の $S \\mapsto F_S$ の非単射性**: $\\mathcal{F}'$ の各元 $F$ ごとに 1 つの $S_F$ を選択公理で選ぶので、対応が単射でなくても問題ない。\n- **Arens 空間 $S_2$ での正則性確認**: $(n, k)$ は孤立。$q_n \\in U$ なら $S_{n, m} \\subseteq U$ となる $m$ をとれば $\\{q_n\\} \\cup S_{n, m}$ が clopen。$p \\in U$ なら $N$ と各 $n \\ge N$ に対する $m_n$ をとれば $\\{p\\} \\cup \\bigcup_{n \\ge N}(\\{q_n\\} \\cup S_{n, m_n})$ が clopen（補集合は $p$ を含まず、$n < N$ では全点、$n \\ge N$ では $q_n$ を含まず有限個の孤立点のみなので開）。よって $S_2$ は Hausdorff かつ clopen 開基を持ち、正則である。\n\n## 4. 各仮定を外すとどの段が壊れるか（1 行ずつ）\n\n- $I$ が孤立点の全体・$M = Y \\setminus I$: 段 3（$x \\in I$ での矛盾および $I$ が開・$M$ が閉）、段 4（$V_{m_S} \\setminus S$ が開）、段 5 の括弧内（`[L-0291]` の適用）が壊れる（段 1・段 2 は $E \\subseteq I$ の記法のみで使用）。\n- (1)〜(3): $I$ が $Y$ で稠密: **未使用**（(1)〜(3) のどの段でも使わない）。\n- (1)〜(3): $p \\in M$: **未使用**（$p \\in I$ なら $\\{p\\} \\cap A_n = \\emptyset$ と共終性・非空性が矛盾し空虚、また $p \\in \\delta(I)$ も自明。(2) では $p \\notin \\delta(I)$ から $p \\in M$ が自動で従う）。\n- (1)〜(3): $B_0 = Y$: **未使用**（段 1 の括弧内「$B_0 = Y$ より $N \\ge 1$」のみ壊れるが、$N = 0$ でも空和は閉で結論は保たれる）。\n- (1)〜(3): $(B_n)$ が減少列: 段 1 の「全ての $n \\ge N$ で $A_n = B_n \\setminus B_{n+1} \\subseteq B_N$」が壊れる。\n- (1)〜(3): 各 $B_n$ が開集合: 段 1 の「$Y \\setminus B_N$ が開」、段 2 前半の「$A_{n_j}$ が閉」、段 3 の「$F_S \\subseteq A_n$（$A_n$ の閉性）」が壊れる。\n- (1)〜(3): 各 $B_n$ が閉集合: 段 2 前半の「$A_{n_j}$ が閉」、段 3 の「$F_S \\subseteq A_n$（$A_n$ の閉性）」が壊れる（段 1 では未使用）。\n- (1)〜(3): $\\bigcap_n B_n \\subseteq \\{p\\}$: 段 1 の「$x \\neq p$ より $x \\notin B_N$ なる $N$ の存在」が壊れる。\n- (1)〜(3): $p \\in \\bigcap_n B_n$: 段 2 前半の「$p \\notin A_{n_j}$」（有限性の背理法）が壊れる。\n- (1)〜(3): 各 $S \\in \\mathcal{M}_n$ が $S \\subseteq I$: 段 1 の $E \\subseteq I$、段 3 の $S \\cap M = \\emptyset$ と $F_S = \\operatorname{cl}_Y(S) \\setminus S$、段 4 の $V_{m_S} \\setminus S \\subseteq I$ が壊れる。\n- (1)〜(3): 各 $S \\in \\mathcal{M}_n$ が $S \\subseteq A_n$: 段 1 の $\\bigcup \\mathcal{M}_n \\subseteq A_n$、段 2 前半の $\\operatorname{cl}_Y(S_j) \\subseteq A_{n_j}$、段 3 の $F_S \\subseteq M \\cap A_n$ が壊れる。\n- (1)〜(3): $\\emptyset \\notin \\mathcal{M}_n$（非空性）: 段 1 の $O \\cap E \\neq \\emptyset$、段 2 前半の「どの $S_j$ も含まない」（$\\emptyset \\subseteq O$ となる）が壊れる。\n- (1)〜(3): 各 $\\mathcal{M}_n$ が $Y$ で CP 族: 段 1 の $\\operatorname{cl}_Y(\\bigcup \\mathcal{M}_n) = \\bigcup_{S \\in \\mathcal{M}_n} \\operatorname{cl}_Y(S)$、段 3 の $\\operatorname{cl}_Y(\\bigcup_{F \\in \\mathcal{F}'} F) \\subseteq \\bigcup_{F \\in \\mathcal{F}'} \\operatorname{cl}_Y(S_F)$、および (1) を引く段 2 前半が壊れる。\n- (1)〜(3): 共終性（$\\forall O \\ni p$ 開、$\\exists n, S \\in \\mathcal{M}_n,\\ S \\subseteq O$）: 段 1 の $p \\in \\operatorname{cl}_Y(E)$、段 2 前半の $\\mathcal{M}'_n$ の共終性と有限性の背理法、段 3 の $F_S \\subseteq O$ の存在、段 4 の (1) 適用が壊れる。\n- (1): 全元 $S \\in \\mathcal{M}$ が開集合（主張文）／閉集合（証明文）: 字義どおりの「開集合」はどの段でも使われず未使用（反例あり）。修正後の「閉集合」を外すと段 1 の $\\bigcup \\operatorname{cl}_Y(S) = \\bigcup S$ が壊れる。\n- (2): $p \\notin \\delta(I)$: 段 2 前半の「(1) より $p \\in \\delta(I)$ で矛盾」と段 3 の共終性（$F_S \\subseteq O$ の存在）が壊れる（段 3 の $F_S = \\operatorname{cl}_Y(S) \\setminus S$、閉性、CP 性は保持）。\n- (2) 後半: $Y$ が正則空間: 段 3 最後の文「$p \\in V \\subseteq \\operatorname{cl}_Y(V) \\subseteq O$ なる開集合 $V$ の存在」が壊れる（それ以外の段 3 は保持）。\n- (3): 全ての $m \\in \\mathbb{N}$ で $V_m$ が $Y$ の閉集合: 段 4 の「$Y \\setminus V_{m_S}$ は開」が壊れる。\n- (3): 全ての $S \\in \\mathcal{M}$ に対してある $m_S \\in \\mathbb{N}$ で $S \\subseteq V_{m_S}$: 段 4 の $Y \\setminus S = (Y \\setminus V_{m_S}) \\cup (V_{m_S} \\setminus S)$ の等式が壊れる。\n- (3) 括弧内: $Y$ が $M_3$ 空間: 段 4 冒頭の `[L-0371]`(3) による $\\nu$ の存在保証のみ壊れる（$\\nu$ が与えられていれば未使用）。\n- (4): $Y$ が $T_1$ 空間: 段 5 の「$\\{x\\}$ は $M$ で閉、$r^{-1}(\\{x\\})$ は $Y$ で閉」が壊れる（反例: $Y = \\{x, y, i\\}$、開集合 $\\emptyset, \\{i\\}, \\{i, x\\}, \\{i, x, y\\}$、$r(i)=r(x)=x, r(y)=y$ で $x \\in \\operatorname{cl}_Y(\\{i\\})$ だが $y \\in \\operatorname{cl}_Y(\\{i\\}) \\setminus \\{i, x\\}$ より $x \\notin \\delta(I)$）。\n- (4): $r$ が連続: 段 5 の「$r^{-1}(\\{x\\})$ は $Y$ で閉」が壊れる。\n- (4): $r|_M = \\mathrm{id}_M$: 段 5 の「$z \\in \\operatorname{cl}_Y(E) \\cap M$ に対し $z = r(z) = x$」が壊れる。\n- (4): $x \\in M$: 段 5 の「$\\{x\\} \\subseteq M$ が閉」「$r^{-1}(\\{x\\})$ の定義」が壊れる（$x \\in I$ なら結論 $x \\in \\delta(I)$ は自明）。\n- (4): $x \\in \\operatorname{cl}_Y(r^{-1}(\\{x\\}) \\cap I)$: 段 5 の結論 $x \\in \\operatorname{cl}_Y(E)$ が壊れる。\n- (4) 括弧内: $Y$ が $M_3$ かつ $M \\neq \\emptyset$: 段 5 冒頭の `[L-0291]` による $r$ の存在保証のみ壊れる（$r$ が与えられていれば未使用）。\n\n## 5. 検算・追補の結論\n\n主張 (1) の「開集合」を「閉集合」に修正すれば、上の軽微な省略（いずれも 1 行で補える）を除いて全段の正しさを確認した。現時点では主張文 (1) が字義どおり偽であり証明の仮定とも不一致のため、`verdict: \"主張不一致\"`、`target_match: false` とする。"
+}

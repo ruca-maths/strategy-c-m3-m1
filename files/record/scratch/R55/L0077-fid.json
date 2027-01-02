@@ -1,0 +1,42 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.93,
+  "differences": [
+    {
+      "element": "宇宙レベルの制限 (X : Type)",
+      "intended": "任意の M_3 位相空間 (X, τ)（宇宙レベル未指定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → ...（Type 0 に限定）",
+      "direction": "弱い",
+      "lean_ref": "lean/Proj/Statements/L0077.lean:134"
+    },
+    {
+      "element": "(2)・(3) で F ⊆ G {p} n を仮定していない点",
+      "intended": "字義通りには (2)・(3) も F ⊆ G({p}, n) を明示していない（証明でも G は不使用）。ただし (1) の文脈から暗黙に引き継ぐと読むこともできる",
+      "lean": "IsLocallyFiniteClosedFamily (𝒦 n) と ApproximatesOpenNhds p (fun n => unionFamily (𝒦 n)) のみから結論を導き、F ⊆ G {p} n を仮定しない",
+      "direction": "強い",
+      "lean_ref": "lean/Proj/Statements/L0077.lean:144-154"
+    },
+    {
+      "element": "IsClosedLayerMap における {y} への適用と条件 4 の冗長さ",
+      "intended": "[L-0007] の閉層化写像 G",
+      "lean": "Aux.L0077.IsClosedLayerMap G（L0007.Stmt と定義的に一致することを Iff.rfl で確認済み）。単独定義では T1Space X を仮定せず {y} に G を適用するが、L0077.Stmt 内では IsM3 X から T1Space X が得られ {y} は閉集合となり、条件 4 は条件 2・3 から冗長に従う",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0077.lean:33-41, 121-124"
+    },
+    {
+      "element": "未使用の補助定義 SeqFan.leaf",
+      "intended": "葉点 (k, m) ∈ ℕ × ℕ≥1",
+      "lean": "SeqFan.leaf は定義されているが L0077.Stmt および SeqFan.instTopologicalSpace では直接使われていない（some (k, m) を使用）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0077.lean:84"
+    }
+  ],
+  "suggested_fix": "修正は不要。もし (2) の意図を「(1) の仮定 F ⊆ G {p} n を引き継いだ主張」として厳密に読みたい場合でも、現在の Lean 版からそのまま従い、さらに IsM3 X と IsClosedLayerMap G の下で両者は同値である。",
+  "human_attention": [
+    "X : Type（Type 0 限定）は G0 決定に沿うもので L0007.Stmt と一致している。より高い宇宙への拡張は不要か確認する。",
+    "(2) と (3) で F ⊆ G {p} n を課していない点は、L-0077.md の字義通りの記述および非形式証明と一致している。仮に (1) の条件を暗黙に引き継ぐ解釈を採っても、Lean 版が構文上強く、かつ IsM3 X と IsClosedLayerMap G の下で論理的に同値である（explanation の同値性証明を参照）。",
+    "(2) の結論 HasCountableOpenNhdBase p は、実際には周囲の IsM3 X・IsClosedLayerMap G・IsClosed M・M = {p} を一切使わずに成立し、(3) の第 3 連言肢も (2) と第 2 連言肢から直接従う。"
+  ],
+  "explanation": "## 判定の根拠\n\n`ledger/proofs/L-0077.md` の主張と `lean/Proj/Statements/L0077.lean` の `Proj.L0077.Stmt`（および `Defs.lean`, `Statements/L0007.lean`）を要素ごとに直接比較し、**一致**（確信度 0.93）と判定した。\n\n### 1. 全体構造と前提条件\n- **`IsM3 X`**：`Proj.Defs.IsM3`（`Defs.lean:44-50`）は $T_1$ 性と開集合上の単調な層化写像 $S$（$U = \\bigcup_n S(U,n) = \\bigcup_n \\overline{S(U,n)}$）を要求しており、意図と一致する。\n- **`IsClosedLayerMap G`**：`L0077.lean:121-124` の `example` により `Proj.L0007.Stmt` と定義的に一致する。条件 1 の `F ⊆ G F (n + 1) ∧ G F (n + 1) ⊆ G F n`（`∀ n : ℕ`）から、$n = 0$ を含む全 $n \\in \\mathbb{N}$ について $F \\subseteq G(F, n)$ かつ列 $n \\mapsto G(F, n)$ の単調減少性が従う。`L0077.Stmt` では `IsM3 X` が `T1Space X` を含むため条件 4 の `{y}` は閉集合となり、条件 2・3 から条件 4 は自動的に従う（冗長だが同値性を損なわない）。\n- **`M : Set X`, `IsClosed M`**：意図と一致する。\n- **`X : Type`**：宇宙レベル 0 への限定は `L0007.Stmt`（`L0007.lean:21`）および G0 決定と一致する。厳密には任意宇宙の主張よりは弱いが、本プロジェクトの規約上の標準形式化である。\n\n### 2. (1) の確認（`L0077.lean:137-143`）\n- `∀ n : ℕ, (∀ F ∈ ℱ n, IsClosed F) ∧ IsClosurePreserving (ℱ n)` は「各 $n \\in \\mathbb{N}$ に対し $\\mathcal{F}_n$ が閉集合の CP 族」と一致する。`IsClosurePreserving`（`Defs.lean:15-16`）は全部分族 $\\mathcal{A}' \\subseteq \\mathcal{A}$ に対し $\\overline{\\bigcup \\mathcal{A}'} = \\bigcup_{A \\in \\mathcal{A}'} \\overline{A}$ を要求し、閉集合族では $\\overline{\\bigcup \\mathcal{A}'} = \\bigcup \\mathcal{A}'$ と同値である。\n- `∀ n : ℕ, ∀ F ∈ ℱ n, F ⊆ G M n` は意図と一致する。\n- `ℬ` の定義 `{B | ∃ Fseq : ℕ → Set X, (∀ n, Fseq n ∈ ℱ n) ∧ B = M ∪ ⋃ n, Fseq n}` と結論 `(∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ` も意図と一致する。\n- 端点：ある $n$ で $\\mathcal{F}_n = \\emptyset$ のときは $\\mathcal{B} = \\emptyset$ となり空虚に真。`𝒜' = ∅` のときは両辺 `∅` で真。`M = ∅` でも `IsClosedLayerMap` は $G(\\emptyset, n) = \\emptyset$ を強制しないため非自明な場合を含み、意図と挙動が一致する。\n\n### 3. (2) の確認（`L0077.lean:144-148`）\n- **`IsLocallyFiniteClosedFamily` / `unionFamily`**：`𝒦 n` は閉集合の集合（`Set (Set X)`）で、各点 $z$ が有限個の元としか交わらない開近傍 $Q$ を持つことを要求する。`unionFamily (𝒦 n) = {F | ∃ 𝒦' ⊆ 𝒦 n, F = ⋃₀ 𝒦'}` は任意和族 $\\{\\bigcup \\mathcal{K}' : \\mathcal{K}' \\subseteq \\mathcal{K}_n\\}$ と一致し、常に $\\emptyset \\in \\mathrm{unionFamily}(\\mathcal{K}_n)$ である（端点 $\\mathcal{K}_n = \\emptyset$ では `unionFamily ∅ = {∅}` となり `interior ∅ = ∅` から `ApproximatesOpenNhds` が偽となる点も整合）。\n- **`ApproximatesOpenNhds` の全列条件**：`∀ O, IsOpen O → p ∈ O → ∃ Fseq, (∀ n, Fseq n ∈ ℱ n) ∧ p ∈ (⋃ n, interior (Fseq n)) ∧ (⋃ n, Fseq n) ⊆ O` は意図の文面「$p$ の任意の開近傍 $O \\in \\tau$ に対し、ある $\\{F_n \\in \\mathcal{F}_n\\}_{n \\in \\mathbb{N}}$ が存在して $p \\in \\bigcup_{n \\in \\mathbb{N}} \\operatorname{int}(F_n)$ かつ $\\bigcup_{n \\in \\mathbb{N}} F_n \\subseteq O$」と完全に一致する。また $\\mathcal{F}_n = \\mathrm{unionFamily}(\\mathcal{K}_n)$ では常に $\\emptyset \\in \\mathcal{F}_n$ かつ $\\emptyset \\subseteq O$ を選べるため、単一の $n_0$ で $p \\in \\operatorname{int}(F_{n_0}) \\land F_{n_0} \\subseteq O$ を要求する条件とも同値である。\n- **`HasCountableOpenNhdBase p`**：`Set.Countable` は有限集合を含む高々可算性を表し、$p$ を含む開集合の可算近傍基の存在（第一可算点であること）と一致する。\n- **`F ⊆ G {p} n` を仮定していない点の厳密判定**：\n  1. **字義通りの比較**：`L-0077.md` の (2) の本文自体が `F ⊆ G({p}, n)` を書いておらず、その非形式証明も $G$ を一切使っていないため、字義通りには **一致** である。\n  2. **文脈上の比較（もし (1) の `F ⊆ G {p} n` を暗黙に引き継ぐと読む場合）**：仮定を減らしているので、構文上 Lean 版の方が強い（**形式版が強い**向きで、形式版から意図した主張が直ちに従う）。\n  3. **周囲の仮定の下での同値性**：さらに、`IsM3 X` と `IsClosedLayerMap G` の下では、`F ⊆ G {p} n` を課す版と課さない版は**論理的に同値**である。実際、`G {p} n` は $p$ を含む開集合であり、`IsM3 X` の層化写像 $S$ から $p \\in S(G(\\{p\\}, n), m_n)$ となる $m_n$ を選んで $C_n := \\overline{S(G(\\{p\\}, n), m_n)}$ とおくと、$C_n$ は $p \\in \\operatorname{int}(C_n) \\subseteq C_n \\subseteq G(\\{p\\}, n)$ を満たす閉近傍となる。任意の $\\mathcal{K}_n$ に対し $\\mathcal{K}'_n := \\{K \\cap C_n \\mid K \\in \\mathcal{K}_n\\}$ とおけば、局所有限性・閉性・`ApproximatesOpenNhds p`（$F'_n = F_n \\cap C_n$ により $p \\in \\operatorname{int}(F_{n_0}) \\cap \\operatorname{int}(C_{n_0}) = \\operatorname{int}(F'_{n_0})$ かつ $F'_n \\subseteq F_n \\subseteq O$）を保ったまま全元を $G(\\{p\\}, n)$ 内に収められる。\n  したがって、(2) について Lean 版が意図より弱くなる解釈は一切存在せず、字義通りの一致かつ暗黙仮定解釈の下でも同値であるため、全体判定を「一致」とした。\n\n### 4. (3) の確認（`L0077.lean:75-115, 149-154`）\n- **台集合**：`PosNat := {m : ℕ // 1 ≤ m}`（$\\mathbb{N}_{\\ge 1}$）、`SeqFan := Option (ℕ × PosNat)`（$\\{0\\} \\cup (\\mathbb{N} \\times \\mathbb{N}_{\\ge 1})$、`k = 0` の枝を含み `m = 0` を含まない）、`SeqFan.zero := none` は意図と完全に一致する。\n- **基本開近傍と位相**：`SeqFan.basicNhd f` は `none` と `(f k).val ≤ m.val` を満たす全 `some (k, m)` の集合であり、意図の $U(f) := \\{0\\} \\cup \\{(k, m) : m \\ge f(k)\\}$ と一致する。`IsOpen U := SeqFan.zero ∈ U → ∃ f : ℕ → PosNat, SeqFan.basicNhd f ⊆ U` は、`none ∉ U` の集合（特に各単元 `{(k, m)}`）をすべて開集合とし、`none ∈ U` のときはある $U(f)$ を含む集合を開集合とする位相である。これは「$\\mathbb{N} \\times \\mathbb{N}_{\\ge 1}$ の各点は孤立点、$0$ の基本開近傍は $U(f)$」が定める位相と厳密に一致する（$U(f)$ 自体は `f` 自身を証人として開集合、有限交叉は `max` で閉じ、任意和は `none` を含む元を選んで閉じることもコード内で証明済み）。\n- **端点**：`f = const 1` のとき `basicNhd f = Set.univ`、`k = 0` の枝 `{(0, m) | m ≥ 1}` が存在する。\n- **主張の 3 連言肢**：`IsM3 SeqFan`、`¬ HasCountableOpenNhdBase SeqFan.zero`、`∀ 𝒦, (∀ n, IsLocallyFiniteClosedFamily (𝒦 n)) → ¬ ApproximatesOpenNhds SeqFan.zero (fun n => unionFamily (𝒦 n))` は意図の (3) と一致する（第 3 連言肢についても、`F ⊆ G {0} n` の制約なしで不可能と述べる点で、制約ありでの不可能を当然包含し、かつ `IsM3 SeqFan` と `L-0007` の下で同値である）。\n\n### 5. 逆翻訳との照合\n`record/calls/1950-03-R55-L0077.md` の逆翻訳の指摘（`X : Type`、`Set.Countable`、`ApproximatesOpenNhds` における $\\emptyset \\in \\mathrm{unionFamily}(\\mathcal{K}_n)$ の効き方、`IsClosedLayerMap` 条件 4 の冗長さ、`SeqFan.instTopologicalSpace` の含意定義、`SeqFan.leaf` 未使用、(A2) の周囲仮定の冗長さ、(B3) が (B2) から従う点）はすべて Lean コードと整合することを確認した。"
+}

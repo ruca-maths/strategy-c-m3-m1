@@ -1,0 +1,50 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "空間 X の宇宙レベル",
+      "intended": "任意の M_3 空間 (X, τ)（SPEC.md §10 の G0 決定 A2 で X : Type、すなわち Type 0 に固定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → ...（Type 0 のみ；Defs.lean と L0188.lean の補助定義は Type*）",
+      "direction": "無関係",
+      "lean_ref": "L0254.lean:56"
+    },
+    {
+      "element": "(1) の存在量化の表現",
+      "intended": "閉集合からなる単一 CP 族 𝒯 が存在して (i)(ii)(iii) を満たすならば p ∈ A_H(X)、さらに (ii') を満たすならば p ∈ C_CP(X)",
+      "lean": "∀ 𝒯, (閉・CP・(i)・(ii)・(iii)) → p ∈ AH X ∧ ((ii') → p ∈ CCP X)",
+      "direction": "無関係",
+      "lean_ref": "L0254.lean:57-64"
+    },
+    {
+      "element": "論理的に冗長な閉集合条件",
+      "intended": "(1)「閉集合からなる単一 CP 族」、(2a)(2b)「単一 CP 閉族」、(2c)(2)「正則閉単一 CP 閉近傍基」",
+      "lean": "(1) ∀ T ∈ 𝒯, IsClosed T、(2a)(2b) ∀ T ∈ (fun A => closure (A ∩ D)) '' 𝒜, IsClosed T、(2c)(2) ∀ B ∈ ℬ, IsClosed B を明示（それぞれ T = closure (T ∩ D)、closure _ の形、B = closure (interior B) から自動的に従う）",
+      "direction": "無関係",
+      "lean_ref": "L0254.lean:58,70,76,85"
+    },
+    {
+      "element": "K_H の定義の参照",
+      "intended": "冒頭で [L-0184] の記法として A_H, K_H, C_CP, E_¬CP を列挙するが、主張 (1)(2)(3) 本文では K_H を使用しない",
+      "lean": "Proj.Aux.L0188.KH を import/open するが L0254.Stmt 本文では未使用",
+      "direction": "無関係",
+      "lean_ref": "L0254.lean:50-94"
+    },
+    {
+      "element": "(2c) 後半の D に関するスコープ",
+      "intended": "(2) の稠密仮定 D ⊆ A_H(X), cl_X(D) = X の下で、(2c) の括弧書き「とくに p は正則閉単一 CP 閉近傍基を持たない」を述べる",
+      "lean": "D を参照しない ¬ ∃ ℬ, ... が ∀ (D : Set X), D ⊆ AH X → closure D = Set.univ → のスコープ内にある",
+      "direction": "無関係",
+      "lean_ref": "L0254.lean:65,84-89"
+    }
+  ],
+  "suggested_fix": "修正不要。意図した主張・G0 決定（A2: X : Type）・参照定義（Defs.lean / L0188.lean）と完全に一致している。",
+  "recommended_candidate": null,
+  "equivalence_lemmas": [],
+  "human_attention": [
+    "L0254.Stmt は SPEC.md §10 の G0 決定 A2 に従って X : Type（Type 0）に固定されている（L0184.Stmt・L0188.Stmt と同様）。宇宙多相の補題として他宇宙の空間に適用する予定がないことの確認。",
+    "(2c) の「とくに p は正則閉単一 CP 閉近傍基を持たない」は D に依存しない命題だが、自然言語・Lean ともに (2) の稠密仮定 cl_X(D) = X のスコープ内にある。もし一般の（稠密な D ⊆ A_H(X) を仮定しない）系として単独で使いたい場合は、別途切り出す必要がある。"
+  ],
+  "explanation": "## 要素ごとの比較と判定根拠\n\n`ledger/proofs/L-0254.md` の意図した主張と `lean/Proj/Statements/L0254.lean` の `Proj.L0254.Stmt` を、参照定義（`lean/Proj/Defs.lean`、`lean/Proj/Statements/L0188.lean`、`ledger/proofs/L-0184.md`、`problem/SPEC.md`）および盲目逆翻訳（`record/scratch/R48/L0254-c03.md`）と照合した結果、**一致** と判定する。\n\n### 1. 基礎定義\n- `Proj.IsClosurePreserving` は `SPEC.md` §2.2 の閉包保存族（任意の部分族 `𝒜' ⊆ 𝒜` で `cl(⋃₀ 𝒜') = ⋃ A ∈ 𝒜', cl(A)`）と完全に一致する。\n- `Proj.IsM3` は `SPEC.md` §2.6（G0 決定 A3, A4, A5 を含む）と完全に一致する（`ℕ` は 0 を含む）。\n- `Proj.Aux.L0188.{AH, KH, CCP, ENotCP}` は `L-0184.md` の $A_H, K_H, C_{\\mathrm{CP}}, E_{\\neg\\mathrm{CP}}$ の定義と完全に一致する（`KH` は `L-0254` 本文・Lean ともに未使用）。\n\n### 2. 各節の対応\n- **全体量化**: `∀ (X : Type) [TopologicalSpace X], IsM3 X → ...` は `SPEC.md` §10 の G0 決定 A2（`X : Type` 固定）に準拠し、`X = Empty` を許容する。\n- **(1) $D$-痕跡 CP 復元定理**: `D ⊆ AH X`（`D = ∅` 許容）、`p : X`、`𝒯 : Set (Set X)` に対し、閉集合性・`IsClosurePreserving 𝒯`・(i) `T = closure (T ∩ D)`・(ii) `p ∈ T`・(iii) `∀ O, IsOpen O → p ∈ O → ∃ T ∈ 𝒯, T ⊆ O` から `p ∈ AH X`、さらに (ii') `∀ T ∈ 𝒯, p ∈ interior T` から `p ∈ CCP X` を結論する。自然言語の「𝒯 が存在して … ならば」を `∀ 𝒯, … →` に書いた形式は論理的に完全に同値である。\n- **(2) 稠密 $D \\subseteq A_H(X)$ 下の完全特徴付け**: 仮定 `closure D = Set.univ` の下、各 `p : X` について：\n  - **(2a)**: `p ∈ AH X ↔ ∃ 𝒜, (a1) ∧ (a2) ∧ (a3)` が像集合族 `(fun A => closure (A ∩ D)) '' 𝒜` を用いて忠実に記述されている（集合族上の `IsClosurePreserving` なので重複元の同一視は真偽を変えない）。\n  - **(2b)**: (a1) を `(a1') p ∈ interior (closure (A ∩ D))` に置き換えた同値が忠実に記述されている。\n  - **(2c)**: 閉近傍基の条件が `IsClosed B`・`p ∈ interior B`・`∀ O, IsOpen O → p ∈ O → ∃ B ∈ ℬ, B ⊆ O` と書かれており、標準的な閉近傍基の定義（各元が閉かつ `B ∈ nhds p` で、`nhds p` のすべての元を細分する）と完全に同値である。前半の `¬ IsClosurePreserving ((fun B => closure (B ∩ D)) '' ℬ)` および後半の正則閉（`B = closure (interior B)`）単一 CP 閉近傍基の非存在はいずれも自然言語と一致し、`D` のスコープも一致している。\n- **(3) `[L-0183]` の回収**: `IsClosed K`、`K \\ {p} ⊆ AH X`、`p ∈ closure (K \\ {p})` から `p ∈ AH X ∧ (p ∈ interior K → p ∈ CCP X)` が導かれる主張であり、仮定・結論ともに完全に一致する（`p ∈ K` は `IsClosed K` と `p ∈ closure (K \\ {p})` から従うため双方とも明示仮定に含めていない）。\n\n### 3. 端点・退化ケースの確認\n- `X = Empty`: 全節が空虚に真（双方一致）。\n- `X = Unit`・離散空間: `AH = CCP = Set.univ`, `ENotCP = ∅` であり、全節成立（双方一致）。\n- `D = ∅`: (1) では (i)(ii)(iii) が矛盾して空虚に真、(2) では `closure ∅ = Set.univ` が `X = Empty` のみで成立し空虚に真（双方一致）。\n- `𝒯 = ∅` / `𝒜 = ∅` / `ℬ = ∅`: `O = Set.univ` に対する細分条件で排除される（双方一致）。\n- `K = ∅` または 1 点集合（`T1Space` 下）、および孤立点 `p`: (3) の `p ∈ closure (K \\ {p})` が偽となり空虚に真（双方一致）。\n\n### 4. 確信度の根拠\n各量化子・仮定・結論・端点および `Defs.lean` / `L0188.lean` の定義を直接確認し、盲目逆翻訳とも矛盾がないため 0.97 とする。残りの 0.03 は `T1Space` の Mathlib 内部定義を直接開いていない点と、`X : Type` の宇宙制限に対する一般的留意へのマージンである。"
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0071",
+  "round": "R59",
+  "lemma_id": "L-0106",
+  "provisional_id": null,
+  "decl": "Proj.L0106",
+  "stmt": "Proj.L0106.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0106.lean",
+  "proof_file": "lean/Proj/Lemmas/L0106.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0106.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "所要882.3s, 空きRAM 起動前1161048KB/実行中の最小465152KB/完了直後894940KB(5秒ごとに計測。同じPCでサブエージェントも動作), 初回verified(c21は反復2回・205行・sorry 0・private補助6本), 再試行0回/環境失敗(failed to allocate)0回. 証明が直接使う台帳の補題はL-0013,L-0075,L-0076,L-0105(21の自己申告)"
+}

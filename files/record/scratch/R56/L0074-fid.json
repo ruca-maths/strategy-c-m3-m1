@@ -1,0 +1,35 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "宇宙レベル",
+      "intended": "位相空間 (X, τ)（SPEC.md §10 G0 決定 A2 により Lean 上では Type 0 に固定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X]（宇宙レベル 0 に固定）",
+      "direction": "無関係",
+      "lean_ref": "L0074.lean:37"
+    },
+    {
+      "element": "M₃ 層化写像の定義域",
+      "intended": "S : τ → τ^ω（SPEC.md §2.6）",
+      "lean": "S : Set X → ℕ → Set X とし、IsOpen U / IsOpen V を満たす集合に対してのみ条件を課す（Defs.lean:44-50）",
+      "direction": "無関係",
+      "lean_ref": "Defs.lean:44-50"
+    },
+    {
+      "element": "各点の CP 開近傍基の与え方",
+      "intended": "すべての点 p ∈ X が CP 開近傍基 U(p) を持つ",
+      "lean": "∀ p : X, ∃ 𝒰 : Set (Set X), Aux.L0074.IsCPOpenNbhdBase p 𝒰",
+      "direction": "無関係",
+      "lean_ref": "L0074.lean:38"
+    }
+  ],
+  "suggested_fix": "",
+  "human_attention": [
+    "X の型が宇宙レベル 0（X : Type）に固定されていますが、これは SPEC.md §10 の G0 決定 A2 と整合しています。将来的に高宇宙（Type u）の空間に適用したい場合は宇宙多相化が必要です。",
+    "結論の下側包含条件が B ⊆ U ではなく interior B ⊆ U になっている点は、非形式の主張（L-0074.md）と完全に一致しています。",
+    "Aux.L0074.IsCPOpenNbhdBase は L0074.lean 内で定義されており、L0074.Stmt は abbrev として定義されています。どちらも主張の意味は意図どおりです。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n（注：直前の送信で LaTeX 文字列内の `\\operatorname` のエスケープ漏れがあったため、有効な JSON として再送します。）\n\n意図した主張（`ledger/proofs/L-0074.md`）と Lean の主張（`lean/Proj/Statements/L0074.lean` および `lean/Proj/Defs.lean`）を比較した結果、意味は完全に一致しています。\n\n1. **対象・位相空間**：意図した主張は位相空間 $(X, \\tau)$ を対象とし、`SPEC.md` §10 の G0 決定 A2 により Lean では `Type 0` に固定されています。`L0074.lean:37` の `∀ (X : Type) [TopologicalSpace X]` はこれと一致します。\n2. **$M_3$ 空間（`Proj.IsM3`）**：`Defs.lean:42-50` において、`T1Space X` と層化写像 `S : Set X → ℕ → Set X` の存在（開集合 `U` に対し各 `S U n` が開で `U = ⋃ n, S U n` かつ `U = ⋃ n, closure (S U n)`、開集合 `U ⊆ V` に対し `S U n ⊆ S V n`）として定義されており、`SPEC.md` §2.6 と一致します。`S` は全域関数ですが制約は開集合上にしか課されないため、写像 $S : \\tau \\to \\tau^\\omega$ の存在と厳密に同値です。\n3. **閉包保存族（`Proj.IsClosurePreserving`）**：`Defs.lean:15-16` の `∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A` は、`SPEC.md` §2.2 の $\\overline{\\bigcup_{A \\in \\mathcal{A}'} A} = \\bigcup_{A \\in \\mathcal{A}'} \\overline{A}$ と一致します。集合族を `Set (Set X)` で表しているため重複はなく、空部分族 `𝒜' = ∅` も含まれます。\n4. **CP 開近傍基（`Aux.L0074.IsCPOpenNbhdBase`）**：`L0074.lean:24-28` の 4 条件（(1) 各 `U ∈ 𝒰` が開、(2) `IsClosurePreserving 𝒰`、(3) 各 `U ∈ 𝒰` が `p ∈ U` を満たす、(4) `p` を含む任意の開集合 `O` に対し `U ⊆ O` となる `U ∈ 𝒰` が存在）は、意図した CP 開近傍基の定義と完全に一致します。`∀ p : X, ∃ 𝒰 : Set (Set X), ...` により $\\mathcal{U}$ は点 $p$ に依存して選べ、選択公理により関数 $\\mathcal{U}(p)$ の存在と同値です。\n5. **仮定された閉集合族 $\\mathcal{B}$**：`L0074.lean:39` の `∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →` は「任意の閉集合の CP 族 $\\mathcal{B} \\subseteq \\mathcal{P}(X)$」と一致します。\n6. **結論の開集合族 $\\mathcal{O}$**：`L0074.lean:40-43` は、すべての元が開集合で閉包保存な族 `𝒪 : Set (Set X)` が存在し、任意の `B ∈ ℬ` と `B ⊆ O` を満たす任意の開集合 `O` に対して `interior B ⊆ U ∧ U ⊆ O` を満たす `U ∈ 𝒪` が存在することを述べています。量化子の順序（`𝒪` は `X`、位相、`ℬ` に依存可）および包含関係（`int(B) ⊆ U ⊆ O`）を含め、意図した主張と一致します。\n\n## 端点・退化したケースの確認\n\n- **$X = \\emptyset$**：`IsM3 ∅`（`S U n = ∅`）および `∀ p : ∅, ...` は成り立つ。`ℬ = ∅` なら `𝒪 = ∅`、`ℬ = {∅}` なら `𝒪 = {∅}` で結論が成り立ち、両者で真偽は一致します。\n- **1 点空間**：`L0074.lean:46-71` の例で非空・仮定充足が確認されており、両者で真です。\n- **$\\mathcal{B} = \\emptyset$ / $\\mathcal{B} = \\{\\emptyset\\}$**：いずれも `IsClosed` および `IsClosurePreserving` を満たし、`𝒪 = ∅` / `𝒪 = {∅}` で結論が成り立つ点まで一致します。\n- **$\\operatorname{int}(B) = \\emptyset$ の場合・$B$ が開かつ閉で $O = B$ の場合・$O = X$ の場合**：いずれの端点でも意図した主張と Lean 版は同じ条件を課します。\n\n以上より、逆翻訳 `record/calls/1969-03-R56-L0074.md` の所見も踏まえ、直接 Lean コードを精査した結果、判定は「一致」とします。"
+}

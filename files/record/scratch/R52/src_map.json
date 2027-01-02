@@ -1,0 +1,42 @@
+{
+  "C-R52-01": {
+    "raw_len": 11107,
+    "norm_len": 4881,
+    "steps": 7
+  },
+  "C-R52-02": {
+    "raw_len": 3962,
+    "norm_len": 1264,
+    "steps": 4
+  },
+  "C-R52-03": {
+    "raw_len": 9592,
+    "norm_len": 4649,
+    "steps": 6
+  },
+  "C-R52-04": {
+    "raw_len": 3769,
+    "norm_len": 1762,
+    "steps": 2
+  },
+  "C-R52-05": {
+    "raw_len": 14995,
+    "norm_len": 6066,
+    "steps": 7
+  },
+  "C-R52-08": {
+    "raw_len": 9245,
+    "norm_len": 3704,
+    "steps": 7
+  },
+  "C-R52-09": {
+    "raw_len": 6537,
+    "norm_len": 2759,
+    "steps": 4
+  },
+  "C-R52-10": {
+    "raw_len": 2938,
+    "norm_len": 1255,
+    "steps": 4
+  }
+}

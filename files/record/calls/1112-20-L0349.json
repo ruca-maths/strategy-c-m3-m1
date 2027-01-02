@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0349",
+  "stmt": "Proj.L0349.Stmt",
+  "stmt_file": "import Proj.Statements.L0188\n\n/-!\n# Statement of Lemma `L-0349`\n\nThis file states `Proj.L0349.Stmt`, corresponding to ledger lemma `L-0349`.\n\nLet `(X, τ)` (with `X : Type`, per G0 decision; `X = ∅` allowed) be an `M₃` space.\nIf `X` is an `M₁` space, then `C_CP(X) = X`, and hence `K_H(X) = ∅`.\n\n`C_CP` and `K_H` (the complement of `A_H`) are `Proj.Aux.L0188.CCP` and\n`Proj.Aux.L0188.KH`, borrowed from the frozen statement file of `L-0188`.\n\nLedger dependency (to be used in the proof file): `Proj.L0280`.\n-/\n\nnamespace Proj\n\nopen Aux.L0188 in\n/-- Ledger `L-0349`: if an `M₃` space `X` is an `M₁` space, then every point of `X`\nbelongs to `C_CP(X)` (`Proj.Aux.L0188.CCP`), and `K_H(X)` (`Proj.Aux.L0188.KH`) is\nempty. -/\nabbrev L0349.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X → IsM1 X →\n    CCP X = Set.univ ∧ KH X = ∅\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` is both `M₃` and `M₁`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ IsM3 X ∧ IsM1 X := by\n  let : TopologicalSpace Unit := ⊥\n  have : DiscreteTopology Unit := ⟨rfl⟩\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, ⟨()⟩,\n    ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩,\n    ⟨fun _ => hcl _⟩, inferInstance, Set.univ, ⟨fun _ _ => isOpen_discrete _, ?_⟩,\n    fun _ => Set.univ, (Set.iUnion_const _).symm, ?_⟩\n  · intro U _\n    exact ⟨fun _ => isOpen_discrete _, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · exact fun _ U _ hx => ⟨U, trivial, hx, subset_rfl⟩\n  · intro _ 𝒜' _\n    simp only [(hcl _).closure_eq, Set.sUnion_eq_biUnion]\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0349\nimport Proj.Lemmas.L0280\n\n/-!\n# Proof of Lemma `L-0349`\n\nInformal proof: `ledger/proofs/L-0349.md`. Ledger dependency: `L-0280` (`Proj.L0280`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0349`. See `Proj.L0349.Stmt`. Dependency: `Proj.L0280`. -/\ntheorem L0349 : L0349.Stmt := by sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "位相空間 $(X,\\tau)$($X=\\emptyset$ を許す)",
+      "lean": "∀ (X : Type) [TopologicalSpace X](Nonempty の仮定なし。宇宙は G0 の決定と既存の主張に合わせて Type)"
+    },
+    {
+      "informal": "$X$ は $M_3$ 空間",
+      "lean": "IsM3 X"
+    },
+    {
+      "informal": "$X$ は $M_1$ 空間",
+      "lean": "IsM1 X"
+    },
+    {
+      "informal": "CP(閉包保存)族",
+      "lean": "Proj.IsClosurePreserving(CCP、AH の定義の中で使用)"
+    },
+    {
+      "informal": "$C_{\\mathrm{CP}}(X)=X$",
+      "lean": "CCP X = Set.univ(Proj.Aux.L0188.CCP)"
+    },
+    {
+      "informal": "$K_H(X)=X\\setminus A_H(X)=\\emptyset$",
+      "lean": "KH X = ∅(Proj.Aux.L0188.KH = (AH X)ᶜ)"
+    },
+    {
+      "informal": "「したがって」",
+      "lean": "2つの結論の連言 ∧(含意の順序は証明の説明なので主張には入れない)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算・ゼロ除算・Finset.range・無限大・極限",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし(部分空間を使わない。Set.univ は Set X)"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: 全ての X について、2つの仮定から2つの結論を出す形"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: TopologicalSpace X だけ。T1 は IsM3 と IsM1、正則性は IsM1 の中にあり、追加の仮定はない"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: 全て Set"
+    },
+    {
+      "item": "空の空間",
+      "result": "対処済み: 除外していない"
+    }
+  ],
+  "nonvacuity": "示した(1点離散空間 Unit が空でなく、IsM3 かつ IsM1 であることを example で証明)",
+  "compile": "ok(ただし指定の lake.ps1 は使えなかった): machine.json の C:\\tools\\elan\\bin\\lake.exe が存在せず、lake.ps1 の env lean と build はどちらも exit 1。代わりに ~/.elan にある lean-toolchain と同じ版 v4.37.0-rc2 の lean.exe を直接起動し、既存の olean を使って検査した。主張のファイルはエラーも警告もなし、証明のファイルは sorry の警告だけ。lake build Proj.Lemmas.L0349 は未実行で、.lake/build に L0349 の olean はない。",
+  "return_reason": null
+}

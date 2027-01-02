@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0376",
+  "stmt": "Proj.L0376.Stmt",
+  "stmt_file": "import Proj.Statements.L0188\nimport Mathlib.SetTheory.Ordinal.Arithmetic\n\n/-!\n# Statement of Lemma `L-0376`\n\nThis file defines the auxiliary sets and operator in `Proj.Aux.L0376`\nand states `Proj.L0376.Stmt`, corresponding to ledger lemma `L-0376`.\n\nLet `Y : Type` (`Y = ∅` allowed) be an `M₃` space (`Proj.IsM3`).\nWith `A_H(Y)` from `Proj.Aux.L0188.AH`, let `I` be the set of isolated points of `Y`.\nFor `A : Set Y`, define\n`delta A := A ∪ {p ∈ Y | ∃ E ⊆ A, p ∈ closure E ∧ closure E ⊆ E ∪ {p}}`.\nBy transfinite recursion on `Ordinal.{0}`, define:\n- `iterA Y 0 = I`,\n- `iterA Y (α + 1) = delta (iterA Y α)`,\n- `iterA Y β = ⋃ γ < β, iterA Y γ` for limit ordinals `β`.\n\nThen:\n1. For every ordinal `α : Ordinal.{0}`, `iterA Y α ⊆ AH Y`.\n2. If there exists an ordinal `α : Ordinal.{0}` with `iterA Y α = Set.univ`, then `IsM1 Y`.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0376\n\n/-- The set of isolated points of a topological space `Y`: points `x` whose singleton `{x}`\nis open. -/\ndef isolated (Y : Type*) [TopologicalSpace Y] : Set Y :=\n  {x : Y | IsOpen ({x} : Set Y)}\n\n/-- The transfinite expansion operator\n`δ(A) := A ∪ {p ∈ Y : ∃ E ⊆ A, p ∈ cl(E) ⊆ E ∪ {p}}`. -/\ndef delta {Y : Type*} [TopologicalSpace Y] (A : Set Y) : Set Y :=\n  A ∪ {p : Y | ∃ E : Set Y, E ⊆ A ∧ p ∈ closure E ∧ closure E ⊆ E ∪ {p}}\n\n/-- The transfinite sequence `A_α` indexed by `α : Ordinal.{0}`:\n`A_0 := isolated Y`, `A_{α + 1} := delta A_α`, and `A_β := ⋃_{γ < β} A_γ`\nfor limit ordinals `β`. -/\nnoncomputable def iterA (Y : Type*) [TopologicalSpace Y] (α : Ordinal.{0}) : Set Y :=\n  Ordinal.limitRecOn (motive := fun _ => Set Y) α\n    (isolated Y)\n    (fun _ A => delta A)\n    (fun β _ f => ⋃ (γ : Ordinal.{0}) (_ : γ < β), f γ ‹_›)\n\nend Aux.L0376\n\nopen Aux.L0188 Aux.L0376 in\n/-- Ledger `L-0376`: for every `M₃` space `Y : Type` (`Y = ∅` allowed),\n(1) `A_α ⊆ A_H(Y)` for every ordinal `α : Ordinal.{0}`;\n(2) if `A_α = Y` for some ordinal `α : Ordinal.{0}`, then `Y` is an `M₁` space. -/\nabbrev L0376.Stmt : Prop :=\n  ∀ (Y : Type) [TopologicalSpace Y], IsM3 Y →\n    (∀ α : Ordinal.{0}, iterA Y α ⊆ AH Y) ∧\n    ((∃ α : Ordinal.{0}, iterA Y α = Set.univ) → IsM1 Y)\n\n/-- Nonvacuity witness: the discrete space `Bool` is a nonempty `M₃` space satisfying\n`iterA Bool 0 = Set.univ`, and `iterA` satisfies the defining recursion equations. -/\nexample : IsM3 Bool ∧ Aux.L0376.iterA Bool 0 = Set.univ ∧\n    (∀ α : Ordinal.{0}, Aux.L0376.iterA Bool (α + 1) =\n      Aux.L0376.delta (Aux.L0376.iterA Bool α)) := by\n  refine ⟨⟨inferInstance, fun U _ => U,\n    fun U _ => ⟨fun _ => isOpen_discrete U,\n      (Set.iUnion_const U).symm,\n      by simp [Set.iUnion_const]⟩,\n    fun _ _ _ _ hUV _ => hUV⟩, ?_, ?_⟩\n  · simp [Aux.L0376.iterA, Aux.L0376.isolated, isOpen_discrete]\n  · intro α\n    simp [Aux.L0376.iterA]\n\n/-- Edge-case witness: the empty space `Empty` satisfies `IsM3 Empty` and\n`iterA Empty 0 = Set.univ` (`Y = ∅` is allowed). -/\nexample : IsM3 Empty ∧ Aux.L0376.iterA Empty 0 = Set.univ := by\n  refine ⟨⟨inferInstance, fun _ _ => ∅,\n    fun U _ => by\n      have hU : U = ∅ := Set.eq_empty_of_isEmpty U\n      subst hU\n      exact ⟨fun _ => isOpen_empty, by simp, by simp⟩,\n    fun _ _ _ _ _ _ => Set.Subset.rfl⟩,\n    Set.eq_univ_of_forall fun x => x.elim⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0376\nimport Proj.Lemmas.L0254\nimport Proj.Lemmas.L0281\n\n/-!\n# Proof of Lemma `L-0376`\n\nLedger dependencies (to be used in the proof):\n`Proj.Aux.L0188.AH`, `Proj.L0254`, `Proj.L0281`.\n-/\n\nnamespace Proj\n\ntheorem L0376 : L0376.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0376.isolated",
+    "Proj.Aux.L0376.delta",
+    "Proj.Aux.L0376.iterA"
+  ],
+  "correspondence": [
+    {
+      "informal": "A_H(Y)（[L-0188] の定義）",
+      "lean": "Proj.Aux.L0188.AH Y"
+    },
+    {
+      "informal": "Y を M_3 空間（SPEC.md §2.6、Y = ∅ 許容、Type 0）",
+      "lean": "∀ (Y : Type) [TopologicalSpace Y], IsM3 Y → ..."
+    },
+    {
+      "informal": "孤立点の全体 I",
+      "lean": "Proj.Aux.L0376.isolated Y := {x : Y | IsOpen ({x} : Set Y)}"
+    },
+    {
+      "informal": "δ(A) := A ∪ {p ∈ Y : ∃ E ⊆ A, p ∈ cl E ⊆ E ∪ {p}}",
+      "lean": "Proj.Aux.L0376.delta A := A ∪ {p : Y | ∃ E : Set Y, E ⊆ A ∧ p ∈ closure E ∧ closure E ⊆ E ∪ {p}}"
+    },
+    {
+      "informal": "A_0 := I、A_{α+1} := δ(A_α)、極限順序数 λ で A_λ := ⋃_{α<λ} A_α",
+      "lean": "Proj.Aux.L0376.iterA Y α := Ordinal.limitRecOn (motive := fun _ => Set Y) α (isolated Y) (fun _ A => delta A) (fun β _ f => ⋃ (γ : Ordinal.{0}) (_ : γ < β), f γ ‹_›)"
+    },
+    {
+      "informal": "(1) 全ての順序数 α で A_α ⊆ A_H(Y)",
+      "lean": "∀ α : Ordinal.{0}, iterA Y α ⊆ AH Y"
+    },
+    {
+      "informal": "(2) ある順序数 α で A_α = Y ならば、Y は M_1 空間である",
+      "lean": "(∃ α : Ordinal.{0}, iterA Y α = Set.univ) → IsM1 Y"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし（Set Y と Ordinal.{0} のみを明示的に使用）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: (∀ α : Ordinal.{0}, iterA Y α ⊆ AH Y) ∧ ((∃ α : Ordinal.{0}, iterA Y α = Set.univ) → IsM1 Y) と括弧で含意の範囲を明示"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: [TopologicalSpace Y] を明示"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（すべて Set Y）"
+    },
+    {
+      "item": "無限大・順序数の宇宙レベル",
+      "result": "対処済み: G0 決定どおり Y : Type と α : Ordinal.{0} を使用。Y : Type 0 の部分集合に対する単調超限列は Ordinal.{0} のある順序数で必ず停止するため、全宇宙の順序数に対する (1)(2) と同値"
+    },
+    {
+      "item": "極限順序数での超限再帰",
+      "result": "対処済み: Mathlib.SetTheory.Ordinal.Arithmetic の Ordinal.limitRecOn を使用し、Order.IsSuccLimit を満たす極限順序数 β で ⋃ (γ : Ordinal.{0}) (_ : γ < β), f γ ‹_› と定義（0 と後続順序数には適用されない）"
+    },
+    {
+      "item": "delta における E = ∅ や p ∈ E の端点",
+      "result": "対処済み: p ∈ closure E ∧ closure E ⊆ E ∪ {p} を原文どおり記述（E = ∅ は p ∈ closure ∅ = ∅ で偽、p ∈ E は A ∪ ... により自然に含まれる）"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

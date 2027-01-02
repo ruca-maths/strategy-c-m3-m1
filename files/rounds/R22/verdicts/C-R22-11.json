@@ -1,0 +1,20 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明された (1)(2)(3) は主張と一致する。仮定の追加、量化子の入れ替え、(3) の宇宙 (Type 0) の変更はない。(2)(3) は同値だけを述べ、(a)(b) の成否は主張していない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [],
+  "lemma_verdicts": [
+    {"id": "C-R22-11(1)", "verdict": "前提つき合格", "confidence": 0.95},
+    {"id": "C-R22-11(2)", "verdict": "前提つき合格", "confidence": 0.95},
+    {"id": "C-R22-11(3)", "verdict": "前提つき合格", "confidence": 0.95}
+  ],
+  "unverified_premises": [
+    "C-R22-03(2)（同ラウンドの候補。(1) の場合 1 で使用。主張が成り立つと仮定し、証明は見ていない）",
+    "C-R22-07(1)（同ラウンドの候補。(2)(3) で IsM1 と K_H=∅ の同値として使用。主張が成り立つと仮定し、証明は見ていない）",
+    "C-R22-03、C-R22-07 の証明が C-R22-11 に依存していないこと（渡された材料には両候補の依存欄がなく、循環の有無は確認していない）"
+  ],
+  "most_suspicious_step": "ステップ 2（[L-0271](1) を周囲空間 H、閉集合 C=H\\I=K_H(H) に適用して A_H(C)⊆A_H(H)=I を得る箇所）。仮定は満たされており、誤りは見つからなかった。",
+  "details": "**ステップ 1〜2（場合 1）**：$s\\in K_H(X)\\cap\\operatorname{cl}A_H(X)$ は C-R22-03(2) の仮定そのもの。得られる $H$ は $M_3$ で、$A_H(H)=I$、$K_H(H)=H\\setminus I=:C$、$C$ は $X$ で閉、よって $H$ でも閉。[L-0271] の仮定は「周囲空間が $M_3$、$F$ が閉、$K_H(\\text{周囲})\\subseteq F$」だけで、$X:=H$、$F:=C$ で等号の形で満たされる（疎閉性や $F$ の $M_1$ 性は (1) には不要）。(1) の向き $A_H(F)\\subseteq A_H(X)$ も使い方と合う。$A_H(C)\\subseteq I\\cap(H\\setminus I)=\\emptyset$。部分空間位相の推移性も問題ない。\n\n**[L-0271](1) の証明の確認**：ledger/proofs/L-0271.md のステップ 1〜3 を読み直した。L-0270(2) の閉 CP 族 $Q(U,N)$ は $Q\\cap K_H\\subseteq Q\\cap F=\\operatorname{cl}_F(U)\\subseteq\\operatorname{cl}(\\operatorname{int}Q)$ を満たし、L-0205 の仮定（同値な形）に合う。得られる開 CP 族 $B(U,N)$ について、$p\\in\\operatorname{cl}_F(U)\\subseteq\\operatorname{cl}(B(U,N))$ と、正則性による細分を確かめた。L-0270 と L-0205(1) の証明も通読し、誤りは見つからなかった（それらがさらに引用する補題の証明までは遡っていない）。逆向きの含意は使われていない。\n\n**ステップ 3〜6（場合 2）**：$A_H(X)=\\emptyset$ のときも $\\operatorname{cl}\\emptyset=\\emptyset$ で通る。$V\\subseteq C$ より $W\\cap V=O_W\\cap V\\in\\tau$。$x\\in W$ は $O_W$ と $\\operatorname{cl}V$ に属するので、$N\\cap O_W\\cap V\\ne\\emptyset$、よって $\\operatorname{cl}(W\\cap V)=\\operatorname{cl}W=\\operatorname{cl}_C W$（$C$ は閉）。$a$ が $C\\setminus V$ の境界点でも、閉包への所属だけを使うので成り立つ。CP 性は、部分族の各元に代表 $W$ を選んだ $\\mathcal S$ について $\\mathcal W$ の $C$ での CP 性から従う（空部分族も可）。細分も確認した。$a\\in A_H(X)$ は $C\\subseteq K_H(X)$ に反する。\n\n**ステップ 7〜8（(2)）**：(a)⇒(b) は C-R22-07(1) を $C$ に適用。(b)⇒(a) は $F$ が $M_1$ でなければ $K_H(F)\\neq\\emptyset$ で、(1) を空間 $F$ に適用する。$F$ で閉な $C$ は $X$ でも閉、$A_H(C)$ は $C$ の位相だけで決まるので (b) に反する。$F=\\emptyset$ は $K_H(F)=\\emptyset$ で問題ない。\n\n**ステップ 9〜10（(3)）**：閉部分空間は [L-0005] より $M_3$ で、Type 0 に留まる。$X$ 自身が閉部分空間なので (2)(a) から $X$ は $M_1$。$X=\\emptyset$ も可。\n\n**小さな例**：$X=\\emptyset$、1 点、離散空間、$\\mathbb R$ では $K_H(X)=\\emptyset$ なので (1) は空に真で、(2) は両辺とも真。反例は見つからなかった。$K_H(X)\\ne\\emptyset$ となる $M_3$ 空間は手元にないので、(1) を非自明な例で試すことはできていない。\n\n**判定の理由**：この候補自身のステップに穴はない。同ラウンドの候補 2 件を仮定しているため「合格」ではなく「前提つき合格」とした。"
+}

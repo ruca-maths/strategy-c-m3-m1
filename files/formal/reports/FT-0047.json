@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0047",
+  "round": "R36",
+  "lemma_id": "L-0390",
+  "provisional_id": "C-R30-01",
+  "decl": "Proj.L0390",
+  "stmt": "Proj.L0390.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0390.lean",
+  "proof_file": "lean/Proj/Lemmas/L0390.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0390.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R36 形式トラック。c20（1364）→ c03（1365）→ c04（1367、一致 0.96）→ 凍結 → c21（1368）→ check verified（標準 3 公理のみ）。(H15)＝L-0397 の依存鎖の直接未着手の下の段。G は L-0007 の性質を仮定として全称量化。"
+}

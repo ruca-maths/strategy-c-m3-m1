@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0065",
+  "round": "R53",
+  "lemma_id": "L-0336",
+  "provisional_id": "C-R26-11",
+  "decl": "Proj.L0336",
+  "stmt": "Proj.L0336.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0336.lean",
+  "proof_file": "lean/Proj/Lemmas/L0336.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0336.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "(a) 事前見積閉包 9 / 実測 Proj 閉包 9 <= 40; (b) check-ws.ps1 所要時間: 377.3s (6m17.3s); (c) ピークメモリ: 114.0 MB（親・直下子プロセス WorkingSet 500ms サンプル最大値、孫プロセス除く；OOM/逼迫なし）; (d) 初回パス: あり (2反復・71行・sorry 0・エラー 0・L0336.lean 警告 0); (e) 一時障害による再試行: なし。L-0604 の全直接依存（L-0007, L-0034, L-0188, L-0336）が verified となりアンロック。"
+}

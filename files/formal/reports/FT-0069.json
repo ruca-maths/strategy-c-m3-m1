@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0069",
+  "round": "R57",
+  "lemma_id": "L-0075",
+  "provisional_id": "C-R05-11",
+  "decl": "Proj.L0075",
+  "stmt": "Proj.L0075.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0075.lean",
+  "proof_file": "lean/Proj/Lemmas/L0075.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0075.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "実測Proj閉包25(L0075込み), 所要641s, ピークメモリ未計測(check-wsをバックグラウンドで実行し計測しなかったため)・起動前空きRAM 1200944KB/完了直後 1351960KB, 初回verified(21は反復1回・sorry 0・Mが閉の仮定は証明で未使用), 再試行0回/環境失敗(failed to allocate)報告なし"
+}

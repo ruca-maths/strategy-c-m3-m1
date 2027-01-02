@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0070",
+  "round": "R58",
+  "lemma_id": "L-0076",
+  "provisional_id": "C-R05-12",
+  "decl": "Proj.L0076",
+  "stmt": "Proj.L0076.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0076.lean",
+  "proof_file": "lean/Proj/Lemmas/L0076.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0076.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "実測Proj閉包31(L0076込み; Lemmas 15, Stmts 15, Defs 1), 所要708.1s, ピークメモリ未計測(check-wsをバックグラウンド実行しサンプリング計測しなかったため)・起動前空きRAM 1276720KB/完了直後 1327468KB (総7708932KB), 初回verified(c21は反復1回・81行・sorry 0・L0076固有警告0・private橋渡し補題3本), 再試行0回/環境失敗(failed to allocate)0回"
+}

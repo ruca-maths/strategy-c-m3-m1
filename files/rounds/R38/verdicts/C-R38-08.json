@@ -1,0 +1,61 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の全項目 ((0), (1), (2), (3), (4)) および付随する定義・括弧内の「とくに〜」のすべてが証明の対象と一致している。なお仮定の K ⊂neq P は証明では K ⊆ P（空でない閉集合）しか用いていない（仮定が強い方向なので主張の整合性は保たれる）。",
+  "verdict": "前提つき合格",
+  "confidence": 0.9,
+  "issues": [
+    {
+      "location": "証明 ステップ 1（(P, d) の完備性および F_s の可分性）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "Cauchy 列 (x_m) に対し各 k で M_k をとり x(k) := x_{M_k}(k) と定義しているが、x_m -> x を示すには M_k を単調非減少に選ぶか、各 n に対して M := max_{i <= n} M_i ととれば m >= M のとき全 i <= n で x_m(i) = x_{M_i}(i) = x(i) より d(x_m, x) < 2^{-n} となる旨の 1 行が必要。また、各 F_s の可分性は「閉」ではなく第二可算空間 P の部分空間であること（第二可算性の遺伝）から従い、全射番号づけ N -> D^{(0)}_s の存在には非空性を用いる。いずれも 1 行の補足で直ちに閉じる。",
+      "counterexample": null,
+      "suggested_fix": "M_k を M_0 <= M_1 <= ... と単調非減少に選ぶ（または各 n で M := max_{i <= n} M_i をとる）と明記し、F_s の可分性は P の第二可算性の遺伝によると言い換える。"
+    },
+    {
+      "location": "証明 ステップ 4（O の開性における [L-0047](2) の引用漏れ）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "条件 (c') {g in Z : forall y in q(K_a), |g(y) - f(y)| < delta_0} = B(f; q(K_a), delta_0) が Z = C_k(P, R) で開であることの根拠は [L-0047](2)（C_k(P, R) と C_{K(P)}(P, R) の位相一致）および q(K_a) のコンパクト性（q の連続性と K_a のコンパクト性）である。L-0047 は候補の依存リストに含まれているが、ステップ 4 本文では引用が抜けている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 4 で「(1) と [C-R38-07](A4) と [L-0047](2) と q(K_a) のコンパクト性（q の連続性による）より O は f の開近傍」と明記する。"
+    },
+    {
+      "location": "証明 ステップ 4（t_i, delta_0 の構成・帰納法・t_i ⊂neq s の詳細）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "3 箇所の短い省略を補って確かめた。(i) 有限個の t_i in T_a と delta_0 > 0 の構成: 各 x in K_a で (W0-2) の m_x と epsilon_x := (theta^{(0)}_{kappa^{(0)}_f(x|_{m_x})} - u_f(q(x)))/2 > 0 をとり、u_f ∘ q の連続性と [L-0039](1) より n_x >= m_x を選んで [x|_{n_x}] 上 u_f(q(y)) < theta^{(0)}_{kappa^{(0)}_f(x|_{m_x})} - epsilon_x <= theta^{(0)}_{kappa^{(0)}_f(x|_{n_x})} - epsilon_x（(1) の単調性）とし、K_a の閉性と K_a ⊆ K_a および [L-0039](3) から非空有限部分被覆 {[t_i]} をとり delta_0 := min_i epsilon_i > 0 とする。(ii) H 上の帰納法で f in L^{(0), kappa^{(0)}_f(s)}_s の場合、(a') から得る g in L^{(0), kappa^{(0)}_f(s)}_s に帰納法の仮定 kappa^{(0)}_f(s) <= kappa^{(0)}_g(s) と (1) の単調性 L^{(0), k}_s ⊆ L^{(0), k'}_s を適用して g in L^{(0), kappa^{(0)}_g(s)}_s を得る段が略されている。(iii) s in T_a \\ H で s^\\frown 0^\\omega in [s] ∩ [t_i] から t_i ⊂neq s を得る際、[L-0039](1) の包含と有限列の始切片順序の同値（[s] ⊆ [t] iff t ⊆ s）を暗黙に使っている。",
+      "counterexample": null,
+      "suggested_fix": "上記 (i)(ii)(iii) の各 1 行を書き足す。"
+    },
+    {
+      "location": "証明 ステップ 5 および ステップ 6（m_1 = 0, m' = 0 の端の処理）",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "(0) の直径評価 diam_d(F_s) <= 2^{-|s|} は |s| >= 1 でのみ保証されるため、ステップ 5 で「m >= m_1 で k_m = k」とした極限操作では m >= max(m_1, 1) に制限し、ステップ 6 でも m >= max(m', 1) と選ぶ必要がある。結論への影響はない。またステップ 5 で非有界な非減少列 (k_m) から k_{m+1} != k_m なる m >= m_0 をとって f notin N^{(0), k_m}_{x|_m} を得る段、および非コンパクト型で D^{(0)}_{x|_m} の稠密性と u_f の連続性（[C-R38-07](A4)）から u_f(y) <= eta^{(0)}_{k_m} を得る段は 1 行補って確認した。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 5 で m >= max(m_1, 1)、ステップ 6 で m >= max(m', 1) と明記する。"
+    },
+    {
+      "location": "証明 ステップ 7（kappa^{(0)}_g(s_i) <= k_i の帰納法ステップ）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "f in N^{(0), k_i}_{s_i} の場合に g in V^{(0)}_s から g in N^{(0), k_i}_{s_i} を得た後、帰納法の仮定 kappa^{(0)}_g(s_i) <= k_i と (1) の単調性 N^{(0), k_i}_{s_i} ⊆ N^{(0), kappa^{(0)}_g(s_i)}_{s_i} および (1) の非交性 L^{(0), kappa^{(0)}_g(s_i)}_{s_i} ∩ N^{(0), kappa^{(0)}_g(s_i)}_{s_i} = ∅ を用いて g notin L^{(0), kappa^{(0)}_g(s_i)}_{s_i} を導き、kappa^{(0)}_g(s_{i+1}) = kappa^{(0)}_g(s_i) <= k_i = k_{i+1} とする段が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "f in N^{(0), k_i}_{s_i} の場合とそうでない場合の 2 場合分けを 1 行明記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R38-08",
+      "verdict": "前提つき合格",
+      "confidence": 0.9
+    }
+  ],
+  "unverified_premises": [
+    "C-R38-07"
+  ],
+  "most_suspicious_step": "ステップ 4 の O の開性と H 上の帰納法（L^{(0), k}_s の単調性と [L-0047](2) による B(f; q(K_a), delta_0) の開性）、およびステップ 5 の非有界性・非コンパクト型での u_f(y) <= eta^{(0)}_{k_m} の導出。",
+  "details": "### 総評\\n同ラウンド候補 `[C-R38-07]` の主張を前提として仮定したうえで、`[C-R38-08]` の主張 (0)〜(4) および付随する定義・括弧内の「とくに〜」を全段・全端点（空集合・孤立点/1点空間・t_i = <>, s = <>, A = ∅, S_0 = ∅, m_1 = 0, m' = 0）にわたって検証した。論理的な誤りや反例は見つからず、軽微な省略（すべて issues に列挙）のみであり、判定は「前提つき合格」（`unverified_premises: [\"C-R38-07\"]`）とする。なお、台帳の `L-0039`, `L-0267` は形式検証済み、`L-0047`, `L-0323` は非形式検証済み（形式未着手）。\\n\\n### 各仮定を外すとどの段が壊れるか\\n- $K \\neq \\emptyset$: ステップ 1 の `[L-0323]` 適用（空でない可分完備距離空間）、$F_{\\langle\\rangle} = K$ の非空性、および連続全射 $q : \\mathbb{P} \\to K$ の存在が壊れる（$\\mathbb{P} \\neq \\emptyset$ ゆえ $K = \\emptyset$ への写像が存在しない）。\\n- $K$ が $\\mathbb{P}$ で閉: ステップ 1 で $(K, d|_K)$ の完備性と各 $F_s$ の $\\mathbb{P}$ での閉性が壊れ、`[L-0323]` が適用できなくなる。\\n- $K \\subsetneq \\mathbb{P}$ の真包含性（$K \\neq \\mathbb{P}$）: 未使用（$K = \\mathbb{P}$ でも全段がそのまま成り立ち、`[C-R38-07]` も $K \\subseteq \\mathbb{P}$ のみを仮定している）。\\n- $h : \\mathbb{P} \\to K$ が連続レトラクション: 証明本体では直接参照されないが、$F_h$・$p \\in F_h$ の意味および `[C-R38-07]` の適用前提を与えるために必要。外すと `[C-R38-07]` の適用根拠が失われる（$u_f$ に関する主張に言い換えるなら $p \\in Z$ のみで成立）。\\n- $p \\in F_h$: ステップ 3 の $p \\in W^{(0)}_a$（`[C-R38-07]`(A5)）および `[C-R38-07]` の適用根拠が壊れる（さらに $p \\in Z$ すら失われるとステップ 2, 4, 5, 6, 7 の `[C-R38-07]`(A4) 連続性も壊れる）。\\n- $\\Sigma^{(0)}$ の条件 $0 < \\lambda_0 < \\theta^{(0)}_0$: ステップ 2 の非交性（$m' = m$ の矛盾）、ステップ 3 の $p \\in W^{(0)}_a$（$0 < \\theta^{(0)}_0$）、ステップ 5 の $u_f(y) \\ge \\theta^{(0)}_0 > \\lambda_0$ が壊れる。\\n- $\\Sigma^{(0)}$ の単調性 $\\theta^{(0)}_k < \\eta^{(0)}_k < \\theta^{(0)}_{k+1}$: ステップ 2 の $k$ 単調性、ステップ 3 の包含、ステップ 4 の帰納法・(W0-1)・(W0-2)、ステップ 5 の $\\eta^{(0)}_k \\le u_f(y) \\le \\theta^{(0)}_k$ の矛盾、ステップ 6 の $\\theta^{(0)}_k \\le \\theta^{(0)}_{\\bar\\kappa^{(0)}_f(s)}$、ステップ 7 の $\\theta^{(0)}_{\\kappa^{(0)}_g(s)} \\le \\theta^{(0)}_{k_{|s|}}$ が壊れる。\\n- $\\Sigma^{(0)}$ の上限条件 $\\theta^{(0)}_k < \\Theta_0, \\eta^{(0)}_k < \\Theta_0$: ステップ 3 の右包含 $W^{(0)}_a \\subseteq \\{f : \\forall y \\in q(K_a),\\ u_f(y) < \\Theta_0\\}$ とステップ 5 の (D1) の $u_f(q(x)) < \\Theta_0$ が壊れる。\\n- $\\Sigma^{(0)}$ の収束条件 $\\lim_{k \\to \\infty} \\theta^{(0)}_k = \\Theta_0$: ステップ 5 の最終段（$(k_m)$ の非有界性と $u_f(y) < \\Theta_0$ からある $m'$ で $u_f(y) < \\theta^{(0)}_{k_{m'}}$ を得る箇所）が壊れる。\\n- (2) における $a \\in \\mathbb{B}$ の非減少性: 未使用（任意の $a \\in \\mathbb{N}^{\\mathbb{N}}$ で $K_a$ のコンパクト性と $s \\in T_a \\implies s^\\frown 0^\\omega \\in K_a$ が成り立つ）。\\n- (4) における $\\mathcal{A} \\subseteq \\mathbb{B}$（非減少性）: ステップ 7 の `[L-0267]` の適用が壊れる（`[L-0267]` の必須仮定）。\\n\\n### 依存引用と主張の文との突き合わせ表\\n| 引用箇所 | 依存先 | 主張の文が与える形 | 証明で実際に使われた形 | 一致判定 |\\n|---|---|---|---|---|\\n| ステップ 1 | `[L-0039]`(1) | $\\{[s] : s \\in \\mathbb{N}^{<\\mathbb{N}}\\}$ は $\\mathbb{P}$ の可算開基 | $B_d(x, 2^{-m}) = [x|_{m+1}]$ と合わせて $d$ が積位相を誘導すること、および $K$ が第二可算であること | 一致 |\\n| ステップ 4 | `[L-0039]`(1) | $[s] \\cap [t] \\neq \\emptyset \\implies (|s| \\le |t| \\implies [t] \\subseteq [s]) \\land (|t| \\le |s| \\implies [s] \\subseteq [t])$ | $s^\\frown 0^\\omega \\in [s] \\cap [t_i]$ と $s \\notin H$ から $t_i \\subsetneq s$ | 一致（$[t] \\subseteq [s] \\iff s \\subseteq t$ を併用） |\\n| ステップ 4 | `[L-0039]`(3) | $K' \\subseteq \\mathbb{P}$ がコンパクト $\\iff$ 閉かつ $\\exists b, K' \\subseteq K_b$ | $K_a$ のコンパクト性 | 一致（$K_a$ の閉性と $K_a \\subseteq K_a$） |\\n| ステップ 4（本文引用なし・ヘッダ依存） | `[L-0047]`(2) | $C_k(\\mathbb{P}, \\mathbb{R})$ は基本開近傍系 $\\{B(f; L, \\varepsilon) : L \\in \\mathcal{K}(\\mathbb{P}),\\ \\varepsilon > 0\\}$ を持つ $C_{\\mathcal{K}(\\mathbb{P})}(\\mathbb{P}, \\mathbb{R})$ と位相一致 | (c') $B(f; q(K_a), \\delta_0)$ が $Z$ で開 | 一致（本文での明示引用漏れ、軽微） |\\n| ステップ 1 | `[L-0323]` | 空でない可分完備距離空間 $(X, d)$ に対し非空閉集合族 $F_s \\subseteq X$ と連続全射 $q : \\mathbb{P} \\to X$（(a)(b)(c) 成立） | $(K, d|_K)$ に適用し $\\{F_s \\subseteq K\\}$, $q : \\mathbb{P} \\to K$, および (0) 全体を得る | 一致（$K$ が閉ゆえ $F_s$ は $\\mathbb{P}$ でも閉） |\\n| ステップ 7 | `[L-0267]` | 条件 (∗) を満たす $A \\subseteq \\mathbb{N}^{<\\mathbb{N}}$ に対し有限 $F \\subseteq A$ で全 $b \\in \\mathbb{B}$ に $T_b \\cap A \\neq \\emptyset \\implies T_b \\cap F \\neq \\emptyset$ | $A := \\mathrm{Bad}^{(0)}(f)$ に適用し有限 $S_0 \\subseteq \\mathrm{Bad}^{(0)}(f)$ を取得 | 一致（$\\mathbb{N}, \\mathbb{B}, T_b, \\subseteq$ 完全一致） |\\n| ステップ 4 | `[C-R38-07]`(A3) | 全 $f, g \\in Z, x \\in \\mathbb{P}$ で $|u_g(x) - u_f(x)| \\le |g(x) - f(x)|$ | $q(K_a)$ 上で $|g - f| < \\delta_0 \\implies |u_g - u_f| < \\delta_0$ | 一致（前提として仮定） |\\n| ステップ 2, 4, 5, 6, 7 | `[C-R38-07]`(A4) | $x \\mapsto u_f(x)$ 連続（$\\mathbb{P}$ 上）、$f \\mapsto u_f(x)$ 連続（$Z$ 上）、非空コンパクト $M$ で $f \\mapsto \\max_M u_f$ 連続（$Z$ 上） | 非コンパクト・コンパクト型の $L^{(0), k}_s, N^{(0), k}_s$ の開性、$u_f \\circ q$ の連続性、(b') および $V^{(0)}_s$ の開性、ステップ 5・6 の $u_f$ 連続性 | 一致（前提として仮定） |\\n| ステップ 3 | `[C-R38-07]`(A5) | 全 $x \\in \\mathbb{P}$ で $u_p(x) = v_p(x) = 0$ | $u_p \\equiv 0 < \\theta^{(0)}_0$ から $p \\in W^{(0)}_a$ | 一致（前提として仮定） |\\n\\n### 端点チェック\\n- 1 点集合 $K = \\{x_0\\}$: 全 $F_s = \\{x_0\\}$ はコンパクト、$D^{(0)}_s = \\{x_0\\}$、重複可の全射 $\\mathbb{N} \\to D^{(0)}_s$ 存在。$|f(x_0)| = \\eta^{(0)}_0$ では $\\mathrm{Bad}^{(0)}(f) = \\{\\langle\\rangle\\}$、$V^{(0)}_{\\langle\\rangle} = \\{g : |g(x_0)| > \\theta^{(0)}_0\\}$ が $W^{(0)}_a = \\{g : |g(x_0)| < \\theta^{(0)}_0\\}$ と非交。$|f(x_0)| = \\theta^{(0)}_0$ では $\\langle\\rangle \\notin \\mathrm{Bad}^{(0)}(f)$, $\\bar\\kappa^{(0)}_f(x|_1) = 1$, $u_f(x_0) = \\theta^{(0)}_0 < \\theta^{(0)}_1$ で (D1)(D2) が $m=1$ で成立。\\n- $t_i = \\langle\\rangle$（ステップ 4）: $H = \\{\\langle\\rangle\\} \\subseteq T_a$、$m = |t_i| = 0$ で $x|_0 = \\langle\\rangle \\in H$、(W0-1)(W0-2) とも成立。\\n- $s = \\langle\\rangle \\in \\mathrm{Bad}^{(0)}(f)$（ステップ 7）: 空交わりは $Z$ となり $V^{(0)}_{\\langle\\rangle} = \\{g : u_g(z^{(0)}_{\\langle\\rangle}) > \\theta^{(0)}_0\\}$ で $\\kappa^{(0)}_g(\\langle\\rangle) = 0$ ゆえ $V^{(0)}_{\\langle\\rangle} \\cap W^{(0)}_a = \\emptyset$。\\n- $\\mathcal{A} = \\emptyset$ または $S_0 = \\emptyset$（ステップ 7）: $V_0 = Z$ で空に成立（$\\mathcal{A} \\neq \\emptyset$ なら `[L-0267]` より $S_0 \\neq \\emptyset$）。\\n- 孤立点を持つ $K$ および非コンパクト $F_s$ が続く枝: いずれもステップ 5（$m \\ge m_0$ で $F_{x|_m}$ 上 $u_f > \\lambda_0$）・ステップ 6 ともに破綻しない。"
+}

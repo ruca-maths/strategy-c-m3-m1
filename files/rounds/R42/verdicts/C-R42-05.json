@@ -1,0 +1,74 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張の (1)・(2) と、証明のステップ 1〜9（(1) の証明）およびステップ 10（(2) の証明）は完全に一致している。仮定の追加・量化子の入れ替え・定数の変更はない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "m_x ≥ n_x かつ全 y ∈ [x|_{m_x}] で |f(y)| < θ_{κ̄_f(x|_{n_x})} となる m_x の選び方、およびコンパクト性適用時に {[x|_{m_x}] : x ∈ K} が K の開被覆であること（x ∈ [x|_{m_x}] かつ [x|_{m_x}] は開集合）が 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "f の連続性と [C-R42-01](a) の開基性よりある s ∈ {0,1}^{<ℕ} で x ∈ [s] ⊆ {y ∈ 2^ω : |f(y)| < θ_{κ̄_f(x|_{n_x})}} となり、m_x := max(n_x, |s|) とおけば x|_{m_x} ⊇ s ゆえ [x|_{m_x}] ⊆ [s] であり、全 y ∈ [x|_{m_x}] で |f(y)| < θ_{κ̄_f(x|_{n_x})} ≤ θ_{κ̄_f(x|_{m_x})}（[C-R42-01](e)(f)(F4)）。また各 [x|_{m_x}] は x を含む開集合（[C-R42-01](a)）ゆえ K の非空コンパクト性より有限個の x_1, …, x_p ∈ K（p ≥ 1）が存在し t_i := x_i|_{m_{x_i}} ∈ T_K で K ⊆ ⋃_{i=1}^p [t_i]。"
+    },
+    {
+      "location": "ステップ 4",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "H が非空・有限かつ始切片で閉じる理由と、二択 (α)/(β) の排他性の理由が書かれていない。また最小の i について |f(y_{n_s}^s)| ∉ (1/2, η_{j_s}] から |f(y_{n_s}^s)| ≤ 1/2 ∨ |f(y_{n_s}^s)| > η_{j_s} となる点の明記と、最小性から全 i < n_s で 1/2 < |f(y_i^s)| ≤ η_{j_s} が従う旨を添えると完全になる。",
+      "counterexample": null,
+      "suggested_fix": "H := {s ∈ {0,1}^{<ℕ} : ∃i ∈ {1,…,p}, s ⊆ t_i} は p ≥ 1 より t_1 ∈ H で非空、各 t_i の始切片が |t_i|+1 個ゆえ有限、始切片の推移性より始切片で閉じ、H ⊆ T_K（[C-R42-01](b)）。(α) なら i = n_s で |f(y_{n_s}^s)| ≤ 1/2 ゆえ (β) と排他的。(β) が偽なら |f(y_i^s)| ∉ (1/2, η_{j_s}] となる最小の i を n_s とおけば、最小性より全 i < n_s で 1/2 < |f(y_i^s)| ≤ η_{j_s}、かつ |f(y_{n_s}^s)| > η_{j_s} は f ∈ N_s^{j_s} を導き矛盾するため |f(y_{n_s}^s)| ≤ 1/2。"
+    },
+    {
+      "location": "ステップ 5（および仮定欄）",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "仮定欄では選択公理の使用箇所が「各 s ∈ H_β での点 p_s の選択」とだけ書かれているが、実際にはステップ 5 の U_s の選択（およびステップ 3 の n_x, m_x、ステップ 10 の V_s の選択）も同様に選択を使う。ただし H_β と F は有限集合であるため有限選択で足り、U_s も最小長のものをとれば一意化可能である。",
+      "counterexample": null,
+      "suggested_fix": "仮定欄に「選択公理（Classical.choice：ステップ 3 の n_x, m_x、ステップ 5 の p_s, U_s、ステップ 10 の V_s の選択；なお H_β, F は有限ゆえ該当箇所は有限選択で足りる）」と追記する。"
+    },
+    {
+      "location": "ステップ 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "|g(y)| ≤ (1 - η)|f(y)| ≤ |f(y)| は η ∈ (0, 1/2] より 0 < 1 - η < 1 を使う（明記なし）。また C(2^ω, ℝ) = Z_1 は位相空間としての台集合の同一視である。",
+      "counterexample": null,
+      "suggested_fix": "g := (1 - η) f · 1_{2^ω \\ U} ∈ C(2^ω, ℝ)（すなわち台集合として g ∈ Z_1；U が clopen ゆえ連続）と定める。0 < 1 - η < 1（ステップ 2）と 1_{2^ω \\ U}(y) ∈ {0, 1} より全 y ∈ 2^ω で |g(y)| ≤ (1 - η)|f(y)| ≤ |f(y)|。"
+    },
+    {
+      "location": "ステップ 8",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "基底ケースで ⟨⟩ ∈ H となる理由（H が非空かつ始切片で閉じる）、帰納ステップで s^⌢j ∈ H から帰納法の仮定が適用できる理由（H が始切片で閉じるので s ∈ H）、および κ_g(s) ≤ κ_g(s^⌢j) の根拠（κ_g の定義または [C-R42-01](f)(F4)）が明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "全 s ∈ H で κ_g(s) ≥ j_s = κ̄_f(s) が |s| の帰納法で成り立つ：H は非空かつ始切片で閉じるので ⟨⟩ ∈ H であり κ_g(⟨⟩) = 0 = κ̄_f(⟨⟩)。s^⌢j ∈ H とすると始切片閉包より s ∈ H ゆえ帰納法の仮定 κ_g(s) ≥ j_s が適用でき、s ∈ H_1 ならステップ 7 と [C-R42-01](f)(F3) より g ∈ L_s^{j_s} ⊆ L_s^{κ_g(s)} ゆえ κ_g(s^⌢j) = κ_g(s) + 1 ≥ j_s + 1 = κ̄_f(s^⌢j)；s ∉ H_1（f ∈ N_s^{j_s}）なら [C-R42-01](f)(F4) より κ̄_f(s^⌢j) = j_s ≤ κ_g(s) ≤ κ_g(s^⌢j)。"
+    },
+    {
+      "location": "ステップ 9",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(W1) の s ∈ T_K \\ H の場合で、z_s ∈ [s] である点、および [s] ∩ [t_i] ≠ ∅ と s ∉ H から |t_i| < |s|・t_i ⊊ s・[s] ⊆ [t_i] を導く手順（|s| ≤ |t_i| なら s ⊆ t_i となり s ∈ H に矛盾）が少し省略されている。また (W2) で x ∈ [t_i] ⟹ x|_{|t_i|} = t_i ∈ H および θ の単調増加（[C-R42-01](e)）の明示があると完全になる。",
+      "counterexample": null,
+      "suggested_fix": "s ∈ T_K \\ H なら [C-R42-01](b) で x ∈ [s] ∩ K、ステップ 3 で x ∈ [t_i] ゆえ [s] ∩ [t_i] ≠ ∅。|s| ≤ |t_i| なら [C-R42-01](a) より s ⊆ t_i となり s ∈ H に矛盾するため |t_i| < |s|、よって同 (a) より t_i ⊊ s かつ [s] ⊆ [t_i] であり z_s = s^⌢0^ω ∈ [s] ⊆ [t_i]。また (W2) は x ∈ [t_i] より x|_{|t_i|} = t_i ∈ H なので n := |t_i| でステップ 3・6・8 と [C-R42-01](e) より |g(x)| ≤ |f(x)| < θ_{κ̄_f(t_i)} ≤ θ_{κ_g(x|_n)}。"
+    },
+    {
+      "location": "ステップ 10",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "証明中で τ_{Z_1} が未定義のまま使われている（主張・仮定文にはなく証明文のみ）。また順方向の包含の根拠（閉包の単調性）、A = {W_K : K ∈ I'} より ⋃ A = ⋃_{K ∈ I'} W_K となる根拠、および V が有限交差（F = ∅ のときは Z_1）ゆえ f の開近傍である根拠を 1 行添えるとよい。",
+      "counterexample": null,
+      "suggested_fix": "[C-R42-02](2) より W の各元は Z_1 の開集合である。任意の A ⊆ W に対し、各 W ∈ A で W ⊆ ⋃ A ゆえ閉包の単調性から ⋃_{W ∈ A} cl_{Z_1}(W) ⊆ cl_{Z_1}(⋃ A)。逆向きに f ∈ Z_1 \\ ⋃_{W ∈ A} cl_{Z_1}(W) とし I' := {K ∈ I_ctbl(2^ω) : W_K ∈ A} とおくと A = {W_K : K ∈ I'} ゆえ ⋃ A = ⋃_{K ∈ I'} W_K。…… V := ⋂_{s ∈ F} V_s（F = ∅ なら Z_1）とおくと有限交差（空のときは Z_1）かつ各 s ∈ F で f ∈ V_s ゆえ V は f の開近傍。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [
+    "C-R42-01",
+    "C-R42-02",
+    "C-R42-03",
+    "C-R42-04"
+  ],
+  "most_suspicious_step": "ステップ 4〜7 の H_β による p_s ∈ D_s \\ M の選択と指示関数 1_{2^ω \\ U} による切断：異なる s, s' ∈ H_β や s ∈ H_1 \\ H_β に対する点 y_i^s が U に入って g(y_i^s) = 0 になっても壊れないかを重点検証したが、L_s^{j_s} の条件は上限のみ（< 1/2, < η_{j_s}）かつ η_{j_s} ≥ 3/2 > 0 なので 0 への切断は常に有利な方向に働き、破綻しないことを確認した。",
+  "details": "verdict は規則 3 による（同じラウンドの候補 C-R42-01〜04 を前提とするため「前提つき合格」）。\n\n### 主張の照合\n- `[C-R42-01]` の記号・全単射番号づけ $y_i^s : \\mathbb{N} \\to D_s$ の固定、`[C-R42-02]` の $W_K$、および主張文中で定義された $\\mathrm{Bad}(f)$ のもとで、(1) $T_K \\cap \\mathrm{Bad}(f) = \\emptyset \\implies f \\in \\operatorname{cl}_{Z_1}(W_K)$ と (2) $\\mathcal{W}$ が単一の CP 開族であること、の両方が変更なく証明されている。\n- 主張文および仮定文に字義どおり成り立たない部分や未定義記号はない（`τ_{Z_1}` は証明ステップ 10 内のみ）。\n\n### 仮定・依存を外すと壊れる段\n- 仮定「全単射番号づけ $y_i^s : \\mathbb{N} \\to D_s$ の固定」：$L_s^k, N_s^k, \\kappa_f, \\bar{\\kappa}_f, W_K, \\mathrm{Bad}(f)$ の定義が成立せず、主張およびステップ 1〜10 全体が壊れる。とくに全単射性はステップ 5 の $y_{n_s}^s = p_s$ の一意性で直接使用。\n- 仮定「選択公理（Classical.choice）」：ステップ 5 の $p_s \\in D_s \\setminus M$（および $U_s$）の選択が壊れる（ステップ 3 の $n_x, m_x$、ステップ 10 の $V_s$ も同様）。なお $H_\\beta$ と $F$ は有限なので、厳密には有限選択（ZF）で足りる。\n- 依存 `C-R42-01`：(a) はステップ 3（開基性・$[t_i]$ の開性）、ステップ 5（Hausdorff 性・clopen 開基）、ステップ 9（比較可能性と包含）が壊れる。(b) はステップ 2（$M \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$）、ステップ 4（$H \\subseteq T_K$）、ステップ 9（$s \\in T_K \\implies [s] \\cap K \\neq \\emptyset$）が壊れる。(c) は番号づけの存在およびステップ 5（$D_s \\setminus M \\neq \\emptyset$）が壊れる。(e) はステップ 3・7・9（$\\theta_k \\ge 1 > 0$, $\\eta_k > 0$, $\\theta_k$ の単調増加）が壊れる。(f) は定義全体およびステップ 3・8・9（(F3), (F4)）が壊れる。（(d) は未使用。）\n- 依存 `C-R42-02`：$W_K$ の定義、ステップ 1（$W_\\emptyset = Z_1$）、ステップ 9（(W1)(W2)）、ステップ 10（`[C-R42-02]`(2) による開性）が壊れる。（(1) は未使用。）\n- 依存 `C-R42-03`：ステップ 10 の $V_s$ の構成と $V_s \\cap W_K = \\emptyset$ が壊れる。\n- 依存 `C-R42-04`：ステップ 3（(D1) による $n_x$）およびステップ 10（(D3) による有限 $F \\subseteq \\mathrm{Bad}(f)$）が壊れる。（(D2) は未使用。）\n\n### 端ケース検査\n- $K = \\emptyset$：ステップ 1 で $T_\\emptyset = \\emptyset$ より (W1)(W2) が空虚に真で $W_\\emptyset = Z_1$、$f \\in \\operatorname{cl}_{Z_1}(W_\\emptyset)$。成立。\n- $M_0 = \\emptyset$：$K \\neq \\emptyset$ ゆえ $M = \\Gamma(K)$ は非空コンパクト。ステップ 6 の $|g(y) - f(y)| < \\varepsilon$ は全 $y \\in \\emptyset$ で空虚に真。成立。\n- $S_M = 0$：$S_M + 1 = 1 > 0$（ゼロ除算なし）、$\\eta = \\min(1/2, \\varepsilon/2) > 0$、$\\eta |f(y)| = 0 < \\varepsilon$。成立。\n- $K = \\{x\\}$（1 点 / 孤立点）：$p = 1, t_1 = x|_{m_x}, H = \\{x|_0, \\dots, x|_{m_x}\\}$。ステップ 3〜9 はそのまま成立。\n- $H_1 = \\emptyset$：$H_\\beta = \\emptyset, U = \\emptyset$（clopen、$U \\cap M = \\emptyset$）、ステップ 7 は空虚に真、ステップ 8 は全 $s \\in H$ で $s \\notin H_1$ ケースとなり成立。\n- $H_\\beta = \\emptyset$：$U = \\emptyset$（空和は clopen）、$U \\cap M = \\emptyset$、ステップ 6 で $g = (1-\\eta)f$、ステップ 7 は全 $s \\in H_1$ で $(\\alpha)$ ケースとなり成立。\n- $n_s = 0$（ステップ 7）：$\\forall i < 0$ は空虚に真、$i = 0$ で $|g(y_0^s)| \\le (1-\\eta)/2 < 1/2$ または $0 < 1/2$。成立。\n- $s \\in T_K$ で $|f(z_s)| = \\theta_{j_s}$（等号境界）：$\\eta > 0$ かつ $\\theta_{j_s} \\ge 1 > 0$ ゆえ $|g(z_s)| \\le (1-\\eta)\\theta_{j_s} < \\theta_{j_s} \\le \\theta_{\\kappa_g(s)}$（狭義不等号になる）。成立。\n- $\\mathcal{A} = \\emptyset$：$I' = \\emptyset$、$\\bigcup \\mathcal{A} = \\emptyset$、$F = \\emptyset$ でも $V = Z_1$ で $V \\cap \\emptyset = \\emptyset$、$f \\notin \\operatorname{cl}_{Z_1}(\\emptyset)$。成立。\n- $W_\\emptyset = Z_1 \\in \\mathcal{A}$：$\\bigcup_{W \\in \\mathcal{A}} \\operatorname{cl}_{Z_1}(W) = Z_1$ より $Z_1 \\setminus \\bigcup_{W \\in \\mathcal{A}} \\operatorname{cl}_{Z_1}(W) = \\emptyset$ で逆向き包含は空虚に真。成立。\n- $F = \\emptyset$（ステップ 10）：全 $K \\in \\mathcal{I}'$ で $T_K \\cap F \\neq \\emptyset$ から $\\mathcal{I}' = \\emptyset$ となり、$V = Z_1$ で $V \\cap \\bigcup \\mathcal{A} = \\emptyset$。成立。\n- 異なる $K, K'$ で $W_K = W_{K'}$：$\\mathcal{I}' := \\{K : W_K \\in \\mathcal{A}\\}$ により両方が $\\mathcal{I}'$ に入り、$\\mathcal{A} = \\{W_K : K \\in \\mathcal{I}'\\}$ が保たれる。成立。\n- 量化子の順序：(2) の $F$ は $f$ のみに依存し $K$ に依存せず、各 $s \\in F$ の $V_s$ は $f, s$ のみに依存し $K$ に依存しない（`[C-R42-03]`）。$V = \\bigcap_{s \\in F} V_s$ も $K$ に依存しない。成立。\n\n### 引用突き合わせ表\n| 場所 | 引用 | 使用する形 | 主張の文に含まれるか |\n|---|---|---|---|\n| ステップ 2 | `[C-R42-01]`(b) | $K \\subseteq \\Gamma(K) \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega)$、有限合併閉包 | はい |\n| ステップ 3 | `[C-R42-04]`(D1) | 全 $n$ で $x|_n \\notin \\mathrm{Bad}(f) \\implies \\exists n_x, |f(x)| < \\theta_{\\bar{\\kappa}_f(x|_{n_x})}$ | はい |\n| ステップ 3 | `[C-R42-01]`(a) | $\\{[s]\\}$ が開基、各 $[s]$ が開集合 | はい |\n| ステップ 3 | `[C-R42-01]`(e) | $\\theta_k$ の単調増加 | はい（狭義単調増加） |\n| ステップ 3 | `[C-R42-01]`(f)(F4) | $s \\subseteq t \\implies \\bar{\\kappa}_f(s) \\le \\bar{\\kappa}_f(t)$ | はい |\n| ステップ 4 | `[C-R42-01]`(b) | $T_K$ は始切片で閉じる | はい |\n| ステップ 5 | `[C-R42-01]`(c) | $M \\in \\mathcal{I}_{\\mathrm{ctbl}}(2^\\omega) \\implies D_s \\setminus M \\neq \\emptyset$ | はい |\n| ステップ 5 | `[C-R42-01]`(a) | $2^\\omega$ は Hausdorff、clopen 基本円筒の開基 | はい |\n| ステップ 7 | `[C-R42-01]`(e) | $\\eta_{j_s} > 0$ | はい（$\\eta_k \\ge 3/2$ より） |\n| ステップ 8 | `[C-R42-01]`(f)(F3) | $k \\le k' \\implies L_s^k \\subseteq L_s^{k'}$ | はい |\n| ステップ 9 | `[C-R42-01]`(e) | $\\theta_{j_s} \\ge 1 > 0$、$\\theta_k$ 単調増加 | はい |\n| ステップ 9 | `[C-R42-01]`(b) | $s \\in T_K \\implies [s] \\cap K \\neq \\emptyset$ | はい |\n| ステップ 9 | `[C-R42-01]`(a) | $[s] \\cap [t_i] \\neq \\emptyset \\implies$ 始切片比較・包含 | はい |\n| ステップ 9 | `[C-R42-01]`(f)(F4) | $t_i \\subseteq s \\implies \\kappa_g(t_i) \\le \\kappa_g(s)$ | はい |\n| ステップ 10 | `[C-R42-02]`(2) | $W_K$ は $Z_1$ の開集合 | はい |\n| ステップ 10 | `[C-R42-04]`(D3) | 有限 $F \\subseteq \\mathrm{Bad}(f)$、$T_K \\cap \\mathrm{Bad}(f) \\neq \\emptyset \\implies T_K \\cap F \\neq \\emptyset$ | はい |\n| ステップ 10 | `[C-R42-03]` | $f \\in V_s$ 開集合、$s \\in T_K \\implies V_s \\cap W_K = \\emptyset$（$K$ 非依存） | はい |\n"
+}

@@ -1,0 +1,94 @@
+{
+ "status": "ok",
+ "decl": "Proj.L0022",
+ "stmt": "Proj.L0022.Stmt",
+ "stmt_file": "import Proj.Defs\nimport Proj.Statements.L0023\nimport Proj.Statements.L0074\nimport Proj.Statements.L0336\n\n/-!\n# Statement of Lemma `L-0022` (σ-Discrete `M₃` Spaces with CP Neighborhood Bases are `M₁`)\n\nThis file states `Proj.L0022.Stmt`, corresponding to ledger lemma `L-0022`.\n\nFor an M₃ space `(X, τ)` (`X : Type`, per G0 decision; `X = ∅` allowed):\n- a subset `S : Set X` is *σ-discrete* if `Proj.Aux.L0336.IsSigmaDiscrete S`, i.e. it is a\n  countable union of sets that are discrete in the subspace topology;\n- a subset `S : Set X` is *σ-closed-discrete* if `Proj.Aux.L0022.IsSigmaClosedDiscrete S`,\n  i.e. it is a countable union of closed subsets of `X` that are discrete in the subspace\n  topology;\n- `Proj.Aux.L0022.isolatedPoints X` is the set `I = {x | {x} is open}`;\n- a *CP open neighborhood base* at `p : X` is `Proj.Aux.L0074.IsCPOpenNbhdBase p 𝒰`;\n- a *discrete closed family* is `Proj.Aux.L0023.IsDiscreteClosedFamily`.\n\nThe lemma states:\n1. `X` is σ-closed-discrete if and only if `X` is σ-discrete; moreover a set `F : Set X` is\n   closed and discrete in the subspace topology if and only if `{{y} | y ∈ F}` is a discrete\n   closed family.\n2. `I` is σ-closed-discrete.\n3. If every point of `X` has a CP open neighborhood base (in particular, if `X` is\n   first-countable), and `X` or `X \\ I` is σ-discrete, then `X` is an M₁ space.\n-/\n\nnamespace Proj\n\nnamespace Aux.L0022\n\n/-- A subset `S : Set X` is *σ-closed-discrete* if `S = ⋃ k : ℕ, F k` for some sequence of\nclosed subsets `F k` of `X`, each discrete in the subspace topology (`F k = ∅` allowed). -/\ndef IsSigmaClosedDiscrete {X : Type*} [TopologicalSpace X] (S : Set X) : Prop :=\n  ∃ F : ℕ → Set X, (∀ k : ℕ, IsClosed (F k) ∧ DiscreteTopology ↥(F k)) ∧ S = ⋃ k : ℕ, F k\n\n/-- The set `I = {x : X | {x} is open}` of isolated points of `X`. -/\ndef isolatedPoints (X : Type*) [TopologicalSpace X] : Set X :=\n  {x : X | IsOpen ({x} : Set X)}\n\nend Aux.L0022\n\n/-- Ledger `L-0022`: for every M₃ space `X : Type`,\n(1) `X` is a countable union of closed discrete subsets iff it is a countable union of\ndiscrete subspaces, where a subset `F` is closed and discrete iff `{{y} | y ∈ F}` is a\ndiscrete closed family;\n(2) the set of isolated points of `X` is σ-closed-discrete;\n(3) if every point of `X` has a CP open neighborhood base, or `X` is first-countable (which\nimplies the former), and if `X` or the set of non-isolated points of `X` is σ-discrete, then\n`X` is an M₁ space. -/\nabbrev L0022.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    -- (1)\n    ((Aux.L0022.IsSigmaClosedDiscrete (Set.univ : Set X) ↔\n        Aux.L0336.IsSigmaDiscrete (Set.univ : Set X)) ∧\n      (∀ F : Set X, (IsClosed F ∧ DiscreteTopology ↥F) ↔\n        Aux.L0023.IsDiscreteClosedFamily {A : Set X | ∃ y ∈ F, A = {y}})) ∧\n    -- (2)\n    Aux.L0022.IsSigmaClosedDiscrete (Aux.L0022.isolatedPoints X) ∧\n    -- (3)\n    ((FirstCountableTopology X →\n        ∀ p : X, ∃ 𝒰 : Set (Set X), Aux.L0074.IsCPOpenNbhdBase p 𝒰) ∧\n      (((∀ p : X, ∃ 𝒰 : Set (Set X), Aux.L0074.IsCPOpenNbhdBase p 𝒰) ∨\n          FirstCountableTopology X) →\n        (Aux.L0336.IsSigmaDiscrete (Set.univ : Set X) ∨\n          Aux.L0336.IsSigmaDiscrete (Aux.L0022.isolatedPoints X)ᶜ) →\n        IsM1 X))\n\n/-- Nonvacuity witness: the nonempty discrete space `Bool` is M₃ and satisfies every\nhypothesis of part (3) of `L0022.Stmt` (both alternatives in each disjunction). -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X),\n    Nonempty X ∧\n    IsM3 X ∧\n    (∀ p : X, ∃ 𝒰 : Set (Set X), Aux.L0074.IsCPOpenNbhdBase p 𝒰) ∧\n    FirstCountableTopology X ∧\n    Aux.L0336.IsSigmaDiscrete (Set.univ : Set X) ∧\n    Aux.L0336.IsSigmaDiscrete (Aux.L0022.isolatedPoints X)ᶜ := by\n  let : TopologicalSpace Bool := ⊥\n  have : DiscreteTopology Bool := ⟨rfl⟩\n  have hcl : ∀ s : Set Bool, IsClosed s := fun s => isClosed_discrete s\n  have hcp : ∀ 𝒜 : Set (Set Bool), IsClosurePreserving 𝒜 := by\n    intro 𝒜 𝒜' _\n    simp only [IsClosed.closure_eq (hcl _), Set.sUnion_eq_biUnion]\n  refine ⟨Bool, inferInstance, ⟨true⟩, ?_, ?_, inferInstance,\n    ⟨fun _ => Set.univ, fun _ => inferInstance, (Set.iUnion_const _).symm⟩,\n    ⟨fun _ => (Aux.L0022.isolatedPoints Bool)ᶜ, fun _ => inferInstance,\n      (Set.iUnion_const _).symm⟩⟩\n  · refine ⟨inferInstance, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩\n    intro U hU\n    exact ⟨fun _ => hU, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · intro p\n    refine ⟨{{p}}, ?_, hcp _, ?_, ?_⟩\n    · rintro U rfl; exact isOpen_discrete _\n    · rintro U rfl; exact Set.mem_singleton p\n    · intro O _ hp\n      exact ⟨{p}, rfl, Set.singleton_subset_iff.mpr hp⟩\n\nend Proj\n",
+ "proof_file": "import Proj.Statements.L0022\nimport Proj.Lemmas.L0002\nimport Proj.Lemmas.L0003\nimport Proj.Lemmas.L0013\n\n/-!\n# Proof of Lemma `L-0022` (σ-Discrete `M₃` Spaces with CP Neighborhood Bases are `M₁`)\n\nFormalizes ledger lemma `L-0022` (depends on: `Proj.L0002`, `Proj.L0003`, `Proj.L0013`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0022` (depends on: `Proj.L0002`, `Proj.L0003`, `Proj.L0013`). -/\ntheorem L0022 : L0022.Stmt := by\n  sorry\n\nend Proj\n",
+ "aux_defs": [
+  "Proj.Aux.L0022.IsSigmaClosedDiscrete",
+  "Proj.Aux.L0022.isolatedPoints"
+ ],
+ "correspondence": [
+  {
+   "informal": "任意の M_3 空間 (X, τ)",
+   "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → …"
+  },
+  {
+   "informal": "(1) X が閉離散部分集合の可算和",
+   "lean": "Aux.L0022.IsSigmaClosedDiscrete (Set.univ : Set X)"
+  },
+  {
+   "informal": "(1) X が離散部分空間の可算和(σ-離散)",
+   "lean": "Aux.L0336.IsSigmaDiscrete (Set.univ : Set X)(既存の定義を再利用)"
+  },
+  {
+   "informal": "(1) 両者は同値",
+   "lean": "上の2つの ↔"
+  },
+  {
+   "informal": "(1) 同値に各 {{y} : y ∈ F_k} が離散閉集合族",
+   "lean": "∀ F : Set X, (IsClosed F ∧ DiscreteTopology ↥F) ↔ Aux.L0023.IsDiscreteClosedFamily {A | ∃ y ∈ F, A = {y}}(各 F ごとの同値。分解についての同値はここから従う)"
+  },
+  {
+   "informal": "I = {x : {x} ∈ τ}",
+   "lean": "Aux.L0022.isolatedPoints X"
+  },
+  {
+   "informal": "(2) I は σ-閉離散",
+   "lean": "Aux.L0022.IsSigmaClosedDiscrete (Aux.L0022.isolatedPoints X)"
+  },
+  {
+   "informal": "(3) すべての点が閉包保存な開近傍基を持つ",
+   "lean": "∀ p : X, ∃ 𝒰, Aux.L0074.IsCPOpenNbhdBase p 𝒰"
+  },
+  {
+   "informal": "(3) 特に第一可算のとき(証明の3に従い、第一可算なら仮定が満たされるという意味に読む)",
+   "lean": "FirstCountableTopology X → ∀ p, ∃ 𝒰, IsCPOpenNbhdBase p 𝒰、および結論の仮定の選言 … ∨ FirstCountableTopology X"
+  },
+  {
+   "informal": "(3) X(あるいは X∖I)が σ-離散",
+   "lean": "IsSigmaDiscrete Set.univ ∨ IsSigmaDiscrete (isolatedPoints X)ᶜ"
+  },
+  {
+   "informal": "(3) (X, τ) は M_1 空間",
+   "lean": "IsM1 X"
+  }
+ ],
+ "pitfalls": [
+  {
+   "item": "自然数の減算・ゼロ除算・Finset.range・型強制(数値)・無限大・極限",
+   "result": "該当なし"
+  },
+  {
+   "item": "量化子の順序",
+   "result": "確認済み: 近傍基 𝒰 は点 p ごとに存在する。分解の列は X(または S)ごとに存在する"
+  },
+  {
+   "item": "暗黙の型クラス仮定",
+   "result": "確認済み: TopologicalSpace X だけ。T1 などは IsM3 に含まれ、第一可算性は仮定として明示した"
+  },
+  {
+   "item": "可算和の添字",
+   "result": "対処済み: ℕ 列で表す。空集合は閉かつ離散なので、有限和や空の和も含まれる。X = ∅ も許す"
+  },
+  {
+   "item": "離散の意味",
+   "result": "対処済み: 部分空間としての離散は DiscreteTopology ↥F、離散閉集合族は L0023 の定義で、区別した"
+  },
+  {
+   "item": "閉の意味",
+   "result": "確認済み: F k は X の中で閉。I の σ-閉離散も X の中での閉集合による"
+  },
+  {
+   "item": "特に第一可算 の読み方",
+   "result": "対処済み: 結論として第一可算を主張する読みは採らず、証明の3のとおり、仮定の特別な場合として書いた"
+  },
+  {
+   "item": "空の単元族",
+   "result": "確認済み: F = ∅ のとき族は ∅ で、両辺とも成り立つ"
+  }
+ ],
+ "nonvacuity": "示した: 離散空間 Bool が IsM3 と (3) の全ての仮定(選言の両方の枝)を満たす example を主張のファイルに置いた",
+ "compile": "ok",
+ "return_reason": null
+}

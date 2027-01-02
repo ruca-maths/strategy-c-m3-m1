@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0280",
+  "stmt": "Proj.L0280.Stmt",
+  "stmt_file": "import Proj.Statements.L0188\n\n/-!\n# Statement of Lemma `L-0280`\n\nThis file states `Proj.L0280.Stmt`, corresponding to ledger lemma `L-0280`.\n\nLet `(X, τ)` (with `X : Type`, per G0 decision) be an `M₃` space and `p : X`.\nLet `𝒞 = ⋃ n, 𝒞seq n` where each `𝒞seq n` is a single closure-preserving family\nof open sets (empty families are allowed), and suppose that for every open `O`\ncontaining `p` there is `C ∈ 𝒞` with `p ∈ C ⊆ O`. Then `p ∈ C_CP(X)`, i.e. `p`\nhas a single closure-preserving open neighborhood base.\n\nIt is not assumed that every member of `𝒞` contains `p`.\n\n`C_CP` is `Proj.Aux.L0188.CCP`, borrowed from the frozen statement file of\n`L-0188`.\n-/\n\nnamespace Proj\n\nopen Aux.L0188 in\n/-- Ledger `L-0280`: in an `M₃` space, if a point `p` has a σ-closure-preserving\nopen \"local network with `p` inside\" (`𝒞 = ⋃ n, 𝒞seq n`, each `𝒞seq n` a\nclosure-preserving family of open sets, and every open `O ∋ p` admits `C ∈ 𝒞`\nwith `p ∈ C ⊆ O`), then `p ∈ C_CP(X)` (`Proj.Aux.L0188.CCP`). -/\nabbrev L0280.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ (p : X) (𝒞seq : ℕ → Set (Set X)),\n      (∀ n : ℕ, ∀ C ∈ 𝒞seq n, IsOpen C) →\n      (∀ n : ℕ, IsClosurePreserving (𝒞seq n)) →\n      (∀ O : Set X, IsOpen O → p ∈ O → ∃ C ∈ ⋃ n : ℕ, 𝒞seq n, p ∈ C ∧ C ⊆ O) →\n      p ∈ CCP X\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` with\n`𝒞seq n = {Set.univ}` and `p = ()` satisfies all hypotheses of `L0280.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (p : X) (𝒞seq : ℕ → Set (Set X)),\n    IsM3 X ∧ (∀ n, (𝒞seq n).Nonempty) ∧ (∀ n, ∀ C ∈ 𝒞seq n, IsOpen C) ∧\n      (∀ n, IsClosurePreserving (𝒞seq n)) ∧\n      (∀ O : Set X, IsOpen O → p ∈ O → ∃ C ∈ ⋃ n, 𝒞seq n, p ∈ C ∧ C ⊆ O) := by\n  let : TopologicalSpace Unit := ⊥\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, (), fun _ => {Set.univ},\n    ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩,\n    fun _ => Set.singleton_nonempty _, fun _ _ _ => isOpen_discrete _, ?_, ?_⟩\n  · intro U _\n    exact ⟨fun _ => isOpen_discrete _, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · intro _ 𝒜' _\n    simp only [(hcl _).closure_eq, Set.sUnion_eq_biUnion]\n  · intro O _ hp\n    exact ⟨Set.univ, Set.mem_iUnion.mpr ⟨0, rfl⟩, trivial, fun _ _ => hp⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0280\n\n/-!\n# Proof of Lemma `L-0280`\n\nInformal proof: `ledger/proofs/L-0280.md`. To keep the kernel replay within\nmemory, this file must not import other `Proj.Lemmas.*` files. Ledger\ndependencies are to be inlined here as `private` lemmas:\n- `L-0007` (`Proj.L0007`, the operator `G`);\n- `L-0279` (`Proj.L0279`, cutting a closure-preserving family by an open `E`);\n- `L-0188` is a definition only (`Proj.Aux.L0188.CCP`, imported through the\n  statement file).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0280`. Dependencies: `Proj.L0007`, `Proj.L0279` (to be inlined as\n`private` lemmas), and the definition `Proj.Aux.L0188.CCP`. -/\ntheorem L0280 : L0280.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "(X,τ) は M_3 空間（X : Type は G0 決定）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X"
+    },
+    {
+      "informal": "p ∈ X",
+      "lean": "∀ (p : X)"
+    },
+    {
+      "informal": "C = ⋃_{n∈N} C_n",
+      "lean": "𝒞seq : ℕ → Set (Set X) と、和 ⋃ n : ℕ, 𝒞seq n（空族を許す）"
+    },
+    {
+      "informal": "C ⊆ τ（各 C_n は開集合からなる）",
+      "lean": "∀ n : ℕ, ∀ C ∈ 𝒞seq n, IsOpen C"
+    },
+    {
+      "informal": "各 C_n は単一の CP 族",
+      "lean": "∀ n : ℕ, IsClosurePreserving (𝒞seq n)"
+    },
+    {
+      "informal": "p ∈ O ∈ τ ならば、ある C ∈ C で p ∈ C ⊆ O",
+      "lean": "∀ O : Set X, IsOpen O → p ∈ O → ∃ C ∈ ⋃ n : ℕ, 𝒞seq n, p ∈ C ∧ C ⊆ O"
+    },
+    {
+      "informal": "C の元が全て p を含むことは仮定しない",
+      "lean": "そのような仮定は置いていない"
+    },
+    {
+      "informal": "p ∈ C_CP(X)（開集合からなる単一の CP 開近傍基を持つ）",
+      "lean": "p ∈ Proj.Aux.L0188.CCP X（凍結済み Proj.Statements.L0188 の定義を import して使う。「すなわち」以下は CCP の定義の展開なので、別の結論にはしていない）"
+    },
+    {
+      "informal": "モジュール数の見積もり",
+      "lean": "Proj.* の import 閉包は Proj.Defs、Proj.Statements.L0188、Proj.Statements.L0280、Proj.Lemmas.L0280 の 4 モジュール（依頼の 3 より 1 つ多い。L0188 は定義と小さい example だけ）。証明ファイルの直接の import は Proj.Statements.L0280 のみで、Mathlib の追加 import は証明者が必要に応じて足す（L-0279 の証明は Mathlib.SetTheory.Cardinal.Order と Mathlib.Data.Nat.Pairing を使っている）"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "該当なし"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: p と 𝒞seq を固定した後に ∀ O, ∃ C の順。C は O に依存してよく、n は和の中に含まれる"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: T1 は IsM3 に含まれる。追加の型クラス仮定はない"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "該当なし（Set のみ）"
+    },
+    {
+      "item": "無限大の扱い・極限や漸近",
+      "result": "該当なし"
+    },
+    {
+      "item": "空族・空集合",
+      "result": "対処済み: 𝒞seq n = ∅ を許す。∅ ∈ 𝒞seq n も許すが、近傍基の条件の C は p を含む。X = ∅ のときは p が存在しないので自明"
+    }
+  ],
+  "nonvacuity": "示した",
+  "compile": "ok",
+  "return_reason": null
+}

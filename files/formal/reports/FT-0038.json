@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0038",
+  "round": "R26",
+  "lemma_id": "L-0267",
+  "provisional_id": "C-R21-05",
+  "decl": "Proj.L0267",
+  "stmt": "Proj.L0267.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0267.lean",
+  "proof_file": "lean/Proj/Lemmas/L0267.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0267.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R26 形式トラック。c20（1033）→ c03（1034）→ c04（1035、一致）→ 凍結 → c21（1036）→ check verified（1回目）。Lean の証明は非形式の証明と構成が違う（番号づけの代わりに『全ての n で u++[n] が良いなら u も良い』という補題を使う）。Proj の閉包は 2 モジュール。"
+}

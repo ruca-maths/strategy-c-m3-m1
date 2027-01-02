@@ -1,0 +1,27 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "Y と Z の宇宙レベル",
+      "intended": "位相空間 Y, Z（非形式の文面は宇宙レベル未指定だが、SPEC.md §10 A2 の G0 決定により本プロジェクトの対象空間は Type 0 に固定）",
+      "lean": "Y : Type, Z : Type（Type 0 に固定。一方、IsM3 と Aux.L0332.IsCountableNetwork の定義自体は Type* で宇宙多相）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0332.lean:50,57"
+    },
+    {
+      "element": "IsM3 の層化写像 S の定義域",
+      "intended": "開集合の集合上の写像 S : τ → τ^ω（SPEC.md §2.6）",
+      "lean": "全域関数 S : Set X → ℕ → Set X（ただし条件は IsOpen U, IsOpen V の場合にのみ課される）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Defs.lean:45-50"
+    }
+  ],
+  "suggested_fix": "修正不要（ただし将来 Type 1 以上の位相空間に L-0332 を適用する必要が生じた場合は、L0332.Stmt の Y : Type と Z : Type を宇宙多相な Y : Type*, Z : Type* に一般化する）。",
+  "human_attention": [
+    "L0332.Stmt は Y と Z を Type（Type 0）に固定している。これは SPEC.md §10 A2（G0 決定）および Proj.MainStatement と整合しているため「一致」としたが、非形式の主張を宇宙レベルを問わない一般命題として読む場合は Type* 版より弱い点に留意されたい。",
+    "T1Space と TopologicalSpace.SeparableSpace、および Set.Countable は Mathlib 標準定義に依存している（Proj.L0332.Stmt ファイル内の Unit に関する非空虚例から SeparableSpace が ∃ s, s.Countable ∧ Dense s であることが確認できる）。"
+  ],
+  "explanation": "### 要素ごとの比較\n\n1. **`Aux.L0332.IsCountableNetwork`（`lean/Proj/Statements/L0332.lean:36-38`）**\n   - 意図した定義：「$Z$ の部分集合の高々可算な族 $\\mathcal M$ で、任意の開集合 $O\\subseteq Z$ と $p\\in O$ に対し $p\\in M\\subseteq O$ となる $M\\in\\mathcal M$ がある（元が閉であることは求めない）」。\n   - Lean 版：`ℳ.Countable ∧ ∀ O : Set Z, IsOpen O → ∀ p ∈ O, ∃ M ∈ ℳ, p ∈ M ∧ M ⊆ O`（`ℳ : Set (Set Z)`）。\n   - Mathlib の `Set.Countable` は空集合・有限集合を含む「高々可算」であり、開閉の制約もないため**完全一致**。\n\n2. **可分性（`TopologicalSpace.SeparableSpace`）**\n   - 意図した定義：高々可算な稠密部分集合を持つこと。\n   - Lean 版：`TopologicalSpace.SeparableSpace`（空空間でも `∅` により真、有限空間も含む）。**一致**。\n\n3. **$M_3$ 性（`Proj.IsM3`, `lean/Proj/Defs.lean:43-50`）**\n   - 意図した主張は `SPEC.md` §2.6 / `Proj.IsM3` を明示的に参照している。\n   - `T1Space X` と、各開集合 $U$ に開集合列 $S(U, n)$ を対応させ $U = \\bigcup_n S(U, n) = \\bigcup_n \\overline{S(U, n)}$ かつ開集合間の包含 $U \\subseteq V \\implies S(U, n) \\subseteq S(V, n)$ を満たす $S$ の存在を要求しており、仕様書および `Defs.lean` と一致（$S$ の定義域が `Set X` 全体である点は非開集合に制約がないため論理的に同値）。\n\n4. **前半 (a)（`L0332.lean:50-52`）**\n   - 任意の開被覆 `𝒲 : Set (Set Y)`（`∀ W ∈ 𝒲, IsOpen W` かつ `⋃₀ 𝒲 = Set.univ`）に対し、`𝒲' ⊆ 𝒲 ∧ 𝒲'.Countable ∧ ⋃₀ 𝒲' = Set.univ` を満たす部分族 `𝒲'` の存在。**一致**。\n\n5. **前半 (b)（`L0332.lean:53`）**\n   - `∃ 𝒩 : Set (Set Y), Aux.L0332.IsCountableNetwork 𝒩 ∧ ∀ N ∈ 𝒩, IsClosed N`。`∃ 𝒩` のスコープは連言の両辺にかかり、閉集合だけからなる可算ネットワークの存在を表している。**一致**。\n\n6. **前半 (c)（`L0332.lean:54-56`）**\n   - `∀ A : Set Y, (∃ ℳA : Set (Set ↥A), Aux.L0332.IsCountableNetwork ℳA) ∧ TopologicalSpace.SeparableSpace ↥A`。`↥A` は部分空間位相を備える部分型であり、任意の部分空間が可算ネットワークを持ち可分であることを表す。**一致**。\n\n7. **後半 (d)（`L0332.lean:57-61`）**\n   - `∀ (Z : Type) [TopologicalSpace Z], (∃ ℳ : Set (Set Z), Aux.L0332.IsCountableNetwork ℳ) → ∀ A : Set Z, (∃ ℳA : Set (Set ↥A), Aux.L0332.IsCountableNetwork ℳA) ∧ TopologicalSpace.SeparableSpace ↥A`。$M_3$ 性などの分離公理を一切仮定しておらず、量化順序も意図通り。**一致**。\n\n8. **論理結合と括弧**\n   - Lean で `∧` は `→` より結合が強いため、`IsM3 Y → SeparableSpace Y → ((a) ∧ (b) ∧ (c))` と意図通りに解析され、前半と後半の連言も外側の括弧で明示されている。\n\n### 端点・退化ケースの確認\n\n- **$Y = \\emptyset$**：`IsM3 ∅`、`SeparableSpace ∅` は真。(a) は `𝒲' = ∅`、(b) は `𝒩 = ∅`、(c) は唯一の `A = ∅` に対し `ℳA = ∅` と空な稠密集合でいずれも真。意図した主張と同じ。\n- **$Z = \\emptyset$**：`ℳ = ∅` で仮定が満たされ、唯一の `A = ∅` に対し結論も真。\n- **非空な $Y, Z$ での $A = \\emptyset$**：`↥A` は空型となり、`ℳA = ∅` と空な稠密集合で真。\n- **$A = \\mathrm{Set.univ}$**：元空間自身の可算ネットワークと可分性を含意（両者で同じ）。\n- **一点空間**：`Unit` に関する例が示す通り非空虚に成立。\n\n### 逆翻訳との照合\n\n`record/scratch/R49/L0332-c03.md` の逆翻訳はコードの定義・量化スコープ・端点挙動・`Type 0` 制限を正確に捉えており、上記の独立読解と完全に整合した。`Type`（`Type 0`）への固定は `SPEC.md` §10 A2（G0 決定）および `Proj.Problem` の方針と一致しているため、総合判定は **一致** とする。"
+}

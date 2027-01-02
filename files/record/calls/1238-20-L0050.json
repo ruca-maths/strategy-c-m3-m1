@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0050",
+  "stmt": "Proj.L0050.Stmt",
+  "stmt_file": "import Proj.Statements.L0023\n\n/-!\n# Statement of Lemma `L-0050` (σ-Discrete Closed Cover Adapted to a CP Closed Family)\n\nThis file states `Proj.L0050.Stmt`, corresponding to ledger lemma `L-0050`.\n\nLet `(X, τ)` be an M₃ topological space (`X : Type`, per G0 decision; `X = ∅` allowed)\nand `ℬ : Set (Set X)` a closure-preserving family of closed sets (`ℬ = ∅` allowed;\ntogether with `∀ B ∈ ℬ, IsClosed B`, `IsClosurePreserving ℬ` gives\n`closure (⋃₀ ℬ') = ⋃ B ∈ ℬ', closure B = ⋃₀ ℬ'` for every `ℬ' ⊆ ℬ`).\nThen there exist a closed family `ℱstar : Set (Set X)` and a map `V : Set X → Set X`\n(representing `V : ℱ* → τ`; values of `V` outside `ℱstar` are never constrained or used,\nwhich is semantically equivalent to a function on the subtype `↥ℱstar`) such that:\n\n1. `ℱstar` is a σ-discrete closed cover of `X`: there exists `ℱseq : ℕ → Set (Set X)`\n   with `ℱstar = ⋃ k : ℕ, ℱseq k`, each `ℱseq k` is a discrete closed family\n   (`Proj.Aux.L0023.IsDiscreteClosedFamily (ℱseq k)`), and `⋃₀ ℱstar = Set.univ`.\n2. `𝒱 := V '' ℱstar` is a point-finite σ-discrete open cover of `X` with\n   `F ⊆ V F` for all `F ∈ ℱstar`:\n   - `∀ F ∈ ℱstar, IsOpen (V F)` and `∀ F ∈ ℱstar, F ⊆ V F` (which together with\n     `⋃₀ ℱstar = Set.univ` imply `⋃₀ (V '' ℱstar) = Set.univ`);\n   - for each `k : ℕ` and each `z : X`, there is an open neighborhood `O` of `z` such that\n     `{F ∈ ℱseq k | (O ∩ V F).Nonempty}.Subsingleton` (indexed discreteness along `ℱseq`,\n     matching step 13 of the proof via `L-0024`; this implies set-family σ-discreteness\n     of `V '' ℱstar` via `𝒱seq k := V '' ℱseq k`);\n   - for every `x : X`, `{F ∈ ℱstar | x ∈ V F}.Finite` (which implies point-finiteness\n     `{U ∈ V '' ℱstar | x ∈ U}.Finite` of `V '' ℱstar`).\n3. For every `F ∈ ℱstar` and every `B ∈ ℬ`:\n   `(F ∩ B).Nonempty → F ⊆ B` and `F ∩ B = ∅ → V F ∩ B = ∅`.\n\nNote: reuses `Proj.Aux.L0023.IsDiscreteClosedFamily` from `Proj.Statements.L0023`,\nwhich matches the definition of a discrete closed family in ledger `L-0050` verbatim.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0050`: Given an M₃ space `X : Type` and a closure-preserving family `ℬ`\nof closed sets, there exist a σ-discrete closed cover `ℱstar = ⋃ k, ℱseq k` and an open\nexpansion `V : Set X → Set X` (used only on `ℱstar`) such that `{V F : F ∈ ℱseq k}` is\nan indexed discrete open family for each `k`, `F ⊆ V F` for all `F ∈ ℱstar`,\n`{F ∈ ℱstar | x ∈ V F}` is finite for all `x : X`, and for all `F ∈ ℱstar` and `B ∈ ℬ`,\n`(F ∩ B).Nonempty → F ⊆ B` and `F ∩ B = ∅ → V F ∩ B = ∅`. -/\nabbrev L0050.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →\n      ∃ (ℱstar : Set (Set X)) (V : Set X → Set X),\n        (∀ F ∈ ℱstar, IsClosed F) ∧\n        (∀ F ∈ ℱstar, IsOpen (V F)) ∧\n        (∃ ℱseq : ℕ → Set (Set X),\n          ℱstar = (⋃ k : ℕ, ℱseq k) ∧\n          (∀ k : ℕ, Aux.L0023.IsDiscreteClosedFamily (ℱseq k)) ∧\n          (∀ k : ℕ, ∀ z : X, ∃ O : Set X, IsOpen O ∧ z ∈ O ∧\n            Set.Subsingleton {F ∈ ℱseq k | (O ∩ V F).Nonempty})) ∧\n        ⋃₀ ℱstar = Set.univ ∧\n        (∀ F ∈ ℱstar, F ⊆ V F) ∧\n        (∀ x : X, {F ∈ ℱstar | x ∈ V F}.Finite) ∧\n        (∀ F ∈ ℱstar, ∀ B ∈ ℬ,\n          ((F ∩ B).Nonempty → F ⊆ B) ∧ (F ∩ B = ∅ → V F ∩ B = ∅))\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` with the nonempty family\n`ℬ = {Set.univ}` satisfies all hypotheses of `L0050.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (ℬ : Set (Set X)),\n    IsM3 X ∧ ℬ.Nonempty ∧ (∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ := by\n  let : TopologicalSpace Unit := ⊥\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, {Set.univ}, ?_, Set.singleton_nonempty _, ?_, ?_⟩\n  · refine ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩\n    intro U hU\n    exact ⟨fun _ => hU, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · rintro B rfl\n    exact hcl _\n  · intro 𝒜' _\n    simp only [IsClosed.closure_eq (hcl _), Set.sUnion_eq_biUnion]\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0050\n\n/-!\n# Proof of Lemma `L-0050`\n\nFormalizes ledger lemma `L-0050`\n(depends on: `Proj.L0007`, `Proj.L0013`, `Proj.L0024`, `Proj.L0035`).\n\nNote: To keep the import closure minimal, only `Proj.Statements.L0050` is imported here.\nThe proof is deferred to the Lean prover (`sorry`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0050`: Given an M₃ space `X : Type` and a closure-preserving family `ℬ`\nof closed sets, there exist a σ-discrete closed cover `ℱstar` and an open expansion `V`\nadapted to `ℬ`. -/\ntheorem L0050 : L0050.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [
+    "Proj.Aux.L0023.IsDiscreteClosedFamily (reused from Proj.Statements.L0023)"
+  ],
+  "correspondence": [
+    {
+      "informal": "(X, τ) は M₃ 空間（SPEC.md §2.6 / Proj.IsM3）",
+      "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X →"
+    },
+    {
+      "informal": "ℬ ⊆ P(X) は閉集合からなる閉包保存（CP）族（各 B ∈ ℬ が閉かつ ∀ ℬ' ⊆ ℬ, closure (⋃ ℬ') = ⋃_{B ∈ ℬ'} closure B = ⋃ ℬ'）",
+      "lean": "∀ ℬ : Set (Set X), (∀ B ∈ ℬ, IsClosed B) → IsClosurePreserving ℬ →"
+    },
+    {
+      "informal": "閉集合族 ℱ* ⊆ P(X) と写像 V : ℱ* → τ が存在",
+      "lean": "∃ (ℱstar : Set (Set X)) (V : Set X → Set X), (∀ F ∈ ℱstar, IsClosed F) ∧ (∀ F ∈ ℱstar, IsOpen (V F)) ∧ ..."
+    },
+    {
+      "informal": "条件1: ℱ* = ⋃_{k ∈ ℕ} ℱ_k* で各 ℱ_k* は離散閉族、かつ ⋃ ℱ* = X",
+      "lean": "∃ ℱseq : ℕ → Set (Set X), ℱstar = (⋃ k : ℕ, ℱseq k) ∧ (∀ k : ℕ, Aux.L0023.IsDiscreteClosedFamily (ℱseq k)) ∧ ... および ⋃₀ ℱstar = Set.univ"
+    },
+    {
+      "informal": "条件2: 𝒱 := {V(F) : F ∈ ℱ*} は X の σ-離散な開被覆かつ ∀ F ∈ ℱ*, F ⊆ V(F)",
+      "lean": "(∀ F ∈ ℱstar, IsOpen (V F)) ∧ (∀ F ∈ ℱstar, F ⊆ V F) ∧ (∀ k : ℕ, ∀ z : X, ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ Set.Subsingleton {F ∈ ℱseq k | (O ∩ V F).Nonempty})（⋃₀ (V '' ℱstar) = Set.univ は ⋃₀ ℱstar = Set.univ と F ⊆ V F から直ちに従い、集合族 V '' ℱstar の σ-離散性は 𝒱seq k := V '' ℱseq k から従う）"
+    },
+    {
+      "informal": "条件2（強点有限性）: 任意の x ∈ X に対し {F ∈ ℱ* : x ∈ V(F)} は有限集合（従って 𝒱 は点有限）",
+      "lean": "∀ x : X, {F ∈ ℱstar | x ∈ V F}.Finite"
+    },
+    {
+      "informal": "条件3: すべての F ∈ ℱ* と B ∈ ℬ に対し F ∩ B ≠ ∅ → F ⊆ B かつ F ∩ B = ∅ → V(F) ∩ B = ∅",
+      "lean": "∀ F ∈ ℱstar, ∀ B ∈ ℬ, ((F ∩ B).Nonempty → F ⊆ B) ∧ (F ∩ B = ∅ → V F ∩ B = ∅)"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: V : ℱ* → τ を V : Set X → Set X とし F ∈ ℱstar 上でのみ IsOpen (V F) や各条件を課すことで部分型 ↥ℱstar の型強制を回避（意味的に完全同値、空空間・空族にも対応）"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: X, ℬ を全称、ℱstar, V を存在、ℱseq を ℱstar, V の内側で存在、O を k, z の内側で存在とし自然言語と一致"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: X : Type（宇宙 0、G0 決定）と [TopologicalSpace X] のみ。DecidableEq や Nonempty は不要で X = ∅ と ℬ = ∅ を許容"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: 集合族はすべて Set (Set X)、強点有限性は Set.Finite で表現"
+    },
+    {
+      "item": "無限大・極限・漸近",
+      "result": "該当なし"
+    },
+    {
+      "item": "離散性の添字付き vs 集合族",
+      "result": "対処済み: ℱseq k に沿った添字付き離散性 ∀ k : ℕ, ∀ z : X, ∃ O, IsOpen O ∧ z ∈ O ∧ Set.Subsingleton {F ∈ ℱseq k | (O ∩ V F).Nonempty} を採用。証明の段 13（L-0024 の適用）と直接整合し、集合族 V '' ℱstar の σ-離散性（𝒱seq k := V '' ℱseq k）を直ちに含意する。docstring に明記"
+    },
+    {
+      "item": "閉包保存閉族の定義",
+      "result": "対処済み: (∀ B ∈ ℬ, IsClosed B) ∧ IsClosurePreserving ℬ により ∀ ℬ' ⊆ ℬ, closure (⋃₀ ℬ') = ⋃ B ∈ ℬ', closure B = ⋃₀ ℬ' が同値に成立"
+    }
+  ],
+  "nonvacuity": "示した（一点離散空間 Unit と非空閉 CP 族 ℬ = {Set.univ} による example を Statements/L0050.lean に収録）",
+  "compile": "ok",
+  "return_reason": null
+}

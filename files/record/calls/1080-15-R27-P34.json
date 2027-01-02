@@ -1,0 +1,410 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R27-21",
+      "source": "R27-P3/D-L2",
+      "statement": "位相空間 $Y$ の部分集合族 $\\mathcal A$ が CP（単一の閉包保存族）とは、任意の部分族 $\\mathcal S\\subseteq\\mathcal A$ で $\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A$ となることをいう。$Y$ が逐次空間とは、列閉な部分集合（その点列の $Y$ での極限を全て含む集合）が全て閉であることをいう。$Y$ を逐次空間（分離公理は仮定しない。$Y=\\emptyset$ を許す）、$\\mathcal A$ を $Y$ の部分集合族（空族を許す）とする。次の 2 条件は同値である。\n(a) $\\mathcal A$ は CP である。\n(b) 互いに相異なる $A_k\\in\\mathcal A$（$k\\in\\mathbb N$）と $z_k\\in\\operatorname{cl}A_k$ が $z_k\\to z\\in Y$ を満たすならば、ある $k$ で $z\\in\\operatorname{cl}A_k$。\n（(a)⇒(b) は任意の位相空間 $Y$ で成り立つ。）",
+      "hypotheses": [
+        "$Y$ は逐次空間である（(b)⇒(a) でだけ使う。分離公理は仮定しない）。",
+        "$\\mathcal A$ は $Y$ の任意の部分集合族である（元が開または閉であることは仮定しない）。"
+      ],
+      "depends_on": [],
+      "proof": "1. （(a)⇒(b)）$\\mathcal S:=\\{A_k:k\\in\\mathbb N\\}$ とおく。$z_k\\in\\operatorname{cl}A_k\\subseteq\\operatorname{cl}\\bigcup\\mathcal S$ で、閉集合は収束点列の極限を含むので $z\\in\\operatorname{cl}\\bigcup\\mathcal S$。(a) より右辺は $\\bigcup_k\\operatorname{cl}A_k$ に等しいので、ある $k$ で $z\\in\\operatorname{cl}A_k$。ここでは逐次性を使っていない。\n2. （(b)⇒(a)：示すこと）$\\mathcal S\\subseteq\\mathcal A$ とし、$S:=\\bigcup_{A\\in\\mathcal S}\\operatorname{cl}A$ とおく。$S$ が列閉であることを示せば、逐次性から $S$ は閉で、$\\bigcup\\mathcal S\\subseteq S$ より $\\operatorname{cl}\\bigcup\\mathcal S\\subseteq S$。逆の包含は常に成り立つ。$\\mathcal S=\\emptyset$ なら $S=\\emptyset$ で自明である。\n3. $s_m\\in S$（$m\\in\\mathbb N$）、$s_m\\to z$ とし、各 $m$ で $s_m\\in\\operatorname{cl}A^{(m)}$ となる $A^{(m)}\\in\\mathcal S$ を選ぶ。\n　(i) ある $A\\in\\mathcal S$ が無限個の $m$ で $A^{(m)}=A$ を満たすとき：対応する部分列は $\\operatorname{cl}A$ の点列で $z$ に収束するので、$z\\in\\operatorname{cl}A\\subseteq S$。\n　(ii) どの $A\\in\\mathcal S$ も有限個の $m$ でしか現れないとき：$m_1<\\dots<m_k$ まで選んだとする。有限個の集合 $A^{(m_1)},\\dots,A^{(m_k)}$ が現れる $m$ は合わせて有限個なので、$m_{k+1}>m_k$ を $A^{(m_{k+1})}\\notin\\{A^{(m_1)},\\dots,A^{(m_k)}\\}$ となるようにとれる。得られた $A^{(m_k)}$ は互いに相異なり、$s_{m_k}\\in\\operatorname{cl}A^{(m_k)}$、$s_{m_k}\\to z$。(b) より、ある $k$ で $z\\in\\operatorname{cl}A^{(m_k)}\\subseteq S$。\n4. (i)(ii) で全ての場合が尽きるので、$S$ は列閉である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "逐次空間と列閉集合",
+          "Filter.Tendsto による点列の収束",
+          "閉包保存族（Proj 側の定義）",
+          "相異なる値を持つ部分列の帰納的な選択"
+        ],
+        "difficulty": "S",
+        "split": "「点列が各値を有限回しかとらないなら、値が相異なる部分列がある」を別の補題にする。C-R27-22 と C-R27-23 でも同じ補題を使う。Mathlib の宣言名は検索していない。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-22",
+      "source": "R27-P3/D-L3",
+      "statement": "$A_H(Y)$ は [L-0188] の定義による（開集合の単一の閉包保存族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $p\\in\\operatorname{cl}W$ を満たし、$p$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものがある点 $p$ の全体）。$Y$ を $T_1$ な逐次空間（列閉な部分集合が全て閉である空間）、$p\\in Y$ とする。次の 2 条件は同値である。\n(a) $p\\in A_H(Y)$。\n(b) $Y$ の空でない開集合からなる族 $\\mathcal L$ で、次の (b1)(b2) を満たすものがある。(b1) $p$ の任意の開近傍 $O$ に対し、$L\\subseteq O$ となる $L\\in\\mathcal L$ がある。(b2) 互いに相異なる $L_k\\in\\mathcal L$（$k\\in\\mathbb N$）と $z_k\\in\\operatorname{cl}L_k$ が $z_k\\to z\\neq p$ を満たすならば、ある $k$ で $z\\in\\operatorname{cl}L_k$。\n（これは $p\\in A_H(Y)$ の言い換えであり、$A_H(Y)\\neq\\emptyset$ となるための新しい条件ではない。）",
+      "hypotheses": [
+        "$Y$ は $T_1$ な逐次空間、$p\\in Y$ である（$M_3$ 性は仮定しない）。",
+        "(b) の族 $\\mathcal L$ の元は全て空でない開集合である。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0276"
+      ],
+      "proof": "1. （(a)⇒(b)）$p\\in A_H(Y)$ の証拠となる閉包保存開族 $\\mathcal W$ をとり、$\\mathcal L:=\\mathcal W$ とおく。$p\\in\\operatorname{cl}W$ なので各 $W$ は空でない。(b1) は $A_H$ の定義である。(b2)：$z_k\\in\\operatorname{cl}L_k$、$z_k\\to z$ なら、$z\\in\\operatorname{cl}\\bigcup_kL_k=\\bigcup_k\\operatorname{cl}L_k$（閉包保存性）なので、ある $k$ で $z\\in\\operatorname{cl}L_k$。\n2. （(b)⇒(a)：示すこと）[L-0276] の条件 (ii) を $\\mathcal L$ について確かめる。(ii-1) は (b1) である。(ii-2) のため、$\\mathcal L'\\subseteq\\mathcal L$、$x\\neq p$、$x\\in\\operatorname{cl}\\bigcup\\mathcal L'$ とし、$x\\in\\operatorname{cl}L$ となる $L\\in\\mathcal L'$ があることを示す。\n3. $S:=\\{p\\}\\cup\\bigcup_{L\\in\\mathcal L'}\\operatorname{cl}L$ が列閉であることを示す。$s_m\\in S$、$s_m\\to z$ とする。\n　(i) 無限個の $m$ で $s_m=p$ のとき：$z$ の任意の開近傍が $p$ を含むので $z\\in\\operatorname{cl}\\{p\\}=\\{p\\}$（$T_1$）。よって $z=p\\in S$。\n　(ii) そうでないとき：有限個の項を除いて、$s_m\\in\\operatorname{cl}L^{(m)}$ となる $L^{(m)}\\in\\mathcal L'$ を選べる。ある $L$ が無限個の $m$ で $L^{(m)}=L$ を満たすなら、部分列をとって $z\\in\\operatorname{cl}L\\subseteq S$。どの $L$ も有限個の $m$ でしか現れないなら、すでに選んだ有限個の集合を避けて次の番号を選ぶことを繰り返し、$L^{(m_k)}$ が互いに相異なる部分列 $s_{m_k}\\to z$ をとる。$z=p$ なら $z\\in S$。$z\\neq p$ なら (b2) より、ある $k$ で $z\\in\\operatorname{cl}L^{(m_k)}\\subseteq S$。\n4. 逐次性より $S$ は閉である。$\\bigcup\\mathcal L'\\subseteq S$ なので $x\\in\\operatorname{cl}\\bigcup\\mathcal L'\\subseteq S$。$x\\neq p$ だから、ある $L\\in\\mathcal L'$ で $x\\in\\operatorname{cl}L$。（$\\mathcal L'=\\emptyset$ のときは $\\operatorname{cl}\\bigcup\\mathcal L'=\\emptyset$ なので、そのような $x$ はない。）\n5. $\\mathcal L$ の元は空でない開集合なので、[L-0276] の (ii)⇒(i) より $p\\in A_H(Y)$。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0276",
+        "relation": "より弱い",
+        "proposal": "[L-0276]（任意の位相空間）の (ii-2) を、$T_1$ な逐次空間で収束点列の条件に書き直したもの。逐次空間に限った言い換えなので、統合せず別の補題として登録し、[L-0276] との関係を注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "逐次空間と列閉集合",
+          "$T_1$ 空間",
+          "Filter.Tendsto",
+          "$A_H$ の定義（[L-0188] の形式版）"
+        ],
+        "difficulty": "S",
+        "split": "[L-0276] の形式化が先に必要。相異なる値を持つ部分列の補題を C-R27-21 と共有する。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-23",
+      "source": "R27-P3/D-L4",
+      "statement": "$A_H(Y)$ は [L-0188] の定義による。$Y$ を Fréchet–Urysohn 空間（$x\\in\\operatorname{cl}B$ ならば、$B$ の点列で $x$ に収束するものがある空間。分離公理は仮定しない）、$p\\in Y$ とし、$Y$ の空でない開集合からなる族 $\\mathcal L$ について次の条件を考える。(b1) $p$ の任意の開近傍 $O$ に対し、$L\\subseteq O$ となる $L\\in\\mathcal L$ がある。(b2') 互いに相異なる $L_k\\in\\mathcal L$（$k\\in\\mathbb N$）と $z_k\\in L_k$（$L_k$ の閉包ではなく $L_k$ 自身の点）が $z_k\\to z\\neq p$ を満たすならば、ある $k$ で $z\\in\\operatorname{cl}L_k$。このとき、$p\\in A_H(Y)$ であることと、(b1)(b2') を満たす $\\mathcal L$ が存在することは同値である。",
+      "hypotheses": [
+        "$Y$ は Fréchet–Urysohn 空間、$p\\in Y$ である。",
+        "$\\mathcal L$ の元は全て空でない開集合である。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0276"
+      ],
+      "proof": "1. （$p\\in A_H(Y)$ ⇒ 族の存在）$p\\in A_H(Y)$ の証拠となる閉包保存開族 $\\mathcal W$ をとる。$p\\in\\operatorname{cl}W$ なので各 $W$ は空でなく、(b1) は定義による。$z_k\\in L_k\\in\\mathcal W$、$z_k\\to z$ なら、$z\\in\\operatorname{cl}\\bigcup_kL_k=\\bigcup_k\\operatorname{cl}L_k$ なので (b2') が成り立つ。\n2. （族の存在 ⇒ $p\\in A_H(Y)$）[L-0276] の条件 (ii) を確かめる。(ii-1) は (b1) である。(ii-2) のため、$\\mathcal L'\\subseteq\\mathcal L$、$x\\neq p$、$x\\in\\operatorname{cl}\\bigcup\\mathcal L'$ とする（$\\mathcal L'=\\emptyset$ ではこのような $x$ はない）。Fréchet–Urysohn 性より、$w_m\\in\\bigcup\\mathcal L'$ で $w_m\\to x$ となる点列があり、$w_m\\in L^{(m)}$ となる $L^{(m)}\\in\\mathcal L'$ を選ぶ。\n3. ある $L$ が無限個の $m$ で $L^{(m)}=L$ を満たすなら、部分列は $L$ の点列で $x$ に収束するので $x\\in\\operatorname{cl}L$。\n4. どの $L$ も有限個の $m$ でしか現れないなら、すでに選んだ有限個の集合を避けて次の番号を選ぶことを繰り返し、$L^{(m_k)}$ が互いに相異なる部分列 $w_{m_k}\\to x$ をとる。$x\\neq p$ なので (b2') が使え、ある $k$ で $x\\in\\operatorname{cl}L^{(m_k)}$。\n5. 3、4 より (ii-2) が成り立ち、[L-0276] の (ii)⇒(i) より $p\\in A_H(Y)$。∎\n（補足：草稿は $T_1$ を仮定していたが、個別検証の指摘のとおり、証明では使わないので外した。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "C-R27-22",
+        "relation": "より強い",
+        "proposal": "Fréchet–Urysohn 空間に限ると、C-R27-22 の (b2) を、$L_k$ 自身の点だけを見る (b2') に弱めてよく、$T_1$ も要らない。逐次空間一般では (b2') から (b2) は出ない（C-R27-24）。別の補題として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Fréchet–Urysohn 空間",
+          "Filter.Tendsto",
+          "$A_H$ の定義（[L-0188] の形式版）"
+        ],
+        "difficulty": "S",
+        "split": "[L-0276] の形式化が先に必要。相異なる値を持つ部分列の補題を C-R27-21 と共有する。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-24",
+      "source": "R27-P3/D-L5",
+      "statement": "$X=S_2=\\{\\infty\\}\\cup\\{x_i:i\\in\\mathbb N\\}\\cup\\{p_{i,j}:i,j\\in\\mathbb N\\}$ を [L-0018] の Arens 空間とする（$U$ が開であるのは、次の 2 条件が成り立つとき、かつそのときに限る。$x_i\\in U$ なら $\\{j:p_{i,j}\\notin U\\}$ は有限。$\\infty\\in U$ なら、$x_i\\notin U$ または $\\{j:p_{i,j}\\notin U\\}$ が無限となる $i$ は有限個）。$L_i:=\\{p_{i,j}:j\\in\\mathbb N\\}$、$\\mathcal L:=\\{L_i:i\\in\\mathbb N\\}$ とおく。このとき次が成り立つ。\n(1) $X$ は逐次空間（列閉な部分集合が全て閉である空間）である。（$M_3$ かつ $M_1$ であることは [L-0018] による。）\n(2) 各 $L_i$ は空でない開集合で、$\\operatorname{cl}L_i=L_i\\cup\\{x_i\\}$。\n(3) 互いに相異なる添字 $i_k$（$k\\in\\mathbb N$）と $z_k\\in L_{i_k}$ をどう選んでも、点列 $(z_k)$ は $X$ のどの点にも収束しない。\n(4) $x_k\\in\\operatorname{cl}L_k$、$x_k\\to\\infty$、$\\infty\\in\\operatorname{cl}\\bigcup\\mathcal L$ であるが、どの $i$ でも $\\infty\\notin\\operatorname{cl}L_i$。とくに $\\mathcal L$ は閉包保存族でない。\n（したがって逐次空間では、$L_k$ 自身の点からなる点列だけを調べる条件（C-R27-23 の (b2')）から、閉包の点からなる点列の条件（C-R27-22 の (b2)）や閉包保存性は出ない。$\\mathcal L$ が C-R27-22 の (b1) をどこかの点で満たすとは主張しない。$S_2$ は $M_1$ なので、$M_3\\Rightarrow M_1$ の反例ではない。）",
+      "hypotheses": [
+        "$X$ は [L-0018] の Arens 空間 $S_2$ である。"
+      ],
+      "depends_on": [
+        "L-0018"
+      ],
+      "proof": "以下、$x_i\\in U$ のときの条件を (B)、$\\infty\\in U$ のときの条件を (C) と書く。$p_{i,j}$ は孤立点なので、$U$ が開かどうかは (B)(C) だけで決まる。(B) から、相異なる $j_k$ について $p_{i,j_k}\\to x_i$（$k\\to\\infty$）。(C) から、相異なる $i_k$ について $x_{i_k}\\to\\infty$（$\\infty$ の開近傍は有限個を除く全ての $x_i$ を含む）。\n1. （(1)）$A\\subseteq X$ を列閉とし、$X\\setminus A$ が開であることを示す。\n　1a. $x_i\\notin A$ とする。$\\{j:p_{i,j}\\in A\\}$ が無限なら、それらを $j$ の増加順に並べた点列が $x_i$ に収束し、$x_i\\in A$ となって矛盾する。よってこの集合は有限で、$X\\setminus A$ は $x_i$ で (B) を満たす。\n　1b. $\\infty\\notin A$ とする。$\\{i:x_i\\in A\\}$ が無限なら、それらの $x_i$ の点列が $\\infty$ に収束し、$\\infty\\in A$ となって矛盾する。よってこの集合は有限である。$x_i\\notin A$ である $i$ では 1a より $\\{j:p_{i,j}\\in A\\}$ は有限なので、(C) で数える $i$ は $\\{i:x_i\\in A\\}$ に含まれ、有限個である。よって $X\\setminus A$ は (C) を満たす。\n　1c. 1a、1b より $X\\setminus A$ は開、$A$ は閉である。\n2. （(2)）$L_i$ は孤立点の和なので開で、空でない。$x_i$ の開近傍は (B) より $L_i$ の点を含むので $x_i\\in\\operatorname{cl}L_i$。ほかの点が $\\operatorname{cl}L_i$ に属さないことを示す。\n　2a. $i'\\neq i$ のとき、$\\{x_{i'}\\}\\cup L_{i'}$ は (B) を満たし $\\infty$ を含まないので、$x_{i'}$ の開近傍である。これは $L_i$ と交わらない。\n　2b. $U:=X\\setminus(L_i\\cup\\{x_i\\})$ は $\\infty$ を含む。$i'\\neq i$ では $x_{i'}\\in U$ かつ $L_{i'}\\subseteq U$ なので (B) が成り立ち、(C) で数える添字は $i$ の 1 つだけである。よって $U$ は $\\infty$ の開近傍で、$L_i$ と交わらない。（草稿は $X\\setminus L_i$ を挙げていたが、これは $x_i$ で (B) を破るので開でない。検証の指摘に従って $x_i$ も除いた。）\n　2c. $p_{i',j}$（$i'\\neq i$）は孤立点で $L_i$ に属さない。\n3. （(3)）$z_k=p_{i_k,j_k}$（$i_k$ は互いに相異なる）とする。\n　3a. $\\infty$ に収束しない：$U:=X\\setminus\\{z_k:k\\in\\mathbb N\\}$ は、全ての $x_i$ と $\\infty$ を含み、各 $i$ について $L_i$ の点を高々 1 個しか除かない。よって (B)(C) を満たす $\\infty$ の開近傍で、どの $z_k$ も含まない。\n　3b. $x_i$ に収束しない：開近傍 $\\{x_i\\}\\cup L_i$ に入る $z_k$ は、$i_k=i$ となる高々 1 項である。\n　3c. $p_{i,j}$ に収束しない：開近傍 $\\{p_{i,j}\\}$ に入る $z_k$ は高々 1 項である。\n4. （(4)）2 より $x_k\\in\\operatorname{cl}L_k\\subseteq\\operatorname{cl}\\bigcup\\mathcal L$ で、$x_k\\to\\infty$ なので $\\infty\\in\\operatorname{cl}\\bigcup\\mathcal L$。2b より、どの $i$ でも $\\infty\\notin\\operatorname{cl}L_i$。よって $\\operatorname{cl}\\bigcup\\mathcal L\\neq\\bigcup_i\\operatorname{cl}L_i$ である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "具体的な位相の定義（TopologicalSpace の構成）",
+          "逐次空間と列閉集合",
+          "有限集合・無限集合",
+          "Filter.Tendsto"
+        ],
+        "difficulty": "M",
+        "split": "[L-0018] の $S_2$ の位相の定義、(1) の逐次性、(2)–(4) の 3 つに分ける。位相の定義は C-R27-26 と共有する。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-25",
+      "source": "R27-P3/D-L6, D-L6'",
+      "statement": "$X$ を任意の位相空間（分離公理は仮定しない）、$p\\in X$ とする。空でない開集合の列 $(L_n)_{n\\in\\mathbb N}$ が $p$ に収束するとは、「全ての $n$ で $y_n\\in L_n$ となる任意の点列 $(y_n)$ が $p$ に収束する」ことをいう。$A_H(X)$ は [L-0188] の定義による（開集合の単一の閉包保存族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $p\\in\\operatorname{cl}W$ を満たし、$p$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものがある点 $p$ の全体）。このとき、$p$ に収束する空でない開集合の列があるならば、$p\\in A_H(X)$ である。とくに $A_H(X)=\\emptyset$ ならば、$X$ のどの点に対しても、その点に収束する空でない開集合の列は存在しない。",
+      "hypotheses": [
+        "$X$ は任意の位相空間、$p\\in X$ である。",
+        "$(L_n)_{n\\in\\mathbb N}$ は空でない開集合の列で、$y_n\\in L_n$（全ての $n$）なる任意の点列が $p$ に収束する。"
+      ],
+      "depends_on": [
+        "L-0188"
+      ],
+      "proof": "1. （尾部の包含）$p$ の任意の開近傍 $O$ に対し、ある $N$ で、全ての $n\\ge N$ について $L_n\\subseteq O$ となる。そうでなければ、$L_n\\not\\subseteq O$ となる $n$ が無限個ある。その $n$ では $y_n\\in L_n\\setminus O$、ほかの $n$ では $y_n\\in L_n$ を任意に選ぶ（$L_n\\neq\\emptyset$）。仮定より $y_n\\to p$ だが、無限個の項が $O$ に属さず、矛盾する。\n2. $U_n:=\\bigcup_{m\\ge n}L_m$ とおく。$U_n$ は開で、$U_{n+1}\\subseteq U_n$。\n3. （細分性）$p$ の開近傍 $O$ に対し、1 の $N$ をとると $U_N\\subseteq O$。\n4. （$p\\in\\operatorname{cl}U_n$）$n$ と $p$ の開近傍 $O$ をとり、1 の $N$ に対して $m:=\\max(n,N)$ とおくと、$\\emptyset\\neq L_m\\subseteq O\\cap U_n$。\n5. （閉包保存性）$\\{U_n:n\\in\\mathbb N\\}$ の部分族は、ある $I\\subseteq\\mathbb N$ によって $\\{U_n:n\\in I\\}$ と書ける。$I=\\emptyset$ なら両辺とも空集合である。$I\\neq\\emptyset$ なら、$m:=\\min I$ とおくと 2 より $\\bigcup_{n\\in I}U_n=U_m$ なので、$\\operatorname{cl}\\bigcup_{n\\in I}U_n=\\operatorname{cl}U_m\\subseteq\\bigcup_{n\\in I}\\operatorname{cl}U_n$。逆の包含は常に成り立つ。\n6. 3、4、5 より、$\\{U_n\\}$ は $p\\in A_H(X)$ の証拠となる単一の閉包保存開族である。最後の文は対偶である。∎\n（監査役による変更：草稿 D-L6 は $X$ を Hausdorff とし、族 $\\{L_n\\}$ に [L-0276] を使って示していた。上の証明は、尾部の和 $U_n$ の減少列を使う別の証明で、Hausdorff 性も [L-0276] も使わない。ステップ 1 だけが草稿と同じである。したがってこの主張は草稿の主張より強く、ステップ 2〜5 は個別検証も横断検証も受けていない。補題モードの検証では、この部分を新しい証明として確かめる必要がある。）",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0054",
+        "relation": "より強い",
+        "proposal": "[L-0054]（第一可算空間の全ての点は単一の閉包保存開近傍基を持つ）と同じ、減少列を使う議論である。第一可算な点では、減少する可算開近傍基が仮定を満たす。ただし、ここで得る結論は $p\\in A_H(X)$ だけで、開近傍基の存在（$p\\in C_{\\mathrm{CP}}(X)$）は出ない。[L-0284](2) は、$M_3$ 性と σ-CP π-基の仮定のもとで $\\pi_{\\mathrm{cl}}(p,X)<\\mathfrak d$ から $p\\in A_H(X)$ を出すもので、この補題はそれらの仮定を使わない。別の補題として登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Filter.Tendsto",
+          "closure と有限・任意の和",
+          "減少列（Antitone）",
+          "$A_H$ の定義（[L-0188] の形式版）"
+        ],
+        "difficulty": "S",
+        "split": "分割は不要。仮定を「$p$ の任意の近傍 $O$ で、十分大きい全ての $n$ について $L_n\\subseteq O$」と書けば、ステップ 1 の点列の選択を省ける。点列の形からこの形を出す部分だけを別の補題にしてもよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-26",
+      "source": "R27-P3/D-L7",
+      "statement": "$X=S_2=\\{\\infty\\}\\cup\\{x_i:i\\in\\mathbb N\\}\\cup\\{p_{i,j}:i,j\\in\\mathbb N\\}$ を [L-0018] の Arens 空間（$M_3$ かつ $M_1$）とし、$A_H$ は [L-0188] の定義による。点 $\\infty$ は $A_H(X)$ に属するが、空でない開集合の列 $(U_n)_{n\\in\\mathbb N}$ で「全ての $n$ で $y_n\\in U_n$ となる任意の点列 $(y_n)$ が $\\infty$ に収束する」を満たすものは存在しない。したがって、C-R27-25 の十分条件は、$M_1$ 空間でも $p\\in A_H(X)$ の必要条件ではない。",
+      "hypotheses": [
+        "$X$ は [L-0018] の Arens 空間 $S_2$ である。"
+      ],
+      "depends_on": [
+        "L-0018",
+        "L-0188",
+        "L-0281"
+      ],
+      "proof": "$S_2$ の開集合 $U$ は、(B)「$x_i\\in U$ なら $\\{j:p_{i,j}\\notin U\\}$ は有限」と (C)「$\\infty\\in U$ なら、$x_i\\notin U$ または $\\{j:p_{i,j}\\notin U\\}$ が無限となる $i$ は有限個」を満たす集合である（[L-0018]）。\n1. [L-0018](2)(3) より $X$ は $M_3$ かつ $M_1$ なので、[L-0281](1) より $K_H(X)=\\emptyset$、すなわち $\\infty\\in A_H(X)$。\n2. 空でない開集合 $U$ は、必ずある $p_{i,j}$ を含む。実際、$x_i\\in U$ なら (B) より、ある $p_{i,j}\\in U$。$\\infty\\in U$ なら (C) より、ある $x_i\\in U$ なので、前の場合に帰着する。\n3. 主張の条件を満たす列 $(U_n)$ があると仮定する。2 より $y_n=p_{i_n,j_n}\\in U_n$ を選ぶと、$y_n\\to\\infty$ である。\n4. ある対 $(i,j)$ が無限個の $n$ で $(i_n,j_n)=(i,j)$ となるなら、$p_{i,j}$ を値とする定数列が $\\infty$ に収束する。しかし $X\\setminus\\{p_{i,j}\\}$ は (B)(C) を満たす $\\infty$ の開近傍なので、矛盾する。よって各対は有限回しか現れない。\n5. ある $i$ が無限個の $n$ で $i_n=i$ となるとする。それらの $y_n$ は全て $L_i:=\\{p_{i,j}:j\\in\\mathbb N\\}$ に属する。$X\\setminus(L_i\\cup\\{x_i\\})$ は、$i'\\neq i$ の $x_{i'}$ と $p_{i',j}$ を全て含むので (B)(C) を満たす $\\infty$ の開近傍であり、$L_i$ と交わらない。これは $y_n\\to\\infty$ に反する。よって各 $i$ について $i_n=i$ となる $n$ は有限個である。（草稿は Hausdorff 性を使っていたが、近傍を直接示す形に直した。）\n6. 5 より、$U:=X\\setminus\\{y_n:n\\in\\mathbb N\\}$ は、$\\infty$ と全ての $x_i$ を含み、各 $i$ について $p_{i,j}$ を有限個しか除かない。よって $U$ は (B)(C) を満たす $\\infty$ の開近傍で、どの $y_n$ も含まない。これは $y_n\\to\\infty$ に反する。∎\n（注：5 があれば 4 は使わない。草稿の場合分けに合わせて残した。）",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "具体的な位相の定義（C-R27-24 と共有）",
+          "Filter.Tendsto",
+          "有限集合・無限集合"
+        ],
+        "difficulty": "S",
+        "split": "後半（収束する開集合の列がないこと）は [L-0281] に依存しないので、別の補題にできる。前半は [L-0018](3) と [L-0281](1) の形式化が先に必要。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-27",
+      "source": "R27-P3/D-L8, D-L1（(2) の存在形は横断検証 combination_opportunities の 2 番目）",
+      "statement": "空でない開集合の列 $(L_n)_{n\\in\\mathbb N}$ が点 $p$ に収束するとは、全ての $n$ で $y_n\\in L_n$ となる任意の点列 $(y_n)$ が $p$ に収束することをいう。位相空間は `Type 0` のものとする。\n(1) $Y$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$Y=\\emptyset$ を許す）とする。$Y$ の孤立点でない全ての点に対し、それに収束する空でない開集合の列があるならば、$Y$ は $M_1$ 空間（`Proj.IsM1`）である。\n(2) $\\mathcal S$ を、逐次空間（列閉な部分集合が全て閉である空間）の全体、または Fréchet–Urysohn 空間（$x\\in\\operatorname{cl}B$ なら $B$ の点列で $x$ に収束するものがある空間）の全体とする。次の仮定 (E) が成り立つならば、$\\mathcal S$ に属する全ての $M_3$ 空間は $M_1$ 空間である。\n(E) $\\mathcal S$ に属する空でない全ての $M_3$ 空間 $Y$ に、少なくとも 1 つの点 $p\\in Y$ と、$p$ に収束する空でない開集合の列がある。\n（(E) が真かどうかは、どちらの $\\mathcal S$ についても未確認である。(2) は条件つきの主張である。）",
+      "hypotheses": [
+        "(1) では、$Y$ は $M_3$ 空間で、孤立点でない全ての点に、それに収束する空でない開集合の列がある。",
+        "(2) では、未解決の仮定 (E) をおく。(E) の真偽は未確認である。"
+      ],
+      "depends_on": [
+        "L-0005",
+        "L-0188",
+        "L-0281",
+        "L-0285",
+        "C-R27-25"
+      ],
+      "proof": "1. （(1)）$q\\in Y$ が孤立点なら、定数列 $L_n:=\\{q\\}$ は空でない開集合の列で、$q$ に収束する。孤立点でない点については仮定による。よって C-R27-25 より $A_H(Y)=Y$、すなわち $K_H(Y)=\\emptyset$ で、[L-0281](1) より $Y$ は $M_1$ である。$Y=\\emptyset$ のときも $K_H(Y)=\\emptyset$ なので同じ結論になる。\n2. （(2)：$\\mathcal S$ は閉部分空間に遺伝する）$Y\\in\\mathcal S$、$C\\subseteq Y$ を閉集合とする。\n　2a. $Y$ が逐次空間の場合：$A\\subseteq C$ を部分空間 $C$ で列閉とする。$A$ の点列 $(a_n)$ が $Y$ で $z$ に収束するなら、$C$ は閉なので $z\\in C$ であり、部分空間 $C$ でも $a_n\\to z$。よって $z\\in A$。したがって $A$ は $Y$ で列閉、逐次性より $Y$ で閉、よって $C$ で閉である。\n　2b. $Y$ が Fréchet–Urysohn 空間の場合：$B\\subseteq C$、$x\\in\\operatorname{cl}_CB$ なら $x\\in\\operatorname{cl}_YB$ なので、$B$ の点列で $Y$ において $x$ に収束するものがある。これは部分空間 $C$ でも $x$ に収束する。\n3. （(2)：結論）$X\\in\\mathcal S$ を $M_3$ 空間とし、$X$ が $M_1$ でないと仮定する。[L-0281](1) より $K_H(X)\\neq\\emptyset$ なので、点 $s\\in K_H(X)$ をとる。[L-0285](1) より、$X$ の閉集合 $C$ で $s\\in C$、$A_H(C)=\\emptyset$ となるものがある。$C$ は空でなく、[L-0005] より $M_3$ で、2 より $C\\in\\mathcal S$ である。(E) より、ある点 $p\\in C$ と、部分空間 $C$ の空でない開集合の列で $p$ に収束するものがある。C-R27-25 を空間 $C$ に使うと $p\\in A_H(C)$ となり、$A_H(C)=\\emptyset$ に反する。よって $X$ は $M_1$ である。∎\n（草稿との違い：草稿 D-L8 の仮定は (Q-F)「Fréchet–Urysohn な $M_3$ 空間の、孤立点でない全ての点に、それに収束する空でない開集合の列がある」だった。(Q-F) からは、$\\mathcal S$ を Fréchet–Urysohn 空間の全体としたときの (E) が出る（空でない $Y$ は孤立点を持つか、孤立点でない点を持つ）。存在形 (E) への弱化は横断検証の提案による。横断検証は逐次空間の場合を確かめたが、Fréchet–Urysohn 空間の場合は「見込み」とだけ書いていたので、2b を監査役が補った。）",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R27-25（台帳にまだ登録されていない）",
+        "(2) の仮定 (E)（真偽は未確認。主張の仮定として明記した）"
+      ],
+      "overlap": {
+        "with": "L-0185",
+        "relation": "より弱い",
+        "proposal": "[L-0185](1) は「逐次 $M_3$ 空間で $A_H$ が稠密なら $M_1$」である。したがって (1) で $Y$ が逐次空間なら、仮定は稠密な点の集合で成り立てば足りる。(1) は逐次性を仮定しない点が違う。(2) は [L-0285](1) と C-R27-25 を組み合わせた条件つきの帰着である。[L-0185] との関係を注記して登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "逐次空間・Fréchet–Urysohn 空間と閉部分空間への遺伝",
+          "孤立点",
+          "Proj.IsM1 と Proj.IsM3"
+        ],
+        "difficulty": "S",
+        "split": "(1)、(2) の閉部分空間への遺伝（一般位相）、(2) の帰着の 3 つに分ける。[L-0281] と [L-0285] の形式化が先に必要。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-31",
+      "source": "R27-P4/D-L3（D-L1・D-L2 の内容を証明の中に含む）",
+      "statement": "空間 $Z$ に対し、$A_H(Z)$ と $K_H(Z)=Z\\setminus A_H(Z)$ は [L-0188] の定義による。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$F\\subseteq X$ を閉集合で、部分空間 $F$ が $M_1$ 空間（`Proj.IsM1`）であるもの（$F=\\emptyset$ を許す）とする。$K:=K_H(X)$、$\\bar K:=\\operatorname{cl}_XK$ とおき、部分空間位相を入れる。このとき次が成り立つ。\n(0) $W\\in\\tau$ が $K\\cap W\\subseteq F$ を満たすならば、$K\\cap W=\\emptyset$。\n(1) $K\\cap F$ は空間 $K$ の閉集合で、$K$ での内部は空である。\n(2) $\\bar K\\cap F$ は空間 $\\bar K$ の閉集合で、$\\bar K$ での内部は空である。\n(3) とくに $A_H(X)=\\emptyset$ ならば、$F$ の $X$ での内部は空である。\n（$K_H(X)\\neq\\emptyset$ となる $M_3$ 空間が存在するかどうかは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "$F$ は $X$ の閉集合で、部分空間 $F$ は $M_1$ 空間である。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0005",
+        "L-0188",
+        "L-0271",
+        "L-0281"
+      ],
+      "proof": "部分空間の部分空間の位相は、もとの空間から入れた部分空間位相と一致する [標準: 部分空間位相の推移性]。\n1. （(0)：$W$ への移行）$X$ は $T_3$ である [L-0002]。部分空間 $W$ は $M_3$ で [L-0005]、[L-0188](3) より $K_H(W)=K\\cap W$。\n2. （(0)：$F\\cap W$ は $M_1$）$F':=F\\cap W$ とおく。$F$ は $M_3$ [L-0005]、したがって $T_3$ であり [L-0002]、$M_1$ なので [L-0281](1) より $K_H(F)=\\emptyset$。$F'$ は $F$ の開集合なので、[L-0188](3) を周囲空間 $F$ に使うと $K_H(F')=K_H(F)\\cap F'=\\emptyset$。$F'$ は $M_3$ なので [L-0005]、[L-0281](1) より $F'$ は $M_1$ である。\n3. （(0)：結論）$F'$ は $W$ の閉集合で、仮定より $K_H(W)=K\\cap W\\subseteq F'$。[L-0271](3) を周囲空間 $W$ と閉集合 $F'$ に使うと、$W$ は $M_1$ である。[L-0281](1) より $K\\cap W=K_H(W)=\\emptyset$。（$W=\\emptyset$ なら自明である。）\n4. （(1)）$F$ は閉なので $K\\cap F$ は $K$ で閉である。$G$ を $K$ の開集合で $G\\subseteq K\\cap F$ とし、$G=K\\cap W$ となる $W\\in\\tau$ をとる。$K\\cap W\\subseteq F$ なので、(0) より $G=\\emptyset$。\n5. （(2)）閉であることは 4 と同じ理由による。$W\\in\\tau$ が $\\bar K\\cap W\\subseteq F$ を満たすとする。$K\\cap W\\subseteq F$ なので、(0) より $K\\cap W=\\emptyset$。$W$ は開で $K$ と交わらないので、$\\bar K$ とも交わらない。よって $\\bar K\\cap W=\\emptyset$。\n6. （(3)）$A_H(X)=\\emptyset$ なら $K=X$ なので、(1) から直ちに出る。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0271",
+        "relation": "より強い",
+        "proposal": "(0) で $W=X$ としたものが [L-0271](3) に当たる（ただし証明は [L-0271](3) を使う）。(1) で $F=\\{p\\}$ としたものは [L-0184](3)（$K_H$ は孤立点を持たない）に当たる。開集合への局所化を独立した補題として登録し、両者との関係を注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "部分空間の部分空間と、もとの空間の部分空間との同一視（同相による `Proj.IsM1` と $K_H$ の移送）",
+          "interior と部分空間位相",
+          "Proj.IsM1 と Proj.IsM3"
+        ],
+        "difficulty": "M",
+        "split": "(0) と (1)–(3) に分ける。難しさの大半は、部分空間の入れ子の同一視である。[L-0271] と [L-0281] の形式化が先に必要。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-32",
+      "source": "R27-P4/D-L4",
+      "statement": "$K_H(X)=X\\setminus A_H(X)$ は [L-0188] の定義による。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、$X$ の閉集合の族 $\\mathcal F$（濃度は任意、空族を許す）が次の 3 条件を満たすとする。(i) 各 $F\\in\\mathcal F$ について、部分空間 $F$ は $M_1$ 空間（`Proj.IsM1`）である。(ii) $\\mathcal F$ は $X$ で局所有限である（各点に、$\\mathcal F$ の有限個の元としか交わらない開近傍がある）。(iii) $K_H(X)\\subseteq\\bigcup\\mathcal F$。このとき $X$ は $M_1$ 空間である。とくに、$M_3$ 空間 $X$ が有限個の閉集合の和 $X=F_0\\cup\\dots\\cup F_m$ で、各部分空間 $F_i$ が $M_1$ ならば、$X$ は $M_1$ である。（可算個の閉 $M_1$ 部分空間の和の場合は主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "$\\mathcal F$ は $X$ の閉集合の局所有限族で、各元は部分空間として $M_1$、$K_H(X)\\subseteq\\bigcup\\mathcal F$ である。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0281",
+        "C-R27-31"
+      ],
+      "proof": "1. $K:=K_H(X)\\neq\\emptyset$ と仮定して矛盾を導く。$x\\in K$ をとり、$\\mathcal F$ の有限個の元 $F_1,\\dots,F_r$（$r=0$ を許す）としか交わらない $x$ の開近傍 $O$ をとる。\n2. (iii) より $K\\cap O\\subseteq\\bigcup_{i\\le r}(K\\cap F_i)$。\n3. C-R27-31(1) より、各 $K\\cap F_i$ は空間 $K$ の閉集合で内部が空である。\n4. 内部が空の閉集合の有限和は、内部が空である。実際、$A_1,A_2$ が閉で内部が空とし、$V$ を $A_1\\cup A_2$ に含まれる開集合とすると、$V\\setminus A_1$ は $A_2$ に含まれる開集合なので空である。よって $V\\subseteq A_1$、したがって $V=\\emptyset$。あとは帰納法による。$r=0$ なら和は空集合で、内部も空である。\n5. $K\\cap O$ は $x$ を含むので、空間 $K$ の空でない開集合である。2 より、これは 3 の有限和に含まれ、4 に反する。\n6. よって $K_H(X)=\\emptyset$ で、[L-0281](1) より $X$ は $M_1$ である。\n7. （有限和）有限族は局所有限で、$\\bigcup\\mathcal F=X\\supseteq K_H(X)$ である。∎",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R27-31（台帳にまだ登録されていない）"
+      ],
+      "overlap": {
+        "with": "L-0271",
+        "relation": "より強い",
+        "proposal": "$\\mathcal F=\\{F\\}$（1 元）の場合が [L-0271](3) に当たる。局所有限族への拡張として別に登録する。[L-0178](3) は $X$ の開集合による述語 $I(\\cdot)$ についての局所有限和で、$F$ 自身の $M_1$ 性からは出ない。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "局所有限族（LocallyFinite）",
+          "内部が空な閉集合の有限和",
+          "Proj.IsM1 と Proj.IsM3"
+        ],
+        "difficulty": "S",
+        "split": "C-R27-31(1) があれば短い。ステップ 4 は Mathlib に対応する補題があると思われるが、名前は検索していない。有限和の系を別の宣言にする。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-33",
+      "source": "R27-P4/D-L5",
+      "statement": "$K_H(X)=X\\setminus A_H(X)$ は [L-0188] の定義による。空間が第一類とは、それ自身の中で内部が空な閉集合の可算和であることをいい、Baire 空間とは、可算個の稠密開集合の共通部分が常に稠密であることをいう（空空間は Baire である）。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$(F_n)_{n\\in\\mathbb N}$ を $X$ の閉集合の列で、各部分空間 $F_n$ が $M_1$ 空間（`Proj.IsM1`）であるものとする。$K:=K_H(X)$、$\\bar K:=\\operatorname{cl}_XK$ に部分空間位相を入れる。\n(1) $K\\subseteq\\bigcup_nF_n$ ならば、$K$ は第一類空間である。さらに $X$ が $M_1$ でなければ $K\\neq\\emptyset$ である。\n(2) $\\bar K\\subseteq\\bigcup_nF_n$ ならば、$\\bar K$ は第一類空間で、$\\bar K$ の空でない開部分空間はどれも Baire 空間でない。\n(3) $\\bar K\\subseteq\\bigcup_nF_n$ で（たとえば $X=\\bigcup_nF_n$ で）、$\\bar K$ が Baire 空間ならば、$X$ は $M_1$ である。\n（$X=\\bigcup_nF_n$ だけから $X$ が $M_1$ であるとは主張しない。）",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）である。",
+        "各 $F_n$ は $X$ の閉集合で、部分空間として $M_1$ である（$F_n=\\emptyset$ を許す）。",
+        "(1) では $K_H(X)\\subseteq\\bigcup_nF_n$、(2)(3) では $\\operatorname{cl}_XK_H(X)\\subseteq\\bigcup_nF_n$ である。(3) ではさらに $\\operatorname{cl}_XK_H(X)$ が Baire 空間である。"
+      ],
+      "depends_on": [
+        "L-0188",
+        "L-0281",
+        "C-R27-31"
+      ],
+      "proof": "1. （(1)）$K=\\bigcup_n(K\\cap F_n)$ で、C-R27-31(1) より各 $K\\cap F_n$ は $K$ の閉集合で内部が空である。よって $K$ は第一類である。$X$ が $M_1$ でなければ、[L-0281](1) より $K\\neq\\emptyset$。\n2. （(2)）$\\bar K=\\bigcup_n(\\bar K\\cap F_n)$ で、C-R27-31(2) より各 $\\bar K\\cap F_n$ は $\\bar K$ の閉集合で内部が空である。よって $\\bar K$ は第一類である。\n3. （(2) の後半）$G$ を $\\bar K$ の空でない開集合とする。$G=\\bigcup_n(G\\cap F_n)$ で、$G\\cap F_n$ は $G$ の閉集合である。$G\\cap F_n$ に含まれる $G$ の開集合は $\\bar K$ の開集合でもあり、$\\bar K\\cap F_n$ に含まれるので、2 より空である。よって $D_n:=G\\setminus F_n$ は $G$ の稠密開集合で、$\\bigcap_nD_n=\\emptyset$。$G\\neq\\emptyset$ なので $\\bigcap_nD_n$ は $G$ で稠密でなく、$G$ は Baire でない。\n4. （(3)）$X$ が $M_1$ でないと仮定すると、[L-0281](1) より $K\\neq\\emptyset$、よって $\\bar K\\neq\\emptyset$。3 を $G:=\\bar K$ に使うと、$\\bar K$ は Baire でなく、仮定に反する。∎\n（草稿 (iii) の例「$X=\\bigcup_nF_n$ で $X$ が局所コンパクトなら $M_1$」は主張から外した。局所コンパクトな $M_3$ 空間は、被覆の仮定がなくても距離化可能かつ $M_1$ であり [L-0159](1)、新しい情報を与えないからである。）",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R27-31（台帳にまだ登録されていない）"
+      ],
+      "overlap": {
+        "with": "L-0236",
+        "relation": "より弱い",
+        "proposal": "$A_H(X)=\\emptyset$ の場合の (1) は、被覆の仮定がなくても [L-0236](1) から出る。この補題は、$A_H(X)\\neq\\emptyset$ も許す場合の $K_H(X)$ とその閉包についての主張として登録し、この関係を注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Baire 空間",
+          "稠密開集合の可算共通部分",
+          "部分空間位相での interior"
+        ],
+        "difficulty": "S",
+        "split": "C-R27-31 があれば短い。「内部が空な閉集合の可算和で表される空でない空間は Baire でない」を一般位相の補題として分ける。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-34",
+      "source": "R27-P4/D-L7",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とする。添字付き部分集合族 $\\{A_i\\}_{i\\in I}$ が CP とは、全ての $J\\subseteq I$ で $\\operatorname{cl}\\bigcup_{i\\in J}A_i=\\bigcup_{i\\in J}\\operatorname{cl}A_i$ となることをいう。添字のない $\\operatorname{cl},\\operatorname{int}$ は $X$ でとる。$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$Y\\subseteq X$ を閉集合（$Y=\\emptyset$ を許す）とし、$\\tau_Y$ をその部分空間位相とする。$X$ の各閉集合 $D$ と $j\\in\\mathbb N$ に開集合 $G(D,j)\\in\\tau$ を対応させる写像 $G$ が次を満たすとする。\n(G1) $D\\subseteq G(D,j+1)\\subseteq G(D,j)$。\n(G2) $D_1\\subseteq D_2$ ならば $G(D_1,j)\\subseteq G(D_2,j)$。\n(G3) $x\\notin D$ ならば、ある $m$ で $x\\notin\\operatorname{cl}G(D,m)$。\nさらに $\\mathcal B_j\\subseteq\\tau_Y$（$j\\in\\mathbb N$）を、それぞれ $Y$ で CP である族とし、次を仮定する。\n(★★) 全ての $y\\in Y$ と、$y\\in W$ を満たす全ての $W\\in\\tau_Y$ に対し、ある $j\\in\\mathbb N$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}_YU\\subseteq W\\cap G(\\{y\\},j)$ となるものがある。\nこのとき、$X$ の閉集合の対 $(D,F)$ の全てに集合 $M(D,F)\\subseteq X$ を対応させる写像 $M$ で、次の (a)–(d)（[L-0264](1) の条件で $Z:=Y$ としたもの）を満たすものが存在する。\n(a) $M(D,F)\\cap F=\\emptyset$。\n(b) $(D\\cap Y)\\setminus F\\subseteq\\operatorname{int}M(D,F)$。\n(c) 閉集合の対の族 $\\{(D_i,F_i)\\}_{i\\in I}$ で $\\{D_i\\}_{i\\in I}$ が CP ならば、$\\{D_i\\cup M(D_i,F_i)\\}_{i\\in I}$ は閉集合からなる CP 族である。\n(d) $M(D,F)\\cap Y\\subseteq\\operatorname{cl}\\operatorname{int}M(D,F)$。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$Y$ は $X$ の閉集合である。",
+        "$G$ は (G1)(G2)(G3) を満たす（[L-0007] の写像はこれらを満たす）。",
+        "各 $\\mathcal B_j$ は $Y$ の開集合からなり、$Y$ で CP である。",
+        "$G$ と $\\{\\mathcal B_j\\}$ は (★★) を満たす。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0270"
+      ],
+      "proof": "閉集合の添字付き族 $\\{A_i\\}_{i\\in I}$ について、次の (CP′) を使う：全ての $J\\subseteq I$ で $\\bigcup_{i\\in J}A_i$ が閉であることと、全ての $A_i$ が閉でかつ族が CP であることは同値である（$J=\\{i\\}$ から $A_i$ は閉で、閉集合では $\\operatorname{cl}A_i=A_i$）。\n1. （材料）各 $j$ について、[L-0270](2) を $F:=Y$、$\\mathcal U:=\\mathcal B_j$ に使う（$j$ ごとに選ぶ）。$\\Lambda_j:=\\{(U,N)\\in\\mathcal B_j\\times\\tau:\\operatorname{cl}_YU\\subseteq N\\}$ を添字とする $X$ の閉集合の CP 族 $\\{Q_j(U,N)\\}_{(U,N)\\in\\Lambda_j}$ で、$Q_j(U,N)\\cap Y=\\operatorname{cl}_YU$、$Q_j(U,N)\\subseteq N$、$U\\subseteq\\operatorname{int}Q_j(U,N)$ を満たすものを得る。\n2. （定義）閉集合 $D,F$ に対し、$N_j(D,F):=G(D,j)\\setminus F\\in\\tau$、\n$$\\Sigma(D,F):=\\{(j,U):j\\in\\mathbb N,\\ U\\in\\mathcal B_j,\\ \\operatorname{cl}_YU\\subseteq N_j(D,F)\\},\\qquad M(D,F):=\\bigcup_{(j,U)\\in\\Sigma(D,F)}Q_j(U,N_j(D,F))$$\nとおく。$(j,U)\\in\\Sigma(D,F)$ なら $(U,N_j(D,F))\\in\\Lambda_j$ なので、右辺は意味を持つ。\n3. （(a)）各項は $N_j(D,F)\\subseteq X\\setminus F$ に含まれる。\n4. （(b)）$y\\in(D\\cap Y)\\setminus F$ とする。$W:=Y\\setminus F\\in\\tau_Y$ は $y$ を含む。(★★) より、$j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}_YU\\subseteq(Y\\setminus F)\\cap G(\\{y\\},j)$ となるものがある。$X$ は $T_1$ なので [L-0002] $\\{y\\}$ は閉で、$\\{y\\}\\subseteq D$ と (G2) より $G(\\{y\\},j)\\subseteq G(D,j)$。よって $\\operatorname{cl}_YU\\subseteq N_j(D,F)$、すなわち $(j,U)\\in\\Sigma(D,F)$ で、$y\\in U\\subseteq\\operatorname{int}Q_j(U,N_j(D,F))\\subseteq\\operatorname{int}M(D,F)$。\n5. （(d)）$M(D,F)\\cap Y=\\bigcup_{(j,U)\\in\\Sigma(D,F)}\\operatorname{cl}_YU$。各 $(j,U)\\in\\Sigma(D,F)$ で $U\\subseteq\\operatorname{int}M(D,F)$ なので、$\\operatorname{cl}_YU\\subseteq\\operatorname{cl}U\\subseteq\\operatorname{cl}\\operatorname{int}M(D,F)$。\n6. （(c)：設定）$\\{(D_i,F_i)\\}_{i\\in I}$ を (c) の族とし、$M_i:=M(D_i,F_i)$、$\\Sigma_i:=\\Sigma(D_i,F_i)$ とおく。(CP′) により、全ての $J\\subseteq I$ で $\\bigcup_{i\\in J}(D_i\\cup M_i)$ が閉であることを示せばよい。$x\\notin\\bigcup_{i\\in J}(D_i\\cup M_i)$ とする。\n　6a. $D:=\\bigcup_{i\\in J}D_i$ は、$\\{D_i\\}$ が閉集合の CP 族なので閉である。$x\\notin D$ なので、(G3) より $x\\notin\\operatorname{cl}G(D,m)$ となる $m$ がある。\n　6b. $i\\in J$、$(j,U)\\in\\Sigma_i$、$j\\ge m$ ならば、(G2) と (G1) より $Q_j(U,N_j(D_i,F_i))\\subseteq G(D_i,j)\\subseteq G(D,j)\\subseteq G(D,m)$。\n　6c. $j<m$ に対し、$A_j:=\\bigcup\\{Q_j(U,N_j(D_i,F_i)):i\\in J,\\ (j,U)\\in\\Sigma_i\\}$ とおく。これは $\\{Q_j(U,N)\\}_{(U,N)\\in\\Lambda_j}$ のある部分族の和である（同じ $(U,N)$ が複数の $i$ から現れてもよい）。この族は閉集合の CP 族なので、$A_j$ は閉である。$A_j\\subseteq\\bigcup_{i\\in J}M_i$ より $x\\notin A_j$。\n　6d. $O:=X\\setminus\\bigl(D\\cup\\operatorname{cl}G(D,m)\\cup\\bigcup_{j<m}A_j\\bigr)$ は、有限個の閉集合の和の補集合なので $x$ の開近傍であり、6b と 6c より $\\bigcup_{i\\in J}(D_i\\cup M_i)$ と交わらない。\n7. よって (c) が成り立つ。（$J=\\emptyset$ のとき和は空集合で、閉である。）∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0263",
+        "relation": "より強い",
+        "proposal": "[L-0263](2)（$Y$ が距離化可能な場合の作用素）は、C-R27-35 と C-R27-36(1) を通してこの補題からも得られる。ただし [L-0263](2) の証明は (★★) を使わない独立したものなので、置き換えず、関係を注記して登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "閉包保存族（添字付き）",
+          "部分空間の閉包と、もとの空間の閉包との関係",
+          "依存型を含む添字集合（Sigma 型）"
+        ],
+        "difficulty": "M",
+        "split": "[L-0270](2)（形式検証済み）を使う。(a)(b)(d) と (c) を別の補題にする。(c) が主要部である。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-35",
+      "source": "R27-P4/D-L8",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族）とする。位相空間 $Y$ が条件 (P★) を満たすとは、次の (i)(ii)(iii) を満たす $g$ と $\\{\\mathcal B_j\\}_{j\\in\\mathbb N}$ が存在することをいう。\n(i) $g$ は、$Y$ の各閉集合 $E$ と $j\\in\\mathbb N$ に $Y$ の開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$x\\in Y\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}_Yg(E,m)$」を満たす。\n(ii) 各 $\\mathcal B_j$ は $Y$ の開集合からなる CP 族（空族を許す）である。\n(iii) 全ての $y\\in Y$ と、$y$ を含む $Y$ の全ての開集合 $W$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}_YU\\subseteq W\\cap g(\\{y\\},j)$ となるものがある。\n$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$Y\\subseteq X$ を閉集合（$Y=\\emptyset$ を許す）とし、部分空間 $Y$ が $g,\\{\\mathcal B_j\\}$ によって (P★) を満たすとする。このとき、$X$ の各閉集合 $D$ と $j\\in\\mathbb N$ に開集合 $G'(D,j)\\in\\tau$ を対応させる写像 $G'$ で、次を全て満たすものが存在する。\n(G1) $D\\subseteq G'(D,j+1)\\subseteq G'(D,j)$。\n(G2) $D_1\\subseteq D_2$ ならば $G'(D_1,j)\\subseteq G'(D_2,j)$。\n(G3) $x\\notin D$ ならば、ある $m$ で $x\\notin\\operatorname{cl}_XG'(D,m)$。\n(★★) 全ての $y\\in Y$ と、$y$ を含む $Y$ の全ての開集合 $W$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}_YU\\subseteq W\\cap G'(\\{y\\},j)$ となるものがある（$\\{\\mathcal B_j\\}$ は (P★) のものと同じ）。",
+      "hypotheses": [
+        "$(X,\\tau)$ は $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）、$Y$ は $X$ の閉集合である。",
+        "部分空間 $Y$ は (P★) を $g$、$\\{\\mathcal B_j\\}$ によって満たす（全ての $M_1$ 空間が (P★) を満たすかどうかは未確認）。"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0007",
+        "L-0263"
+      ],
+      "proof": "$X$ は $T_1$ なので [L-0002]、1 点集合は $X$ でも $Y$ でも閉である。\n1. （材料）$G$ を [L-0007] の写像とし、$\\Omega_j:=G(Y,j)$ とおく（$Y$ は $X$ の閉集合）。[L-0263](1) の写像 $\\mu$ をとる。$x\\in U\\in\\tau$ に対し $\\mu(x,U)$ は開で $x\\in\\mu(x,U)\\subseteq U$ を満たし、$\\mu(x,U)\\cap\\mu(z,V)\\neq\\emptyset$ ならば $x\\in V$ または $z\\in U$ である。\n2. （$Y$ の開集合の延長）$Y$ の開集合 $V$ に対し\n$$\\widetilde V:=\\bigcup\\{\\mu(z,X\\setminus(Y\\setminus V')):V'\\text{ は }Y\\text{ の開集合},\\ V'\\subseteq V,\\ z\\in V'\\}$$\nとおく。$Y\\setminus V'$ は $Y$ で閉、よって $X$ で閉で、$z$ を含まないので、右辺は意味を持つ。$\\widetilde V$ は $X$ の開集合で、$V'=V$ の項から $V\\subseteq\\widetilde V$。定義から $V_1\\subseteq V_2\\Rightarrow\\widetilde{V_1}\\subseteq\\widetilde{V_2}$ であり、$\\widetilde\\emptyset=\\emptyset$。\n3. （閉包の制御）$B,V$ を $Y$ の開集合で $B\\cap V=\\emptyset$、$x\\in B$ とすると、$x\\notin\\operatorname{cl}_X\\widetilde V$ である。実際、$O:=\\mu(x,X\\setminus(Y\\setminus B))$ は $x$ の開近傍である。$O$ が $\\widetilde V$ のある項 $\\mu(z,X\\setminus(Y\\setminus V'))$（$z\\in V'\\subseteq V$）と交わるとすると、1 より $x\\notin Y\\setminus V'$ または $z\\notin Y\\setminus B$。$x,z\\in Y$ なので、$x\\in V'\\subseteq V$ または $z\\in B$ となる。前者は $x\\in B$ と $B\\cap V=\\emptyset$ に、後者は $z\\in V$ と $B\\cap V=\\emptyset$ に反する。よって $O\\cap\\widetilde V=\\emptyset$。\n4. （定義）$X$ の閉集合 $D$ に対し、$D\\cap Y$ は $Y$ の閉集合である。$G'(D,j):=G(D,j)\\cup\\bigl(\\Omega_j\\cap\\widetilde{g(D\\cap Y,j)}\\bigr)\\in\\tau$ とおく。\n5. （(G1)(G2)）[L-0007](1) より $D\\subseteq G(D,j+1)\\subseteq G'(D,j+1)$。$G(D,j)$、$\\Omega_j$、$g(D\\cap Y,j)$ は $j$ について減少し、$V\\mapsto\\widetilde V$ は単調なので、$G'(D,j+1)\\subseteq G'(D,j)$。(G2) は [L-0007](2)、$g$ の単調性、$V\\mapsto\\widetilde V$ の単調性による。\n6. （(G3)）$x\\notin D$ とする。[L-0007](3) と (1) より、$x\\notin\\operatorname{cl}_XG(D,m_1)$ となる $m_1$ があり、これは $m_1$ 以上の番号でも成り立つ。\n　6a. $x\\notin Y$ のとき：[L-0007](3) を閉集合 $Y$ に使うと、$x\\notin\\operatorname{cl}_X\\Omega_{m_2}$ となる $m_2$ がある。$m:=\\max(m_1,m_2)$ とすると、$\\operatorname{cl}_XG'(D,m)\\subseteq\\operatorname{cl}_XG(D,m_1)\\cup\\operatorname{cl}_X\\Omega_{m_2}$ は $x$ を含まない。\n　6b. $x\\in Y$ のとき：$x\\in Y\\setminus(D\\cap Y)$ なので、(P★)(i) より $x\\notin\\operatorname{cl}_Yg(D\\cap Y,m_3)$ となる $m_3$ がある。$V:=g(D\\cap Y,m_3)$、$B:=Y\\setminus\\operatorname{cl}_YV$ に 3 を使うと、$x\\notin\\operatorname{cl}_X\\widetilde V$。$m:=\\max(m_1,m_3)$ とすると $g(D\\cap Y,m)\\subseteq V$ なので、$\\operatorname{cl}_XG'(D,m)\\subseteq\\operatorname{cl}_XG(D,m_1)\\cup\\operatorname{cl}_X\\widetilde V$ は $x$ を含まない。\n7. （(★★)）$y\\in Y$ とする。$Y\\subseteq\\Omega_j$ と 2 より $g(\\{y\\},j)\\subseteq\\Omega_j\\cap\\widetilde{g(\\{y\\},j)}\\subseteq G'(\\{y\\},j)$。よって (P★)(iii) の $j$ と $U$ が、そのまま (★★) を満たす。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "閉部分空間の開集合・閉集合と、もとの空間の開集合・閉集合との対応",
+          "閉包と有限和",
+          "[L-0263](1) の点型単調正規作用素"
+        ],
+        "difficulty": "M",
+        "split": "ステップ 2・3（閉部分空間の開集合の、閉包を制御した単調な延長 $V\\mapsto\\widetilde V$）を独立した補題にする。残りは集合の計算である。[L-0263](1) だけを先に切り出して形式化するとよい。"
+      }
+    },
+    {
+      "provisional_id": "C-R27-36",
+      "source": "R27-P4/D-L9",
+      "statement": "$\\mathbb N=\\{0,1,2,\\dots\\}$ とし、CP 族は単一の閉包保存族（任意の部分族の和の閉包が各元の閉包の和に等しい族）とする。位相空間 $Y$ が条件 (P★) を満たすとは、次の (i)(ii)(iii) を満たす $g$ と $\\{\\mathcal B_j\\}_{j\\in\\mathbb N}$ が存在することをいう。(i) $g$ は、$Y$ の各閉集合 $E$ と $j\\in\\mathbb N$ に $Y$ の開集合 $g(E,j)$ を対応させ、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$、$E_1\\subseteq E_2\\Rightarrow g(E_1,j)\\subseteq g(E_2,j)$、および「$x\\in Y\\setminus E$ ならば、ある $m$ で $x\\notin\\operatorname{cl}_Yg(E,m)$」を満たす。(ii) 各 $\\mathcal B_j$ は $Y$ の開集合からなる CP 族（空族を許す）である。(iii) 全ての $y\\in Y$ と、$y$ を含む $Y$ の全ての開集合 $W$ に対し、ある $j$ と $U\\in\\mathcal B_j$ で $y\\in U\\subseteq\\operatorname{cl}_YU\\subseteq W\\cap g(\\{y\\},j)$ となるものがある。\nこのとき次が成り立つ。\n(1) 距離化可能な空間（空空間を許す）は全て (P★) を満たす。\n(2) $(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、$X=\\bigcup_{k\\in\\mathbb N}Y_k$ で、各 $Y_k$ は $X$ の閉集合（$Y_k=\\emptyset$ を許す）、各部分空間 $Y_k$ は (P★) を満たすとする。このとき $X$ は $M_1$ 空間（`Proj.IsM1`）である。\n（(iii) から $\\bigcup_j\\mathcal B_j$ は $Y$ の σ-CP 開基なので、(P★) を満たす $T_3$ 空間は $M_1$ である。逆に、全ての $M_1$ 空間が (P★) を満たすかどうかは未確認で、主張しない。）",
+      "hypotheses": [
+        "(1) では $Y$ は距離化可能である。",
+        "(2) では $(X,\\tau)$ は $M_3$ 空間で、部分空間として (P★) を満たす閉集合の可算和である。"
+      ],
+      "depends_on": [
+        "L-0025",
+        "L-0100",
+        "L-0264",
+        "L-0281",
+        "C-R27-34",
+        "C-R27-35"
+      ],
+      "proof": "1. （(1)：$g$）$d$ を $Y$ の位相を定める距離とする。$Y$ の空でない閉集合 $E$ に対し $g(E,j):=\\{y\\in Y:d(y,E)<2^{-j}\\}$、$g(\\emptyset,j):=\\emptyset$ とおく。$d(\\cdot,E)$ は連続なので $g(E,j)$ は開で、$E\\subseteq g(E,j+1)\\subseteq g(E,j)$。$\\emptyset\\neq E_1\\subseteq E_2$ なら $d(\\cdot,E_2)\\le d(\\cdot,E_1)$ なので、$E$ について単調である（$E_1=\\emptyset$ なら自明）。$x\\in Y\\setminus E$、$E\\neq\\emptyset$ なら、$E$ は閉なので $r:=d(x,E)>0$。$2^{-m}<r$ となる $m$ をとると、$\\operatorname{cl}_Yg(E,m)\\subseteq\\{y:d(y,E)\\le2^{-m}\\}$ は $x$ を含まない。$E=\\emptyset$ なら $g(E,m)=\\emptyset$ なので自明である。よって (i) が成り立つ。\n2. （(1)：$\\mathcal B_j$）距離化可能な空間は $M_3$ なので [L-0100]、[L-0025](a) より、半径 $2^{-j-2}$ の開球全体による $Y$ の開被覆は、$Y$ を覆う局所有限な開細分 $\\mathcal B_j$ を持つ。局所有限族は CP である [標準: 局所有限族の和の閉包は各元の閉包の和に等しい]。よって (ii) が成り立つ。\n3. （(1)：(iii)）$y\\in W$、$W$ を $Y$ の開集合とする。$B_d(y,2^{-j})\\subseteq W$ となる $j$ と、$y\\in U$ となる $U\\in\\mathcal B_j$ をとる。$U$ は半径 $2^{-j-2}$ の開球に含まれるので、$U$ の任意の 2 点の距離は $2^{-j-1}$ 以下である。よって $\\operatorname{cl}_YU\\subseteq\\{z:d(z,y)\\le2^{-j-1}\\}\\subseteq B_d(y,2^{-j})=g(\\{y\\},j)$ で、$B_d(y,2^{-j})\\subseteq W$ より $\\operatorname{cl}_YU\\subseteq W\\cap g(\\{y\\},j)$。\n4. （(2)：作用素）各 $k$ について、部分空間 $Y_k$ の (P★) を与える $g_k$ と $\\{\\mathcal B^k_j\\}_j$ を選ぶ。C-R27-35 を $Y:=Y_k$ に使い、(G1)(G2)(G3) と (★★) を満たす写像 $G'_k$ を得る。C-R27-34 を $Y:=Y_k$、$G:=G'_k$、$\\{\\mathcal B^k_j\\}_j$ に使い、$Z:=Y_k$ として [L-0264](1) の (a)–(d) を満たす写像 $M^{(k)}$ を得る。$Y_k=\\emptyset$ のときもこの 2 つの候補はそのまま使える（$M^{(k)}(D,F):=\\emptyset$ ととってもよい。このとき (c) は $\\{D_i\\}$ についての仮定そのものである）。\n5. （(2)：結論）[L-0264](1) より、$X$ の全ての点は CP 開近傍基を持つ（$C_{\\mathrm{CP}}(X)=X$）。[L-0281](1) より $X$ は $M_1$ である。∎",
+      "unverified_premises": [
+        "同じラウンドの候補 C-R27-34（台帳にまだ登録されていない）",
+        "同じラウンドの候補 C-R27-35（台帳にまだ登録されていない）"
+      ],
+      "overlap": {
+        "with": "L-0264",
+        "relation": "より強い",
+        "proposal": "(1) と (2) を合わせると [L-0264](2)（距離化可能な閉集合の可算和である $M_3$ 空間は $M_1$）の別証明になる。距離化可能でない閉集合を片に含む場合を許す点で、形の上では [L-0264](2) より一般的である。ただし、この補題だけから $M_1$ と分かる新しい空間の例は確かめていない。別の補題として登録し、関係を注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "距離空間での点と集合の距離（連続性、閉集合での正値性）",
+          "局所有限な開細分（パラコンパクト性）",
+          "閉包保存族",
+          "Proj.IsM1 と Proj.IsM3"
+        ],
+        "difficulty": "M",
+        "split": "(1) は独立した補題（難しさ S）にできる。(2) は C-R27-34、C-R27-35、[L-0264](1)、[L-0281](1) があれば短い。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "逐次な $M_3$ 空間 $Y$ の孤立点でない点 $p$ には、必ず、空でない開集合の列 $(L_n)$ で「全ての $n$ で $y_n\\in L_n$ となる任意の点列 $(y_n)$ が $p$ に収束する」を満たすものがある。（とくに、$p\\in A_H(Y)$ ならばそのような列がある。）",
+      "counterexample": "[L-0018] の Arens 空間 $Y=S_2$ と $p=\\infty$。$S_2$ は逐次な $M_3$ 空間（かつ $M_1$）で、$\\infty$ は孤立点でなく $A_H(S_2)$ に属するが、$\\infty$ に収束する空でない開集合の列は存在しない。否定されるのは「孤立点でない全ての点で」という全称形だけである。「空でない逐次 $M_3$ 空間には、そのような列を持つ点が少なくとも 1 つある」という存在形は、この例では否定されない（$S_2$ には孤立点がある）。Fréchet–Urysohn な $M_3$ 空間に限った全称形 (Q-F) も否定されない。どちらも未解決である。",
+      "how_verified": "空でない開集合は必ずある $p_{i,j}$ を含むので、仮定の列から $y_n=p_{i_n,j_n}\\to\\infty$ を選べる。同じ $i$ が無限回現れるなら、$\\infty$ の開近傍 $X\\setminus(\\{p_{i,j}:j\\in\\mathbb N\\}\\cup\\{x_i\\})$ に反する。各 $i$ が有限回しか現れないなら、$X\\setminus\\{y_n:n\\in\\mathbb N\\}$ が $\\infty$ の開近傍になり、矛盾する。逐次性は、列閉集合の補集合が [L-0018] の開集合の条件を満たすことで確かめた。証明は候補 C-R27-24(1) と C-R27-26 にある。個別検証（D-L7 合格 0.9、D-L5 は軽微な訂正つき 0.88）と横断検証で支持された。",
+      "source": "R27-P3/D-L7, D-L5(1), D-L8 の注意"
+    },
+    {
+      "statement": "逐次な $M_3$ 空間 $Y$ の開集合の族 $\\mathcal L$ について、「互いに相異なる $L_k\\in\\mathcal L$ と $z_k\\in L_k$ が $z_k\\to z$ を満たすなら、ある $k$ で $z\\in\\operatorname{cl}L_k$」が成り立てば、$\\mathcal L$ は閉包保存である（閉包の点 $z_k\\in\\operatorname{cl}L_k$ からなる点列を調べる必要はない）。",
+      "counterexample": "[L-0018] の Arens 空間 $S_2$ で、$L_i:=\\{p_{i,j}:j\\in\\mathbb N\\}$、$\\mathcal L:=\\{L_i:i\\in\\mathbb N\\}$。相異なる $L_{i_k}$ の点を選んだ点列はどの点にも収束しないので、条件は空虚に成り立つ。一方、$x_i\\in\\operatorname{cl}L_i$、$x_i\\to\\infty$ なので $\\infty\\in\\operatorname{cl}\\bigcup\\mathcal L$ だが、どの $i$ でも $\\infty\\notin\\operatorname{cl}L_i$。Fréchet–Urysohn 空間では、$\\operatorname{cl}\\bigcup\\mathcal L'$ の点に $\\bigcup\\mathcal L'$ の点列で近づけるので、この種の簡約が使える（候補 C-R27-23）。この例の $\\mathcal L$ が、どこかの点 $p$ で「$p$ の任意の開近傍が $\\mathcal L$ の元を含む」も満たすとは主張していない。",
+      "how_verified": "$S_2$ の開集合の条件（[L-0018]）で直接確かめた。$\\infty\\notin\\operatorname{cl}L_i$ は、開近傍 $X\\setminus(L_i\\cup\\{x_i\\})$ による（草稿の $X\\setminus L_i$ は開でないので、個別検証の指摘に従って直した）。証明は候補 C-R27-24 にある。",
+      "source": "R27-P3/D-L5"
+    },
+    {
+      "statement": "空でない $M_3$ 空間は、内部が空で、部分空間として $M_1$ である閉集合の可算和にはならない。（これが真なら、閉 $M_1$ 部分空間の可算和である $M_3$ 空間が $M_1$ であることを、「各片と $K_H(X)$ の共通部分は $K_H(X)$ で内部が空」という情報と可算被覆だけから導けることになる。）",
+      "counterexample": "$X=\\mathbb Q$（通常の位相）、$F_n=\\{q_n\\}$（$\\mathbb Q$ の番号付け）。$X$ は空でない $M_3$ 空間で、各 $F_n$ は閉、部分空間として $M_1$（1 点空間）、内部が空であり、$X=\\bigcup_nF_n$。したがって、局所有限族で使えた議論（内部が空な閉集合の有限和は内部が空。候補 C-R27-32）は、可算族にはそのまま広がらない。$\\mathbb Q$ は $M_1$ なので、「閉 $M_1$ 部分空間の可算和である $M_3$ 空間は $M_1$」の反例ではない。この主張の真偽は未確認である。",
+      "how_verified": "$\\mathbb Q$ は距離空間なので $M_3$ である（[L-0100]）。$\\mathbb Q$ は孤立点を持たないので、各 1 点集合は閉で内部が空である。有限 $T_1$ 空間は $M_1$ である（[L-0011]）。$\\mathbb Q$ 自身が $M_1$ であることは [L-0021] による。個別検証で、限界を示す例として妥当と確認された。",
+      "source": "R27-P4/D-L5"
+    }
+  ]
+}

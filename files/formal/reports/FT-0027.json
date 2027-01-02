@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0027",
+  "round": "R15",
+  "lemma_id": "L-0025",
+  "provisional_id": "C-R02-06",
+  "decl": "Proj.L0025",
+  "stmt": "Proj.L0025.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0025.lean",
+  "proof_file": "lean/Proj/Lemmas/L0025.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0025.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R15 形式トラック（FORMAL_SLOTS = 1）。M3 空間の (a) パラコンパクト性および (b) 局所有限部分集合族の局所有限開拡大を形式化し、盲目逆翻訳（662）および忠実度判定（663：`一致`, confidence 0.98）後に主張ファイルを凍結した。8GB RAM の Windows 環境で leanchecker の OOM を回避するため、単調層化・単調正規性・Zorn の補題による整列順序を内部補助補題として自己完結化（依存モジュールは Proj.Defs / Proj.Statements.L0025 / Proj.Lemmas.L0025 の 3 本のみ）し、`check-ws.ps1 -Mode lemma -Id L0025 -Ns Proj` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS）を取得。"
+}

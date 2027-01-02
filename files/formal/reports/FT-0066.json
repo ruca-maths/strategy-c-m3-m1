@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0066",
+  "round": "R54",
+  "lemma_id": "L-0434",
+  "provisional_id": "C-R36-01",
+  "decl": "Proj.L0434",
+  "stmt": "Proj.L0434.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0434.lean",
+  "proof_file": "lean/Proj/Lemmas/L0434.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0434.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "(a) 事前見積閉包 19 / 実測 Proj 閉包 20 <= 40（主張が L0033 の IsCPOuterBase を再利用するため 1 増）; (b) check-ws.ps1 所要時間: 505.0s (8m25s); (c) ピークメモリ: 未計測（21 の前の 20 の段階で failed to allocate による再実行 6 回。検査自体は 1 回で完走）; (d) 初回パス: あり (186行・sorry 0・エラー 0); (e) 一時障害による再試行: 20 の段階で 6 回、21・検査ではなし。L-0441 の直接依存 L-0129・L-0263・L-0434・L-0438 のうち L-0434 が完了。性質 (E) の述語 Proj.Aux.L0434.HasE と添字付き CP の Proj.Aux.L0434.IsIndexedCP は L-0438・L-0441 で再利用できる。"
+}

@@ -1,0 +1,85 @@
+{
+  "mode": "draft",
+  "target_match": false,
+  "target_match_note": "割り当てられた目標 (Q1)・(Q2) のうち、(Q2)（Proj.IsM3(Y_{3,1}) および Proj.IsM3(M) の真偽決定）は [D-L5] により ZFC でともに真として完全解決されている。一方 (Q1)（{2^{-n} W_b + 2^{-m} W_c : (n, b), (m, c) ∈ J} または適切な縮約和族の E 上の CP 性、および [𝟎] ∈ C_CP(Y_{3,1}) / [𝟎] ∈ C_CP(M) の真偽）は未決着であり、部分結果（混合和族の非 CP 反例 [D-L6] と相互排除不等式・閉包十分条件 [D-L7]）のみが示されている。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.91,
+  "issues": [
+    {
+      "location": "[補題内] D-L5 の主張 (2) および証明ステップ 7",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "[D-L5](2) の主張文は M := {[x] + [y] - [z] : x, y, z ∈ E} を Y_{3,1} の「閉部分空間」と呼んでいるが、証明ステップ 7 では M ⊆ Y_{3,1} と [L-0005] のみを用いており、M が Y_{3,1} で閉であることを証明していない。なお M は実際に Y_{3,1} で閉であり（η(E) ⊆ M、Y_{3,1} ∖ S_{≤ 2} の元は [L-0608](3) の O_a、Y_{2,1} ∖ η(E) の元は [L-0609](2)(3) の O(m_0; P, R)（m_0 ≥ 3）で M から分離される）、また [L-0005] は任意の部分空間への遺伝性であるため Proj.IsM3(M) の成立自体は揺らがない。しかし主張中の「閉」の証明が 1 行では収まらない 2 場合分けになるため、規則 4 により軽微な欠陥とする。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 7 の冒頭に次の文を挿入する：「M が Y_{3,1} で閉であることを確認する：任意の h ∈ Y_{3,1} ∖ M に対し、h ∈ η(E) は [x] = [x] + [x] - [x] ∈ M に反するので起こらず、h = Φ_a(x_1, x_2, x_3) ∈ Y_{3,1} ∖ S_{≤ 2}（a ∈ ℐ^*）なら a は (1, 1, -1) の置換でないため [L-0608](3) の開近傍 O_a = Φ_a(U_3) が既約表示の一意性より M と交わらず、h = m_0[x_0] + (1 - m_0)[y_0] ∈ Y_{2,1} ∖ η(E)（x_0 ≠ y_0, 入れ替えて m_0 ≥ 2）なら m_0 = 2 は 2[x_0] - [y_0] = [x_0] + [x_0] - [y_0] ∈ M に反するため m_0 ≥ 3 であり、[L-0047](2) による E の Hausdorff 性からとった互いに素な開近傍 P ∋ x_0, R ∋ y_0 に対する [L-0609](2)(3) の開近傍 O(m_0; P, R) の任意の元 h' = h_1 + h_2 は supp h_1 ⊆ P, deg h_1 = m_0 ≥ 3 を満たすのに対し、M の任意の元 [u] + [v] - [w] の任意部分集合 P 上の係数和は高々 2 であるから O(m_0; P, R) ∩ M = ∅。」（あるいは主張 (2) の「閉部分空間」を「部分空間」に差し替えても Proj.IsM3(M) はそのまま成り立つ。）"
+    },
+    {
+      "location": "[補題外] 記号・前提の明示（参照補題ヘッダ確認）",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "草稿冒頭のヘッダ確認欄に「[L-0606], [L-0608], [L-0609], [L-0611] は非形式検証済み・形式未着手（ヘッダ未検証前提なし；ただし [L-0047] 経由 AC あり）」とあるが、実際の台帳ファイル ledger/proofs/L-0608.md の「未検証の前提」欄には「L-0047 の台帳ヘッダ上の未検証前提: 選択公理（可算選択 / Classical.choice：L-0047 ステップ 2）」「L-0269 の台帳ヘッダ上の未検証前提: L-0268（台帳では非形式検証済み・形式未着手；L-0268 ヘッダ記載の L-0267 は形式検証済み）」が記載されている（[L-0606], [L-0609], [L-0611] のヘッダは「なし」で一致）。",
+      "counterexample": null,
+      "suggested_fix": "該当文を「[L-0606], [L-0609], [L-0611] は非形式検証済み・形式未着手（ヘッダ未検証前提なし；[L-0047] 経由 AC あり）。[L-0608] は非形式検証済み・形式未着手（ヘッダ未検証前提欄に [L-0047] の可算選択および [L-0269] 経由の [L-0268]［依存 [L-0267] は形式検証済み］の記載あり）。」に差し替える。"
+    },
+    {
+      "location": "[補題内] D-L5 の証明ステップ 1",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "有向集合上の有限分割補題において Λ_dir ≠ ∅ が明記されていない（Λ_dir = ∅ のときは (a)(b)(c) が空に成立する）。Type 2・Type 3 の適用では E の Hausdorff 性（[L-0047](2)）により Λ_dir ≠ ∅ である。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 1 冒頭に「非空な有向集合 (Λ_dir, ≥)」と明記し、ステップ 6 の Type 2・Type 3 での Λ_dir の非空性の根拠として [L-0047](2)（E が T_3 ゆえ Hausdorff）を添える。"
+    },
+    {
+      "location": "[補題内] D-L5 の証明ステップ 6（Type 2・Type 3）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "ステップ 6 で次の 1 行確認が省略されている：(a) Q_{1, α} ⊆ N(P_1(D, K_α), (O_{α, m})_{m ≥ 1})（int_{Y_{3,1}}(S) ⊆ S と O_{α, m} ∩ O(D, K_α) ⊆ O_{α, m} および N の単調性より）；(b) 有向集合の共終部分集合 Λ'_dir ⊆ Λ_dir 自体が有向であり部分有向点族の極限を保つこと；(c) 添字写像 α ↦ K_α や α ↦ O_{α, m} に重複があっても、像集合 𝒜 := {K_α : α ∈ Λ_1} ⊆ 𝒦_D や 𝒮 := {O_{α, m} : α ∈ Λ_2} ⊆ 𝒪_0^{sym} をとれば和集合が一致するため [D-L3](3a) と [D-L2](i) が適用できること；(d) [L-0047](2) を（依存経由で）E の Hausdorff 性に使用していること。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 6 の Type 2 に「なお各 α ∈ Λ で Q_{1, α} ⊆ N(P_1(D, K_α), (O_{α, m})_{m ≥ 1})（int_{Y_{3,1}}(S) ⊆ S と O_{α, m} ∩ O(D, K_α) ⊆ O_{α, m} より）、共終部分集合 Λ'_dir ⊆ Λ_dir は有向（γ_1, γ_2 ∈ Λ'_dir の上界 β ∈ Λ_dir に対し γ_3 ∈ Λ'_dir で γ_3 ≥ β がとれる）で収束性を保ち、Λ_1, Λ_2, Λ_3 への適用時は重複を除いた像集合 𝒜 := {K_α : α ∈ Λ_1} ⊆ 𝒦_D および 𝒮_r := {O_{α, r} : α ∈ Λ_j} ⊆ 𝒪_0^{sym} をとれば ⋃_{α ∈ Λ_1} P_1(D, K_α) = ⋃_{K ∈ 𝒜} P_1(D, K) かつ ⋃_{α ∈ Λ_j} O_{α, r} = ⋃ 𝒮_r となるため [D-L3](3a) と [D-L2](i) がそのまま適用できる。」を補い、依存欄に [L-0047] を追加する。"
+    },
+    {
+      "location": "[補題内] D-L5 の証明ステップ 7 および依存欄",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "[D-L5](3) において、C_CP(·) と K_H(·) の定義元 [L-0188] が依存欄に明記されていない（[L-0281] 経由）。また「[𝟎] ∉ C_CP(Y_{3,1}) または [𝟎] ∉ C_CP(M) なら (¬P) が成り立つ」で [𝟎] ∈ Y_{3,1} かつ [𝟎] = [𝟎] + [𝟎] - [𝟎] ∈ M であることの確認、および Y_{3,1}, M が Type 0 空間であることの確認が 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "依存欄に [L-0188] を追加し、ステップ 7 末尾に「[𝟎] ∈ Y_{3,1} かつ [𝟎] = [𝟎] + [𝟎] - [𝟎] ∈ M より [𝟎] ∉ C_CP(Y_{3,1}) ⇒ C_CP(Y_{3,1}) ≠ Y_{3,1} ⇒ ¬Proj.IsM1(Y_{3,1})（同様に [𝟎] ∉ C_CP(M) ⇒ C_CP(M) ≠ M ⇒ ¬Proj.IsM1(M)）であり、ℙ, ℝ, E, A(E), Y_{3,1}, M はいずれも Type 0 空間ゆえ SPEC.md の (¬P) を与える。」と補足する。"
+    },
+    {
+      "location": "[補題内] D-L1 の証明ステップ 5・6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "ステップ 5 で [L-0401](b) を適用する際の「頂点集合 {𝟎} ∪ supp h ∪ {a_s, b_s : 1 ≤ s ≤ L} が {v : c_v ≠ 0} を含むこと（h - [𝟎] = ∑_v c_v[v] より）」と「各 W_s の対称性より W_s^± = {[a] - [b] : (a, b) ∈ W_s} であること」、およびステップ 6 の Case 3A-i（𝟎 = y, m ≥ 2）・Case 3A-ii（𝟎 ∉ {x, y, z}）での「Δ_E ⊆ Q_0 より Q_0 ∘ Q_0 ⊆ Q_0 ∘ Q_0 ∘ Q_0」が各 1 行省略されている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 5 冒頭に「各 W_s が対称ゆえ W_s^± = {[a] - [b] : (a, b) ∈ W_s} であり、h - [𝟎] = ∑_v c_v[v] より {v : c_v ≠ 0} ⊆ {𝟎} ∪ supp h なので [L-0401](b) の頂点条件を満たす。」を、ステップ 6 の該当箇所に「（Δ_E ⊆ Q_0 より Q_0^2 ⊆ Q_0^3）」を補う。"
+    },
+    {
+      "location": "[補題内] D-L3 の証明ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "有限部分被覆から一致する基本円筒 [s_x]_ℙ = [s_{x'}]_ℙ の代表を 1 つ残す際、どちらの x の区間対 (J'_x, J_x) を残しても x_0([s_x]_ℙ) ⊆ J'_x が保たれることの 1 行確認が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「一致する円筒から代表 1 つずつを残せば」の直後に「（同一円筒 [s_x]_ℙ を持つどの代表 x の区間対 (J'_x, J_x) を残しても x_0([s_x]_ℙ) ⊆ (x_0(x) - ε/4, x_0(x) + ε/4) ⊆ J'_x が成立する）」を補う。"
+    },
+    {
+      "location": "[補題内] D-L3 の証明ステップ 4（および D-L6 ステップ 4・D-L7 ステップ 1）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "いずれも正しさに影響しない 1 行省略：(a) D-L3 ステップ 4 の S_j の開性は r ↦ dist(r, [p'_j, q'_j]) の連続性による；(b) D-L6 ステップ 4 の (W1) で s = u_n（n < m）のとき [u_n^⌢(0)]_ℙ が U および [u_m]_ℙ と互いに素である根拠（l < n で座標 l が 1 ≠ 3、l = n で座標 n が 0 ≠ 3、n < l < m で座標 n が 0 ≠ 1、かつ [u_m]_ℙ とは座標 n が 0 ≠ 1）；(c) D-L7 ステップ 1 の N = 0 の端点では max(|g(y^s_0)|, |h(y^s_0)|) > μ から a < 0 または b < 0 が導かれ a, b ∈ ℕ と即座に矛盾する。",
+      "counterexample": null,
+      "suggested_fix": "各箇所に上記 1 行の理由をそれぞれ添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    { "id": "D-L1", "verdict": "合格", "confidence": 0.95 },
+    { "id": "D-L2", "verdict": "合格", "confidence": 0.96 },
+    { "id": "D-L3", "verdict": "合格", "confidence": 0.94 },
+    { "id": "D-L4", "verdict": "合格", "confidence": 0.95 },
+    { "id": "D-L5", "verdict": "軽微な欠陥", "confidence": 0.90 },
+    { "id": "D-L6", "verdict": "合格", "confidence": 0.96 },
+    { "id": "D-L7", "verdict": "合格", "confidence": 0.96 }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "D-L5 のステップ 6（Type 3：h = m_0[a] + (1 - m_0)[b] ∈ Y_{2,1} ∖ η(E) における 𝒬_D のクッション性検証）。とくに (N3) の「x ∈ P, y ∈ R」と (N4) の「y ∈ P, z ∈ R」・「x = y ≠ z」で添字 r または m が有界でないにもかかわらず、y, z（resp. x, y）がともに b（resp. a）に収束することを利用して非有界添字の条件を捨て、極限で Δ_E ⊆ cl_{E×E}(O_{α, 2})（resp. Δ_E ⊆ cl_{E×E}(O_{α, 1})）により添字を 1 に差し替える論法。",
+  "details": "verdict は規則 4 による\n\n### 全体評価（極めて重要な肯定的成果）\n本草稿の主結果である **`[D-L5]`（ZFC において `Proj.IsM3(Y_{3,1})` および `Proj.IsM3(M)` がともに成立する）は、数学的に完全に正しいと判定した。** 致命的・重大な欠陥は 1 つも見つからず、`[D-L1]`〜`[D-L4]`, `[D-L6]`, `[D-L7]` はすべて合格、`[D-L5]` も主張 (2) の「閉部分空間 M」における閉性証明の省略（2 場合分けで証明可能、かつ `Proj.IsM3(M)` 自体は `[L-0005]` の任意部分空間遺伝性ゆえ閉性不使用）のみを理由に「軽微な欠陥」とした（該当 1 箇所を補うか「閉」を外せば直ちに合格）。\n\nなお `target_match: false` は、標的 `(Q1)・(Q2)` のうち `(Q1)`（`{2^{-n} W_b + 2^{-m} W_c}` の CP 性および `[𝟎] ∈ C_CP(Y_{3,1})` の真偽）が未決着であることを反映している。\n\n### 補題ごとの敵対的精査\n\n#### [D-L1]（合格, 0.95）\n- **(1) 順方向の包含**：$O_m = \\bigcap_{k=1}^m (W_{2k} \\cap W_{2k}^{-1} \\cap W_{2k+1} \\cap W_{2k+1}^{-1})$ は有限交わりで対称開・$\\Delta_E$ 包含。(N1)–(N4) の添字配置はすべて互いに素で $1$ 以上：N1 は $\\{1\\}$、N2 は $\\{1\\} \\cup \\{2k : 1 \\le k \\le m\\}$（空き奇数添字 $2k+1$ に $0$）、N3 は $\\{1\\} \\cup \\{2k : 1 \\le k \\le m+1\\} \\cup \\{2j+1 : 1 \\le j \\le r+1\\}$（$j \\ge 1 \\implies 2j+1 \\ge 3$ で $1$ と衝突しない）、N4 は $\\{1\\} \\cup \\{2k : 1 \\le k \\le m\\} \\cup \\{2j+1 : 1 \\le j \\le r\\}$。境界 $m = 1, r = 1$ も成立。\n- **(2) 合成縮小（ステップ 2–3）**：`[L-0047]`(2) と `[L-0025]`(a)（$M_3$ のパラコンパクト性、形式検証済み）による局所有限開細分 $\\mathcal{O}$ から $V_z$ を構成する標準証明。$c \\in V_z \\cap V_{z'}$ かつ $c \\in O \\in \\mathcal{O}$ なら $z, z' \\in \\operatorname{cl}_E(O)$ が強制されるため $a, b \\in G_{x(O)}$ となり $V \\circ V \\subseteq Q$ は厳密。2 回反復で $V_{k+1}^4 \\subseteq V_k$、$\\Delta_E \\subseteq V_{k+1}$ より減少性および $V_{k+1}^3 \\subseteq V_k$。最小添字 $j = \\min\\{i_1, \\dots, i_p\\}$ での強帰納法も $p = 1$ と $t = 1, p$ の端点を含め厳密。\n- **(2) 路評価・全場合分け（ステップ 4–6）**：$W_i = V^{(0)}_i \\cap \\bigcap_{1 \\le m \\le i} V^{(m)}_{i-m+1}$ で $1 \\le m \\le i \\implies i - m + 1 \\ge 1$。`[L-0401]`(b) による $k$ 本の辺素な有向路の最小辺番号は相異なる $k$ 個の正整数ゆえ最大値 $\\ge k$ で全辺番号 $\\ge k$ の路が少なくとも 1 本存在（$k = 1, 2$ を含む全 $k \\ge 1$ で厳密）。Case 0, 1, 2（3 位置）、Case 3A-i（4 位置、$m = 1$ と $m \\ge 2$ 分岐、$\\mathbf{0} \\notin \\{x, y, z\\}$ の始点 $x/y$ 分岐）、Case 3A-ii（4 位置）、Case 3B（4 位置）を 1 件ずつ再計算し、全係数・全対の向き・全添字（$O_m \\cap O_{m+1} \\subseteq O_{m+1}$, $O_{m-1} \\cap O_m \\subseteq O_m$）・$H$ 帰属（$Q_0 \\subseteq Q_0^2 \\subseteq Q_0^3$）が完全に一致することを確認した。\n- **(3) 平行移動**：`[L-0606]`(c) の $T_{x_0}$ は $Y_{3,1}$ を保ち $T_{x_0}(N(H, \\mathbf{O}')) = N(G, \\mathbf{O})$、$T_{x_0}([\\mathbf{0}]) = [x_0]$、$T_{x_0}([\\mathbf{0}] + U(W)) = [x_0] + T_{x_0}(U(W))$ は $A(E)$-開ゆえ厳密。\n\n#### [D-L2]（合格, 0.96）\n- $\\theta(y, z) := (z, y - z)$ の逆写像 $\\theta^{-1}(s, z) := (s + z, s)$ を検算：$\\theta(s + z, s) = (s, z)$、$\\theta^{-1}(z, y - z) = (y, z)$、$\\theta(\\Delta_E) = E \\times \\{\\mathbf{0}\\}$。`[L-0047]`(2) より加法・減法は連続。\n- **(i) CP 性**：$\\mathcal{S} = \\emptyset$ は空で成立。$y = z$ は $\\mathcal{S} \\neq \\emptyset$ の任意元 $Q \\supseteq \\Delta_E$ で成立。$y \\neq z$ は選択した $O_Q$ と反転同相により $a \\neq b$ の $(a, b) \\in \\operatorname{cl}(\\bigcup O_Q)$ に帰着し、$\\theta$ で $(b, a - b)$（$a - b \\neq \\mathbf{0}$）に写してから `[L-0405]`(i) を $\\mathcal{A} = \\bigcup_{Q \\in \\mathcal{S}} \\mathcal{A}_Q \\subseteq \\mathcal{C}$ に適用する。重複があっても和集合は不変で厳密。\n- **(ii) 閉包縮小基底性**：$V = E \\times E$ は `[L-0405]`(ii)（$U = E, V = E \\times E$）から $\\mathcal{O}_0^{\\mathrm{sym}} \\neq \\emptyset$。$V \\neq E \\times E$ は `[L-0453]`（$E \\times E$ の $M_3$ 性）と `[L-0013]`（正規性）および $E$ の Hausdorff 性（$\\Delta_E$ 閉）から $V_1$ をとり、対称化 $V_2 = V_1 \\cap V_1^{-1}$ と `[L-0405]`(ii)（$U = E$）で $O \\subseteq V_2$、対称性より $Q = O \\cup O^{-1} \\subseteq V_2 \\subseteq \\operatorname{cl}(Q) \\subseteq \\operatorname{cl}(V_2) \\subseteq V$。完全に厳密。\n\n#### [D-L3]（合格, 0.94）\n- **(1)**：$J'_j \\subseteq J''_j \\subseteq I_j \\subseteq J_j$ の端点不等式を検算（$p_j \\le p'_j - \\eta_D < p'_j - \\frac{3}{8}\\eta_D < p'_j - \\frac{1}{8}\\eta_D < p'_j < q'_j < q'_j + \\frac{1}{8}\\eta_D < q'_j + \\frac{3}{8}\\eta_D < q'_j + \\eta_D \\le q_j$）。$K_j = \\varphi(K) \\cap U_j$ コンパクト、$C_j$ 閉（$K_j = \\emptyset$ なら $\\emptyset$ で閉）、$I_j$ 開・$J''_j$ 閉の $2\\varepsilon_{t_l}$ 評価が厳密。$\\Delta_E \\subseteq O(D, K)$ は $J''_j \\subseteq I_j$ から従う。\n- **(2)**：$K = \\emptyset$ を $\\{\\mathbf{z}_0\\}$ に置換、$[s_x]_{\\mathbb{P}}$ 上の振動 $< \\varepsilon/4$、有理区間幅 $< \\varepsilon$、円筒の木構造（`[L-0039]`(1)）による互いに素化、$m \\ge 1$（$\\varphi(K) \\neq \\emptyset$）すべて厳密。\n- **(3a)(3b)**：$\\mathcal{A} = \\emptyset$ 処理あり。$F_j \\subseteq S_j$（$r \\notin J_j \\implies \\operatorname{dist}(r, [p'_j, q'_j]) \\ge \\eta_D > \\eta_D/2$）、インライン clopen 分離（空族含む）、`[L-0047]`(1) による非空有限集合 $L$ と $t_K \\in \\varphi(K) \\cap U_{j_K} \\cap L$ が厳密。評価 (**E**)：$|w(t) - u(t)| < \\eta_D/16 \\implies w(t) \\in (p'_j - \\eta_D/16, q'_j + \\eta_D/16) \\subseteq J''_j$、$|v(t) - x_0(t)| < \\eta_D/16 \\implies \\operatorname{dist}(v(t), [p'_j, q'_j]) > 7\\eta_D/16 > 3\\eta_D/8 \\implies v(t) \\notin I_j$ ゆえ $(v, w) \\in C(D, K) \\implies (v, w) \\notin O(D, K)$（対の順序も N2・N3 の適用箇所すべてで一致）。グラフ連結成分内距離 $< \\frac{\\eta_D}{16}(1 - 2^{-L'}) < \\frac{\\eta_D}{16}$ および `[L-0401]`(a) による (N1)–(N4) の全重複場合分けを 1 件ずつ再計算し、漏れ・誤りは皆無。\n\n#### [D-L4]（合格, 0.95）\n- $R_k$ は対称開・$\\Delta_E$ 包含。`[D-L1]`(3) より $\\eta(E) \\subseteq G_k$。\n- Case A（3 点台）：$p < q$ で $x_p(e_{i_{p, q}}) \\neq x_q(e_{i_{p, q}})$、$V_p$ は互いに素で $|y_p(e_i) - y_q(e_i)| > \\delta/2 > 2^{-k}$ ゆえ $(y_p, y_q) \\notin R_k$。`[L-0608]`(3) の開近傍は (N1)–(N4) いずれとも交わらない。\n- Case B（2 点台、$m_0 \\ge 2$）：$(P, R)$ 間の対が $R_k$ に属さず、`[L-0609]`(2)(3) の $O(m_0; P, R)$ に対し (N1), (N2) の全 $3 \\times 3 = 9$ 配置（$(P, R), (R, P), (P, \\mathrm{out}), (\\mathrm{out}, P), (R, \\mathrm{out}), (\\mathrm{out}, R), (\\mathrm{out}, \\mathrm{out}), (P, P), (R, R)$）、(N3)、(N4) を検算しすべて矛盾を確認した。\n\n#### [D-L5]（軽微な欠陥, 0.90）\n- **`Proj.IsM3(Y_{3,1})` の核心**：\n  - 層は $\\mathcal{Q}_D$（$D \\in \\mathcal{D}$ 可算）と $\\mathcal{R}_{n, k}$（$(n, k) \\in \\mathbb{N} \\times \\mathbb{N}_{\\ge 1}$ 可算）で全体が可算。\n  - 条件 (i)：$Q_1$ は内部として $Y_{3,1}$-開、$Q_1 \\subseteq Q_2$ は $N$ の単調性（`[L-0029]` は $P_2$ に開性を要求しない）。$P_1 \\setminus \\operatorname{cl}_{Y_{3,1}}(G_k)$ は $Y_{3,1}$-開かつ $\\subseteq P_2$。\n  - 条件 (ii)：$\\eta(E)$ 上は `[D-L1]`(3) + `[D-L3]`(2) + `[D-L2]`(ii)（可算選択）、$X$ 上は `[D-L4]` + `[L-0012]`(b)。\n  - 条件 (iii)（$\\mathcal{R}_{n, k}$）：$\\operatorname{cl}_{Y_{3,1}}(A) \\subseteq Y_{3,1} \\setminus G_k \\subseteq X$ より `[L-0004]`(1) が正確に適用できる。空族も成立。\n  - 条件 (iii)（$\\mathcal{Q}_D$）：\n    - **Type 1**（$\\eta(E)$）：$h \\notin Q_{2, \\alpha} \\implies x_0 \\notin P_2(D, K_\\alpha)$（(N1)）、`[D-L3]`(3b) で $O(D, K_\\alpha)$ を含めて一斉分離（$m$ の非有界性にも完全に耐える）。\n    - **Type 2**（3 点台）：`[L-0608]`(3) の開近傍族上で有限型（高々 18 個）から共終部分有向点族を選び、(N2)(N3)(N4) 各々で $\\Lambda = \\Lambda_1 \\cup \\Lambda_2$（または $\\Lambda_1 \\cup \\Lambda_2 \\cup \\Lambda_3$）が `[D-L3]`(3a) と `[D-L2]`(i) によりステップ 1 に矛盾。\n    - **Type 3**（2 点台、$m_0 \\ge 2$）：`[L-0609]`(2)(3) の $O(m_0; P, R)$ 上で (N2)(N3)(N4) の全 5 重複パターン × 全 $(P, R)$ 配置を 1 件ずつ再計算。非有界添字が発生するのは (N3) の $(x \\in P, y \\in R)$［$r$ 非有界、極限 $(a, b, b, m_0 - 1, 1)$ で $(b, b) \\in \\Delta_E \\subseteq \\operatorname{cl}(O_{\\alpha, 2})$］、対称な $(x \\in R, y \\in P)$、(N4) の $(x = y \\neq z)$・$(x = z \\neq y)$・$(y \\in P, z \\in R)$・$(y \\in R, z \\in P)$［極限 $(a, a, b, 1, m_0 - 1)$ 等で $(a, a) \\in \\Delta_E \\subseteq \\operatorname{cl}(O_{\\alpha, 1})$］だが、いずれも $m_0 - 1 \\ge 1$ かつ $1 \\ge 1$ であり極限点が実際に $Q_{2, \\alpha}$ に入ることを確認した。また有限和 $m + r = m_0 - 2$（$m_0 \\le 3$ 不可能）および $m + r = m_0 - 1$（$m_0 = 2$ 不可能）の境界も厳密。\n  - **`[L-0029]` 適用条件**：$Y_{3,1}$ は `[L-0606]`(a) より Hausdorff ゆえ $T_1$、対族列は可算。`[L-0029]` は形式検証済み。\n  - **(2)(3)**：`[L-0005]`, `[L-0281]` は形式検証済み、`[L-0611]` は `C_CP(Y_{3,1}) = Y_{3,1} ⇔ [𝟎] ∈ C_CP(Y_{3,1})` を直接与える。なお「閉部分空間 $M$」の閉性証明の省略が唯一の非 1 行欠落（`issues` 第 1 項）。\n\n#### [D-L6]（合格, 0.96）\n- $y^s_0 = s^\\frown (3)^\\frown \\mathbf{z}_0 \\in D_s$ 固定の正当性、$f$ の連続性（基本円筒上で定数・$\\mathbf{z}_1$ で $2^{-N}$ 評価）、$s_m = u_m^\\frown (2) \\in T_{c_m}$ での $|g + h| < 1 + \\theta_{m+1} = 3 - 2^{-(m+1)}$ による分離、$U = \\bigcup_{n=0}^{m-1} [u_n^\\frown (3)]_{\\mathbb{P}}$ と $[u_m]_{\\mathbb{P}}$ の clopen 分割上での $g, h$ の評価、帰納法 $\\kappa_h(u_n) = n$（$0 \\le n \\le m$）、(W1)・(W2) の全分岐を検算し誤りなし。\n\n#### [D-L7]（合格, 0.96）\n- (1) $\\mu = \\max(\\eta_k, \\eta_l) \\ge \\tfrac{3}{2} > \\tfrac{1}{2}$ より $a < N$ または $b < N$、$i = \\min(a, b) \\in \\{0, \\dots, N\\}$ で $|g(y^s_i) + h(y^s_i)| < \\tfrac{1}{2} + \\mu$ となり矛盾（$N = 0$ でも空に矛盾）。\n- (2) $b \\wedge c \\in \\mathbb{B}$, $K_{b \\wedge c} = K_b \\cap K_c$。clopen 分割 $U' \\sqcup (C \\setminus U') \\sqcup (\\mathbb{P} \\setminus (C \\cup U'))$ 上の $g, h$ が $g + h = f_1 \\in B(f; M_0, \\varepsilon)$ かつ $g \\in B(\\mathbf{0}; K_b, 1), h \\in B(\\mathbf{0}; K_c, 1)$ を満たす（$K_c \\setminus U' = \\emptyset$ や $\\sup_M |f| = 0$ の端点も処理済み）。"
+}

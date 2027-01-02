@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0051",
+  "round": "R40",
+  "lemma_id": "L-0394",
+  "provisional_id": "C-R30-05",
+  "decl": "Proj.L0394",
+  "stmt": "Proj.L0394.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0394.lean",
+  "proof_file": "lean/Proj/Lemmas/L0394.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0394.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R40 形式トラック。c20（1463）→ c03（1464）→ c04（1467、一致 0.97。1466 は逆翻訳のファイルが空の状態で判定したため破棄）→ 凍結 → c21（1468、2 反復・sorry 0）→ check verified（標準 3 公理のみ）。形式検証済みの Proj.Lemmas.L0393 を import した（Proj の閉包 5）。(H15)＝L-0397 鎖の次段完了。"
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0063",
+  "round": "R51",
+  "lemma_id": "L-0376",
+  "provisional_id": "C-R29-07",
+  "decl": "Proj.L0376",
+  "stmt": "Proj.L0376.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0376.lean",
+  "proof_file": "lean/Proj/Lemmas/L0376.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0376.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "(a) 事前見積閉包 50 / 実測 Proj 閉包 49 <= 55 (単発例外試行; formal/checks/L0376.json syntax_scan.modules 長さで確定); (b) check-ws.ps1 所要時間: 1277.7s (21m17.7s); (c) ピークメモリ: R51 実行時未計測（OOM/逼迫なし）; (d) 初回パス: あり (2反復・62行・sorry 0・エラー 0・L0376.lean 警告 0); (e) 一時障害による再試行: なし。基準更新: 全直接依存 verified ∧ 閉包 <= 55 ∧ diff S 可。"
+}

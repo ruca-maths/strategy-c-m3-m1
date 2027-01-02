@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "decl": "Proj.L0126",
+  "stmt": "Proj.L0126.Stmt",
+  "stmt_file": "import Proj.Defs\nimport Proj.Statements.L0107\n\n/-!\n# Statement of Lemma `L-0126` (`M₁` Property across a Closed Set with Isolated Complement)\n\nThis file states `Proj.L0126.Stmt`, corresponding to ledger lemma `L-0126`.\n\nLet `(Z, τ)` be an M₂ space (`Proj.Aux.L0107.IsM2 Z`, i.e. a T₃ space with a\nσ-closure-preserving quasi-base; `Z : Type`, per G0 decision; `Z = ∅` allowed), and let\n`F : Set Z` be a closed subset (`F = ∅` and `F = Z` allowed) such that every point of\n`Z \\ F` is isolated in `Z`. Then the following are equivalent:\n1. `↥F` with the subspace topology is an M₁ space;\n2. `Z` is an M₁ space, and there is a σ-closure-preserving open base `𝒞` of `Z` all of whose\n   members `C` satisfy the boundary preservation condition of `L-0027`:\n   `closure C ∩ F ⊆ closure_F (C ∩ F)`.\n\nThe closure `closure_F (C ∩ F)` in the subspace is written, exactly as in `Proj.L0027.Stmt`,\nas `Subtype.val '' closure ((Subtype.val ⁻¹' C) : Set F)`.\n\nThe ledger remarks that the hypothesis on `Z` covers \"in particular every M₁ space\". Since an\nopen base is a quasi-base, `IsM1 Z` implies `Proj.Aux.L0107.IsM2 Z`, so this case is already\nincluded in the M₂ hypothesis and is not a separate clause of `L0126.Stmt`. The implication\nis checked by the first `example` below.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0126`: for every M₂ space `Z : Type` and every closed `F : Set Z` such that all\npoints of `Z \\ F` are isolated in `Z`, the subspace `↥F` is M₁ if and only if `Z` is M₁ and\nhas a σ-closure-preserving open base `𝒞` with\n`closure C ∩ F ⊆ closure_F (C ∩ F)` for every `C ∈ 𝒞`. -/\nabbrev L0126.Stmt : Prop :=\n  ∀ (Z : Type) [TopologicalSpace Z], Aux.L0107.IsM2 Z →\n    ∀ F : Set Z, IsClosed F → (∀ y ∈ Fᶜ, IsOpen ({y} : Set Z)) →\n      (IsM1 (↥F) ↔\n        (IsM1 Z ∧\n          ∃ 𝒞 : Set (Set Z),\n            IsOpenBase 𝒞 ∧ IsSigmaClosurePreserving 𝒞 ∧\n            ∀ C ∈ 𝒞,\n              closure C ∩ F ⊆ Subtype.val '' closure ((Subtype.val ⁻¹' C) : Set F)))\n\n/-- Every M₁ space is an M₂ space, so `L0126.Stmt` applies to every M₁ space `Z`. -/\nexample (Z : Type) [TopologicalSpace Z] (h : IsM1 Z) : Aux.L0107.IsM2 Z := by\n  obtain ⟨h1, hr, ℬ, ⟨hopen, hbase⟩, hcp⟩ := h\n  refine ⟨h1, hr, ℬ, fun z U hU hz => ?_, hcp⟩\n  obtain ⟨B, hB, hzB, hBU⟩ := hbase z U hU hz\n  exact ⟨B, hB, by rwa [(hopen B hB).interior_eq], hBU⟩\n\n/-- Nonvacuity witness: the discrete space `Bool` with `F = {true}` satisfies every hypothesis\nof `L0126.Stmt`, both `F` and `Fᶜ` are nonempty, and condition (1) holds. -/\nexample : ∃ (Z : Type) (_ : TopologicalSpace Z) (F : Set Z),\n    Aux.L0107.IsM2 Z ∧ IsClosed F ∧ (∀ y ∈ Fᶜ, IsOpen ({y} : Set Z)) ∧\n    F.Nonempty ∧ Fᶜ.Nonempty ∧ IsM1 (↥F) := by\n  have hcp : ∀ (X : Type) [TopologicalSpace X] [DiscreteTopology X],\n      IsSigmaClosurePreserving (Set.univ : Set (Set X)) := by\n    intro X _ _\n    refine ⟨fun _ => Set.univ, (Set.iUnion_const _).symm, fun _ 𝒜' _ => ?_⟩\n    simp only [(isClosed_discrete _).closure_eq, Set.sUnion_eq_biUnion]\n  refine ⟨Bool, inferInstance, {true}, ?_, isClosed_discrete _, fun _ _ => isOpen_discrete _,\n    ⟨true, rfl⟩, ⟨false, by simp⟩, ?_⟩\n  · exact ⟨inferInstance, inferInstance, Set.univ,\n      fun z U hU hz => ⟨U, Set.mem_univ U, by rwa [hU.interior_eq], subset_rfl⟩, hcp _⟩\n  · exact ⟨inferInstance, inferInstance, Set.univ,\n      ⟨fun _ _ => isOpen_discrete _, fun _ U _ hx => ⟨U, Set.mem_univ U, hx, subset_rfl⟩⟩,\n      hcp _⟩\n\nend Proj\n",
+  "proof_file": "import Proj.Statements.L0126\nimport Proj.Lemmas.L0004\nimport Proj.Lemmas.L0022\nimport Proj.Lemmas.L0027\nimport Proj.Lemmas.L0029\nimport Proj.Lemmas.L0037\nimport Proj.Lemmas.L0107\n\n/-!\n# Proof of Lemma `L-0126` (`M₁` Property across a Closed Set with Isolated Complement)\n\nFormalizes ledger lemma `L-0126` (depends on: `Proj.L0004`, `Proj.L0022`, `Proj.L0027`,\n`Proj.L0029`, `Proj.L0037`, and `Proj.L0107`).\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0126`. Uses `Proj.L0027` for (2) ⟹ (1), and `Proj.L0107`, `Proj.L0029`,\n`Proj.L0022`, `Proj.L0037`, `Proj.L0004` for (1) ⟹ (2). -/\ntheorem L0126 : L0126.Stmt := by\n  sorry\n\nend Proj\n",
+  "aux_defs": [],
+  "correspondence": [
+    {
+      "informal": "$(Z,\\tau_Z)$ は $M_2$ 空間（$T_3$ かつ σ-CP 準基を持つ）",
+      "lean": "`∀ (Z : Type) [TopologicalSpace Z], Aux.L0107.IsM2 Z →`（L0107 の既存の定義を再利用）"
+    },
+    {
+      "informal": "特に任意の $M_1$ 空間（注記）",
+      "lean": "$M_1$ なら $M_2$ なので仮定 `IsM2 Z` に含まれる。Stmt には独立の節を置かず、ファイルの説明に明記し、`IsM1 Z → IsM2 Z` を主張のファイルの 1 つ目の `example` で証明した"
+    },
+    {
+      "informal": "$F \\subseteq Z$ は閉部分集合",
+      "lean": "`∀ F : Set Z, IsClosed F →`"
+    },
+    {
+      "informal": "$\\forall y \\in Z \\setminus F,\\ \\{y\\} \\in \\tau_Z$",
+      "lean": "`(∀ y ∈ Fᶜ, IsOpen ({y} : Set Z)) →`"
+    },
+    {
+      "informal": "(1) $(F,\\tau_F)$ は $M_1$ 空間",
+      "lean": "`IsM1 (↥F)`（部分型の部分空間位相）"
+    },
+    {
+      "informal": "同値",
+      "lean": "`↔`（両方向）"
+    },
+    {
+      "informal": "(2) 前半：$Z$ は $M_1$ 空間",
+      "lean": "`IsM1 Z ∧`"
+    },
+    {
+      "informal": "(2) 後半：σ-CP 開基 $\\mathcal C$ を持つ",
+      "lean": "`∃ 𝒞 : Set (Set Z), IsOpenBase 𝒞 ∧ IsSigmaClosurePreserving 𝒞 ∧ …`"
+    },
+    {
+      "informal": "すべての $C \\in \\mathcal C$ で $\\overline{C}^Z \\cap F \\subseteq \\overline{C \\cap F}^F$",
+      "lean": "`∀ C ∈ 𝒞, closure C ∩ F ⊆ Subtype.val '' closure ((Subtype.val ⁻¹' C) : Set F)`（L0027.Stmt と同じ書き方）"
+    }
+  ],
+  "pitfalls": [
+    {
+      "item": "自然数の減算",
+      "result": "該当なし"
+    },
+    {
+      "item": "ゼロ除算",
+      "result": "該当なし"
+    },
+    {
+      "item": "Finset.range の範囲",
+      "result": "該当なし"
+    },
+    {
+      "item": "型強制の位置",
+      "result": "対処済み: 部分空間での閉包は `↥F` の中でとり、`Subtype.val ''` で Z に戻す。`Subtype.val ⁻¹' C` は $C \\cap F$ に対応する"
+    },
+    {
+      "item": "量化子の順序",
+      "result": "対処済み: Z、F を固定した後に同値を置き、𝒞 は (2) の中で存在量化、C は 𝒞 の後で全称量化"
+    },
+    {
+      "item": "暗黙の型クラス仮定",
+      "result": "対処済み: 型クラス引数は `TopologicalSpace Z` だけ。T₁ と正則は `IsM1`、`IsM2` の中にある。`Nonempty` は仮定しない（Z = ∅、F = ∅、F = Z を許す）"
+    },
+    {
+      "item": "Set と Finset",
+      "result": "対処済み: すべて `Set`"
+    },
+    {
+      "item": "無限大の扱い",
+      "result": "該当なし"
+    },
+    {
+      "item": "極限や漸近の表現",
+      "result": "該当なし"
+    },
+    {
+      "item": "宇宙",
+      "result": "対処済み: G0 の決定により `Z : Type`"
+    }
+  ],
+  "nonvacuity": "示した（離散空間 Bool と F = {true}。F と Fᶜ はともに空でなく、仮定のすべてと条件 (1) が成り立つ）",
+  "compile": "ok（Proj.Lemmas.L0126 のビルドが成功。残る sorry は証明のファイルの 1 つだけ）",
+  "return_reason": null
+}

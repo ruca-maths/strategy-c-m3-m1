@@ -1,0 +1,33 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明の 1〜5 は主張 (1)〜(5) にそのまま対応する。仮定の追加、量化子の変更、すり替えはない。(4)(5) は同値だけを示しており、(a)(b)(a′)(b′) の成否は主張していない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "依存の一覧",
+      "severity": "軽微",
+      "kind": "引用の誤用",
+      "description": "ステップ 3 で述語 I を [L-0178] の述語として参照しているが、依存の一覧に L-0178 がない。同じ定義は [L-0189] の主張の中に書かれているので、証明には影響しない。",
+      "counterexample": null,
+      "suggested_fix": "依存に L-0178 を加えるか、参照先を [L-0189] にする。"
+    },
+    {
+      "location": "ステップ 3（p∈K の場合）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "C-R21-09(3) を空間 O と F:=S に使うとき、S に K から入る位相と O から入る位相が一致することを書いていない。どちらも X からの部分空間位相なので一致し、結論に影響しない。",
+      "counterexample": null,
+      "suggested_fix": "「部分空間位相の推移性より、S の位相は K から見ても O から見ても同じ」と一言添える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R21-10", "verdict": "前提つき合格", "confidence": 0.95}
+  ],
+  "unverified_premises": [
+    "C-R21-09 (1)(3)（同じラウンドの候補。別に検証中。成り立つと仮定した。(2) は使っていない）"
+  ],
+  "most_suspicious_step": "ステップ 3 の p∈K の場合。C-R21-09(3) を X ではなく開部分空間 O と相対閉集合 S=O∩K に適用する箇所。必要な仮定（O が M_3、S が O で閉、K_H(O)⊆S、S が M_1）はすべて確かめた。",
+  "details": "**(1)** $K$ は $K_H(X)$ を含む閉集合なので C-R21-09(1) が使え、$K_H(X)\\subseteq K_H(K)\\subseteq K$。$\\operatorname{cl}_K(K_H(X))=\\operatorname{cl}_X(K_H(X))\\cap K=K$ より $\\operatorname{cl}_K(K_H(K))=K$。$K$ は [L-0005] より $M_3$ で、[L-0184](1) の $\\operatorname{int}(A_H)=\\operatorname{int}(C_{CP})=K\\setminus\\operatorname{cl}_K(K_H(K))$ は原文どおり。\n\n**(2)** C-R21-09(3) の対偶。空空間が $M_1$ であることは SPEC §6 で確かめた。\n\n**(3)** $p\\notin K$ の場合は [L-0192](1) の $R_X(X)\\subseteq\\operatorname{cl}_X(K_H(X))$ を原文の向きで使っている。$p\\in K$ の場合は次を確かめた。\n- $R_K(K)$ の定義から $p\\in S\\in\\tau_K$、$I_K(S)$ となる $S$ がある。\n- [L-0189](1) を $X:=K$、$Y:=A:=S$ として使い $I_S(S)$。これは $S$ の σ-CP 開基の存在そのもの。$S$ は $M_3$ なので $T_3$、よって $M_1$（SPEC §2.4）。\n- $X$ は [L-0002] より $T_3$ なので [L-0188](3) が使え、$K_H(O)=K_H(X)\\cap O\\subseteq K\\cap O=S$。$S$ は $O$ で閉。\n- C-R21-09(3) より $R_O(O)=\\emptyset$、[L-0189](2) より $R_X(X)\\cap O=\\emptyset$。$p\\in O$ なので $p\\notin R_X(X)$。\n\n**(4)** (a)⇒(b) は特殊化。(b)⇒(a) は $K=\\emptyset$ と $K\\ne\\emptyset$ に分けており、$K=\\emptyset$ では $F=\\emptyset$（閉、$M_1$、$K_H(X)=\\emptyset$ を含む）に C-R21-09(3) が使える。$K\\neq\\emptyset$ では (1) より (b) の仮定が満たされる。\n\n**(5)** 両方向とも (1) と空集合の閉包から従う。$K_H(X)\\ne\\emptyset$ なら $K\\neq\\emptyset$。\n\n**端点と例**：$X=\\emptyset$、1 点、離散空間、$\\mathbb R$ では各点が可算（CP）開近傍基を持ち $K_H=\\emptyset$、$K=\\emptyset$ となる。(1)(3) は $\\emptyset$ についての自明な主張になり、(2) は前提が偽、矛盾はない。$K_H(X)\\neq\\emptyset$ となる $M_3$ 空間の例は手元になく、非自明な場合の具体例での検査はしていない。\n\n**引用**：候補ファイル末尾の主張と番号、仮定、向きを照合し、ずれはなかった。[L-0192](1) などの逆向きの含意は使っていない。引用補題の証明自体は再検証していない。"
+}

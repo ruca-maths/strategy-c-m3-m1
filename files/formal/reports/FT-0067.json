@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0067",
+  "round": "R55",
+  "lemma_id": "L-0077",
+  "provisional_id": "C-R05-13",
+  "decl": "Proj.L0077",
+  "stmt": "Proj.L0077.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0077.lean",
+  "proof_file": "lean/Proj/Lemmas/L0077.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.93,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0077.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "事前見積~5/実測閉包7, 203.2s, 環境失敗0回, 初回verified(3反復・324行・sorry 0・L0077警告0), 再試行なし"
+}

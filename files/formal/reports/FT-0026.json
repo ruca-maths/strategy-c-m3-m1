@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0026",
+  "round": "R14",
+  "lemma_id": "L-0026",
+  "provisional_id": "C-R02-07",
+  "decl": "Proj.L0026",
+  "stmt": "Proj.L0026.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0026.lean",
+  "proof_file": "lean/Proj/Lemmas/L0026.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0026.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R14 形式トラック（FORMAL_SLOTS = 1）。閉包保存性の3つの保存則（(a) 局所有限貼合せ、(b) G(F, n) による境界制御階層貼合せ、(c) 直積の閉包保存性）を自己完結に形式化し、盲目逆翻訳（610）および忠実度判定（611：`一致`, confidence 0.98）後に主張ファイルを凍結した。`check-ws.ps1 -Mode lemma -Id L0026 -Ns Proj` により `verified`（`frozen_hashes`/`syntax_scan`/`lake_build`/`statement_match`/`axioms`/`kernel_replay` 全 PASS）を取得。"
+}

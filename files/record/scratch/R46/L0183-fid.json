@@ -1,0 +1,36 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "層化写像 S の定義域",
+      "intended": "開集合族上の写像 S : τ → τ^ω（SPEC.md §2.6）",
+      "lean": "全関数 S : Set X → ℕ → Set X とし、IsOpen U の仮定のもとで開集合性・被覆条件・単調性を課す",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Defs.lean:45-50"
+    },
+    {
+      "element": "集合族の表現",
+      "intended": "単一 CP 開族 𝒲(a) ⊆ τ および単一 CP 開近傍基",
+      "lean": "重複を区別しない集合 Set (Set X) 上の述語として表現（IsClosurePreserving・開性・a ∈ closure W / a ∈ W・W ⊆ O）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Defs.lean:15-16, lean/Proj/Statements/L0188.lean:26-29,37-40"
+    },
+    {
+      "element": "結論の論理形",
+      "intended": "「p ∈ A_H である。さらに p ∈ int_X(K) ならば p ∈ C_{CP} である。」",
+      "lean": "p ∈ AH X ∧ (p ∈ interior K → p ∈ CCP X)",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0183.lean:31"
+    }
+  ],
+  "suggested_fix": "",
+  "human_attention": [
+    "宇宙レベルは G0 決定および意図した主張に合わせて X : Type（Type 0）に固定されています。",
+    "Proj.Aux.L0188.AH は ∀ W ∈ 𝒲, a ∈ closure W（a ∈ W を要求しない）、Proj.Aux.L0188.CCP は ∀ W ∈ 𝒲, a ∈ W（開近傍基）であり、意図した定義と一致しています。",
+    "p ∈ K は意図・Lean のいずれでも仮定に明示されていませんが、閉集合 K と p ∈ cl_X(K \\ {p}) から p ∈ cl_X(K) = K として双方で自動的に従います。",
+    "K \\ {p}、closure (K \\ {p})、interior K、AH X、CCP X はいずれも部分空間 K ではなく周囲の空間 X におけるものとして一致しています。"
+  ],
+  "explanation": "## 要素ごとの照合\n\n`lean/Proj/Statements/L0183.lean`（25〜31行）の `Proj.L0183.Stmt`、および参照先の `lean/Proj/Defs.lean`（15〜16行, 43〜50行）、`lean/Proj/Statements/L0188.lean`（26〜29行, 37〜40行）を直接確認し、逆翻訳 `record/calls/1695-03-L0183.md` も手がかりとして照合した。\n\n| 要素 | 意図した主張 | Lean（`Proj.L0183.Stmt`） | 判定 |\n|---|---|---|---|\n| 対象・宇宙 | 位相空間 $(X, \\tau)$、`X : Type`（G0 決定） | `∀ (X : Type) [TopologicalSpace X]`（空空間許容） | 一致 |\n| $M_3$ 条件 | `SPEC.md` §2.6 / `Proj.IsM3` | `IsM3 X`（`T1Space X` と全関数 `S : Set X → ℕ → Set X` の開集合上の条件） | 一致 |\n| 閉包保存 | `SPEC.md` §2.2 の CP 族 | `IsClosurePreserving 𝒜 := ∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A` | 一致 |\n| $A_H$ | $\\exists$ 単一 CP 開族 $\\mathcal{W} \\subseteq \\tau$ s.t. $\\forall W \\in \\mathcal{W},\\, a \\in \\mathrm{cl}_X(W)$ かつ $\\forall O \\in \\tau,\\, (a \\in O \\Rightarrow \\exists W \\in \\mathcal{W},\\, W \\subseteq O)$ | `Aux.L0188.AH X`（左記4条件の連言） | 一致 |\n| $C_{CP}$ | $a$ が $X$ において単一 CP 開近傍基を持つ | `Aux.L0188.CCP X`（開集合・CP・$\\forall W \\in \\mathcal{W},\\, a \\in W$・任意の開近傍 $O$ に $W \\subseteq O$） | 一致 |\n| 量化子・仮定 | 閉集合 $K \\subseteq X$、点 $p \\in X$、$K \\setminus \\{p\\} \\subseteq A_H$、$p \\in \\mathrm{cl}_X(K \\setminus \\{p\\})$ | `∀ (K : Set X) (p : X), IsClosed K → K \\ {p} ⊆ AH X → p ∈ closure (K \\ {p}) → ...` | 一致 |\n| 結論 | $p \\in A_H$、さらに $p \\in \\mathrm{int}_X(K) \\Rightarrow p \\in C_{CP}$ | `p ∈ AH X ∧ (p ∈ interior K → p ∈ CCP X)` | 一致 |\n\n## 表現上の差異（意味に影響なし）\n\n1. **全関数 `S`**: `IsM3` の `S : Set X → ℕ → Set X` は非開集合にも定義された全関数だが、すべての条件に `IsOpen U`（または `IsOpen V`）が付与されており、`SPEC.md` §2.6 の $S : \\tau \\to \\tau^\\omega$ と同値である（`Defs.lean:45-50`）。なお `n` に関する単調増大性も課しておらず、`SPEC.md` §2.6 / G0 決定と一致する。\n2. **`Set (Set X)` と添字族**: 閉包保存性・開性・$a \\in \\mathrm{cl}_X(W)$ / $a \\in W$・$W \\subseteq O$ はいずれも集合の重複に依存しないため、添字付き族による定義と `Set (Set X)` による定義は論理的に同値である。\n3. **開近傍基の言い換え**: `CCP` の第4条件は開集合 $O \\ni a$ に対してのみ $W \\subseteq O$ を要求しているが、任意の近傍 $N$ に対し内部 $\\operatorname{int}(N)$ を取れば同値である。\n4. **`L0183.Stmt` の `abbrev`**: 命題 `Prop` の別名定義であり、証明や追加仮定を含まない。\n\n## 端点・退化ケースの確認\n\n- $X = \\emptyset$、1 点空間、離散空間、$K = \\emptyset$、$K = \\{p\\}$、および $p$ が孤立点の場合：いずれも $p \\in \\mathrm{cl}_X(K \\setminus \\{p\\})$（または $p : X$ の存在）が偽となり、意図した主張と Lean 版の双方で空虚に真。\n- $K = X$：閉集合条件と $p \\in \\mathrm{int}_X(K)$ がともに真となり、双方で「$p$ が非孤立かつ $X \\setminus \\{p\\} \\subseteq A_H \\Rightarrow p \\in A_H \\land p \\in C_{CP}$」に一致。\n- `IsM3` での $U = \\emptyset$：$\bigcup_n S(\\emptyset, n) = \\emptyset$ により全 $n$ で $S(\\emptyset, n) = \\emptyset$。\n- `AH` / `CCP` での $O = X$：$\\mathcal{W}$ は非空で、$a \\in \\mathrm{cl}_X(W)$（または $a \\in W$）より $\\emptyset \\notin \\mathcal{W}$。\n- 非空虚性：`L0183.lean:37-111` の `Option ℕ` の一点コンパクト化（$K = \\mathrm{Set.univ}, p = \\mathrm{none}$）により、追加仮定 $p \\in \\mathrm{int}_X(K)$ を含む全仮定が実際に充足されることが確認できる。\n\n以上より、意図した主張と `Proj.L0183.Stmt` は完全に同じ意味である（判定：**一致**、確信度 0.97）。"
+}

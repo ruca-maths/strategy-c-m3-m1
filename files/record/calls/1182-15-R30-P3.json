@@ -1,0 +1,231 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R30-21",
+      "source": "R30-P3/D-L1",
+      "statement": "$X$ を集合とし、$X$ 上の自由 Abel 群の中で $w=\\sum_{i=1}^{L}([a_i]-[b_i])=\\sum_{v}c_v[v]$（$a_i,b_i\\in X$、$[v]$ は $v\\in X$ の生成元）とする。$\\{a_i,b_i:i\\le L\\}$ と $\\{v:c_v\\ne0\\}$ を含む有限集合を頂点集合、$a_i\\to b_i$（番号 $i$）を辺とする有向多重グラフを考える。このとき次が成り立つ。\n(a) 辺の向きを忘れた各連結成分 $C$ で $\\sum_{v\\in C}c_v=0$。\n(b) $N:=\\sum_{c_v>0}c_v$ とすると、どの2本も辺を共有しない有向の路（1本の路の中でも辺は重複しない。頂点の再訪は許す）が $N$ 本とれて、$c_v>0$ の各頂点 $v$ からちょうど $c_v$ 本が出て、$c_v<0$ の各頂点 $v$ にちょうど $|c_v|$ 本が着く。",
+      "hypotheses": [
+        "$X$ は集合（位相は使わない）",
+        "$L\\ge0$ は有限で、$w$ は $L$ 個の差 $[a_i]-[b_i]$ の和である"
+      ],
+      "depends_on": [],
+      "proof": "1. (a) 各辺は両端がともに $C$ に属するか、ともに属さないかである。よって $\\sum_{v\\in C}c_v=\\sum_{i\\le L}([a_i\\in C]-[b_i\\in C])=0$（ここで $[P]$ は条件 $P$ が真なら 1、偽なら 0）。\n2. (b) の準備。係数の定義から、各頂点 $v$ で $c_v$ は出次数から入次数を引いた値である。$N$ に関する帰納法を使う。$\\sum_vc_v=0$ なので、$N=0$ なら全ての $c_v=0$ で、路は 0 本でよい。\n3. $N>0$ とし、$c_s>0$ となる頂点 $s$ をとる。$s$ から出発し、現在の頂点から出る未使用の辺を1本ずつたどる。辺は有限個なので、この操作は止まる。\n4. 始点 $s$ に戻った時点では、$s$ の使った出辺の数と使った入辺の数は等しい。出次数は入次数より大きいので、未使用の出辺が残る。よって $s$ では止まらない。\n5. $u\\ne s$ で止まるとする。$u$ では使った入辺が使った出辺より1本多く、出辺は使い切っている。よって出次数は使った出辺の数に等しく、入次数は使った入辺の数以上だから、$c_u\\le-1$。\n6. 得られた $s$ から $u$ への路の辺を除くと、残りの辺は $w':=w-([s]-[u])$ を表し、$N$ は 1 だけ小さくなる（$c_s>0$ が 1 減り、$c_u<0$ が 1 増えて 0 以下にとどまる）。$w'$ に帰納法の仮定を使い、得られた路に除いた路を加えれば、本数の条件が成り立つ。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0386",
+        "relation": "より強い",
+        "proposal": "L-0386(1)（$w=n(x-y)$ の場合）を含む一般形。L-0386 は依存先があるので残し、新しい補題として登録して関係を注記する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Finsupp / FreeAbelianGroup",
+          "有限有向多重グラフ（辺を Fin L で添字づけ、路は辺の番号の列）"
+        ],
+        "difficulty": "M",
+        "split": "(a) 成分ごとの係数和、(b) 出次数と入次数の差を使う路の抽出、の2つ。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-22",
+      "source": "R30-P3/D-L2",
+      "statement": "$X$ を空でない $M_3$ 空間（`SPEC.md` §2.6）とし、$A(X)$ を、$X$ 上の自由 Abel 群に、標準写像 $x\\mapsto[x]$ を連続にする最も細かい群位相を入れたもの（L-0385 の $\\tau_T$）とする。整数 $d\\ne0$ に対し、$Y_{2,d}$ を、台が高々 2 点で係数和が $d$ である元全体に $A(X)$ の部分空間位相を入れた空間とする。$I:=\\mathbb Z\\setminus\\{0,d\\}$（離散）とし、$Q:I\\times X\\times X\\to Y_{2,d}$ を $Q(m,x,y)=q_m(x,y):=m[x]+(d-m)[y]$ で定める。このとき次が成り立つ。\n(1) $Q$ は商写像である。\n(2) $Y'$ を、$I\\times X\\times X$ で各 $x\\in X$ について $I\\times\\{(x,x)\\}$ を1点に同一視した商空間とする。$(m,x,y)\\mapsto(d-m,y,x)$ は $Y'$ の対合 $\\sigma$（同相写像）を導き、$Q$ は同相写像 $Y'/\\langle\\sigma\\rangle\\to Y_{2,d}$ を導く。",
+      "hypotheses": [
+        "$X$ は空でない $M_3$ 空間",
+        "$d$ は 0 でない整数"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0013",
+        "L-0025",
+        "L-0385",
+        "C-R30-21"
+      ],
+      "proof": "（監査役の補足：草稿は $X=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$ の場合を述べるが、証明が使うのは $X$ が空でない $M_3$ 空間であることだけなので、その範囲で書いた。）\n0. $X$ は $T_3$（L-0002）、正規（L-0013）、パラコンパクト（L-0025(a)）で、$T_1$ かつ正規なので閉集合と点は連続関数で分離できる [標準: Urysohn の補題]。$\\Delta$ を $X\\times X$ の対角線とする。\n1. $Q$ は連続である（L-0385(2) と群演算の連続性）。全射である：$d\\ne0$ なので $0\\notin Y_{2,d}$。台が1点の元は $d[x]=q_m(x,x)$、台が2点の元は $a[x]+b[y]$（$a+b=d$、$a,b\\ne0$）で $a\\in I$。\n2. $O\\subseteq Y_{2,d}$ で $Q^{-1}O$ が開とし、$W_m:=q_m^{-1}O\\subseteq X^2$（開）とおく。各 $g\\in O$ に、$(g+U(W'))\\cap Y_{2,d}\\subseteq O$ となる対角線の開近傍の列 $W'=(W'_i)_{i\\ge1}$ を作れば (1) が出る（$U(W')$ は L-0385 の $0$ の近傍）。以下の $W'_i$ は対称なので、$w\\in U(W')$ は $w=\\sum_{i\\le L}([a_i]-[b_i])$、$(a_i,b_i)\\in W'_i$ と書ける。また $h\\in Y_{2,d}$ は $h=q_m(x,y)$（$m\\in I$）と書く。$w:=h-g$ に C-R30-21 を使うとき、頂点には $x,y$ と $g$ の台の点を含める。$\\rho$ が擬距離で $W'_i=\\{\\rho<r_i\\}$ なら、同じ連結成分の2点は辺が相異なる道で結べるので、$\\rho$ 距離は $\\sum_ir_i$ 以下である。\n\n場合 A：$g=d[x_0]$。\n3. $m_*\\in I$ を1つ固定し、$G:=\\{x:(x,x)\\in W_{m_*}\\}$ とおく。$G$ は開集合 $W_{m_*}$ の連続写像 $x\\mapsto(x,x)$ による逆像なので開である。$q_m(x,x)=d[x]$ は $m$ によらないので、$G=\\{x:d[x]\\in O\\}$ で、$x\\in G$ なら全ての $m\\in I$ で $(x,x)\\in W_m$。$x_0\\in G$ である。正則性より開集合 $G_1$ を $x_0\\in G_1\\subseteq\\overline{G_1}\\subseteq G$ にとる。$R_m:=W_m\\cup(X^2\\setminus(\\overline{G_1})^2)$ は $\\Delta$ を含む開集合である。\n4. $I$ を $|m|$ の非減少順に $m_1,m_2,\\dots$ と並べる。$|m'|\\le|m|$ となる整数 $m'$ は $2|m|+1$ 個なので、$m=m_j$ なら $j\\le2|m|+1$。\n5. 開集合 $P\\supseteq\\Delta$ に対し、対称な開集合 $V\\supseteq\\Delta$ で $V\\circ V\\subseteq P$ となるものがある（$R\\circ R':=\\{(a,b):\\exists c,\\ (a,c)\\in R,(c,b)\\in R'\\}$）。証明：各 $x$ に $G_x\\times G_x\\subseteq P$ となる開近傍 $G_x$ と、$x\\in G'_x\\subseteq\\operatorname{cl}G'_x\\subseteq G_x$ となる開集合 $G'_x$ をとる。$\\{G'_x\\}$ の局所有限な開細分 $\\{O_\\alpha\\}$ で $X$ を覆うものをとり、$\\operatorname{cl}O_\\alpha\\subseteq G_{x(\\alpha)}$ となる $x(\\alpha)$ を選ぶ。$z\\in X$ に対し $V_z:=\\bigcap\\{G_{x(\\alpha)}:z\\in\\operatorname{cl}O_\\alpha\\}\\setminus\\bigcup\\{\\operatorname{cl}O_\\alpha:z\\notin\\operatorname{cl}O_\\alpha\\}$ とおく。局所有限性より共通部分は有限個で、除く和は閉なので、$V_z$ は $z$ を含む開集合である。$c\\in\\operatorname{cl}O_\\alpha$ となる $\\alpha$ をとると、$c\\in V_z$ なら $z\\in\\operatorname{cl}O_\\alpha$ なので $V_z\\subseteq G_{x(\\alpha)}$。$V:=\\bigcup_zV_z\\times V_z$ は対称な開集合で $\\Delta$ を含み、$(a,c),(c,b)\\in V$ なら $a,b\\in G_{x(\\alpha)}$、よって $(a,b)\\in P$。\n6. $U_0:=X^2$ とする。5 を2回使うと、$\\Delta$ を含む任意の開集合 $P$ に対し、対称な開集合 $V\\supseteq\\Delta$ で4個の合成が $P$ に含まれるものがある。$V$ と3個の合成はそれに含まれる。これを使い、対称な開集合 $U_k\\supseteq\\Delta$（$k\\ge1$）を帰納的に、$U_{k}\\subseteq\\bigcap_{j\\le k}R_{m_j}$、$U_{k+1}\\circ U_{k+1}\\circ U_{k+1}\\subseteq U_k$ となるようにとる。\n7. $f(a,b):=2^{-k}$（$(a,b)\\in U_k\\setminus U_{k+1}$）、$f(a,b):=0$（$(a,b)\\in\\bigcap_kU_k$）とおく。$f$ は対称である。$e(a,b)$ を、$a=z_0,z_1,\\dots,z_{n+1}=b$ なる有限の鎖にわたる $\\sum_{i\\le n}f(z_i,z_{i+1})$ の下限とすると、$e$ は擬距離で $e\\le f$。\n8. 鎖の不等式 $f(z_0,z_{n+1})\\le2\\sigma$（$\\sigma:=\\sum_{i\\le n}f(z_i,z_{i+1})$）を辺の本数についての帰納法で示す。$n=0$ は自明。$n\\ge1$ とし、$h$ を $\\sum_{i<h}f(z_i,z_{i+1})\\le\\sigma/2$ となる最大の $h\\le n$ とする。このとき $\\sum_{i>h}f(z_i,z_{i+1})\\le\\sigma/2$（$h=n$ なら空和、$h<n$ なら最大性による）。帰納法の仮定（長さ 0 の鎖では $f(a,a)=0$）より、$f(z_0,z_h)$、$f(z_h,z_{h+1})$、$f(z_{h+1},z_{n+1})$ はどれも $\\sigma$ 以下。$\\sigma=0$ なら3対は全ての $U_k$ に属し、$(z_0,z_{n+1})\\in U_{k}^{3}\\subseteq U_{k-1}$（全ての $k\\ge1$。指数は合成の回数）なので $f=0$。$\\sigma\\ge1$ なら $f\\le1\\le2\\sigma$。$0<\\sigma<1$ なら $2^{-k}\\le\\sigma$ となる最小の $k\\ge1$ をとる。$f$ の値は $0$ か $2^{-j}$ なので3対は $U_k$ に属し、$(z_0,z_{n+1})\\in U_{k-1}$、$f\\le2^{-(k-1)}\\le2\\sigma$。\n9. $\\rho_0:=2e$ とおく。$f\\le\\rho_0$ なので、$k\\ge1$ で $\\rho_0(a,b)<2^{-k}$ なら $(a,b)\\in U_k\\subseteq\\bigcap_{j\\le k}R_{m_j}$。また $U_k$ は開で、$b'$ が $(b,b')\\in U_k$ を満たせば $e(b,b')\\le2^{-k}$ なので、$\\rho_0$ は連続である。\n10. 連続な $\\varphi:X\\to[0,1]$ を $\\varphi(x_0)=0$、$\\varphi|_{X\\setminus G_1}=1$ にとり、$\\rho(a,b):=\\rho_0(a,b)+|\\varphi(a)-\\varphi(b)|$、$c:=4^{-(2|d|+2)}$、$r_i:=c4^{-i}$（$i\\ge1$）、$r:=\\sum_ir_i=c/3$、$W'_i:=\\{\\rho<r_i\\}$ とおく。\n11. $h=q_m(x,y)$、$w=h-d[x_0]\\in U(W')$ とする。$\\rho(x,x_0),\\rho(y,x_0)\\le r$。理由：$x=y\\ne x_0$ なら $x$ の係数は $d\\ne0$ なので、C-R30-21(a) より $x$ の成分は $x_0$ を含む。$x\\ne y$ で $x$ の成分が $x_0$ を含まなければ、その成分の係数和は $m$（$y$ を含まないとき）か $d$（含むとき）で $0$ でなく、(a) に反する。$y$ も同じ（$d-m\\ne0$）。\n12. $r<1$ なので $x,y\\in G_1$。$x=y$ なら $h=d[x]\\in O$。以下 $x\\ne y$ とする。\n13. $|m|\\le2|d|$ のとき、$m=m_j$ の $j\\le4|d|+1$ で、$\\rho_0(x,y)\\le\\rho(x,y)\\le2r<c=2^{-(4|d|+4)}$。よって 9 より $(x,y)\\in R_m$。\n14. $m>|d|$ のとき、$w$ で $x$ の係数は正、$y$ の係数は負で、$x$ から $y$ への辺を共有しない路が $m-|d|$ 本以上ある。C-R30-21(b) による：$x_0\\notin\\{x,y\\}$ なら $x$ から出る $m$ 本のうち $x_0$ に着くのは $|d|$ 本以下。$x_0=x$ なら $m-d$ 本が全て $y$ に着く。$x_0=y$ なら $m$ 本が全て $y$ に着く。\n15. $|m|>2|d|$ とし、$k:=|m|-2|d|\\ge1$ とおく。$m>0$ なら 14 より $x$ から $y$ へ $k$ 本以上の路がある。$m<0$ なら $h=q_{d-m}(y,x)$ で $d-m\\ge|m|-|d|>|d|$ なので、14 より $y$ から $x$ へ $d-m-|d|\\ge k$ 本以上の路がある。各路の最小の辺番号は相異なるので、辺番号が全て $k$ 以上の路がある。よって $\\rho(x,y)\\le\\sum_{i\\ge k}r_i=\\tfrac43c4^{-k}=\\tfrac1{12}4^{-|m|}<2^{-(2|m|+1)}$。4 と 9 より $(x,y)\\in R_m$。\n16. 12、13、15 より $(x,y)\\in R_m\\cap G_1^2\\subseteq W_m$、すなわち $h\\in O$。\n\n場合 B：$g=m_0[x_0]+(d-m_0)[y_0]$、$x_0\\ne y_0$、$m_0\\in I$。\n17. $(x_0,y_0)\\in W_{m_0}$ なので、互いに素な開集合 $P\\ni x_0$、$R\\ni y_0$ を $P\\times R\\subseteq W_{m_0}$ にとれる。連続な $\\varphi_1,\\varphi_2:X\\to[0,1]$ を $\\varphi_1(x_0)=0$、$\\varphi_1|_{X\\setminus P}=1$、$\\varphi_2(y_0)=0$、$\\varphi_2|_{X\\setminus R}=1$ にとり、$\\rho(a,b):=|\\varphi_1a-\\varphi_1b|+|\\varphi_2a-\\varphi_2b|$、$W'_i:=\\{\\rho<4^{-i}\\}$ とする。\n18. $h=q_m(x,y)$、$h-g\\in U(W')$ とする。同じ成分の2点の $\\rho$ 距離は $1/3$ 以下で、$\\rho(x_0,y_0)=2$ なので、$x_0,y_0$ は別の成分にある。\n19. $x=y$ なら、$x_0$ の成分の係数和は $-m_0$ か $d-m_0$ で $0$ でなく、(a) に反する。よって $x\\ne y$。$x_0$ の成分の係数和が 0 で $m_0\\ne0$ だから、この成分は $x$ か $y$ を含む。$y_0$ の成分も $d-m_0\\ne0$ より同じ。2成分は別なので、必要なら $(m,x,y)$ を $(d-m,y,x)$ に替えて、$x$ は $x_0$ の成分、$y$ は $y_0$ の成分にあるとできる。\n20. $x_0$ の成分の係数和は $m-m_0$（$x=x_0$ でも同じ）なので $m=m_0$。$\\rho(x,x_0),\\rho(y,y_0)\\le1/3$ より $x\\in P$、$y\\in R$。よって $h\\in q_{m_0}(P\\times R)\\subseteq O$。以上で (1) が示された。\n21. (2)：$x\\ne y$ なら、自由性より $q_m(x,y)=q_{m'}(x',y')$ となるのは $(m',x',y')$ が $(m,x,y)$ か $(d-m,y,x)$ のときに限る。$q_m(x,x)=d[x]$ で、$d[x]=d[x']$ は $x=x'$ に限る。写像 $(m,x,y)\\mapsto(d-m,y,x)$ は $I\\times X^2$ の同相な対合で、同一視される組を保つので $Y'$ の対合 $\\sigma$ を導く。よって $Q$ は連続な全単射 $Y'/\\langle\\sigma\\rangle\\to Y_{2,d}$ を導き、(1) より商写像だから同相である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "FreeAbelianGroup と群位相 U(W)",
+          "Topology.IsQuotientMap",
+          "ParacompactSpace",
+          "擬距離化（連続擬距離の構成。Mathlib の該当定理は未検索）"
+        ],
+        "difficulty": "L",
+        "split": "(i) 対角線の開近傍の列を押さえる連続擬距離（ステップ 5〜9）、(ii) 場合 A の路の本数と番号の見積もり、(iii) 場合 B、(iv) ファイバーの記述と同相。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-23",
+      "source": "R30-P3/D-L3",
+      "statement": "$Z$ を $M_3$ 空間（`SPEC.md` §2.6）とする。点 $a\\in Z$ と開集合 $V\\ni a$ の全ての組に開集合 $H(a,V)$ を対応させて、次を満たすようにできる。(i) $a\\in H(a,V)\\subseteq V$。(ii) $a\\in V\\subseteq V'$ なら $H(a,V)\\subseteq H(a,V')$。(iii) $H(a,V)\\cap H(b,U)\\ne\\emptyset$ なら $b\\in V$ または $a\\in U$。",
+      "hypotheses": [
+        "$Z$ は $M_3$ 空間"
+      ],
+      "depends_on": [
+        "L-0003"
+      ],
+      "proof": "1. L-0003 により、開集合 $V$ の層化 $(V_n)_{n\\in\\mathbb N}$ を、$V=\\bigcup_nV_n=\\bigcup_n\\overline{V_n}$、$V\\subseteq V'$ なら $V_n\\subseteq V'_n$、かつ $n$ について増大にとる。\n2. $H(a,V):=\\bigcup_n\\bigl(V_n\\setminus\\overline{(Z\\setminus\\{a\\})_n}\\bigr)$ とおく（$T_1$ 性より $Z\\setminus\\{a\\}$ は開）。これは開集合である。(ii) は層化の単調性による。\n3. (i)：$H(a,V)\\subseteq V$ は明らかである（各項が $V_n$ に含まれる）。$a\\in V$ より $a\\in V_n$ となる $n$ があり、$\\overline{(Z\\setminus\\{a\\})_n}\\subseteq Z\\setminus\\{a\\}$ は $a$ を含まない。\n4. (iii)：$b\\notin V$ かつ $a\\notin U$ と仮定し、$p\\in H(a,V)\\cap H(b,U)$ が $H(a,V)$ の第 $n$ 項と $H(b,U)$ の第 $k$ 項に入るとする。$n\\le k$ なら、$V\\subseteq Z\\setminus\\{b\\}$ より $p\\in V_n\\subseteq V_k\\subseteq(Z\\setminus\\{b\\})_k$ であるが、第 $k$ 項の定義より $p\\notin\\overline{(Z\\setminus\\{b\\})_k}$ で矛盾する。$k<n$ なら、$U\\subseteq Z\\setminus\\{a\\}$ より $p\\in U_k\\subseteq U_n\\subseteq(Z\\setminus\\{a\\})_n$ で、同様に矛盾する。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0263",
+        "relation": "より強い",
+        "proposal": "L-0263(1) に開集合についての単調性 (ii) を加えた形。L-0263(2) は別の内容なので L-0263 は残し、この補題を別に登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Proj.IsM3 の層化写像と単調増大化",
+          "closure, isClosed_singleton"
+        ],
+        "difficulty": "S",
+        "split": "分割不要。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-24",
+      "source": "R30-P3/D-L4",
+      "statement": "$X$ を空でない位相空間で、$X\\times X$ が $M_3$ 空間（`SPEC.md` §2.6）であるものとする。\n(1) $I$ を空でない離散空間とし、$Y'$ を、$I\\times X\\times X$ で各 $x\\in X$ について $I\\times\\{(x,x)\\}$ を1点に同一視した商空間とする。このとき $Y'$ は $M_3$ 空間である。\n(2) $A(X)$ を、$X$ 上の自由 Abel 群に、標準写像を連続にする最も細かい群位相を入れたものとし、$d\\ne0$ を整数、$Y_{2,d}$ を、台が高々 2 点で係数和が $d$ の元全体（部分空間位相）とする。このとき $Y_{2,d}$ は $M_3$ 空間である。",
+      "hypotheses": [
+        "$X$ は空でなく、$X\\times X$ は $M_3$ 空間",
+        "$I$ は空でない離散空間",
+        "(2) では $d\\ne0$"
+      ],
+      "depends_on": [
+        "L-0002",
+        "L-0003",
+        "L-0005",
+        "C-R30-22",
+        "C-R30-23"
+      ],
+      "proof": "（監査役の補足：草稿は $X=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$ と $I=\\mathbb Z\\setminus\\{0,d\\}$ について座標 $(y,x-y)$ で述べる。証明が使うのは $X\\times X$ の $M_3$ 性だけなので、座標 $(x,y)$ のままその範囲で書いた。）\n1. $\\Delta$ を $X\\times X$ の対角線とする。$X$ は $\\Delta$ と同相なので $M_3$ である（L-0005）。よって $T_3$（L-0002）で、$\\Delta$ は閉である。$X$ の開集合 $G$ の単調な層化を $(G_n)$、$X^2$ の開集合 $V$ の単調な層化を $(S(V)_n)$ とする（L-0003）。$X^2$ に C-R30-23 の作用素 $H$ をとる。商写像を $\\pi$、$\\delta(x):=\\pi(m,x,x)$（$m$ によらない）とする。\n2. $Y'$ は $T_1$ である：$\\delta(x)$ の逆像 $I\\times\\{(x,x)\\}$ も、他の点の逆像（1点）も閉である。\n3. 開集合 $O\\subseteq Y'$ に対し、$V_m:=\\{(x,y):\\pi(m,x,y)\\in O\\}$、$G:=\\{x:\\delta(x)\\in O\\}$ とおく。これらは開で、全ての $m$ で $V_m\\cap\\Delta=\\{(x,x):x\\in G\\}$。開集合 $V\\subseteq X^2$ に $H(V):=\\bigcup_{a\\in V\\cap\\Delta}H(a,V)$ を対応させる。$H(V)$ は開で $V$ に含まれ、$V\\cap\\Delta$ を含み、$V$ について単調である。\n4. $P_{m,n}:=(G_n\\times X)\\cap H(V_m)$、$R_{m,n}:=S(V_m\\setminus\\Delta)_n$、$O_n:=\\pi\\bigl(\\bigcup_m\\{m\\}\\times(P_{m,n}\\cup R_{m,n})\\bigr)$ とおく。\n5. $G_n\\subseteq G$ なので、全ての $m$ で $(P_{m,n}\\cup R_{m,n})\\cap\\Delta=\\{(x,x):x\\in G_n\\}$。よって $\\bigcup_m\\{m\\}\\times(P_{m,n}\\cup R_{m,n})$ は $\\pi$ について飽和した開集合で、$O_n$ は開である。3 の単調性と層化の単調性より、$O_n$ は $O$ について単調である。\n6. $\\bigcup_nO_n=O$：$\\delta(x)$（$x\\in G$）は、$x\\in G_n$ となる $n$ で $P_{m,n}$ の像に入る。$\\Delta$ の外の $(x,y)\\in V_m$ はある $R_{m,n}$ に入る。逆の包含は $P_{m,n},R_{m,n}\\subseteq V_m$ による。\n7. $D:=\\delta(\\overline{G_n})\\cup\\pi\\bigl(\\bigcup_m\\{m\\}\\times(\\overline{P_{m,n}}\\cup\\overline{R_{m,n}})\\bigr)$ とおく。層化の性質より $\\overline{R_{m,n}}\\subseteq V_m\\setminus\\Delta$。また $P_{m,n}\\subseteq G_n\\times X$ より、$\\overline{P_{m,n}}\\cap\\Delta\\subseteq\\{(x,x):x\\in\\overline{G_n}\\}$。よって $\\pi^{-1}(D)$ の第 $m$ シートは $\\overline{P_{m,n}}\\cup\\overline{R_{m,n}}\\cup\\{(x,x):x\\in\\overline{G_n}\\}$ で閉である（$\\Delta$ 上の跡は $m$ によらず $\\overline{G_n}$ の写し）。ゆえに $D$ は閉で、$O_n\\subseteq D$、したがって $\\overline{O_n}\\subseteq D$。\n8. $D\\subseteq O$：$x\\in\\overline{G_n}$ なら $x\\in G$。$\\overline{R_{m,n}}\\subseteq V_m$。$p\\in X^2\\setminus(V_m\\cup\\Delta)$ とすると、C-R30-23(iii) より、開近傍 $H(p,X^2\\setminus\\Delta)$ はどの $H(a,V_m)$（$a\\in V_m\\cap\\Delta$）とも交わらない（$p\\notin V_m$ かつ $a\\notin X^2\\setminus\\Delta$）。よって $\\overline{H(V_m)}\\subseteq V_m\\cup\\Delta$。$\\overline{P_{m,n}}$ の $\\Delta$ 上の点は $\\{(x,x):x\\in\\overline{G_n}\\}\\subseteq V_m$ に属する。以上より $\\overline{O_n}\\subseteq O$ で、6 と合わせて $Y'$ は $M_3$ である。(1) が示された。\n9. (2)：$I:=\\mathbb Z\\setminus\\{0,d\\}$ とする。C-R30-22(2) より $Y_{2,d}\\cong Y'/\\langle\\sigma\\rangle$。軌道写像 $p:Y'\\to Y'/\\langle\\sigma\\rangle$ は、$\\sigma$ が同相な対合なので開かつ閉である（$p^{-1}p(A)=A\\cup\\sigma A$）。各軌道は有限集合なので閉で、像の空間は $T_1$。開集合 $N$ に $N_n:=p\\bigl((p^{-1}N)_n\\bigr)$（$(\\cdot)_n$ は (1) の層化）を対応させると、$N_n$ は開で $N$ について単調、$\\bigcup_nN_n=N$、$p$ が閉なので $\\overline{N_n}\\subseteq p\\bigl(\\overline{(p^{-1}N)_n}\\bigr)\\subseteq N$。よって $Y_{2,d}$ は $M_3$ である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Quotient の位相と飽和開集合",
+          "Proj.IsM3",
+          "IsOpenMap / IsClosedMap（有限群の軌道写像）"
+        ],
+        "difficulty": "M",
+        "split": "(1) 対角線で貼った商の M3 性、(2) 対合による商が M3 性を保つこと、(3) C-R30-22 との結合。(1)(2) は一般位相だけで書ける。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-25",
+      "source": "R30-P3/D-L5",
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$、$E:=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）とする。$E\\times E$ の開集合の族 $\\mathcal C$（点を $(s,z)$ と書く）で、次を満たすものがある。\n(i) $z\\ne0$ の全ての点 $(s,z)$ で閉包保存である：$\\mathcal A\\subseteq\\mathcal C$ かつ $(s,z)\\in\\overline{\\bigcup\\mathcal A}$ なら、ある $C\\in\\mathcal A$ で $(s,z)\\in\\overline C$。\n(ii) 開集合 $U\\subseteq E$ と、$U\\times\\{0\\}$ を含む開集合 $V\\subseteq E\\times E$ に対し、$\\mathcal A\\subseteq\\mathcal C$ で $U\\times\\{0\\}\\subseteq\\bigcup\\mathcal A\\subseteq V\\cap(U\\times E)$ となるものがある。",
+      "hypotheses": [
+        "$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$"
+      ],
+      "depends_on": [
+        "L-0047",
+        "L-0269"
+      ],
+      "proof": "1. L-0269(2) より $E$ は $M_1$ なので、$\\sigma$-CP 開基 $\\mathcal B=\\bigcup_{k\\ge1}\\mathcal B_k$（各 $\\mathcal B_k$ は CP）がある。L-0269(1) より $0\\in E$ の単一 CP 開近傍基 $\\mathcal H$ がある。$\\{e_i\\}_{i\\ge1}$ を $\\mathbb P$ の可算稠密集合とし、$G_k:=\\{z\\in E:\\forall i\\le k,\\ |z(e_i)|<1/k\\}$（$0$ の開近傍）とおく。\n2. $\\mathcal C_k:=\\{M\\times H:M\\in\\mathcal B_k,\\ H\\in\\mathcal H,\\ H\\subseteq G_k\\}$、$\\mathcal C:=\\bigcup_{k\\ge1}\\mathcal C_k$ とおく。\n3. （CP 族の箱は CP）$\\mathcal M,\\mathcal N$ を $E$ の CP 族、$S\\subseteq\\mathcal M\\times\\mathcal N$、$(s,z)\\in\\overline{\\bigcup_{(M,H)\\in S}M\\times H}$ とする。$S_1:=\\{(M,H)\\in S:s\\notin\\overline M\\}$、$S_2:=\\{(M,H)\\in S:z\\notin\\overline H\\}$ とおく。CP 性より $s\\notin\\overline{\\bigcup_{S_1}M}$、$z\\notin\\overline{\\bigcup_{S_2}H}$。よって $(s,z)$ は $\\bigcup_{S_1\\cup S_2}M\\times H$ の閉包にないので、$S\\setminus(S_1\\cup S_2)$ の和の閉包にある。とくに $S\\setminus(S_1\\cup S_2)\\ne\\emptyset$ で、その元 $(M,H)$ は $(s,z)\\in\\overline{M\\times H}$ を満たす。\n4. (i)：$z\\ne0$ なら、$\\{e_i\\}$ の稠密性より $z(e_i)\\ne0$ となる $i$ がある。$N\\ge i$ を $2/N<|z(e_i)|$ にとる。$k\\ge N$ の $M\\times H\\in\\mathcal C_k$ では、$z'\\in H$ が $|z'(e_i)|<1/k\\le1/N<|z(e_i)|/2$ を満たすので、$(s,z)$ の開近傍 $\\{(s',z'):|z'(e_i)|>|z(e_i)|/2\\}$ と交わらない。よって $(s,z)$ は $\\mathcal A\\cap\\bigcup_{k<N}\\mathcal C_k$ の和の閉包にある。有限和の閉包は閉包の和なので、ある $k<N$ で $(s,z)\\in\\overline{\\bigcup(\\mathcal A\\cap\\mathcal C_k)}$。3 より、ある $C\\in\\mathcal A$ で $(s,z)\\in\\overline C$。\n5. (ii)：$\\mathcal A:=\\{M\\times H\\in\\mathcal C:M\\subseteq U,\\ M\\times H\\subseteq V\\}$ とする。$\\bigcup\\mathcal A\\subseteq V\\cap(U\\times E)$ である。$s\\in U$ に対し、$(s,0)$ の積近傍 $M_0\\times H_0\\subseteq V$ をとる。まず $s\\in M\\subseteq M_0\\cap U$ となる $M\\in\\mathcal B$ を選び、$M\\in\\mathcal B_k$ とする。次にこの $k$ に対して $H\\in\\mathcal H$ を $H\\subseteq H_0\\cap G_k$ にとる。$M\\times H\\in\\mathcal A$ は $(s,0)$ を含む。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "ContinuousMap のコンパクト開位相と評価写像の連続性",
+          "閉包保存族と積位相",
+          "TopologicalSpace.SeparableSpace"
+        ],
+        "difficulty": "M",
+        "split": "3（CP 族の箱は CP）を一般位相の独立な補題にし、(i)(ii) を別にする。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-26",
+      "source": "R30-P3/D-L6",
+      "statement": "$E:=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$（コンパクト開位相）、$I$ を空でない離散空間とし、$Y'$ を、$I\\times E\\times E$ で各 $x\\in E$ について $I\\times\\{(x,x)\\}$ を1点に同一視した商空間とする。このとき $Y'$ の全ての点は、単一の閉包保存（CP）開近傍基（開集合の CP 族で、全ての元がその点を含み、その点の任意の開近傍がある元を含むもの）を持つ。",
+      "hypotheses": [
+        "$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$",
+        "$I$ は空でない離散空間"
+      ],
+      "depends_on": [
+        "L-0047",
+        "L-0269",
+        "C-R30-25"
+      ],
+      "proof": "0. $(x,y)\\mapsto(s,z):=(y,x-y)$ は $E^2$ の同相写像で、対角線を $\\Delta:=E\\times\\{0\\}$ に移す。よって $Y'$ は、$I\\times E\\times E$（座標 $(m,s,z)$）で各 $s$ について $I\\times\\{(s,0)\\}$ を1点 $\\delta(s)$ に同一視した商と同相である。商写像を $\\pi$ とする。C-R30-25 の族 $\\mathcal C$ と、$0\\in E$ の単一 CP 開近傍基 $\\mathcal H$（L-0269(1)）を使う。平行移動は同相なので $a+\\mathcal H$ は $a$ の単一 CP 開近傍基である。\n1. （シート）$\\pi$ は $\\{m\\}\\times E^2$ 上で単射である。閉集合 $F\\subseteq E^2$ に対し、$\\pi^{-1}\\pi(\\{m\\}\\times F)$ は、第 $m$ シートでは $F$、ほかのシートでは $F\\cap\\Delta$ の写しで、閉である。よって $\\{m\\}\\times E^2$ は $Y'$ に閉に埋め込まれる。また $\\pi(\\{m\\}\\times(E^2\\setminus\\Delta))$ は、逆像がそれ自身の元の集合なので $Y'$ で開である。\n2. （$\\Delta$ の外の点 $\\pi(m,s_0,z_0)$、$z_0\\ne0$）箱の族 $\\{M\\times H:M\\in s_0+\\mathcal H,\\ H\\in z_0+\\mathcal H\\}$ は $E^2$ で CP である：部分族の和の閉包の点 $(s,z)$ について、$s\\notin\\overline M$ となる組の全体と $z\\notin\\overline H$ となる組の全体は、CP 性より $(s,z)$ の近くに届かないので、$(s,z)\\in\\overline{M\\times H}$ となる組が残る。このうち $E\\times(E\\setminus\\{0\\})$ に含まれる箱は $(s_0,z_0)$ の開近傍基をなす。その $\\pi(\\{m\\}\\times\\cdot)$ による像は 1 より $Y'$ の開集合で、閉な埋め込みの像なので $Y'$ で CP であり、$\\pi(m,s_0,z_0)$ の開近傍基である。\n3. （点 $\\delta(x_0)$）組 $\\alpha=(U,(\\mathcal A_m)_{m\\in I})$ で、$U\\in x_0+\\mathcal H$、$\\mathcal A_m\\subseteq\\mathcal C$、$U\\times\\{0\\}\\subseteq\\bigcup\\mathcal A_m\\subseteq U\\times E$ を満たすもの全体を添字とし、$W_\\alpha:=\\pi\\bigl(\\bigcup_m\\{m\\}\\times\\bigcup\\mathcal A_m\\bigr)$ とおく。$\\Delta$ 上の跡は全ての $m$ で $U\\times\\{0\\}$ なので、逆像は飽和していて、$W_\\alpha$ は開で $\\delta(x_0)$ を含む。\n4. （近傍基）$N$ を $\\delta(x_0)$ を含む開集合とし、$V_m:=\\{(s,z):\\pi(m,s,z)\\in N\\}$、$G:=\\{s:\\delta(s)\\in N\\}$ とおく。$G$ は開で $x_0\\in G$、$G\\times\\{0\\}\\subseteq V_m$。$U\\in x_0+\\mathcal H$ を $U\\subseteq G$ にとり、各 $m$ で C-R30-25(ii) を $(U,V_m)$ に使って $\\mathcal A_m$ を選ぶと、$W_\\alpha\\subseteq N$。\n5. （CP：$\\Delta$ の外の点）$\\Lambda$ を添字の任意の集合、$p=\\pi(m,s,z)$、$z\\ne0$ が $\\overline{\\bigcup_{\\alpha\\in\\Lambda}W_\\alpha}$ に入るとする。1 の開集合 $\\pi(\\{m\\}\\times(E^2\\setminus\\Delta))$ は $p$ の近傍なので、$(s,z)$ は $\\bigcup\\bigl(\\bigcup_{\\alpha\\in\\Lambda}\\mathcal A_{\\alpha,m}\\bigr)$ の閉包に入る。C-R30-25(i) より、ある $\\alpha\\in\\Lambda$ と $C\\in\\mathcal A_{\\alpha,m}$ で $(s,z)\\in\\overline C$。よって $p\\in\\overline{W_\\alpha}$。\n6. （CP：$\\Delta$ の点 $\\delta(s)$）全ての $\\alpha\\in\\Lambda$ で $\\delta(s)\\notin\\overline{W_\\alpha}$ とする。$\\delta$ は連続で $\\delta(U_\\alpha)\\subseteq W_\\alpha$ なので $s\\notin\\overline{U_\\alpha}$。$x_0+\\mathcal H$ は CP なので、$s$ の開近傍 $M$ で全ての $U_\\alpha$（$\\alpha\\in\\Lambda$）と交わらないものがある。$\\pi(I\\times M\\times E)$ は逆像が $I\\times M\\times E$ なので $\\delta(s)$ の開近傍で、$W_\\alpha\\subseteq\\pi(I\\times U_\\alpha\\times E)$ と交わらない。よって $\\delta(s)\\notin\\overline{\\bigcup_{\\alpha\\in\\Lambda}W_\\alpha}$。5 と 6 より $\\{W_\\alpha\\}$ は CP である。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "Quotient の位相、Topology.IsClosedEmbedding",
+          "閉包保存族",
+          "位相ベクトル空間 C(P, ℝ) の平行移動"
+        ],
+        "difficulty": "M",
+        "split": "(i) シートの閉埋め込みと Δ の外の点、(ii) Δ の点の近傍基の構成、(iii) その CP 性。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-27",
+      "source": "R30-P3/D-L7",
+      "statement": "$\\mathbb P=\\mathbb N^{\\mathbb N}$、$E:=C_k(\\mathbb P,\\mathbb R)$（コンパクト開位相）とし、$A(E)$ を、$E$ 上の自由 Abel 群に、標準写像を連続にする最も細かい群位相を入れたものとする。整数 $d\\ne0$、$n\\ge3$ に対し、$Y_{n,d}$ を、台が高々 $n$ 点で係数和が $d$ の元全体（部分空間位相）とする。$\\mathcal I:=\\{a\\in\\mathbb Z^n:\\sum_ia_i=d\\}$（離散）、$Q_n:\\mathcal I\\times E^n\\to Y_{n,d}$、$Q_n(a,x):=\\sum_ia_i[x_i]$ とする。このとき $Q_n$ は連続な全射であるが、商写像でない。",
+      "hypotheses": [
+        "$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$",
+        "$d\\ne0$、$n\\ge3$"
+      ],
+      "depends_on": [
+        "L-0047",
+        "L-0385"
+      ],
+      "proof": "1. 連続性は L-0385(2) と群演算の連続性による。全射性：$d\\ne0$ なので $0\\notin Y_{n,d}$。$Y_{n,d}$ の元は台が $k$ 点（$1\\le k\\le n$）なので、係数 $0$ の項を $n-k$ 個足せば $Q_n(a,x)$ の形に書ける。\n2. $C_k:=\\{t\\in\\mathbb P:t(0)=k\\}$（非空 clopen）、$\\mathbf 1$ を定数 $1$ の関数、$M:=|d|+1$ とする。$k,l\\ge1$ に対し $w_{k,l}:=l\\cdot1_{C_k}$、$u_k:=k\\mathbf 1$、$v_{k,l}:=(k+1/l)\\mathbf 1$、$h_{k,l}:=d[w_{k,l}]+M[u_k]-M[v_{k,l}]$、$F:=\\{h_{k,l}:k,l\\ge1\\}$ とおく。$w_{k,l}$ は定数でなく、$u_k\\ne v_{k,l}$ なので3点は相異なる。係数 $d,M,-M$ は $0$ でなく相異なる。よって $F\\subseteq Y_{3,d}\\subseteq Y_{n,d}$ で、$d[0]\\in Y_{n,d}\\setminus F$。\n3. $d[0]\\in\\overline F$：$0\\in A(E)$ の近傍 $N$ に対し、開近傍 $N_1$ を $N_1+N_1\\subseteq N$ にとる。$G:=\\{w\\in E:d([w]-[0])\\in N_1\\}$ は $0\\in E$ の開近傍、$R:=\\{(u,v):M([u]-[v])\\in N_1\\}$ は $E^2$ の対角線を含む開集合である。$B(0;K,\\varepsilon)\\subseteq G$ となるコンパクトな $K$ と $\\varepsilon>0$ をとる（L-0047）。$K$ はコンパクトなので $t(0)$ は $K$ 上で有界で、$k$ を十分大きくとると $K\\cap C_k=\\emptyset$、したがって全ての $l$ で $w_{k,l}\\in G$。その $k$ を固定すると $v_{k,l}\\to u_k$（$l\\to\\infty$）なので、大きい $l$ で $(u_k,v_{k,l})\\in R$。よって $h_{k,l}-d[0]=d([w_{k,l}]-[0])+M([u_k]-[v_{k,l}])\\in N_1+N_1\\subseteq N$。\n4. （逆像の記述）$a\\in\\mathcal I$ を固定する。$\\{1,\\dots,n\\}$ の互いに素な非空集合 $B_w,B_u,B_v$ で $a$ の和がそれぞれ $d,M,-M$ であるものと、残りの添字の分割で各ブロックの $a$ の和が $0$ であるものの組を型と呼ぶ。型と $(k,l)$ に対し、$Z_{k,l}:=\\{x\\in E^n:x_i=w_{k,l}\\ (i\\in B_w),\\ x_i=u_k\\ (i\\in B_u),\\ x_i=v_{k,l}\\ (i\\in B_v),\\ \\text{残りの同じブロックの座標は等しい}\\}$ とおく。これは閉集合である。$Q_n(a,x)=h_{k,l}$ なら、添字を $x_i$ の値でまとめると、各まとまりの係数和は $h_{k,l}$ でのその値の係数なので、$x$ はある型の $Z_{k,l}$ に入る。逆に $x\\in Z_{k,l}$ なら、残りのブロックは係数和が $0$ なので値が何であっても（$w,u,v$ と重なっても）$Q_n(a,x)=h_{k,l}$。型は有限個なので、各型で $\\bigcup_{k,l}Z_{k,l}$ が閉であることを示せばよい。\n5. $x^{\\alpha}\\in Z_{k_\\alpha,l_\\alpha}$ が $x$ に収束する有向点族とする。$i\\in B_u$ と $t^*\\in\\mathbb P$ をとると $x^\\alpha_i(t^*)=k_\\alpha$ は収束し、整数なのでやがて一定値 $k$ になる。次に $j\\in B_w$ と $t\\in C_k$ をとると、やがて $x^\\alpha_j(t)=l_\\alpha$ で、同様にやがて一定値 $l$ になる。よってやがて $x^\\alpha\\in Z_{k,l}$ で、閉性より $x\\in Z_{k,l}$。\n6. 4 と 5 より $Q_n^{-1}(F)$ は閉なので、$Q_n^{-1}(Y_{n,d}\\setminus F)$ は開である。一方 2 と 3 より $Y_{n,d}\\setminus F$ は $d[0]$ を含むが $d[0]$ の近傍でなく、開でない。よって $Q_n$ は商写像でない。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": [
+          "FreeAbelianGroup と群位相",
+          "ContinuousMap のコンパクト開位相",
+          "Topology.IsQuotientMap"
+        ],
+        "difficulty": "M",
+        "split": "(i) d[0] が F の閉包に属すること、(ii) 各シートの逆像の閉性。"
+      }
+    },
+    {
+      "provisional_id": "C-R30-28",
+      "source": "R30-P3/定理",
+      "statement": "$E:=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$（コンパクト開位相）とし、$A(E)$ を、$E$ 上の自由 Abel 群に、標準写像を連続にする最も細かい群位相を入れたものとする。$S_{\\le2}$ を台が高々 2 点の元全体、$\\deg$ を係数和、$Y_{2,d}:=S_{\\le2}\\cap\\deg^{-1}(d)$（部分空間位相）とする。このとき次が成り立つ。(1) 全ての $d\\in\\mathbb Z$ で $Y_{2,d}$ は $M_3$ 空間かつ $M_1$ 空間である。(2) $S_{\\le2}$ は $M_3$ 空間かつ $M_1$ 空間である。",
+      "hypotheses": [
+        "$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$"
+      ],
+      "depends_on": [
+        "L-0006",
+        "L-0047",
+        "L-0151",
+        "L-0269",
+        "L-0387",
+        "L-0388",
+        "C-R30-22",
+        "C-R30-24",
+        "C-R30-26"
+      ],
+      "proof": "1. $d=0$：$Y_{2,0}$ は L-0388 の $T_0$ なので、L-0388(4) より $M_1$ で、L-0006 より $M_3$ である。\n2. $E$ は $M_3$（L-0047）である。$x\\mapsto(x(0)\\bmod2,(\\lfloor x(0)/2\\rfloor,x(1),\\dots))$ は同相 $\\mathbb N^{\\mathbb N}\\cong\\mathbb N^{\\mathbb N}\\sqcup\\mathbb N^{\\mathbb N}$ なので $E\\cong E\\times E$ で（L-0388 の証明ステップ 10）、$E\\times E$ は $M_3$ である。\n3. $d\\ne0$：$I:=\\mathbb Z\\setminus\\{0,d\\}$ とし、$Y'$ を C-R30-22(2) の商空間、$\\sigma$ をその対合とする。C-R30-24(2) より $Y_{2,d}$ は $M_3$ である。\n4. 軌道写像 $p:Y'\\to Y'/\\langle\\sigma\\rangle\\cong Y_{2,d}$ は開かつ閉である。$g\\in Y_{2,d}$ に対し $p(p')=g$ となる $p'$ をとり、C-R30-26 の $p'$ の単一 CP 開近傍基 $\\mathcal O$ をとる。$p$ は開なので $p\\mathcal O$ は $g$ の開近傍基である。任意の部分族 $\\mathcal O'\\subseteq\\mathcal O$ で、$\\overline{\\bigcup_{\\mathcal O'}pO}=p\\bigl(\\overline{\\bigcup\\mathcal O'}\\bigr)=\\bigcup_{\\mathcal O'}p\\overline O=\\bigcup_{\\mathcal O'}\\overline{pO}$（$p$ は閉かつ連続）。よって $p\\mathcal O$ は CP である。\n5. 3、4 と L-0151(1) より $Y_{2,d}$ は $M_1$ である。(1) が示された。\n6. (2)：$E$ は Tychonoff なので、L-0387(4) より $\\deg$ は連続で、$\\mathbb Z$ は離散だから $S_{\\le2}$ は $Y_{2,d}$（$d\\in\\mathbb Z$）の位相和である。$M_3$ 性は、層化を成分ごとにとれば保たれる。$M_1$ 性は、各成分の $\\sigma$-CP 開基の第 $k$ 層を全成分にわたって合わせた族が和空間で CP になり、$T_3$ 性も位相和で保たれるので、保たれる。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0388",
+        "relation": "より強い",
+        "proposal": "L-0388(3)(4) の E についての結論（T_0 と S_{≤1}）を S_{≤2} に広げる。L-0388 は一般の X についての主張 (1)〜(3) を持つので残し、別に登録する。"
+      },
+      "formalization": {
+        "mathlib_concepts": [
+          "Proj.IsM1 / Proj.IsM3",
+          "位相和（Sigma 型の位相）",
+          "IsOpenMap / IsClosedMap と閉包保存族の像"
+        ],
+        "difficulty": "S",
+        "split": "依存補題が揃えば、(i) 開かつ閉な写像による CP 開近傍基の移送、(ii) 位相和での保存、の2つ。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "「$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$、$d\\ne0$、$n\\ge3$ のとき、$A(E)$ の部分空間 $Y_{n,d}$（台が高々 $n$ 点、係数和 $d$）は、写像 $Q_n:\\bigsqcup_{a}E^n\\to Y_{n,d}$、$(a,x)\\mapsto\\sum a_i[x_i]$（$\\sum a_i=d$）による商位相を持つ」は偽である。したがって $Y_{2,d}$ の商の記述（C-R30-22）は、この形のままでは $n\\ge3$ に延びない。$Y_{n,d}$ が $M_1$ でないことや $M_3$ でないことは、これからは出ない。",
+      "counterexample": "$C_k=\\{t:t(0)=k\\}$、$M=|d|+1$、$h_{k,l}=d[l\\cdot1_{C_k}]+M[k\\mathbf 1]-M[(k+1/l)\\mathbf 1]$（$k,l\\ge1$）、$F=\\{h_{k,l}\\}$。$d[0]\\notin F$ は $F$ の閉包に属するが、各シートで $Q_n^{-1}(F)$ は閉である。よって $Q_n^{-1}(Y_{n,d}\\setminus F)$ は開なのに $Y_{n,d}\\setminus F$ は開でない。",
+      "how_verified": "$d[0]\\in\\overline F$：$0$ の近傍の条件を満たす $w$ はコンパクト集合 $K$ 上の値だけで決まるので、$K\\cap C_k=\\emptyset$ となる $k$ を固定してから $l$ を大きくする。逆像の閉性：$k$、$l$ は座標の1点での整数値なので、収束する有向点族ではやがて一定になる。R30-P3 の判定で D-L7 は合格（confidence 0.97）。全文は候補 C-R30-27。",
+      "source": "R30-P3"
+    }
+  ]
+}

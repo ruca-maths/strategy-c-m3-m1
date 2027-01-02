@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0039",
+  "round": "R27",
+  "lemma_id": "L-0321",
+  "provisional_id": "C-R24-30",
+  "decl": "Proj.L0321",
+  "stmt": "Proj.L0321.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0321.lean",
+  "proof_file": "lean/Proj/Lemmas/L0321.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.98,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0321.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R27 形式トラック。c20（1068）→ c03（1069）→ c04（1070、一致）→ 凍結 → c21（1071）→ check verified（1回目）。L-0188 は定義 AH だけを使う。"
+}

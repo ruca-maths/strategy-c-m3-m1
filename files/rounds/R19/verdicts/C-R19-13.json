@@ -1,0 +1,81 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張 (1), (2a), (2b), (3) はいずれも仮定および依存補題 [L-0005], [L-0007], [L-0039], [L-0047], [L-0077], [L-0230], [L-0231]（台帳上すべて非形式検証済み、[L-0005], [L-0007], [L-0039] は形式検証済み）と整合している。(3) の「非空疎閉集合」は [L-0231](1a)(2a) の適用に必須ではない追加仮定だが、主張を弱める方向であり問題ない。また (3) の記号 K_H(X), C_{CP} は C-R19-13 自体では未定義だが [L-0230], [L-0231] の記述と完全に一致する。",
+  "verdict": "軽微な欠陥",
+  "confidence": 0.92,
+  "issues": [
+    {
+      "location": "証明 1（(1)）の G_n 内への基本開集合の取り方",
+      "severity": "軽微",
+      "kind": "端点",
+      "description": "$\\mathbf{0} \\in \\bigcap_{j=1}^{r_n} W(K_{n, j}, O_{n, j})$ から「$0 \\in O_{n, j}$」と述べているが、$K_{n, j} = \\emptyset$ の場合は $W(\\emptyset, O_{n, j}) = C_k(Z, \\mathbb{R})$ となるため $0 \\in O_{n, j}$ は必ずしも成り立たない。また $r_n = 0$（空な交わり $= C_k(Z, \\mathbb{R})$）の扱いも暗黙である。",
+      "counterexample": "$K_{n, j} = \\emptyset$, $O_{n, j} = (1, 2)$ のとき $\\mathbf{0} \\in W(\\emptyset, (1, 2))$ だが $0 \\notin (1, 2)$。",
+      "suggested_fix": "$K_{n, j} = \\emptyset$ である項を事前に取り除き（すべて空なら $r_n = 0, K_n = \\emptyset$ とおく）、残りの $K_{n, j} \\neq \\emptyset$ について $0 \\in O_{n, j}$ を導く（あるいは $K_{n, j} = \\emptyset$ では $f_{\\alpha^*}(\\emptyset) = \\emptyset \\subseteq O_{n, j}$ が無条件に成り立つと注記する）。"
+    },
+    {
+      "location": "証明 1（(1)）の $M_3$ 性からの矛盾導出および (ii) の定義",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$C_k(Z, \\mathbb{R})$ が $M_3$ ならば `[L-0007]`(3) より $\\{\\mathbf{0}\\} = \\bigcap_n G(\\{\\mathbf{0}\\}, n)$ となる箇所で、$\\{\\mathbf{0}\\}$ が閉集合であること（$M_3 \\implies T_1$ より従う、または任意の $Z$ 上で $W(\\{z\\}, \\mathbb{R} \\setminus \\{0\\})$ により $C_k(Z, \\mathbb{R})$ は $T_1$）が一言省略されている。また (ii) で「非可算 $1/m$-離散集合」の定義（相異なる $x, y \\in I$ に対し $d_Z(x, y) \\ge 1/m$）を明示していない。",
+      "counterexample": null,
+      "suggested_fix": "「$M_3$ 性は $T_1$ を含むので $\\{\\mathbf{0}\\}$ は閉集合であり、`[L-0007]`(3) より $G_\\delta$ 集合になる」および「(ii) の $1/m$-離散集合とは相異なる $x, y \\in I$ が $d_Z(x, y) \\ge 1/m$ を満たす集合」と明記する。"
+    },
+    {
+      "location": "証明 2（(2a)）の $C_k(S_\\omega, \\mathbb{R})$ の距離化",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "標準事実「Hausdorff 空間 $Z$ の $C_k(Z, \\mathbb{R})$ における $\\{B(f; K, \\varepsilon)\\}$ の基本開近傍基性」を $S_\\omega$ に適用する際、$S_\\omega$ の Hausdorff 性（`[L-0077]`(3) の $M_3$ 性から `[L-0002]` 等で従うか、直接分離可能）の確認が省略されている。また $d_{S_\\omega}$ の距離公理（$\\phi(t) = t/(1+t)$ の単調性・劣加法性と $S_\\omega = \\bigcup_N L_N$）および $d_{S_\\omega}$ がコンパクト開位相と一致することの明示的な $\\varepsilon$-$\\delta$ 評価が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "$S_\\omega$ の Hausdorff 性の 1 行確認と、$B_d(f, 2^{-(M+1)}\\phi(\\varepsilon)) \\subseteq B(f; L_M, \\varepsilon)$ および $2^{-(M+1)} < r/2, \\varepsilon = r/2$ に対する $B(f; L_M, \\varepsilon) \\subseteq B_d(f, r)$ の 2 行評価を補う。"
+    },
+    {
+      "location": "証明 3（(2b)）の $\\pi$ の閉性と $\\pi^*$ の閉位相埋込み",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$\\pi := \\mathrm{id}_{\\mathbb{P}} \\times q : \\mathbb{P} \\times 2^{\\mathbb{N}} \\to \\mathbb{P} \\times [0, 1]$ が閉写像である理由（チューブ補題と、コンパクト空間 $2^{\\mathbb{N}}$ から Hausdorff 空間 $[0, 1]$ への連続写像 $q$ の閉性）、および閉連続全射 $\\pi$ が商写像ゆえファイバー上定数関数が連続関数として降下する点、ならびに $\\mathbb{P} \\times 2^{\\mathbb{N}}, \\mathbb{P} \\times [0, 1]$ の Hausdorff 性（点評価の連続性と $\\mathbb{R}$ の Hausdorff 性による閉性）の明示が省略されている。また $\\psi : \\mathbb{P} \\times 2^{\\mathbb{N}} \\to \\mathbb{P}$ の引き戻しの合成は向きを厳密に書くと $(\\psi^{-1})^* \\circ \\pi^* : C_k(\\mathbb{P} \\times [0, 1], \\mathbb{R}) \\to C_k(\\mathbb{P}, \\mathbb{R})$ であり、最後に `[L-0005]` と合わせて $M_3$ 性の同相不変性を用いる。",
+      "counterexample": null,
+      "suggested_fix": "チューブ補題による $\\pi$ の閉性（2〜3 行）、$\\pi$ の商写像性、および $(\\psi^{-1})^* \\circ \\pi^*$ の向き・$M_3$ 性の同相不変性を明記する。"
+    },
+    {
+      "location": "主張 3（(3)）の記号定義",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "記号 $K_H(X)$ および $C_{\\mathrm{CP}}(\\cdot)$ は `SPEC.md` および `C-R19-13` 自体では定義されておらず、直接依存の `[L-0230]`, `[L-0231]` の主張中でも先行補題から継承されている。`[L-0231]`(1a)(2a) の対偶としては論理的に完全に正しいが、自己完結性を高めるには定義元への言及が望ましい。",
+      "counterexample": null,
+      "suggested_fix": "$K_H(X)$ と $C_{\\mathrm{CP}}(\\cdot)$ が `[L-0230]`, `[L-0231]` と同じ台帳共通の定義であることを注記する。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "(1)",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.94
+    },
+    {
+      "id": "(2a)",
+      "verdict": "前提つき合格",
+      "confidence": 0.93
+    },
+    {
+      "id": "(2b)",
+      "verdict": "軽微な欠陥",
+      "confidence": 0.92
+    },
+    {
+      "id": "(3)",
+      "verdict": "合格",
+      "confidence": 0.96
+    }
+  ],
+  "unverified_premises": [
+    "標準事実：距離空間は M₁ 空間である（Nagata–Smirnov の定理、SPEC.md §6 に記載はあるが台帳補題としては未収録）",
+    "標準事実：非可分距離空間における非可算 1/m-離散部分集合の存在（Zorn の補題）",
+    "標準事実：2^ℕ のコンパクト性および二進展開 q : 2^ℕ → [0, 1] の全射連続性",
+    "標準事実：Hausdorff 空間 Z 上の C_k(Z, ℝ) において {B(f; K, ε) : K ∈ 𝒦(Z), ε > 0} が f の基本開近傍基をなすこと",
+    "ZFC の選択公理（Classical.choice：(1) における添字 I 上の z_α 選択・AC_ω・Zorn の補題）",
+    "[L-0230], [L-0231] 経由で継承される先行補題上の記号 K_H(X), C_{CP} の定義（依存補題自体は台帳上「非形式検証済み」）"
+  ],
+  "most_suspicious_step": "(2b) における $\\pi := \\mathrm{id}_{\\mathbb{P}} \\times q : \\mathbb{P} \\times 2^{\\mathbb{N}} \\to \\mathbb{P} \\times [0, 1]$ の閉性・商写像性（チューブ補題の省略）および (1) における $K_{n, j} = \\emptyset$ の場合の $0 \\in O_{n, j}$。",
+  "details": "## 全体評価\n主張 (1), (2a), (2b), (3) は**すべて真**であり、証明の骨格も完全に正しい。致命的・重大な欠陥や反例は見つからなかった。ただし、(1) の空集合端点の小さな不備および (2a)(2b) における短い中間論証の省略、(3) の記号参照の省略があるため、判定は「軽微な欠陥」とした（いずれも 1〜3 行の追記で完全に解消される）。\n\n## 1. 依存補題の状態確認\n指定された依存補題の台帳状態はすべて利用可能である：\n- `[L-0005]`：非形式検証済み・形式検証済み（$M_3$ 空間の任意部分空間は $M_3$）\n- `[L-0007]`：非形式検証済み・形式検証済み（閉集合に対する閉層化写像 $G(F, n)$）\n- `[L-0039]`：非形式検証済み・形式検証済み（$\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}$ の基本性質）\n- `[L-0047]`：非形式検証済み・未着手（$C_k(\\mathbb{P}, \\mathbb{R})$ の $M_3$ 性など）\n- `[L-0077]`：非形式検証済み・未着手（$S_\\omega$ は非第一可算点 $0$ を持つ $M_3$ 空間）\n- `[L-0230]`：非形式検証済み・未着手（$K_H(X) \\subseteq F$ に対する $C_{\\mathrm{CP}}$ 継承）\n- `[L-0231]`：非形式検証済み・未着手（(1a) 非零次元 $\\sigma$-コンパクト族、(2a) $T \\times P$ 離散閉和）\n\n## 2. ステップごとの敵対的検証\n\n### (1) 非可算離散 clopen 族・非可分距離空間上の $C_k(Z, \\mathbb{R})$ の非 $M_3$ 性\n- **(i) の検証**：離散族の定義（各 $z \\in Z$ が高々 1 個の $U_\\alpha$ としか交わらない開近傍 $O_z$ を持つ）より、相異なる $\\alpha, \\beta \\in I$ に対し $U_\\alpha \\cap U_\\beta = \\emptyset$。各 $U_\\alpha$ は非空なので `Classical.choice` で $z_\\alpha \\in U_\\alpha$ を選べる。$U_\\alpha$ が clopen なので指示関数 $f_\\alpha := \\mathbf{1}_{U_\\alpha} : Z \\to \\mathbb{R}$ は連続であり、$f_\\alpha(z_\\alpha) = 1$, $z \\notin U_\\alpha \\implies f_\\alpha(z) = 0$。\n- **(ii) の検証**：各 $m \\ge 1$ に対し Zorn の補題で極大な $1/m$-離散集合（$x \\neq y \\implies d_Z(x, y) \\ge 1/m$）$A_m$ をとれば $Z = \\bigcup_{x \\in A_m} B_{d_Z}(x, 1/m)$。すべて可算なら $\\bigcup_{m \\ge 1} A_m$ が可算稠密集合となり非可分性に反するから、ある $m \\ge 1$ で $I := A_m$ は非可算。$U_x := B_{d_Z}(x, 1/(3m))$ とし、任意の $w \\in Z$ に $O_w := B_{d_Z}(w, 1/(6m))$ をとると、$a \\in O_w \\cap U_x$, $b \\in O_w \\cap U_y$ に対し三角不等式で\n  $$d_Z(x, y) \\le d_Z(x, a) + d_Z(a, w) + d_Z(w, b) + d_Z(b, y) < \\frac{1}{3m} + \\frac{1}{6m} + \\frac{1}{6m} + \\frac{1}{3m} = \\frac{1}{m}$$\n  となり $x = y$。よって $\\{U_x : x \\in I\\}$ は離散族。$f_x(z) := \\max(0, 1 - 3m d_Z(z, x))$ は連続で $f_x(x) = 1$、かつ $z \\notin U_x \\implies d_Z(z, x) \\ge 1/(3m) \\implies f_x(z) = 0$。\n- **背理法部分**：$C_k(Z, \\mathbb{R})$ が $M_3$ なら $T_1$ ゆえ $\\{\\mathbf{0}\\}$ は閉集合（実際 $Z$ の分離公理なしで $f(z) \\neq 0 \\implies f \\in W(\\{z\\}, \\mathbb{R} \\setminus \\{0\\}) \\not\\ni \\mathbf{0}$）、よって `[L-0007]`(3) より $\\{\\mathbf{0}\\} = \\bigcap_{n \\in \\mathbb{N}} G(\\{\\mathbf{0}\\}, n)$ は $G_\\delta$ 集合。各 $G_n$ 内に $\\mathbf{0}$ を含む有限交わり $\\bigcap_{j=1}^{r_n} W(K_{n, j}, O_{n, j}) \\subseteq G_n$ を $\\mathrm{AC}_\\omega$ で選ぶ際、**$K_{n, j} = \\emptyset$ の項は $0 \\in O_{n, j}$ を保証しない**（軽微欠陥 #1）。それらを除外すれば（全部空なら $r_n = 0, K_n = \\emptyset$）、残りの $K_{n, j} \\neq \\emptyset$ で $0 \\in O_{n, j}$ が成り立つ。$K_n := \\bigcup_j K_{n, j}$ はコンパクト。$Z$ が非 Hausdorff でも、$K_n$ の各点 $z$ に対する離散性の証人 $O_z$ の有限部分被覆をとれば $F_n := \\{\\alpha \\in I : K_n \\cap U_\\alpha \\neq \\emptyset\\}$ は有限。$\\bigcup_n F_n$ は可算（$\\mathrm{AC}_\\omega$ 下）、$I$ は非可算ゆえ $\\alpha^* \\in I \\setminus \\bigcup_n F_n$ が存在し、すべての $n, j$ で $K_{n, j} \\cap U_{\\alpha^*} = \\emptyset$ より $f_{\\alpha^*}(K_{n, j}) \\subseteq \\{0\\} \\subseteq O_{n, j}$（$K_{n, j} = \\emptyset$ でも $\\emptyset \\subseteq O_{n, j}$）。よって $f_{\\alpha^*} \\in \\bigcap_n G_n = \\{\\mathbf{0}\\}$ となり $f_{\\alpha^*}(z_{\\alpha^*}) = 1$ に矛盾。\n- **具体例**：非可算離散 $\\kappa$ に対する $\\kappa^{\\mathbb{N}}$ は $U_\\alpha := \\{x : x(0) = \\alpha\\}$ が非空 clopen 離散族をなす。非可算離散和も各直和成分が非空 clopen 離散族をなす。\n- **AC 使用箇所**：(i) 添字 $I$ 上の `Classical.choice`、(ii) Zorn の補題、共通して $\\mathrm{AC}_\\omega$（$G_n$ ごとの基本開集合選択、および可算個の有限集合の和が可算であること）。\n\n### (2a) $S_\\omega$ の半コンパクト性と $C_k(S_\\omega, \\mathbb{R})$ の距離化可能性・$M_1$ 性\n- **$S_\\omega$ の Hausdorff 性**：`[L-0077]`(3) より $S_\\omega$ は $M_3$（よって $T_3 \\implies T_2$）。直接にも、$(k, m)$ は孤立点であり $0$ とは $f(k) = m+1$, $f(j) = 1$ ($j \\neq k$) なる $U(f)$ で分離できる。\n- **$L_N$ のコンパクト性**：任意開被覆から $0 \\in U_0$ をとれば $U(f) \\subseteq U_0$ なる $f : \\mathbb{N} \\to \\mathbb{N}_{\\ge 1}$ が存在し、$L_N \\setminus U_0 \\subseteq \\bigcup_{k=0}^N \\{(k, m) : 1 \\le m < f(k)\\}$ は有限。各点を 1 個ずつの開集合で覆えば有限部分被覆を得る。\n- **共終性**：任意コンパクト $K \\subseteq S_\\omega$ に対し $I_K := \\{k \\in \\mathbb{N} : \\exists m \\ge 1, (k, m) \\in K\\}$ が無限と仮定する。整列性より $m_k := \\min\\{m \\ge 1 : (k, m) \\in K\\}$ が選択不要で定まり、$E := \\{(k, m_k) : k \\in I_K\\} \\subseteq K$ は無限。$E$ の各点は孤立点ゆえ離散。$0 \\notin E$ で、$f(k) := m_k + 1$ ($k \\in I_K$), $f(k) := 1$ ($k \\notin I_K$) とおけば $U(f) \\cap E = \\emptyset$。他の $S_\\omega \\setminus E$ の点は孤立点ゆえ $E$ は閉。よって $\\{S_\\omega \\setminus E\\} \\cup \\{\\{e\\} : e \\in E\\}$ は有限部分被覆を持たない $K$ の開被覆となり矛盾。$K = \\emptyset$ では $I_K = \\emptyset$, $N = 0$, $K \\subseteq L_0$ で成立。\n- **距離 $d_{S_\\omega}$ の検証**：各 $L_N$ は非空（$0 \\in L_N$）コンパクトゆえ $p_N(h) := \\max_{x \\in L_N} |h(x)|$ は well-defined。$\\phi(t) := t/(1+t)$ ($t \\ge 0$) は狭義単調増加・劣加法・$0 \\le \\phi(t) < 1$・$\\phi(0) = 0$。$\\sum_{N=0}^\\infty 2^{-(N+1)} = 1$ より収束し、$S_\\omega = \\bigcup_{N=0}^\\infty L_N$ より分離性（$d = 0 \\implies f = g$）、三角不等式・対称性が成立。位相の一致：\n  1. $d_{S_\\omega}(f, g) < 2^{-(M+1)} \\phi(\\varepsilon) \\implies \\phi(p_M(f - g)) < \\phi(\\varepsilon) \\implies p_M(f - g) < \\varepsilon \\implies g \\in B(f; L_M, \\varepsilon)$。\n  2. $r > 0$ に対し $2^{-(M+1)} < r/2$ となる $M$ と $\\varepsilon := r/2$ をとれば、$L_0 \\subseteq \\dots \\subseteq L_M$ ゆえ $g \\in B(f; L_M, \\varepsilon) \\implies \\forall N \\le M,\\ \\phi(p_N(f-g)) \\le p_N(f-g) < \\varepsilon$、よって $d_{S_\\omega}(f, g) < \\varepsilon \\sum_{N=0}^M 2^{-(N+1)} + 2^{-(M+1)} < \\varepsilon + r/2 = r$。\n  （独立確認：$C_k(S_\\omega, \\mathbb{R})$ は可分 Banach 空間 $c$ の可算積 $c^{\\mathbb{N}}$ の閉部分空間に同相で、確かに距離化可能・$M_1$ である。）\n\n### (2b) $\\mathbb{P} \\times 2^{\\mathbb{N}} \\cong \\mathbb{P}$ と $C_k(\\mathbb{P} \\times [0, 1], \\mathbb{R}) \\leftrightarrows C_k(\\mathbb{P}, \\mathbb{R})$ の相互閉埋込み\n- **$\\psi$ の同相性**：$\\psi(x, y)(i) := 2x(i) + y(i)$ の逆写像は $\\psi^{-1}(z) = (i \\mapsto \\lfloor z(i)/2 \\rfloor,\\ i \\mapsto z(i) \\bmod 2)$。双方各座標ごとに連続ゆえ積位相の普遍性より同相。\n- **$\\pi = \\mathrm{id}_{\\mathbb{P}} \\times q$ の性質**：$q : 2^{\\mathbb{N}} \\to [0, 1]$, $q(y) = \\sum_{i=0}^\\infty y(i) 2^{-(i+1)}$ はコンパクト $2^{\\mathbb{N}}$ から Hausdorff $[0, 1]$ への全射連続写像（よって閉写像）。$\\pi$ の連続性・全射性は自明。**閉性の確認（本文省略）**：閉 $C \\subseteq \\mathbb{P} \\times 2^{\\mathbb{N}}$ と $(x_0, t_0) \\notin \\pi(C)$ に対し、コンパクトなファイバー $\\{x_0\\} \\times q^{-1}(\\{t_0\\}) \\subseteq (\\mathbb{P} \\times 2^{\\mathbb{N}}) \\setminus C$ にチューブ補題を適用して $x_0 \\in U$ 開・$q^{-1}(\\{t_0\\}) \\subseteq V$ 開・$(U \\times V) \\cap C = \\emptyset$ を得る。$q$ が閉写像ゆえ $W := [0, 1] \\setminus q(2^{\\mathbb{N}} \\setminus V)$ は $t_0$ の開近傍で $q^{-1}(W) \\subseteq V$ となり $(U \\times W) \\cap \\pi(C) = \\emptyset$。**コンパクト被覆性**：コンパクト $K \\subseteq \\mathbb{P} \\times [0, 1]$ は Hausdorff 空間内で閉なので $\\pi^{-1}(K)$ は閉、かつ $\\pi^{-1}(K) \\subseteq \\mathrm{pr}_1(K) \\times 2^{\\mathbb{N}}$（コンパクト）ゆえコンパクト。全射性より $\\pi(\\pi^{-1}(K)) = K$。\n- **$\\pi^*$ の閉位相埋込み**：連続性は $(\\pi^*)^{-1}(W(L, O)) = W(\\pi(L), O)$、単射性は $\\pi$ の全射性、像上開性は $\\pi^*(B(f; K, \\varepsilon)) = B(\\pi^*(f); \\pi^{-1}(K), \\varepsilon) \\cap \\operatorname{im}(\\pi^*)$（または $W(K, O)$ でも同様）。像の閉性：$\\pi$ は閉連続全射ゆえ商写像であるため、$h \\in C(\\mathbb{P} \\times 2^{\\mathbb{N}}, \\mathbb{R})$ が $\\operatorname{im}(\\pi^*)$ に属することと $\\forall w_1, w_2,\\ \\pi(w_1) = \\pi(w_2) \\implies h(w_1) = h(w_2)$ は同値。各点評価 $\\mathrm{ev}_w$ は連続（$\\{w\\}$ コンパクト）かつ $\\mathbb{R}$ は Hausdorff ゆえこの条件は閉集合を定める。\n- **$M_3$ 性**：$(\\psi^{-1})^* \\circ \\pi^* : C_k(\\mathbb{P} \\times [0, 1], \\mathbb{R}) \\to C_k(\\mathbb{P}, \\mathbb{R})$ が閉位相埋込みゆえ、`[L-0047]`(2), `[L-0005]` および $M_3$ 性の同相不変性より `Proj.IsM3(C_k(ℙ × [0, 1], ℝ))`。\n- **逆向き $j(g)(x, t) := g(x)$**：$j = \\mathrm{pr}_1^*$。連続・単射は自明、$j(W(K, O)) = W(K \\times \\{0\\}, O) \\cap \\operatorname{im}(j)$ で埋込み。像は $\\{h : \\forall x \\in \\mathbb{P},\\ \\forall t_1, t_2 \\in [0, 1],\\ h(x, t_1) = h(x, t_2)\\}$ であり（逆向きは $g(x) := h(x, 0)$ の連続性から従う）、点評価連続性と $\\mathbb{R}$ の Hausdorff 性より閉。\n\n### (3) 疎閉核 $K_{\\mathrm{cl}}$ に対する禁止条件\n- 仮定：$M_3$ 空間 $(X, \\tau)$、$K_{\\mathrm{cl}} := \\operatorname{cl}_X(K_H(X))$ が非空疎閉集合、$C_{\\mathrm{CP}}(K_{\\mathrm{cl}}) = K_{\\mathrm{cl}}$、`¬Proj.IsM1(X)`。\n- $F := K_{\\mathrm{cl}}$ とおくと $F$ は $X$ の閉集合であり、$K_H(X) \\subseteq \\operatorname{cl}_X(K_H(X)) = F = C_{\\mathrm{CP}}(F)$ を満たす。\n- 前半：`[L-0231]`(1a) により、$F$ が層ごとに $X$-離散な $\\sigma$-コンパクト集合族の可算和（とくに $\\sigma$-コンパクト）であれば $C_{\\mathrm{CP}}(X) = X$ かつ `Proj.IsM1(X)` となり、仮定 `¬Proj.IsM1(X)` に矛盾。\n- 後半：`[L-0231]`(2a) により、$F$ が $X$ の離散閉集合族 $\\{F_i : i \\in I\\}$ の和であって各 $F_i$ に同相 $\\varphi_i : T \\times P \\to F_i$（$T$ 高々可算 $M_3$、$P$ 第二可算零次元 $M_3$）が存在し、すべての $i \\in I, t \\in T$ でスライス $\\varphi_i(\\{t\\} \\times P)$ が $X$ で $\\sigma$-CP 閉近傍基を持つならば、$C_{\\mathrm{CP}}(X) = X$ かつ `Proj.IsM1(X)` となり矛盾。（なお $T$ が $T_1$・$\\varphi_i$ が同相・$F_i$ が $X$-閉ゆえ各スライス $\\varphi_i(\\{t\\} \\times P)$ は自動的に $X$-閉。）\n- なお、`C-R19-13` 自体に $K_H(X), C_{\\mathrm{CP}}$ の定義は再掲されていないが、`[L-0230]`, `[L-0231]` との照合上完全に一致する。"
+}

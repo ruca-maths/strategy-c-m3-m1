@@ -1,0 +1,51 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "主張（C_k(P, R) が無限非離散の T_1・M_3・M_1 空間であり、L-0403 の結論を満たすが、(S) 型の開いた magnetic 基を一切持たない）と証明された結論は完全に一致している。L-0030 の記法 C_k(P) と L-0269 の C_k(P, R) は同一空間を指し、C-R34-03 は定義の参照のみである。",
+  "verdict": "合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 1",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "[L-0030] の記法 C_k(\\mathbb{P}) と [L-0269] の C_k(\\mathbb{P}, \\mathbb{R}) が同一空間（\\mathbb{N} = \\{0, 1, 2, \\dots\\} に離散位相、\\mathbb{P} = \\mathbb{N}^{\\mathbb{N}} に可算積位相、\\mathbb{R} に通常位相を入れた連続関数空間上のコンパクト開位相）であることの明示が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 1 の冒頭に「ここで \\mathbb{N} = \\{0, 1, 2, \\dots\\} は離散位相、\\mathbb{P} は可算積位相、\\mathbb{R} は通常位相を備え、[L-0030] の C_k(\\mathbb{P}) は C_k(\\mathbb{P}, \\mathbb{R}) と同一空間である」と 1 行添える。"
+    },
+    {
+      "location": "ステップ 2",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "定数関数 \\mathbf{0}, \\mathbf{1}, t \\cdot \\mathbf{1} が連続関数として C_k(\\mathbb{P}, \\mathbb{R}) に属すること、および t \\mapsto t \\cdot \\mathbf{1} が 0^\\omega \\in \\mathbb{P} での評価により単射であることから \\mathbb{R} の無限性で C_k(\\mathbb{P}, \\mathbb{R}) が無限であることの説明が省かれている。また離散時に \\{\\mathbf{0}\\} とその補集合が共に非空である理由（\\mathbf{0} \\in \\{\\mathbf{0}\\}, \\mathbf{1} \\notin \\{\\mathbf{0}\\}）の明示が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「定数関数は連続ゆえ t \\cdot \\mathbf{1} \\in C_k(\\mathbb{P}, \\mathbb{R})（t \\in \\mathbb{R}）であり、0^\\omega \\in \\mathbb{P} での値 (t \\cdot \\mathbf{1})(0^\\omega) = t から t \\mapsto t \\cdot \\mathbf{1} は単射なので無限である。離散なら \\{\\mathbf{0}\\} と C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{0}\\} は \\mathbf{0} と \\mathbf{1} をそれぞれ含む互いに素な非空開集合となり連結性に矛盾する」と補う。"
+    },
+    {
+      "location": "ステップ 3",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "次の細部がいずれも 1 行で補えるが明記されていない。(a) T_1 性より \\{\\mathbf{1}\\}, \\{\\mathbf{0}\\} が閉ゆえそれぞれの補集合が開集合であり、\\mathbf{0} \\neq \\mathbf{1} から \\mathbf{0} \\in C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{1}\\} であること。(b) g \\notin B_{\\mathbf{0}} から g \\neq \\mathbf{0} が従う理由は \\mathbf{0} \\in B_{\\mathbf{0}} によること。(c) (S) の対偶を適用する 2 つの前提 g \\notin B_{\\mathbf{0}} と \\mathbf{0} \\notin B_g（B_g \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{0}\\} より）の明示。(d) 定義の \\mathcal{B}_f \\subseteq \\tau（(B1)）により B_{\\mathbf{0}}, B_g が開集合であり、B_{\\mathbf{0}} \\cap B_g = \\emptyset より C_k(\\mathbb{P}, \\mathbb{R}) \\setminus B_{\\mathbf{0}} = \\bigcup_{g \\notin B_{\\mathbf{0}}} B_g が開集合となって B_{\\mathbf{0}} が閉（よって clopen）になる段。",
+      "counterexample": null,
+      "suggested_fix": "「T_1 性より C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{1}\\} は \\mathbf{0} の開近傍なので (B2) と \\mathcal{B}_{\\mathbf{0}} \\subseteq \\tau より \\mathbf{0} \\in B_{\\mathbf{0}} \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{1}\\} なる開集合 B_{\\mathbf{0}} \\in \\mathcal{B}_{\\mathbf{0}} をとる。任意の g \\notin B_{\\mathbf{0}} は \\mathbf{0} \\in B_{\\mathbf{0}} より g \\neq \\mathbf{0} なので、T_1 性と (B2) と \\mathcal{B}_g \\subseteq \\tau より g \\in B_g \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus \\{\\mathbf{0}\\} なる開集合 B_g \\in \\mathcal{B}_g が存在する。g \\notin B_{\\mathbf{0}} かつ \\mathbf{0} \\notin B_g より (S) の対偶から B_{\\mathbf{0}} \\cap B_g = \\emptyset、すなわち B_g \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus B_{\\mathbf{0}} である。よって補集合は開集合であり B_{\\mathbf{0}} は clopen である」と書き足す。"
+    },
+    {
+      "location": "依存補題・主張",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "[C-R34-03] は (S) 型の開いた magnetic 基の定義の参照としてのみ使われ、定理 (1)〜(3) は使われていない（そのため前提つき合格には当たらない）。ただし [C-R34-03] は同一ラウンドの候補であり「依存補題」欄にも記載されていない。定義が変更された場合に備え、主張を自己完結させるか参照関係を明確にするのが望ましい。",
+      "counterexample": null,
+      "suggested_fix": "台帳登録時に [C-R34-03] の定義（(B1)・(B2)・(S)）を主張内に直接書き下すか、確定後の補題 ID に置き換える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {
+      "id": "C-R34-05",
+      "verdict": "合格",
+      "confidence": 0.95
+    }
+  ],
+  "unverified_premises": [],
+  "most_suspicious_step": "ステップ 3 の (S) の対偶を用いて B_{\\mathbf{0}} が clopen であることを導く段（前提 \\mathcal{B}_f \\subseteq \\tau、(B1)、g \\neq \\mathbf{0} の理由、g \\notin B_{\\mathbf{0}} \\land \\mathbf{0} \\notin B_g の明示、補集合の開性の段を検査した。すべて正しく成り立つ）。",
+  "details": "### 検証の結論\n主張と証明の全ステップを検査し、誤り・反例・重大な欠陥はないことを確認した。使用された台帳補題（[L-0006], [L-0030], [L-0269], [L-0403]）はいずれも「非形式検証済み」（[L-0006] は「形式検証済み」）であり、R34 の使用禁止リストにも含まれない。[L-0269] の依存先 [L-0268]（非形式検証済み）、[L-0267]（形式検証済み）、[L-0039]（形式検証済み）、[L-0047]・[L-0151]・[L-0184]（いずれも非形式検証済み）も確認済みである。[C-R34-03] からは定義（\\mathcal{B}_x \\subseteq \\tau および (B1)・(B2)・(S)）のみを参照し、定理 (1)〜(3) は使っていないため、unverified_premises は空で verdict は「合格」とする。証明中で省略されている 1 行程度の細部は issues に「軽微」として列挙した。\n\n### 各仮定を外すとどの段が壊れるか\n- 仮定「C_k(\\mathbb{P}, \\mathbb{R}) は \\mathbb{P} = \\mathbb{N}^{\\mathbb{N}} 上の実数値連続関数空間にコンパクト開位相を入れた空間である」全体：ステップ 1（[L-0269](2)・[L-0030](1) の適用）、ステップ 2（[L-0030](3) と定数関数 \\mathbf{0}, \\mathbf{1}, t \\cdot \\mathbf{1}）、ステップ 3（T_1 性と連結性）のすべてが壊れる。\n- （要素分解）定義域 \\mathbb{P} = \\mathbb{N}^{\\mathbb{N}}（離散 \\mathbb{N} の可算積）を外す（例：\\mathbb{P} = \\emptyset）：ステップ 1（[L-0269](2)・[L-0030](1) がそのまま適用できない）およびステップ 2（0^\\omega \\in \\mathbb{P} がなく 1 点空間となり、無限性・非離散性・\\mathbf{0} \\neq \\mathbf{1} が壊れる；1 点空間は自明な (S) 型開いた magnetic 基を持つ）が壊れる。\n- （要素分解）値域 \\mathbb{R}（通常位相）を外す（例：離散 \\{0, 1\\}）：ステップ 1（[L-0269](2)・[L-0030](1) がそのまま適用できない）、ステップ 2（[L-0030](3) の弧状連結性・t \\cdot \\mathbf{1} による無限性・非離散性）、ステップ 3（連結性との矛盾）が壊れる。\n- （要素分解）位相をコンパクト開位相から外す（例：離散位相）：ステップ 1（[L-0269](2)・[L-0030](1) が適用できない）、ステップ 2（[L-0030](3) の弧状連結性・非離散性）、ステップ 3（連結性との矛盾；離散空間は \\{\\{f\\}\\} からなる (S) 型開いた magnetic 基を持つ）が壊れる。\n\n### 引用と主張の突き合わせ表\n| 引用箇所 | 引用先 | 主張の文が与える形 | 証明が使う形 | 判定 |\n|---|---|---|---|---|\n| ステップ 1 | [L-0269](2) | X = C_k(\\mathbb{P}, \\mathbb{R})（コンパクト開位相）について Proj.IsM1(X) | C_k(\\mathbb{P}, \\mathbb{R}) は M_1 空間 | 一致 |\n| ステップ 1 | [L-0006] | 任意の M_1 空間は M_3 空間 | C_k(\\mathbb{P}, \\mathbb{R}) は M_3 空間 | 一致 |\n| ステップ 1 | [L-0403] | 任意の M_3 空間 Z に対し条件 (i)(ii)(iii) を満たす開集合割当 H(a, V) が存在 | M_3 性より [L-0403] の結論が成立 | 一致 |\n| ステップ 1 | [L-0030](1) | C_k(\\mathbb{P})（C(\\mathbb{P}, \\mathbb{R}) のコンパクト開位相）は T_1 かつ正則 | C_k(\\mathbb{P}, \\mathbb{R}) は T_1 空間 | 一致（記法差 C_k(\\mathbb{P}) / C_k(\\mathbb{P}, \\mathbb{R}) は軽微として記録） |\n| ステップ 2 | [L-0030](3) | C_k(\\mathbb{P}) は弧状連結であり、自明でない clopen 集合を持たない | C_k(\\mathbb{P}, \\mathbb{R}) は弧状連結（よって連結） | 一致 |\n| 主張・ステップ 3 | [C-R34-03]（定義のみ） | 各 x \\in X の族 \\mathcal{B}_x \\subseteq \\tau が (B1)・(B2)・(S) を満たす | (B2) と (S) の対偶（暗黙に \\mathcal{B}_f \\subseteq \\tau / (B1)） | 一致（(B1) の明示省略は軽微として記録） |\n\n### 端点・退化ケース・攻撃\n- 空空間・1 点空間：0^\\omega \\in \\mathbb{P} における定数関数 \\mathbf{0}, \\mathbf{1} が相異なる 2 点を与え（さらに t \\cdot \\mathbf{1} が \\mathbb{R} の濃度ぶんある）、空でも 1 点でもない。\n- 量化子の順序：(S) は \\forall x, y \\in X,\\ \\forall B_x \\in \\mathcal{B}_x,\\ \\forall B_y \\in \\mathcal{B}_y,\\ (B_x \\cap B_y \\neq \\emptyset \\implies x \\in B_y \\lor y \\in B_x)。ステップ 3 は x = \\mathbf{0}, y = g, B_x = B_{\\mathbf{0}} \\in \\mathcal{B}_{\\mathbf{0}}, B_y = B_g \\in \\mathcal{B}_g に適用しており順序は完全に一致。\n- 補集合の非空性：\\mathbf{1} \\notin B_{\\mathbf{0}} より C_k(\\mathbb{P}, \\mathbb{R}) \\setminus B_{\\mathbf{0}} \\neq \\emptyset であり、\\mathbf{0} \\in B_{\\mathbf{0}} より B_{\\mathbf{0}} \\neq \\emptyset。\n- 選択公理の要否：C_k(\\mathbb{P}, \\mathbb{R}) \\setminus B_{\\mathbf{0}} の開性は各 g \\notin B_{\\mathbf{0}} について開近傍 B_g \\subseteq C_k(\\mathbb{P}, \\mathbb{R}) \\setminus B_{\\mathbf{0}} が存在することだけから従うため、不要な選択すら要さない。\n- 主張の文の字義通りの真偽：無限性・非離散性・T_1・M_3・M_1・[L-0403] の結論の成立・(S) 型開いた magnetic 基の非存在、のいずれも字義通りに真である。"
+}

@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0042",
+  "round": "R31",
+  "lemma_id": "L-0050",
+  "provisional_id": "C-R04-06",
+  "decl": "Proj.L0050",
+  "stmt": "Proj.L0050.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0050.lean",
+  "proof_file": "lean/Proj/Lemmas/L0050.lean",
+  "fidelity_verdict": "形式版が強い",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0050.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R31 形式トラック（(H15)＝L-0397 の直接未着手依存鎖の最下段、難易度 L）。c20（1238）→ c03（1239）→ c04（1240、形式版が強い・証明段 13-14 と厳密整合）→ 凍結 → c21（1241、3反復）→ check verified（1回目）。依存の L-0007, L-0013, L-0024, L-0035 はいずれも形式検証済み。残る直接未着手依存（L-0270 より上）は 11 件（L-0186, L-0297, L-0033, L-0390, L-0391, L-0392, L-0393, L-0394, L-0395, L-0396, L-0397）。"
+}

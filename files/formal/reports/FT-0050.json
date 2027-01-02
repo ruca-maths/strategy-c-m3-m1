@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0050",
+  "round": "R39",
+  "lemma_id": "L-0393",
+  "provisional_id": "C-R30-04",
+  "decl": "Proj.L0393",
+  "stmt": "Proj.L0393.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0393.lean",
+  "proof_file": "lean/Proj/Lemmas/L0393.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0393.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "R39 形式トラック。c20（1458）→ c03（1459）→ c04（1460、一致 0.95）→ 凍結 → c21（1461、4 反復・sorry 0）→ check verified（標準 3 公理のみ）。(H15)＝L-0397 鎖の次段完了。"
+}

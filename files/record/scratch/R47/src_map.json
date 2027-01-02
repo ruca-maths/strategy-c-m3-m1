@@ -1,0 +1,62 @@
+{
+  "C-R47-01": {
+    "raw_len": 6648,
+    "norm_len": 2752,
+    "steps": 6
+  },
+  "C-R47-02": {
+    "raw_len": 7473,
+    "norm_len": 3299,
+    "steps": 6
+  },
+  "C-R47-03": {
+    "raw_len": 5662,
+    "norm_len": 2720,
+    "steps": 7
+  },
+  "C-R47-04": {
+    "raw_len": 4076,
+    "norm_len": 1480,
+    "steps": 6
+  },
+  "C-R47-05": {
+    "raw_len": 3135,
+    "norm_len": 964,
+    "steps": 3
+  },
+  "C-R47-06": {
+    "raw_len": 10575,
+    "norm_len": 4569,
+    "steps": 7
+  },
+  "C-R47-07": {
+    "raw_len": 5172,
+    "norm_len": 2063,
+    "steps": 5
+  },
+  "C-R47-08": {
+    "raw_len": 1492,
+    "norm_len": 645,
+    "steps": 7
+  },
+  "C-R47-09": {
+    "raw_len": 1070,
+    "norm_len": 552,
+    "steps": 4
+  },
+  "C-R47-10": {
+    "raw_len": 1756,
+    "norm_len": 1034,
+    "steps": 5
+  },
+  "C-R47-11": {
+    "raw_len": 4962,
+    "norm_len": 1965,
+    "steps": 10
+  },
+  "C-R47-12": {
+    "raw_len": 7821,
+    "norm_len": 3610,
+    "steps": 6
+  }
+}

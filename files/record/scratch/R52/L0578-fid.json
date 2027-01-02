@@ -1,0 +1,21 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.97,
+  "differences": [
+    {
+      "element": "W の量化子の位置",
+      "intended": "冒頭で (Z, τ_Z) と (W, τ_W) をともに導入し、主張 2 で h : Z → W の位相同型から Proj.IsM1(W) を導く",
+      "lean": "∀ (W : Type) [TopologicalSpace W], (Z ≃ₜ W) → IsM1 W を連言の第 2 要素の内側に配置している",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0578.lean:28-30"
+    }
+  ],
+  "suggested_fix": "修正不要",
+  "human_attention": [
+    "Proj.IsM1 は凍結済みの lean/Proj/Defs.lean (L34-36) で Mathlib の T1Space / RegularSpace を用いて定義されており、逆翻訳では Mathlib 本体の定義が未確認として [要確認] が付されている。",
+    "主張 1 の IsM1 U (lean/Proj/Statements/L0578.lean:29) は U : Set Z の部分型 ↥U への自動型強制と、標準の部分空間位相インスタンスに依存している。",
+    "Z と W はともに Type (= Type 0) に固定されており、意図した主張の「Type 0 の位相空間」と一致している。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n1. **対象・宇宙レベル・仮定 (`lean/Proj/Statements/L0578.lean:28`)**\n   - 意図: $(Z, \\tau_Z), (W, \\tau_W)$ は Type 0 の位相空間（空空間を許す）で `Proj.IsM1(Z)`。\n   - Lean: `∀ (Z : Type) [TopologicalSpace Z], IsM1 Z → ...`（`Type` は `Type 0` で空型を許し、`TopologicalSpace Z` は任意の位相構造を走る）。\n   - `lean/Proj/Defs.lean` の `IsClosurePreserving` (L15)、`IsSigmaClosurePreserving` (L21)、`IsOpenBase` (L28)、`IsM1` (L34) はそれぞれ `SPEC.md` §2.2–§2.4 の定義（空族を許す可算和の閉包保存族、開基、`T1Space ∧ RegularSpace`）と一致している。\n\n2. **主張 1: 開部分空間への遺伝性 (`lean/Proj/Statements/L0578.lean:29`)**\n   - 意図: 任意の $U \\in \\tau_Z$（部分空間位相 $\\tau_U := \\{V \\cap U : V \\in \\tau_Z\\}$）について `Proj.IsM1(U)`。\n   - Lean: `∀ (U : Set Z), IsOpen U → IsM1 U`。`U` は部分型 `↥U` に型強制され、暗黙の位相構造は `Z` からの誘導位相（開集合は $V \\cap U$ に対応）が与えられるため一致する。\n\n3. **主張 2: 同相不変性 (`lean/Proj/Statements/L0578.lean:30`)**\n   - 意図: $(W, \\tau_W)$ が Type 0 の位相空間であり、$h : Z \\to W$ が位相同型（連続全単射で逆写像も連続）ならば `Proj.IsM1(W)`。\n   - Lean: `∀ (W : Type) [TopologicalSpace W], (Z ≃ₜ W) → IsM1 W`。`Z ≃ₜ W`（`Homeomorph Z W`）は双方連続な全単射であり一致する。\n   - `W` の量化子が連言の第 2 要素内にある点は、`Type` に位相空間を持つ型が存在する（例: `Bool` に離散位相）ため、冒頭で `W` を全称量化した場合と論理的に同値である。\n\n4. **端点・退化ケース**\n   - `Z` が空型、`U = ∅`、`U = Set.univ`、`W` が空型、`h = Homeomorph.refl Z` のいずれのケースでも両者の意味は一致する。\n   - `lean/Proj/Statements/L0578.lean:34-52` の `example` は非空虚性の証人（`Bool` の離散位相と `U = {true}`）であり、`L0578.Stmt` 自体の一部ではない。\n\n以上より、判定は **一致**（確信度 0.97）とする。"
+}

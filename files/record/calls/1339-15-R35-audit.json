@@ -1,0 +1,70 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R35-01",
+      "source": "R35-P1/D-L4（D-L1・D-L2・D-L3 を証明に含む）",
+      "statement": "位相空間は `Type 0` のものとする。位相空間 $X$ が **WAP** であるとは、$X$ の閉でない任意の部分集合 $A$ に対し、点 $p\\in\\operatorname{cl}A\\setminus A$ と部分集合 $F\\subseteq A$ で $\\operatorname{cl}F=F\\cup\\{p\\}$ となるものがあることをいう。性質 (P) は [L-0370] の定義（全ての開集合 $O$ と全ての $p\\in\\operatorname{cl}O\\setminus O$ に対し、閉集合からなる閉包保存族 $\\mathcal B$ で、$p$ の任意の開近傍 $U$ に $p\\in B\\subseteq U$ となる $B\\in\\mathcal B$ があり、全ての $B\\in\\mathcal B$ が $B=\\operatorname{cl}(B\\cap O)$ を満たすものが存在する）とする。このとき、WAP である全ての $M_3$ 空間 $X$（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）は、性質 (P) を持ち、かつ $M_1$ 空間（`Proj.IsM1`）である。",
+      "hypotheses": [
+        "$X$ は `Type 0` の $M_3$ 空間",
+        "$X$ は WAP（主張の文の定義）"
+      ],
+      "depends_on": ["L-0005", "L-0188", "L-0254", "L-0281", "L-0290", "L-0317", "L-0370", "L-0397"],
+      "proof": "$A_H$ は [L-0188] の定義（開集合からなる単一の閉包保存 (CP) 族 $\\mathcal W$ で、全ての $W\\in\\mathcal W$ が $a\\in\\operatorname{cl}W$ を満たし、$a$ の任意の開近傍がある $W\\in\\mathcal W$ を含むものがある点 $a$ の全体）とする。[L-0254] が使う [L-0184] の $A_H$ は同じ定義である。\n\n1. （WAP は閉部分空間に遺伝する）$X$ が WAP、$Y\\subseteq X$ が閉とする。$A\\subseteq Y$ が部分空間 $Y$ で閉でなければ、$Y$ が閉なので $A$ は $X$ で閉でない。$X$ の WAP より $p\\in\\operatorname{cl}A\\setminus A$ と $F\\subseteq A$ で $\\operatorname{cl}F=F\\cup\\{p\\}$ となるものがある。$\\operatorname{cl}A\\subseteq Y$ なので $p\\in Y$、$\\operatorname{cl}_YF=\\operatorname{cl}F\\cap Y=F\\cup\\{p\\}$、$p\\in\\operatorname{cl}_YA\\setminus A$。よって $Y$ は WAP である。\n\n2. （孤立点が稠密な場合）$Y$ を WAP な $M_3$ 空間で、孤立点の全体 $I$ が稠密なものとする（$Y=\\emptyset$ を含む）。\n 2a. $d\\in I$ なら族 $\\{\\{d\\}\\}$ は開集合の CP 族で、$d\\in\\operatorname{cl}\\{d\\}$ であり、$d$ の任意の開近傍は $\\{d\\}$ を含む。よって $I\\subseteq A:=A_H(Y)$。\n 2b. $A$ は閉である。閉でないとすると、WAP より $p\\in\\operatorname{cl}A\\setminus A$ と $F\\subseteq A$ で $\\operatorname{cl}F=F\\cup\\{p\\}$ となるものがある。$K:=\\operatorname{cl}F$ は閉集合である。$p\\notin A$ より $p\\notin F$ なので $K\\setminus\\{p\\}=F\\subseteq A_H(Y)$ であり、$p\\in K=\\operatorname{cl}(K\\setminus\\{p\\})$。[L-0254](3) より $p\\in A_H(Y)=A$ となり、$p\\notin A$ に反する。\n 2c. $A$ は稠密な集合 $I$ を含む閉集合なので $A=Y$。よって $K_H(Y)=Y\\setminus A_H(Y)=\\emptyset$ で、[L-0281](1) より $Y$ は $M_1$ である。\n\n3. （(P)）$X$ を WAP な $M_3$ 空間とし、ある開集合 $O$ と $p\\in\\operatorname{cl}O\\setminus O$ で $(O,p)$ の (P) が成り立たないとする。[L-0290] より、部分空間 $O$ の閉離散部分集合 $D\\subseteq O$ で $\\operatorname{cl}D=D\\cup(\\operatorname{cl}O\\setminus O)$ を満たすものがある。$Y:=\\operatorname{cl}D$ とおく。[L-0317](1) より、$Y$ は孤立点が稠密な $M_3$ 空間で、$M_1$ でない。$Y$ は $X$ の閉集合なので 1 より WAP であり、2 より $Y$ は $M_1$ である。矛盾。よって $X$ は (P) を持つ。\n\n4. （$M_1$）3 より $X$ は (P) を持つ $M_3$ 空間なので、[L-0397](c) より $X$ は $M_1$ である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0185",
+        "relation": "より強い",
+        "proposal": "L-0185(1) は逐次かつ A_H が稠密という仮定で M_1 を出す。本候補と C-R35-02 がともに合格すれば、逐次な M_3 空間は A_H の仮定なしで M_1 となり、L-0355(2) の仮定 (E) も結論を得るためには不要になる（既存の主張は残し、注記を付ける）。また [L-0375](3) と組み合わせると「孤立点が稠密な M_3 空間 Y で Y∖I が WAP なら M_1」が出る見込みだが、これは主張に含めていない（未検証）。結論は文献の Mizokami–Shimane–Kitamura 2001（WAP な層状空間は M_1）[要確認、原論文は未読] と同じ向きで、証明の前提にはしていない。非形式の水準で、主定理の証明ではない。残る場合は WAP でない M_3 空間。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["IsClosed", "closure", "部分空間位相", "WAP の定義は自前の def とする（Mathlib の対応する宣言は検索していない）"],
+        "difficulty": "L",
+        "split": "手順 1、2（WAP の閉遺伝、孤立点稠密な場合）は L-0254(3) と L-0281(1) の形式化があれば S。手順 3 は L-0290、L-0317(1) が前提。手順 4 は L-0397 の依存の連鎖が重いので、(P) の部分と M_1 の部分を別の定理に分ける。"
+      }
+    },
+    {
+      "provisional_id": "C-R35-02",
+      "source": "R35-P1/D-L5",
+      "statement": "位相空間は `Type 0` のものとする。$X$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とし、次の 3 条件のどれか 1 つを満たすとする。(a) $X$ は逐次空間（列閉な部分集合は全て閉）。(b) $X$ は Fréchet–Urysohn 空間（$x\\in\\operatorname{cl}B$ ならば $B$ の点列で $x$ に収束するものがある）。(c) $X$ は k-空間、すなわち部分集合 $A\\subseteq X$ は、全てのコンパクト部分集合 $C\\subseteq X$ で $A\\cap C$ が $C$ で閉ならば、$X$ で閉である。このとき $X$ は逐次空間であり、かつ WAP である。ここで WAP とは、閉でない任意の $A\\subseteq X$ に対し、点 $p\\in\\operatorname{cl}A\\setminus A$ と $F\\subseteq A$ で $\\operatorname{cl}F=F\\cup\\{p\\}$ となるものがあることをいう。",
+      "hypotheses": [
+        "$X$ は `Type 0` の $M_3$ 空間",
+        "$X$ は逐次、Fréchet–Urysohn、k-空間のどれか"
+      ],
+      "depends_on": ["L-0002", "L-0005", "L-0157"],
+      "proof": "1. [L-0002] より $X$ は $T_1$ かつ正則なので Hausdorff である。\n\n2. （Fréchet–Urysohn ならば逐次）$A$ が列閉で $x\\in\\operatorname{cl}A$ とする。$A$ の点列で $x$ に収束するものがあり、列閉性より $x\\in A$。よって $A$ は閉である。\n\n3. （k-空間ならば逐次）$A\\subseteq X$ が閉でないとする。k-空間性より、コンパクト集合 $C\\subseteq X$ で $A\\cap C$ が $C$ で閉でないものがある。部分空間 $C$ は [L-0005] より $M_3$ で、コンパクトなので [L-0157](1) より距離化可能である。よって点 $p\\in\\operatorname{cl}_C(A\\cap C)\\setminus(A\\cap C)$ と、$A\\cap C$ の点列で $p$ に収束するものがある。$p\\in C$ なので $p\\notin A$。この点列は $X$ でも $p$ に収束するので、$A$ は列閉でない。したがって列閉な集合は全て閉である。\n\n4. （逐次ならば WAP）2、3 と仮定より、どの場合も $X$ は逐次である。$A\\subseteq X$ が閉でなければ列閉でないので、$a_n\\in A$ と $p\\notin A$ で $a_n\\to p$ となるものがある。$F:=\\{a_n:n\\in\\mathbb N\\}\\subseteq A$ とおくと $p\\in\\operatorname{cl}F$。$F\\cup\\{p\\}$ は収束列とその極限の集合なのでコンパクトであり、Hausdorff 空間では閉である。よって $\\operatorname{cl}F=F\\cup\\{p\\}$。また $p\\in\\operatorname{cl}F\\subseteq\\operatorname{cl}A$ かつ $p\\notin A$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["SequentialSpace", "FrechetUrysohnSpace", "k-空間（Mathlib の定義が主張の文の定義と一致するかは未確認）", "IsCompact", "T2Space", "Filter.Tendsto"],
+        "difficulty": "M",
+        "split": "逐次 Hausdorff ならば WAP（手順 4）は台帳の補題に依存しない S。k-空間の場合（手順 3）は L-0157(1) の形式化が前提なので分ける。"
+      }
+    }
+  ],
+  "dead_ends": [
+    {
+      "statement": "孤立点の全体 $I$ が稠密な全ての `Type 0` の $M_3$ 空間 $Y$（clopen 開基を持つ距離空間への連続単射を持つものに限っても）で、$\\delta'^\\infty(I)=Y$ が成り立つ。ここで $\\delta'(A):=A\\cup\\{p:\\exists E\\subseteq A,\\ p\\in\\operatorname{cl}E\\subseteq A\\cup\\{p\\}\\}$、$\\delta'^\\infty(I)$ はその超限反復。（したがって「全ての $M_3$ 空間は WAP である」も偽。残り $Y\\setminus\\delta'^\\infty(I)$ が常に $\\sigma$-離散である、という修正形も偽。）",
+      "counterexample": "$Y=\\mathbb Q\\times\\{0,1\\}$。$\\mathbb Q\\times\\{1\\}$ の点は孤立させ、$(x,0)$ の基本近傍を $W(U,N):=(U\\times\\{0\\})\\cup((U\\setminus N)\\times\\{1\\})$（$U$ は $x$ を含む $\\mathbb Q$ の開集合、$N\\subseteq\\mathbb Q$ は疎集合）とする。$Y$ は可算な $M_3$ 空間（よって [L-0021] より $M_1$）で、$I=\\mathbb Q\\times\\{1\\}$ は稠密、$\\delta'(I)=I\\ne Y$。$\\mathbb Q$ を $\\mathbb Q\\times 2^{\\mathbb N}$ に替えると残り $Y\\setminus I\\cong\\mathbb Q\\times2^{\\mathbb N}$ は $\\sigma$-離散でない。別の例は R35-P2（$\\mathbb Q\\times\\{0\\}$ に集積する格子点を足し、集積点集合が散在な部分を除いた近傍を入れた空間）。いずれも $M_1$ であり、主定理の反例ではない。",
+      "how_verified": "$E'\\subseteq X$ に対し $\\operatorname{cl}_Y(E'\\times\\{1\\})\\setminus(E'\\times\\{1\\})=\\operatorname{cl}\\operatorname{int}\\operatorname{cl}E'\\times\\{0\\}$。空でない正則閉集合は、孤立点のない $T_1$ 空間では無限なので、一点にならない。よって $\\delta'(I)=I$。$M_3$ 性は、$X$ の層化と $X$ の疎集合への可算分割から層化を直接作って示す。R35-P2、R35-P4 の草稿検証がそれぞれ合格し、横断検証が両構成の層化の段を追い直した。",
+      "source": "R35-P2, R35-P4"
+    },
+    {
+      "statement": "孤立点が稠密な $M_3$ 空間 $Y$ が $M_1$ ならば、[L-0376] の反復（$A_0=I$、$\\delta(A)=A\\cup\\{p:\\exists E\\subseteq A,\\ p\\in\\operatorname{cl}E\\subseteq E\\cup\\{p\\}\\}$）はある段で $Y$ に達する。すなわち [L-0376](2) の仮定は $M_1$ であるための必要条件である。",
+      "counterexample": "上の項の $Y=Y(\\mathbb Q)$。可算な $M_3$ 空間なので $M_1$ だが、$\\delta(I)\\subseteq\\delta'(I)=I$ より反復は $I$ で止まり、$I\\ne Y$。",
+      "how_verified": "$E\\subseteq A$ なら $E\\cup\\{p\\}\\subseteq A\\cup\\{p\\}$ なので $\\delta(A)\\subseteq\\delta'(A)$。R35-P2 の草稿検証が同型の指摘（P2 の例について）を確認した。",
+      "source": "R35-P2"
+    },
+    {
+      "statement": "$E=C_k(\\mathbb N^{\\mathbb N},\\mathbb R)$ には、層状な開集合族（交わる二元は一方が他方を含む）で $\\pi$-基となるものがある。（したがって、層状な開集合族 $\\mathcal T$ と「$\\mathcal T$ の元が稠密に入る開近傍基」を使う R35-P3/D-L1 の方法で $E$ の (W) 型の基を作れる。）これは $E$ が (W) 型の基を持たないことを意味しない。",
+      "counterexample": "存在しない（否定の証明）。$E$ は可算ネットワークを持つので、層状な $\\pi$-基は、各ネットワーク元を含むものからなる鎖の和になり、各鎖から可算な下向き共終部分族がとれて可算 $\\pi$-基が得られる。$E$ は位相群なので $0$ で第一可算になり、[L-0047](2) に反する。",
+      "how_verified": "R35-P3/D-L6。草稿検証（補題の判定は合格、0.97）が鎖の可算共終部分族の場合分けを確認し、横断検証も追い直した。使う台帳補題は [L-0030](2)、[L-0047](2)。",
+      "source": "R35-P3"
+    },
+    {
+      "statement": "位相空間の点 $x$ が CP 開近傍基を持つならば、他の各点 $y$ に $x\\notin\\operatorname{cl}C_y$ となる開近傍 $C_y$ を任意に先に与えても、$x$ の開近傍基の元 $B$ を「$C_y\\cap B\\ne\\emptyset$ ならば $y\\in\\operatorname{cl}B$」を全ての $y$ で満たすように選べる。（順序を逆にして、$x$ の CP 開近傍基を先に取り $C_y$ を後で小さく選ぶ形は否定されていない。）",
+      "counterexample": "$X=\\mathbb R$、$x=0$（CP 開近傍基 $\\{(-1/n,1/n)\\}$ がある）。$y>0$ で $C_y=(y/2,3y/2)$、$y<0$ で $C_y=(3y/2,y/2)$ とする。$0\\in B\\subset(-1,1)$ である開集合 $B$ に対し $b:=\\sup(B\\cap(0,\\infty))>0$、$y:=3b/2$ とおくと、$C_y=(3b/4,9b/4)$ は $B$ と交わるが $y\\notin\\operatorname{cl}B$。",
+      "how_verified": "R35-P3 の草稿検証が反例を与え、横断検証がこの注記を引き継がないよう指摘した。$B$ は開なので $b$ の直下に $B$ の点があり、$y>b$ より $y\\notin\\operatorname{cl}B$ であることで確かめられる。",
+      "source": "R35-P3"
+    }
+  ]
+}

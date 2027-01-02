@@ -1,0 +1,21 @@
+{
+  "report_id": "FT-0061",
+  "round": "R49",
+  "lemma_id": "L-0332",
+  "provisional_id": "C-R26-01",
+  "decl": "Proj.L0332",
+  "stmt": "Proj.L0332.Stmt",
+  "stmt_file": "lean/Proj/Statements/L0332.lean",
+  "proof_file": "lean/Proj/Lemmas/L0332.lean",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.95,
+  "check_status": "verified",
+  "check_file": "formal/checks/L0332.json",
+  "formal_status": "形式検証済み",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "notes": "(a) Proj 閉包: 15 <= 40; (b) check-ws.ps1 所要時間: 345.9s; (c) 初回パス: あり (c21 2反復・110行・sorry 0・エラー 0・L0332.lean 警告 0); (d) 一時障害による再試行: なし。なお L-0376 は事前閉包 48+2=50 > 40 のため R49 はスキップし L-0332 (L-0471 鎖) へ切替。"
+}

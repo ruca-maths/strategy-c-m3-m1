@@ -1,0 +1,128 @@
+{
+  "lemma_candidates": [
+    {
+      "provisional_id": "C-R32-01",
+      "source": "R32-P2/D-L1",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6 / `Proj.IsM3`、$X=\\emptyset$ を許す）とする。CP 族とは、任意の部分族の和の閉包が各元の閉包の和に等しい族をいう。$C_i$（$i\\in\\mathbb N=\\{0,1,2,\\dots\\}$）を閉集合からなる CP 族で、$\\bigcup_iC_i$ が次の意味の準基であるものとする：$x\\in O\\in\\tau$ ならば、ある $i$ と $D\\in C_i$ で $x\\in\\operatorname{int}D\\subseteq D\\subseteq O$。$T_m$（$m\\in\\mathbb N$）を閉集合とする。このとき $X$ 上の距離 $e$ で、$\\tau\\times\\tau$ について連続で、次を満たすものがある。(i) 各 $i$ と各 $\\mathcal D\\subseteq C_i$ に対し $\\bigcup\\mathcal D$ は $e$ の位相で閉である。(ii) 各 $T_m$ は $e$ の位相で閉である。",
+      "hypotheses": [
+        "(X,τ) は M_3 空間",
+        "各 C_i は閉集合の CP 族で、∪C_i は準基",
+        "T_m は閉集合の列"
+      ],
+      "depends_on": ["L-0013", "L-0025", "L-0050"],
+      "proof": "1. $X=\\emptyset$ なら自明。各 $i$ で [L-0050] を $\\mathcal B=C_i$ に適用し、閉被覆 $\\mathcal F_i^*=\\bigcup_k\\mathcal F_{i,k}$（各 $\\mathcal F_{i,k}$ は離散閉族）と開集合 $V(F)\\supseteq F$ を得る。$D\\in C_i$ と $F\\in\\mathcal F_i^*$ について、$F\\cap D\\ne\\emptyset$ なら $F\\subseteq D$、$F\\cap D=\\emptyset$ なら $V(F)\\cap D=\\emptyset$。\n2. 離散族は局所有限なので、[L-0025](b) により各 $(i,k)$ で局所有限な開族 $\\{O_F\\}_{F\\in\\mathcal F_{i,k}}$ を $F\\subseteq O_F$ にとる。$X$ は正規 [L-0013] なので、Urysohn の補題により連続な $f_F:X\\to[0,1]$ で、$F$ 上 $1$、$V(F)\\cap O_F$ の外で $0$ のものをとる。\n3. $e_{i,k}(x,y):=\\min\\{1,\\sum_{F\\in\\mathcal F_{i,k}}|f_F(x)-f_F(y)|\\}$ とおく。$\\{O_F\\}$ が局所有限なので和は局所的に有限和であり、$e_{i,k}$ は連続な擬距離である。\n4. $X$ は完全正規 [L-0013] なので、各 $m$ で連続な $g_m:X\\to[0,1]$ で $g_m^{-1}(0)=T_m$ のものがある [標準: 完全正規空間の閉集合は零点集合]。\n5. 可算個の連続擬距離 $e_{i,k}$ と $|g_m(x)-g_m(y)|$ を一列に並べ、$n$ 番目に重み $2^{-n-1}$ を掛けて足したものを $e$ とする。一様収束するので $e$ は連続な擬距離である。\n6. $e$ は距離である。$x\\ne y$ とする。$T_1$ より $X\\setminus\\{y\\}$ は開なので、ある $i$ と $D\\in C_i$ で $x\\in\\operatorname{int}D\\subseteq D\\subseteq X\\setminus\\{y\\}$。$y\\in F$ となる $F\\in\\mathcal F_{i,k}$ をとる。$y\\notin D$ より $F\\not\\subseteq D$ だから $F\\cap D=\\emptyset$、よって $V(F)\\cap D=\\emptyset$。したがって $f_F(x)=0$、$f_F(y)=1$ で $e(x,y)>0$。\n7. (i)。$S:=\\bigcup\\mathcal D$、$y\\notin S$ とし、$y\\in F\\in\\mathcal F_{i,k}$ とする。各 $D\\in\\mathcal D$ で $y\\notin D$ なので、6 と同じく $V(F)\\cap D=\\emptyset$。よって $f_F$ は $S$ 上 $0$。$e_{i,k}$ の番号を $n$ とすると、$e(y,z)<2^{-n-1}$ なら $e_{i,k}(y,z)<1$、ゆえに $|f_F(y)-f_F(z)|<1$、$f_F(z)>0$、$z\\notin S$。よって $S$ は $e$-閉。\n8. (ii)。$|g_m(x)-g_m(y)|$ の重み付きの項が $e$ 以下なので $g_m$ は $e$ について連続で、$T_m=g_m^{-1}(0)$ は $e$-閉。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["exists_continuous_zero_one_of_isClosed", "LocallyFinite", "PseudoMetricSpace（擬距離の可算和）", "PerfectlyNormalSpace"],
+        "difficulty": "M",
+        "split": "(a) 離散閉族から連続擬距離を作る補題、(b) 可算和が距離になること、(c) 部分和の閉性。距離を作る代わりに、距離化可能空間の可算積への連続単射として述べる形も考えられる（草稿の形式化メモ。未検証）。"
+      }
+    },
+    {
+      "provisional_id": "C-R32-02",
+      "source": "R32-P2/D-L3",
+      "statement": "$(L,d)$ を距離空間（空を許す）、$\\mathcal C_r$（$r\\in\\mathbb N=\\{0,1,2,\\dots\\}$）を $L$ の局所有限な閉被覆で各元の直径が $2^{-r}$ 以下のもの、$\\mathfrak D$ を $L$ の閉集合からなる CP 族（任意の部分族の和の閉包が各元の閉包の和に等しい族）とする。閉集合 $A$ と開集合 $W$ で $A\\subseteq W$ なるものと $z\\in L\\setminus W$ に対し、$r_A(z):=\\min\\{r:2^{-r}<d(z,A)/4\\}$（$d(z,\\emptyset)=\\infty$。このとき $r_A(z)=0$）とし、$Q(A,W):=\\bigcup_{z\\in L\\setminus W}\\bigcup\\{C\\in\\mathcal C_{r_A(z)}:z\\in C\\}$、$U(A,W):=L\\setminus Q(A,W)$ とおく。このとき次が成り立つ。(1) $U(A,W)$ は開で $A\\subseteq U(A,W)\\subseteq W$。(2) $L$ の離散閉族の可算和 $\\mathcal H_L$（$\\mathcal C_r$ と $\\mathfrak D$ だけから決まり、下の $F_0$ と添字族によらない）があって、次が成り立つ。$F_0\\subseteq L$ を閉集合とし、$\\{(A_\\alpha,W_\\alpha)\\}_{\\alpha\\in\\Lambda}$ を、$A_\\alpha=F_0\\cup\\bigcup\\mathfrak D_\\alpha$（$\\mathfrak D_\\alpha\\subseteq\\mathfrak D$）、$W_\\alpha$ は開、$A_\\alpha\\subseteq W_\\alpha$ である族（$\\Lambda=\\emptyset$ を許す）とし、$U_\\alpha:=U(A_\\alpha,W_\\alpha)$、$p\\in L\\setminus F_0$ とする。全ての $\\alpha$ で $p\\in U_\\alpha$ ならば、ある $H\\in\\mathcal H_L$ で $p\\in H$ かつ全ての $\\alpha$ で $H\\subseteq U_\\alpha$。全ての $\\alpha$ で $p\\notin U_\\alpha$ ならば、ある $H\\in\\mathcal H_L$ で $p\\in H$ かつ $H\\cap\\bigcup_\\alpha U_\\alpha=\\emptyset$。",
+      "hypotheses": [
+        "(L,d) は距離空間",
+        "C_r は局所有限な閉被覆で直径 2^{-r} 以下",
+        "D は閉集合の CP 族"
+      ],
+      "depends_on": ["L-0050", "L-0100"],
+      "proof": "0. $A_\\alpha$ は $\\mathfrak D$ が閉 CP 族なので閉である。\n1. $L\\setminus W\\subseteq Q(A,W)$：$z\\in L\\setminus W$ は $\\mathcal C_{r_A(z)}$ のある元に属する（$z\\notin A$ で $A$ は閉なので $d(z,A)>0$ となり $r_A(z)$ は定まる）。よって $U\\subseteq W$。\n2. $Q\\cap A=\\emptyset$：$x\\in A\\cap C$、$z\\in C\\in\\mathcal C_{r_A(z)}$、$z\\notin W$ なら $d(x,z)\\le 2^{-r_A(z)}<d(z,A)/4\\le d(z,x)/4$ で矛盾。\n3. 主張 E：$x\\in L$、$0<\\delta\\le d(x,A)$、$\\delta<\\infty$ とし、$R$ を $2^{-R}<\\delta/10$ となる最小の数とする。$y\\in C$、$d(x,y)<\\delta/2$、$z\\in C\\in\\mathcal C_{r_A(z)}$、$z\\notin W$ ならば $r_A(z)\\le R$。$A=\\emptyset$ なら $r_A(z)=0$。$A\\ne\\emptyset$ なら $d(y,A)>\\delta/2$、$d(y,z)\\le 2^{-r_A(z)}<d(z,A)/4$ なので $d(z,A)\\ge d(y,A)-d(y,z)>\\delta/2-d(z,A)/4$、よって $d(z,A)>2\\delta/5$、$d(z,A)/4>\\delta/10>2^{-R}$。\n4. $Q$ は閉。$x\\notin Q$ とする。(ア) $x\\in A$：$B(x,\\varepsilon)\\subseteq W$ をとる。$y\\in B(x,\\varepsilon/2)\\cap C$、$z\\in C\\in\\mathcal C_{r_A(z)}$、$z\\notin W$ があるとすると、$d(z,y)<d(z,A)/4\\le d(z,x)/4\\le(d(z,y)+\\varepsilon/2)/4$ より $d(z,y)<\\varepsilon/6$、$d(z,x)<\\varepsilon$ となり $z\\in W$ で矛盾。(イ) $x\\notin A$：$A\\ne\\emptyset$ なら $\\delta:=d(x,A)$ と 3 の $R$ をとり $N:=B(x,\\delta/2)$、$A=\\emptyset$ なら $R:=0$、$N:=L$ とする。$N$ に交わる、$Q$ の定義で使われる元は、$\\bigcup_{r\\le R}\\mathcal C_r$ に属する（3）。この族は局所有限な閉族で、使われる元は $x$ を含まない。よって $x$ に $Q$ と交わらない近傍がある。以上で (1)。\n5. $R\\in\\mathbb N$ ごとに $\\mathcal B_R:=\\mathfrak D\\cup\\mathcal C_0\\cup\\dots\\cup\\mathcal C_R$ は閉 CP 族である（局所有限な閉族は CP で、CP 族の有限個の和は CP）。距離空間は $M_3$ [L-0100] なので、[L-0050] により離散閉族の可算和である閉被覆 $\\mathcal E_R$ で「$E\\in\\mathcal E_R$、$B\\in\\mathcal B_R$、$E\\cap B\\ne\\emptyset$ ならば $E\\subseteq B$」を満たすものがある。$\\mathcal H_L:=\\bigcup_R\\mathcal E_R$ とする。$p\\in E\\in\\mathcal E_R$ なら $p\\in C\\in\\mathcal C_R$ があるので $E\\subseteq C$、とくにここから $\\operatorname{diam}E\\le 2^{-R}$。\n6. (2)。$\\Lambda':=\\{\\alpha:p\\notin A_\\alpha\\}$、$S:=\\bigcup_{\\alpha\\in\\Lambda'}A_\\alpha$（$\\Lambda'=\\emptyset$ なら $S=\\emptyset$）。$S$ は $\\emptyset$ か $F_0\\cup\\bigcup(\\bigcup_{\\Lambda'}\\mathfrak D_\\alpha)$ なので閉で、$p\\notin S$。$\\delta:=d(p,S)$ とし、$\\delta<\\infty$ なら $R$ を 3 のとおりに、$\\delta=\\infty$ なら $R:=0$ とする。$H\\in\\mathcal E_R$ を $p\\in H$ にとる。$\\alpha\\in\\Lambda'$ では $d(p,A_\\alpha)\\ge\\delta$。\n7. 全ての $\\alpha$ で $p\\in U_\\alpha$ の場合。$\\alpha\\notin\\Lambda'$ なら $p\\in A_\\alpha\\setminus F_0$ なので、ある $D\\in\\mathfrak D_\\alpha$ が $p$ を含み、$H\\subseteq D\\subseteq A_\\alpha\\subseteq U_\\alpha$。$\\alpha\\in\\Lambda'$ なら、$q\\in H\\cap Q(A_\\alpha,W_\\alpha)$ があるとする：$q\\in C\\in\\mathcal C_r$、$z\\in C\\setminus W_\\alpha$、$r=r_{A_\\alpha}(z)$。$\\delta<\\infty$ なら $d(p,q)\\le 2^{-R}<\\delta/2$ なので 3 より $r\\le R$。$\\delta=\\infty$ なら $A_\\alpha=\\emptyset$ で $r=0=R$。よって $C\\in\\mathcal B_R$、$H\\cap C\\ne\\emptyset$ より $H\\subseteq C$、$p\\in C\\subseteq Q(A_\\alpha,W_\\alpha)$ となり $p\\in U_\\alpha$ に反する。ゆえに $H\\subseteq U_\\alpha$。\n8. 全ての $\\alpha$ で $p\\notin U_\\alpha$ の場合。$A_\\alpha\\subseteq U_\\alpha$ より全ての $\\alpha$ が $\\Lambda'$ に属する。$p\\in Q(A_\\alpha,W_\\alpha)$ なので $p\\in C\\in\\mathcal C_r$、$z\\in C\\setminus W_\\alpha$、$r=r_{A_\\alpha}(z)$ がある。7 と同じく（$y=p$ として）$r\\le R$、$C\\in\\mathcal B_R$。$p\\in H\\cap C$ より $H\\subseteq C\\subseteq Q(A_\\alpha,W_\\alpha)$。$\\Lambda=\\emptyset$ の場合はどちらの結論も自明。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["MetricSpace", "Metric.infEDist", "LocallyFinite", "LocallyFinite.closure_iUnion"],
+        "difficulty": "M",
+        "split": "(a) U(A,W) が開で A⊆U⊆W（距離の評価のみ）。(b) H_L の構成と一様性（L-0050 の Lean 版を使う）。"
+      }
+    },
+    {
+      "provisional_id": "C-R32-03",
+      "source": "R32-P2/D-L5",
+      "statement": "$X$ を $M_3$ 空間（`SPEC.md` §2.6）、$F\\subseteq X$ を閉集合、$\\mathcal P$ を $F$ を含む開集合の族、$\\mathcal H_t$（$t\\in\\mathbb N=\\{0,1,2,\\dots\\}$）を離散な閉集合族とし、$\\mathcal H:=\\bigcup_t\\mathcal H_t$ とする。全ての $p\\in X\\setminus F$ と全ての $\\mathcal P'\\subseteq\\mathcal P$ で次の (α)(β) が成り立つとする（空の $\\mathcal P'$ では和は $\\emptyset$、共通部分は $X$）。(α) $p\\notin\\bigcup\\mathcal P'$ ならば、ある $H\\in\\mathcal H$ で $p\\in H$、$H\\cap\\bigcup\\mathcal P'=\\emptyset$。(β) $p\\in\\bigcap\\mathcal P'$ ならば、ある $H\\in\\mathcal H$ で $p\\in H\\subseteq\\bigcap\\mathcal P'$。このとき各 $P\\in\\mathcal P$ に開集合 $V_P$（$F\\subseteq V_P\\subseteq P$）を対応させて、全ての開集合 $G\\supseteq F$ に対し族 $\\{V_P\\cap G\\}_{P\\in\\mathcal P}$ が CP（任意の部分族の和の閉包が各元の閉包の和に等しい）になるようにできる。",
+      "hypotheses": [
+        "X は M_3 空間",
+        "F は閉集合、P は F を含む開集合の族",
+        "H_t は離散閉族",
+        "(α)(β) が X∖F の全ての点と全ての部分族で成り立つ"
+      ],
+      "depends_on": ["L-0013", "L-0025"],
+      "proof": "1. [L-0013] の単調正規作用素 $D(\\cdot,\\cdot)$（互いに素な閉集合 $H,K$ に $H\\subseteq D(H,K)\\subseteq\\operatorname{cl}D(H,K)\\subseteq X\\setminus K$、$H\\subseteq H'$ かつ $K\\supseteq K'$ なら $D(H,K)\\subseteq D(H',K')$）をとる。[L-0025](b) で各 $t$ の局所有限な開拡大 $\\{O_{t,H}\\}_{H\\in\\mathcal H_t}$（$H\\subseteq O_{t,H}$）をとる。\n2. $H\\in\\mathcal H_t$、$H\\cap F=\\emptyset$ に対し $K_{t,H}:=F\\cup\\bigcup\\{H'\\in\\mathcal H_{t'}:t'\\le t,\\ H'\\cap H=\\emptyset\\}$（閉で $H$ と交わらない）、$V_{t,H}:=O_{t,H}\\cap D(H,K_{t,H})$ とおく。$H\\subseteq V_{t,H}$ で、各 $t$ で $\\{V_{t,H}\\}$ は局所有限。\n3. $I_P:=\\{(t,H):H\\in\\mathcal H_t,\\ H\\cap P=\\emptyset\\}$（このとき $H\\cap F=\\emptyset$）、$E_P:=\\bigcup_{(t,H)\\in I_P}V_{t,H}$、$V_P:=X\\setminus\\operatorname{cl}E_P$ とする。\n4. $V_P\\subseteq P$：$y\\notin P$ なら $y\\notin F$ で、(α) を $\\{P\\}$ に使い $y\\in H\\in\\mathcal H_t$、$H\\cap P=\\emptyset$。$y\\in V_{t,H}\\subseteq E_P$。\n5. $F\\subseteq V_P$：$(t,H)\\in I_P$ なら $H\\subseteq X\\setminus P$、$F\\subseteq K_{t,H}$ なので、単調性より $V_{t,H}\\subseteq D(X\\setminus P,F)$。その閉包は $F$ と交わらない。\n6. CP 性。$\\mathcal P_0\\subseteq\\mathcal P$、$y\\in\\operatorname{cl}\\bigcup_{P\\in\\mathcal P_0}(V_P\\cap G)$ とし、ある $P\\in\\mathcal P_0$ で $y\\in\\operatorname{cl}(V_P\\cap G)$ を示す（逆の包含は自明）。$\\mathcal P_0\\ne\\emptyset$。$y\\in F$ ならどの $P$ でも $y\\in V_P\\cap G$。以下 $y\\notin F$。\n7. $\\mathcal P_2:=\\{P\\in\\mathcal P_0:y\\notin P\\}$、$\\mathcal P_1:=\\mathcal P_0\\setminus\\mathcal P_2$。$\\mathcal P_2\\ne\\emptyset$ なら、(α) より $H_2\\in\\mathcal H_{t_2}$ で $y\\in H_2$、$H_2\\cap\\bigcup\\mathcal P_2=\\emptyset$（とくに $H_2\\cap F=\\emptyset$）。全ての $P\\in\\mathcal P_2$ で $V_{t_2,H_2}\\subseteq E_P$ なので、$y$ の開近傍 $V_{t_2,H_2}$ は $V_P$ と交わらない。よって $y\\in\\operatorname{cl}\\bigcup_{\\mathcal P_1}(V_P\\cap G)$（$\\mathcal P_2=\\emptyset$ なら自明）。\n8. (β) より $H_1\\in\\mathcal H_n$ で $y\\in H_1\\subseteq\\bigcap\\mathcal P_1$。$\\Lambda:=\\{(t,H):t\\le n,\\ H\\in\\mathcal H_t,\\ H\\cap F=\\emptyset,\\ y\\in\\operatorname{cl}V_{t,H}\\}$ は局所有限性より有限。$O':=X\\setminus\\bigcup\\{\\operatorname{cl}V_{t,H}:t\\le n,\\ (t,H)\\notin\\Lambda\\}$ は $y$ の開近傍。\n9. $I_P\\cap\\Lambda$ の値は有限通りで、閉包は有限和と交換するので、ある $S\\subseteq\\Lambda$ について $\\mathcal P_S:=\\{P\\in\\mathcal P_1:I_P\\cap\\Lambda=S\\}$ が $y\\in\\operatorname{cl}\\bigcup_{\\mathcal P_S}(V_P\\cap G)$ を満たす。$Q_S:=O'\\setminus\\operatorname{cl}\\bigcup_{(t,H)\\in S}V_{t,H}$ とする。$P\\in\\mathcal P_S$ なら $\\bigcup_SV_{t,H}\\subseteq E_P$ なので $V_P\\cap O'\\subseteq Q_S$。よって $y\\in\\operatorname{cl}(Q_S\\cap G)$。\n10. $P\\in\\mathcal P_S$ を1つとる。$E_P^+:=\\bigcup\\{V_{t,H}:(t,H)\\in I_P,\\ t>n\\}$。そのような $(t,H)$ では、$H_1\\subseteq P$ より $H_1\\cap H=\\emptyset$、$n<t$ より $H_1\\subseteq K_{t,H}$、また $H\\subseteq X\\setminus P$。単調性より $V_{t,H}\\subseteq D(X\\setminus P,H_1)$。よって $\\operatorname{cl}E_P^+$ は $H_1$ と交わらず、$M:=X\\setminus\\operatorname{cl}E_P^+$ は $y$ の開近傍。\n11. $Q_S\\cap M\\subseteq V_P$：$E_P$ は、$S$ の元、$t\\le n$ で $\\Lambda$ に属さない $I_P$ の元、$E_P^+$ の三つの和である。$z\\in Q_S\\cap M$ は順に $Q_S$、$O'$（と局所有限性）、$M$ の定義により、三つのどの閉包にも属さない。よって $z\\notin\\operatorname{cl}E_P$。\n12. 9 と 11 より $y\\in\\operatorname{cl}(Q_S\\cap G\\cap M)\\subseteq\\operatorname{cl}(V_P\\cap G)$。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["LocallyFinite", "LocallyFinite.closure_iUnion", "単調正規作用素（L-0013 の Lean 版）", "Set.Finite（有限集合の部分集合による類別）"],
+        "difficulty": "M",
+        "split": "(a) V_P の構成と F⊆V_P⊆P、(b) CP 性。自己完結しているので、最初の形式化候補。"
+      }
+    },
+    {
+      "provisional_id": "C-R32-04",
+      "source": "R32-P2/D-L2 と D-L4（目標の証明のステップ 2 を含む）",
+      "statement": "$(X,\\tau)$ を $M_3$ 空間（`SPEC.md` §2.6）、$N\\ge 1$ とし、$pr_j:X\\to W_j$（$1\\le j\\le N$）を連続写像とする。各 $W_j$ は、部分空間として距離化可能な閉集合 $Z_{j,k}$（$k\\in\\mathbb N$、空を許す）の和であるとする。このとき $X$ の位相 $\\sigma\\subseteq\\tau$ と次のデータがある。(a) 全ての $pr_j$ は $\\sigma$ について連続。(b) $\\sigma$-閉集合からなる $\\tau$-離散な族 $\\mathfrak F_k$（$k\\in\\mathbb N$）で、$p\\in O\\in\\sigma$ ならば、ある $F\\in\\bigcup_k\\mathfrak F_k$ で $p\\in F\\subseteq O$。(c) $\\tau$-離散な $\\tau$-閉集合族の可算和 $\\mathcal H$ と、全ての $\\sigma$-閉集合 $F$ と $\\sigma$-開集合 $V\\supseteq F$ に対する $\\tau$-開集合 $P(F,V)$ で、$F\\subseteq P(F,V)\\subseteq V$ を満たし、さらに全ての $\\sigma$-閉集合 $F$、全ての $p\\in X\\setminus F$、$F$ を含む $\\sigma$-開集合の全ての族 $\\mathcal V'$ について次が成り立つもの：(α) $p\\notin\\bigcup_{V\\in\\mathcal V'}P(F,V)$ ならば、ある $H\\in\\mathcal H$ で $p\\in H$ かつ $H\\cap\\bigcup_{V\\in\\mathcal V'}P(F,V)=\\emptyset$。(β) 全ての $V\\in\\mathcal V'$ で $p\\in P(F,V)$ ならば、ある $H\\in\\mathcal H$ で $p\\in H$ かつ全ての $V\\in\\mathcal V'$ で $H\\subseteq P(F,V)$。",
+      "hypotheses": [
+        "X は M_3 空間",
+        "pr_j (j≤N) は連続",
+        "各 W_j は距離化可能な閉部分空間の可算和（閉であることを使う）"
+      ],
+      "depends_on": ["C-R32-01", "C-R32-02", "L-0025", "L-0035", "L-0100", "L-0146"],
+      "proof": "1. [L-0146] により、閉集合の CP 族 $C_i$（$i\\in\\mathbb N$）で $\\bigcup C_i$ が準基（$x\\in O\\in\\tau$ なら、ある $D\\in C_i$ で $x\\in\\operatorname{int}_\\tau D\\subseteq D\\subseteq O$）のものを固定する。\n2. $\\kappa\\in\\mathbb N^N$ に対し $K_\\kappa:=\\bigcap_{j\\le N}pr_j^{-1}(Z_{j,\\kappa_j})$ は $\\tau$-閉で、全体で $X$ を覆う。$K_1,K_2,\\dots$ と並べ、$Y_0:=\\emptyset$、$Y_m:=K_1\\cup\\dots\\cup K_m$ とする。\n3. [C-R32-01] を $C_i$ と閉集合列 $\\{Y_m\\}\\cup\\{K_m\\}$ に適用して距離 $e$ を得る。$\\sigma$ を $pr_1,\\dots,pr_N$ と恒等写像 $X\\to(X,e)$ の始位相とする。$\\sigma\\subseteq\\tau$ で (a) が成り立ち、各 $\\mathcal D\\subseteq C_i$ の和と各 $Y_m,K_m$ は $\\sigma$-閉。$x\\mapsto(pr_1x,\\dots,pr_Nx,x)$ は $(X,\\sigma)$ から $\\prod_jW_j\\times(X,e)$ への埋め込みで、$K_\\kappa$ を $\\prod_jZ_{j,\\kappa_j}\\times(X,e)$ に写す。よって $(K_m,\\sigma)$ は距離化可能で、$L_m:=Y_m\\setminus Y_{m-1}\\subseteq K_m$（$m\\ge1$）も距離化可能。\n4. $m\\ge1$ で $g_m:=\\min(1,e(\\cdot,Y_m))$、$G_{m,i}:=\\{g_m<2^{-i}\\}$（$Y_m=\\emptyset$ なら $G_{m,i}:=\\emptyset$）、$G_{0,i}:=\\emptyset$ とする。$G_{m,i}$ は $Y_m$ を含む $\\sigma$-開集合で $i$ について減少し、$\\operatorname{cl}_\\sigma G_{m,i}\\subseteq\\{g_m\\le 2^{-i}\\}$ と $Y_m$ の $e$-閉性より $\\bigcap_i\\operatorname{cl}_\\sigma G_{m,i}=Y_m$。\n5. $K_{m,s}:=Y_m\\setminus G_{m-1,s}$（$m\\ge1$）は $\\sigma$-閉で、$G_{m-1,s}\\supseteq Y_{m-1}$ より $K_{m,s}\\subseteq L_m$、4 より $\\bigcup_sK_{m,s}=L_m$。$\\mathcal E$ が $(L_m,\\sigma)$ の離散閉族なら $\\{E\\cap K_{m,s}:E\\in\\mathcal E\\}$ は $X$ の $\\sigma$-離散な $\\sigma$-閉集合族（したがって $\\tau$-離散な閉集合族）である。閉性：$E=E'\\cap L_m$（$E'$ は $\\sigma$-閉）と書くと $E\\cap K_{m,s}=E'\\cap K_{m,s}$。離散性：$z\\in K_{m,s}$ では $L_m$ の近傍を $X$ の $\\sigma$-開集合に延ばし、$z\\notin K_{m,s}$ では $X\\setminus K_{m,s}$ をとる。\n6. (b)。距離空間は $M_3$ [L-0100] なので、[L-0035] により $(L_m,\\sigma)$ は離散閉族 $\\mathcal N_{m,k}$（$k\\in\\mathbb N$）の和である閉ネットワークを持つ（$L_m=\\emptyset$ を含む）。$\\{E\\cap K_{m,s}:E\\in\\mathcal N_{m,k}\\}$ を全ての $(m,k,s)$ について並べて $\\mathfrak F$ の列とする。$p\\in O\\in\\sigma$、$p\\in L_m$ なら、$p\\in K_{m,s}$ となる $s$ と、$p\\in E\\subseteq O\\cap L_m$ となる $E\\in\\mathcal N_{m,k}$ があり、$p\\in E\\cap K_{m,s}\\subseteq O$。\n7. $\\mathfrak D_m:=\\{D\\cap\\operatorname{cl}_\\sigma G_{j,i}\\cap L_m:1\\le j<m,\\ i\\in\\mathbb N,\\ D\\in C_i\\}$ は $(L_m,\\sigma)$ の閉 CP 族である。各元は 3 より閉。部分族の各元に表示 $(j,i,D)$ を1つ選び、$z\\in L_m$ がその和に属さないとする。$j<m$ では $z\\notin Y_j$ なので、4 の単調性と共通部分の式より、ある $k$ で全ての $j<m$ に対し $z\\notin\\operatorname{cl}_\\sigma G_{j,k}$。$i\\ge k$ の元は閉集合 $\\bigcup_{j<m}\\operatorname{cl}_\\sigma G_{j,k}$ に含まれる。$i<k$、$j<m$ の組は有限個で、各組の元の和は $(\\bigcup D)\\cap\\operatorname{cl}_\\sigma G_{j,i}\\cap L_m$（$D$ は $C_i$ の部分族を動く）なので閉。よって $z$ は和の閉包に属さない。\n8. $\\sigma|L_m$ を与える距離 $d_m$ をとる。[L-0025](a)（距離空間は $M_3$）で半径 $2^{-r-2}$ の開球の被覆の局所有限な開精密化をとり、閉包をとると、直径 $2^{-r}$ 以下の局所有限閉被覆 $\\mathcal C_{m,r}$ が得られる。[C-R32-02] を $(L_m,d_m,\\mathcal C_{m,r},\\mathfrak D_m)$ に適用して $\\mathcal H_{L_m}$（離散閉族 $\\mathcal E$ の可算和）を得る。5 の族 $\\{E\\cap K_{m,s}:E\\in\\mathcal E\\}$ 全体を $\\mathcal H$ とする。$p\\in E\\in\\mathcal H_{L_m}$ なら、ある $s$ で $p\\in E\\cap K_{m,s}\\subseteq E$。\n9. $P(F,V)$。$m=1,2,\\dots$ の順に、$L_m$ の部分集合 $U_m$ と $x\\in U_m$ ごとの $D_x$ を定める。$A_m:=(F\\cap L_m)\\cup\\bigcup\\{D_x\\cap L_m:x\\in U_j,\\ j<m\\}$。$D_x\\cap L_m\\in\\mathfrak D_m$（下の形）なので $A_m$ は $L_m$ で閉（7）、また $A_m\\subseteq V\\cap L_m$。$U_m:=U(A_m,V\\cap L_m)$（[C-R32-02]）。$x\\in U_m$ に対し $O_x:=V\\setminus(Y_m\\setminus U_m)$ とする。$U_m$ は $L_m$ で開、$L_m$ は $Y_m$ で開なので $Y_m\\setminus U_m$ は $\\sigma$-閉で、$O_x$ は $x$ を含む $\\sigma$-開集合（とくに $\\tau$-開）。準基より、ある $i$ と $D\\in C_i$ で $x\\in\\operatorname{int}_\\tau D\\subseteq D\\subseteq O_x$。$D_x:=D\\cap\\operatorname{cl}_\\sigma G_{m,i}$ とする。$x\\in Y_m\\subseteq G_{m,i}$ だから $x\\in\\operatorname{int}_\\tau D_x$。また $D_x\\subseteq V$、$D_x\\cap Y_m\\subseteq U_m$。\n10. $P(F,V):=\\bigcup_{m\\ge1}U_m$。$L_m$ は互いに素なので $P\\cap L_m=U_m$。$F\\cap L_m\\subseteq A_m\\subseteq U_m\\subseteq V$ より $F\\subseteq P\\subseteq V$。\n11. $P$ は $\\tau$-開：$x\\in U_m$ に対し $D_x\\subseteq P$ を示せばよい。$y\\in D_x\\cap L_{m'}$ とする。$m'\\le m$ なら $y\\in D_x\\cap Y_m\\subseteq U_m$。$m'>m$ なら $y\\in D_x\\cap L_{m'}\\subseteq A_{m'}\\subseteq U_{m'}$。\n12. (α)(β)。$p\\in L_m\\setminus F$ とする。各 $V\\in\\mathcal V'$ で $P(F,V)\\cap L_m=U(A_m^V,V\\cap L_m)$、$A_m^V=(F\\cap L_m)\\cup\\bigcup\\mathfrak D_V$（$\\mathfrak D_V\\subseteq\\mathfrak D_m$）。[C-R32-02](2) を $F_0=F\\cap L_m$、添字集合 $\\mathcal V'$ で適用して $E\\in\\mathcal H_{L_m}$（$p\\in E$）を得、8 のとおり $H:=E\\cap K_{m,s}\\ni p$ をとる。$H\\subseteq L_m$ なので、(α)(β) の結論が出る。∎",
+      "unverified_premises": [],
+      "overlap": null,
+      "formalization": {
+        "mathlib_concepts": ["TopologicalSpace.induced と始位相", "MetrizableSpace", "Nat.strong_induction_on と選択", "LocallyFinite"],
+        "difficulty": "L",
+        "split": "(a) σ, Y_m, G_{m,i} の構成（手順 2–4）、(b) ネットワーク（5–6）、(c) 𝔇_m の CP 性と ℋ（7–8）、(d) P(F,V) と (α)(β)（9–12）。1つの集合に2つの位相を持つので型クラスの扱いに注意。"
+      }
+    },
+    {
+      "provisional_id": "C-R32-05",
+      "source": "R32-P2/定理と系",
+      "statement": "位相空間は `Type 0` のものとする。(1) $X$ を $M_3$ 空間（`SPEC.md` §2.6、空を許す）とする。高々可算集合 $J$ と位相空間の族 $\\{W_j\\}_{j\\in J}$ があり、各 $W_j$ は部分空間として距離化可能な閉集合の可算和（空集合を許す）で、$X$ は $\\prod_{j\\in J}W_j$ に位相埋め込みできるとする（パラコンパクト性も分離公理も $W_j$ に仮定しない）。このとき $X$ は $M_1$ 空間（`Proj.IsM1`）である。(2) [L-0069] の $\\mu$-空間の定義の「$F_\\sigma$-距離化可能」を「距離化可能な閉部分空間の可算和」と読むと、$M_3$ である $\\mu$-空間は $M_1$ 空間で、$M_3$ である $\\mu$-空間の任意の部分空間も $M_1$ 空間である。(3) 同じ読みの下で、命題 (T)「全ての $M_1$ 空間は $\\mu$-空間である」を仮定すれば、全ての $M_3$ 空間は $M_1$ 空間である。（(T) の真偽は主張しない。）",
+      "hypotheses": [
+        "X は M_3 空間",
+        "X は、距離化可能な閉部分空間の可算和である空間の高々可算積に埋め込める"
+      ],
+      "depends_on": ["C-R32-03", "C-R32-04", "L-0002", "L-0005", "L-0025", "L-0377"],
+      "proof": "1. $X=\\emptyset$ なら空の開基で成り立つ。以下 $X\\ne\\emptyset$。[L-0002] より $X$ は $T_3$。1点空間の因子を足しても仮定は保たれるので $J=\\{1,2,\\dots\\}$ としてよい。$pr_j$ を座標写像とする。\n2. 各 $N\\ge1$ で [C-R32-04] を $pr_1,\\dots,pr_N$ に適用し、$\\sigma_N$、$\\mathfrak F_{N,k}$、$\\mathcal H$、$P(\\cdot,\\cdot)$ を得る（$\\mathcal H$ と $P$ は $N$ ごとのもの）。\n3. $F\\in\\mathfrak F_{N,k}$ は $\\tau$-閉。$\\mathcal P(F):=\\{P(F,V):V\\supseteq F,\\ V\\in\\sigma_N\\}$ とする。$\\mathcal P'\\subseteq\\mathcal P(F)$ の各元を与える $V$ を1つずつ選べば、[C-R32-04](c) の (α)(β) から [C-R32-03] の (α)(β) が出る。[C-R32-03] を適用して $V_P$（$P\\in\\mathcal P(F)$）を得る。\n4. [L-0025](b) で $\\tau$-局所有限な開拡大 $\\{G_F\\}_{F\\in\\mathfrak F_{N,k}}$（$F\\subseteq G_F$）をとり、$\\mathcal W_{N,k}:=\\{V_P\\cap G_F:F\\in\\mathfrak F_{N,k},\\ P\\in\\mathcal P(F)\\}$ とする。\n5. $\\mathcal W_{N,k}$ は CP：$F$ を固定すると [C-R32-03]（$G=G_F$）より CP。$\\{G_F\\}$ が局所有限なので、各点の近傍に交わる $F$ は有限個で、部分族の和の閉包はその有限個の $F$ の分の閉包の和になる。\n6. $\\bigcup_{N,k}\\mathcal W_{N,k}$ は開基：$p\\in O\\in\\tau$ とする。埋め込みと積位相の定義から、ある $N\\ge1$ と開集合 $O_j\\subseteq W_j$ で $p\\in O':=\\bigcap_{j\\le N}pr_j^{-1}(O_j)\\subseteq O$。$O'\\in\\sigma_N$ なので [C-R32-04](b) より $p\\in F\\subseteq O'$ となる $F\\in\\mathfrak F_{N,k}$ がある。$P:=P(F,O')$ とすると $p\\in F\\subseteq V_P\\cap G_F\\subseteq P\\subseteq O'\\subseteq O$。\n7. よって $X$ は $T_3$ で $\\sigma$-CP 開基を持つので $M_1$。(1) が示された。\n8. (2)：この読みの $\\mu$-空間は (1) の埋め込みの仮定を満たす。部分空間 $A$ は [L-0005] より $M_3$ で、同じ積に埋め込めるので (1) を適用する。\n9. (3)：8 より「$M_3$ かつ $\\mu$ の空間は $M_1$」（[L-0377] の (H84)）が成り立つので、[L-0377](3) より結論が出る。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0362",
+        "relation": "より強い",
+        "proposal": "(1) は L-0362(2) と L-0264(2) を含む（L-0362 の「距離化可能でない因子は有限個」が不要）。L-0362(1) の F_σ-距離化可能性は含まないので、L-0362 は残す。L-0377(3) の (H84) 仮定が外れる。L-0069 の主張文には「閉」が書かれていないので、登録時に定義の読みを注記する。主定理 M_3⇒M_1 の証明ではない。残りの場合への影響は「M_3 で M_1 でない空間は、距離化可能な閉部分空間の可算和である空間の可算積に埋め込めない」まで。(H84) は文献で既知の定理（Mizokami 1984, Topology Appl. 17, Thm 4.5, Cor. 4.7 [要確認]。原論文との照合はしていない）で、証明の前提には使っていない。X-0124 の残りの記述は更新の対象。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["Proj.IsM1 / Proj.IsM3", "Topology.IsEmbedding", "積位相の基本開集合", "LocallyFinite.closure_iUnion"],
+        "difficulty": "M",
+        "split": "C-R32-03、C-R32-04 を先に形式化すれば、本体は短い。(2)(3) は (1) の系。"
+      }
+    },
+    {
+      "provisional_id": "C-R32-06",
+      "source": "R32-P1/D-L1・D-L2（⇐ の方向は R32-P1 の単独検証と横断検証の指摘による。独立の単独判定は未実施）",
+      "statement": "$Y$ を正規空間（互いに素な閉集合は開集合で分離できる。$T_1$ は仮定しない）、$T\\subseteq Y$ を任意の部分集合、$A_n$（$n\\in\\mathbb N$）を互いに素な clopen 集合（空を許す）とする。CP 族とは、任意の部分族の和の閉包が各元の閉包の和に等しい族をいう。閉集合 $K$ に対し性質 $\\mathsf P_T(K)$ を次で定める：閉集合からなる CP 族 $\\mathcal C$ で、(i) 全ての $C\\in\\mathcal C$ で $K\\subseteq C=\\operatorname{cl}(C\\cap T)$、(ii) $K$ を含む任意の開集合 $U$ に対し $C\\subseteq U$ となる $C\\in\\mathcal C$ がある、を満たすものが存在する。このとき、(1) 任意の閉集合 $K$ と任意の clopen 集合 $A$ で、$\\mathsf P_T(K)$ ならば $\\mathsf P_T(K\\cap A)$（この部分は正規性を使わない）。(2) $K$ が閉集合で $K\\subseteq\\bigcup_nA_n$ ならば、$\\mathsf P_T(K)$ と「全ての $n$ で $\\mathsf P_T(K\\cap A_n)$」は同値である。(3) とくに $Y$ が $M_3$ 空間（`SPEC.md` §2.6）ならば、$T=A_H(Y)$（[L-0188]）として [L-0414] の $(\\mathrm P^{A_H}_1)$ について、また $T$ を孤立点全体として $(\\mathrm P^{\\mathrm{cl}}_1)$ について、(1)(2) が成り立つ。",
+      "hypotheses": [
+        "Y は正規空間（(1) は任意の位相空間）",
+        "T は任意の部分集合",
+        "A_n は互いに素な clopen 集合",
+        "K は閉集合で ∪A_n に含まれる（(2)）"
+      ],
+      "depends_on": ["L-0013", "L-0188", "L-0414"],
+      "proof": "1. (1)。$\\mathcal C$ を $K$ の証人とし、$\\mathcal C_A:=\\{C\\cap A:C\\in\\mathcal C\\}$ とする（空集合も含める）。各元は閉。\n2. $\\mathcal C_A$ は CP：$\\mathcal S\\subseteq\\mathcal C$ に対し、$\\operatorname{cl}\\bigcup_{C\\in\\mathcal S}(C\\cap A)$ は、$A$ が閉なので $A$ に含まれ、$\\operatorname{cl}\\bigcup\\mathcal S=\\bigcup\\mathcal S$ にも含まれる。よって $\\bigcup_{C\\in\\mathcal S}(C\\cap A)$ に含まれる。\n3. (i)：$K\\cap A\\subseteq C\\cap A$。$A$ は開なので $C\\cap A=A\\cap\\operatorname{cl}(C\\cap T)\\subseteq\\operatorname{cl}(C\\cap T\\cap A)$。逆の包含は $C\\cap A$ が閉であることから出る。\n4. (ii)：開集合 $U\\supseteq K\\cap A$ に対し $U':=(U\\cap A)\\cup(Y\\setminus A)$ は $K$ を含む開集合。$C\\subseteq U'$ となる $C\\in\\mathcal C$ をとれば $C\\cap A\\subseteq U$。\n5. (2) の ⇒ は (1)。⇐ を示す。各 $K\\cap A_n$ は閉。$W:=\\bigcup_nA_n$ は開で $K\\subseteq W$ なので、正規性より開集合 $V'$ で $K\\subseteq V'\\subseteq\\operatorname{cl}V'\\subseteq W$ のものがある。\n6. 各 $n$ で $K\\cap A_n$ の証人 $\\mathcal D_n$ をとり、$\\mathcal C_n:=\\{D\\in\\mathcal D_n:D\\subseteq V'\\cap A_n\\}$ とする。$\\mathcal C_n$ は部分族なので閉 CP で (i) を保つ。開集合 $U\\supseteq K\\cap A_n$ に対し、$U\\cap V'\\cap A_n$ も $K\\cap A_n$ を含む開集合なので、$\\mathcal C_n$ は (ii) も満たし、空でない。\n7. $\\mathcal C:=\\{\\bigcup_nC_n:(C_n)_n\\in\\prod_n\\mathcal C_n\\}$ とする（選択公理により空でない）。$A_n$ が互いに素なので、$C=\\bigcup_nC_n$ について $C\\cap A_m=C_m$。\n8. CP 性と閉性：$\\mathcal S\\subseteq\\mathcal C$、$x\\in\\operatorname{cl}\\bigcup\\mathcal S$ とする。$\\bigcup\\mathcal S\\subseteq V'$ なので $x\\in\\operatorname{cl}V'\\subseteq W$、よって $x\\in A_m$ となる $m$ がある。$A_m$ は開なので $x\\in\\operatorname{cl}\\bigcup_{S\\in\\mathcal S}(S\\cap A_m)$。$S\\cap A_m\\in\\mathcal C_m$ で、$\\mathcal C_m$ は閉集合の CP 族だから、ある $S\\in\\mathcal S$ で $x\\in S\\cap A_m\\subseteq S$。1元の $\\mathcal S$ に適用すれば各 $C\\in\\mathcal C$ は閉で、したがって $\\mathcal C$ は閉 CP 族。\n9. (i)：$K=\\bigcup_n(K\\cap A_n)\\subseteq\\bigcup_nC_n=C$。$C$ は閉なので $\\operatorname{cl}(C\\cap T)\\subseteq C$。各 $C_n=\\operatorname{cl}(C_n\\cap T)\\subseteq\\operatorname{cl}(C\\cap T)$ なので逆も成り立つ。\n10. (ii)：開集合 $U\\supseteq K$ に対し、各 $n$ で $C_n\\in\\mathcal C_n$ を $C_n\\subseteq U$ にとる（6）。$\\bigcup_nC_n\\in\\mathcal C$ は $U$ に含まれる。\n11. (3)：$M_3$ 空間は正規 [L-0013]。$(\\mathrm P^{A_H}_1)$ と $(\\mathrm P^{\\mathrm{cl}}_1)$ は [L-0414] の定義により、それぞれ $T=A_H(Y)$、$T=$ 孤立点全体の $\\mathsf P_T$ である。∎",
+      "unverified_premises": [],
+      "overlap": {
+        "with": "L-0416",
+        "relation": "より強い",
+        "proposal": "L-0416 とは主張が別（統合しない）。用途：p∉K の閉集合 K は [L-0411] の殻の和に含まれるので、(P) の破れはある1つの殻 K∩A_n での破れに局所化する。L-0416(5) の障害タイル K_λ に対偶を使える見込み、また L-0416(4) の仮定を「各 K_λ∩A_n が (P^{A_H}_1)」に弱められる見込みがある（どちらもこの候補では証明していない）。(2) の A_n の添字が有限の場合が R32-P1/D-L2。矛盾は出ず、Ψ は未解決。"
+      },
+      "formalization": {
+        "mathlib_concepts": ["IsClopen", "NormalSpace", "normal_exists_closure_subset", "closure"],
+        "difficulty": "S",
+        "split": "(1) 制限、(2) 貼り合わせ。どちらも定義からの直接の計算。"
+      }
+    }
+  ],
+  "dead_ends": []
+}

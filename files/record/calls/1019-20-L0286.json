@@ -1,0 +1,63 @@
+{
+ "status": "ok",
+ "decl": "Proj.L0286",
+ "stmt": "Proj.L0286.Stmt",
+ "stmt_file": "import Proj.Statements.L0188\n\n/-!\n# Statement of Lemma `L-0286`\n\nThis file states `Proj.L0286.Stmt`, corresponding to ledger lemma `L-0286`.\n\nLet `(X, τ)` (with `X : Type`, per G0 decision) be an `M₃` space and `p : X`.\nThe following are equivalent:\n\n(i) `p ∈ A_H(X)`, i.e. there is a single closure-preserving family `𝒲` of open\nsets such that `p ∈ closure W` for every `W ∈ 𝒲`, and every open `O`\ncontaining `p` includes some `W ∈ 𝒲`;\n\n(ii) there is a family `ℒ = ⋃ n, ℒseq n` of open sets, each `ℒseq n` a single\nclosure-preserving family (empty families are allowed), such that\n`p ∈ closure L` for every `L ∈ ℒ`, and every open `O` containing `p` includes\nsome `L ∈ ℒ`.\n\nIt is not claimed that the condition `p ∈ closure L` can be dropped from (ii).\n\n`A_H` is `Proj.Aux.L0188.AH`, borrowed from the frozen statement file of\n`L-0188`.\n-/\n\nnamespace Proj\n\nopen Aux.L0188 in\n/-- Ledger `L-0286`: in an `M₃` space, `p ∈ A_H(X)` (`Proj.Aux.L0188.AH`) holds\nif and only if there is a sequence `ℒseq` of closure-preserving families of open\nsets such that every `L ∈ ⋃ n, ℒseq n` has `p ∈ closure L`, and every open\n`O ∋ p` includes some `L ∈ ⋃ n, ℒseq n`. -/\nabbrev L0286.Stmt : Prop :=\n  ∀ (X : Type) [TopologicalSpace X], IsM3 X →\n    ∀ p : X,\n      p ∈ AH X ↔\n        ∃ ℒseq : ℕ → Set (Set X),\n          (∀ n : ℕ, ∀ L ∈ ℒseq n, IsOpen L) ∧\n          (∀ n : ℕ, IsClosurePreserving (ℒseq n)) ∧\n          (∀ L ∈ ⋃ n : ℕ, ℒseq n, p ∈ closure L) ∧\n          (∀ O : Set X, IsOpen O → p ∈ O → ∃ L ∈ ⋃ n : ℕ, ℒseq n, L ⊆ O)\n\n/-- Nonvacuity witness: the one-point discrete space `Unit` with `p = ()` is\n`M₃`, and `ℒseq n = {Set.univ}` satisfies condition (ii) of `L0286.Stmt`. -/\nexample : ∃ (X : Type) (_ : TopologicalSpace X) (p : X) (ℒseq : ℕ → Set (Set X)),\n    IsM3 X ∧ (∀ n, (ℒseq n).Nonempty) ∧ (∀ n, ∀ L ∈ ℒseq n, IsOpen L) ∧\n      (∀ n, IsClosurePreserving (ℒseq n)) ∧\n      (∀ L ∈ ⋃ n, ℒseq n, p ∈ closure L) ∧\n      (∀ O : Set X, IsOpen O → p ∈ O → ∃ L ∈ ⋃ n, ℒseq n, L ⊆ O) := by\n  let : TopologicalSpace Unit := ⊥\n  have hcl : ∀ s : Set Unit, IsClosed s := fun s => isClosed_discrete s\n  refine ⟨Unit, inferInstance, (), fun _ => {Set.univ},\n    ⟨⟨fun _ => hcl _⟩, fun U _ => U, ?_, fun _ _ _ _ h _ => h⟩,\n    fun _ => Set.singleton_nonempty _, fun _ _ _ => isOpen_discrete _, ?_, ?_, ?_⟩\n  · intro U _\n    exact ⟨fun _ => isOpen_discrete _, (Set.iUnion_const U).symm,\n      by dsimp only; rw [(hcl U).closure_eq, Set.iUnion_const]⟩\n  · intro _ 𝒜' _\n    simp only [(hcl _).closure_eq, Set.sUnion_eq_biUnion]\n  · intro L hL\n    obtain ⟨_, rfl⟩ := Set.mem_iUnion.mp hL\n    exact subset_closure trivial\n  · intro O _ hp\n    exact ⟨Set.univ, Set.mem_iUnion.mpr ⟨0, rfl⟩, fun _ _ => hp⟩\n\nend Proj\n",
+ "proof_file": "import Proj.Statements.L0286\nimport Proj.Lemmas.L0007\nimport Proj.Lemmas.L0279\n\n/-!\n# Proof of Lemma `L-0286`\n\nInformal proof: `ledger/proofs/L-0286.md`. Ledger dependencies:\n- `L-0007` (`Proj.L0007`, closed-set neighborhood operator), imported;\n- `L-0188` (definition `Proj.Aux.L0188.AH` only, imported through the statement\n  file);\n- `L-0279` (`Proj.L0279`, cutting a closure-preserving family by an open `E`),\n  imported.\n-/\n\nnamespace Proj\n\n/-- Ledger `L-0286`. Dependencies: `Proj.L0007`, `Proj.L0279` and the definition\n`Proj.Aux.L0188.AH`. -/\ntheorem L0286 : L0286.Stmt := by\n  sorry\n\nend Proj\n",
+ "aux_defs": [],
+ "correspondence": [
+  {
+   "informal": "(X,τ) は M3 空間、p∈X",
+   "lean": "∀ (X : Type) [TopologicalSpace X], IsM3 X → ∀ p : X（X : Type は G0 の決定）"
+  },
+  {
+   "informal": "(i) p∈A_H(X)",
+   "lean": "p ∈ AH X（Proj.Aux.L0188.AH。開集合の単一 CP 族、各 W で p∈closure W、各開近傍 O が W を含む）"
+  },
+  {
+   "informal": "L=⋃_n L_n（各 L_n は単一 CP 族、空族可）",
+   "lean": "∃ ℒseq : ℕ → Set (Set X)、∀ n, IsClosurePreserving (ℒseq n)"
+  },
+  {
+   "informal": "開集合の族",
+   "lean": "∀ n, ∀ L ∈ ℒseq n, IsOpen L"
+  },
+  {
+   "informal": "全ての L∈L が p∈cl L",
+   "lean": "∀ L ∈ ⋃ n, ℒseq n, p ∈ closure L"
+  },
+  {
+   "informal": "p の任意の開近傍がある L∈L を含む",
+   "lean": "∀ O, IsOpen O → p ∈ O → ∃ L ∈ ⋃ n, ℒseq n, L ⊆ O"
+  },
+  {
+   "informal": "(i) と (ii) は同値",
+   "lean": "↔"
+  }
+ ],
+ "pitfalls": [
+  {
+   "item": "自然数の減算・ゼロ除算・Finset.range・型強制",
+   "result": "該当なし"
+  },
+  {
+   "item": "量化子の順序",
+   "result": "対処済み: ℒseq は p に依存して先に存在し、そのあとで全ての開近傍 O を量化する"
+  },
+  {
+   "item": "p ∈ L と p ∈ closure L の混同",
+   "result": "対処済み: 原文どおり p ∈ closure L とし、p ∈ L は要求しない"
+  },
+  {
+   "item": "空族",
+   "result": "対処済み: 各 ℒseq n の非空性は仮定しない"
+  },
+  {
+   "item": "暗黙の型クラス仮定",
+   "result": "対処済み: T1 性は IsM3 に含まれる。追加の仮定なし"
+  }
+ ],
+ "nonvacuity": "示した",
+ "compile": "ok",
+ "return_reason": null
+}

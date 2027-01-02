@@ -1,0 +1,26 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "証明は主張の (1)(2)(3) をそのまま示している。(S_⪰) の定義は C-R40-06 の仮定で K={0^ω} としたものと一致し、R=graph(h_A) に対して F_R=F_{h_A} である。仮定の追加、量化子の変更はない。",
+  "verdict": "前提つき合格",
+  "confidence": 0.95,
+  "issues": [
+    {
+      "location": "ステップ 2 とステップ 6",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "C-R40-06 は K が空でないコンパクト集合であることを要求するが、K={0^ω} がそうであることが書かれていない。また、ステップ 2 で C-R40-09(a) を使う時点で F_R=F_{h_A}（したがって両者の ⪰ が同じ）が必要だが、これはステップ 6 で初めて理由なしに書かれている。どちらも検証者が補って確かめた（1 点集合は空でなくコンパクト。(x,y)∈R は y=h_A(x) と同値なので、F_R と F_{h_A} の定義条件は同じ）。書き足し 1 行で済み、反例はないので軽微とする。",
+      "counterexample": null,
+      "suggested_fix": "ステップ 2 の冒頭に「$(x,y)\\in R\\iff y=h_A(x)$ なので $F_R=F_{h_A}$ で、両者の定める $\\succeq$ は一致する。また $K=\\{0^\\omega\\}$ は空でないコンパクト集合である。」を加える。"
+    }
+  ],
+  "lemma_verdicts": [
+    {"id": "C-R40-07", "verdict": "前提つき合格", "confidence": 0.95}
+  ],
+  "unverified_premises": [
+    "C-R40-06（同じラウンドの候補。(3) だけで使用。証明は確かめていない）",
+    "C-R40-09(a)（同じラウンドの候補。使うのは反射性・推移性・R⊆⪰ だけで、この 3 つは定義から直接従うことを自分で確かめた。閉集合である部分は使われておらず、確かめていない）"
+  ],
+  "most_suspicious_step": "ステップ 5（↑C'=C'）。f=1_U が F_{h_A} に属することと、x が A_0 に属する場合や C' が空の場合を含めて確かめ、誤りは見つからなかった。",
+  "details": "## ステップごとの検査\n\n- **1**：$h_A$ の各座標は $x(0)$ だけの関数か定数なので連続。$h_A(0^\\omega)=1^\\frown0^\\omega$、$h_A^2(0^\\omega)=2^\\frown0^\\omega$ で異なる。$h_A(\\mathbb P)=\\{m^\\frown0^\\omega:m\\ge1\\}$ は、$\\mathbb P$ が距離化可能なので点列で閉と判定でき、極限は第 0 座標が $m\\ge1$、ほかの座標が 0 で像に属する。よって閉包は像自身で、第 0 座標が非有界なので L-0039(3) よりコンパクトでない。\n- **2**：$h_A(n^\\frown0^\\omega)=(n+1)^\\frown0^\\omega$ なので $(n^\\frown0^\\omega,(n+1)^\\frown0^\\omega)\\in R$。$R\\subseteq{\\succeq}$ と推移性による帰納法で $0^\\omega\\succeq n^\\frown0^\\omega$（$n\\ge1$）、$n=0$ は反射性。$\\downarrow A=\\{y:\\exists a\\in A,\\ a\\succeq y\\}$ の向きと合い、$A_0\\subseteq\\downarrow K$。\n- **3**：内部が空でなければ円筒 $[t]$ を含み、$t^\\frown j^\\frown0^\\omega\\in[t]$ の第 $|t|$ 座標は $j$ で非有界。$K_b$ に含まれることに反する。$|t|=0$ でもよい。\n- **4**：$c\\in C'\\cap A_0$ なら反射性より $c\\in\\uparrow C'$、2 より $c\\in\\downarrow K$ で矛盾。\n- **5**：$c\\notin A_0$ かつ $c\\ne x$ なので $c\\notin A_0\\cup\\{x\\}$。この集合は閉集合と 1 点集合の和で閉。L-0039(2) を閉集合 $\\{c\\}$ と開集合 $\\mathbb P\\setminus(A_0\\cup\\{x\\})$ に使って $U$ を得る。$\\mathbf 1_U$ は $U$ が clopen なので連続。$h_A(y)\\in A_0$、$A_0\\cap U=\\emptyset$ より $f(h_A(y))=0$ で $f\\in F_{h_A}$。$|f(x)|=0<1=|f(c)|$ は $x\\succeq c$ に反する。よって $\\uparrow C'\\subseteq C'$、逆の包含は反射性。3 より内部は空。\n- **6**：(2) は $K=\\{0^\\omega\\}$ として C-R40-06 の仮定を与え、その結論の文に $\\mathbf 0\\in C_{\\mathrm{CP}}(F_R)$ が含まれる。\n\n## 引用の突き合わせ\n\n| 使う場所 | 必要な形 | 引用元の主張の文にあるか |\n|---|---|---|\n| 1、3 | コンパクトなら $K\\subseteq K_b$ となる $b$ がある | L-0039(3) にある |\n| 2、4、5 | ⪰ の反射性・推移性、$R\\subseteq{\\succeq}$ | C-R40-09(a) にある（任意の $R$） |\n| 3 | 円筒が開基をなす | L-0039(1) にある |\n| 5 | 閉集合と、それを含む開集合の間の clopen 集合 | L-0039(2) にある |\n| 6 | $(\\mathrm S_\\succeq)$ から $\\mathbf 0\\in C_{\\mathrm{CP}}(F_R)$ | C-R40-06 にある（$K$ の存在を仮定する形） |\n| 主張 (3) | $C_{\\mathrm{CP}}(Z)$ の定義 | L-0188 の文にある（任意の位相空間 $Z$ で定義。定理部分は使わない） |\n\n## 端の場合\n\n- $C'=\\emptyset$：$\\uparrow\\emptyset=\\emptyset$ で内部は空。\n- $x\\in A_0$（ステップ 5）：$A_0\\cup\\{x\\}=A_0$ となるだけで議論は同じ。\n- $C'\\cap A_0\\ne\\emptyset$：$(\\mathrm S_\\succeq)$ の前提を満たさないので対象外。\n\n## 攻撃\n\n$\\uparrow C'$ が $C'$ より大きくなる例を探した。$c=n^\\frown0^\\omega$（$n\\ge1$）なら $h_A(x)=c$ となる $x$ 全体、つまり円筒 $[(n-1)]$ が $\\uparrow\\{c\\}$ に入り内部を持つが、$c\\in A_0\\subseteq\\downarrow K$ なので前提 $\\uparrow C'\\cap\\downarrow K=\\emptyset$ で除かれる。$c\\notin A_0$ では $c$ は $h_A$ の像に属さず、ステップ 5 の関数で分離される。反例は見つからなかった。\n\n## 仮定を外したとき\n\n補題には「仮定」の項目がない（具体的な $h_A$ についての主張）。主張の中の条件については次のとおり。\n\n- 「$C'$ がコンパクト」を外す：ステップ 3 が使えず、$\\uparrow C'=C'$ の内部が空と言えない。\n- 「$\\uparrow C'\\cap\\downarrow K=\\emptyset$」を外す：ステップ 4 が壊れる（$C'=\\{1^\\frown0^\\omega\\}$ で $\\uparrow C'\\supseteq[(0)]$）。\n- C-R40-06 を外す：(1)(2) は残り、(3) だけが示されない。"
+}

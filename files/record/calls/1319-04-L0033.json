@@ -1,0 +1,43 @@
+{
+  "mode": "lemma",
+  "verdict": "一致",
+  "confidence": 0.95,
+  "differences": [
+    {
+      "element": "空間の宇宙レベル",
+      "intended": "位相空間 (X, τ)（`problem/SPEC.md` §10 の G0 決定 A2 により Lean では `X : Type` すなわち `Type 0` に固定）",
+      "lean": "`∀ (X : Type) [TopologicalSpace X], ...`",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0033.lean:72"
+    },
+    {
+      "element": "σ-CP 外開基の表現",
+      "intended": "CP 開族列 `{𝒪_{S,m}}_{m ∈ ℕ}` の和 `𝒪_S = ⋃_{m ∈ ℕ} 𝒪_{S,m}` が包含条件と外開基条件を満たす",
+      "lean": "`(∀ O ∈ 𝒪, IsOpen O) ∧ IsSigmaClosurePreserving 𝒪 ∧ (∀ O ∈ 𝒪, S ⊆ O) ∧ (∀ W, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W)`（論理同値）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0033.lean:51-55"
+    },
+    {
+      "element": "「とくに σ-離散」の付記",
+      "intended": "σ-局所有限（とくに σ-離散）な閉ネットワーク",
+      "lean": "σ-局所有限閉集合族列 `∀ n : ℕ, Aux.L0033.IsLocallyFiniteClosedFamily (𝒩seq n)` のみを記述（σ-離散は特別ケースの注記のため省略）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0033.lean:81"
+    },
+    {
+      "element": "局所有限閉集合族の表現（重複度）",
+      "intended": "各 `𝒩_n` は局所有限な閉集合族（`L-0033.md` の証明でも `𝒩_n` 自身を添字集合として扱う）",
+      "lean": "`Set (Set X)` 上で定義された `IsLocallyFiniteClosedFamily`（`{D ∈ 𝒩 | (Q ∩ D).Nonempty}.Finite`、重複度なし）",
+      "direction": "無関係",
+      "lean_ref": "lean/Proj/Statements/L0033.lean:60-62"
+    }
+  ],
+  "suggested_fix": "",
+  "human_attention": [
+    "G0 決定（`problem/SPEC.md` §10 の A2）に合わせて `L0033.Stmt` は `X : Type`（`Type 0`）に固定されている。一方 `Proj.IsM1`、`Proj.IsM3`、`Proj.Aux.L0033.*` は宇宙多相（`Type*`）である。`Type 1` 以上の空間に適用する場合は宇宙多相化が必要だが、本プロジェクトの主定理（`Proj.MainStatement`）の枠組みでは一致している。",
+    "(1) の仮定 `∀ n : ℕ, IsClosed (F n)` は逆翻訳の指摘どおり結論 `IsM1 X` を導くのには不要だが、意図した主張 `L-0033` に明記された仮定をそのまま忠実に反映している。",
+    "逆翻訳では `IsCPOuterBase` / `IsSigmaCPOuterBase` の第 4 条件の `S ⊆ O` が第 3 条件から冗長と指摘されているが、意図した主張の `S ⊆ O ⊆ W` と逐語的に一致し論理的にも同値である。",
+    "`lean/Proj/Statements/L0033.lean` 90〜161 行の `example` により、(1)(2) の双方の前提が一点離散空間 `Unit` で充足可能（非空虚）であることが確認されている。"
+  ],
+  "explanation": "## 要素ごとの比較\n\n意図した主張 `ledger/proofs/L-0033.md` と、Lean の定義 `lean/Proj/Defs.lean` および `lean/Proj/Statements/L0033.lean`（`Proj.L0033.Stmt`）を要素ごとに照合した。逆翻訳 `record/calls/1318-03-L0033.md` も手がかりとして確認したうえで、Lean のコードを直接読んだ判断である。\n\n### 1. 基礎定義（`Defs.lean`）\n- `IsClosurePreserving`：`∀ 𝒜' ⊆ 𝒜, closure (⋃₀ 𝒜') = ⋃ A ∈ 𝒜', closure A`。`SPEC.md` §2.2 の閉包保存族と一致。\n- `IsSigmaClosurePreserving`：`∃ ℬseq : ℕ → Set (Set X), ℬ = (⋃ n : ℕ, ℬseq n) ∧ ∀ n : ℕ, IsClosurePreserving (ℬseq n)`。空族を許す `ℕ` 添字列の和であり、`SPEC.md` §2.3 と一致。\n- `IsOpenBase`：各元が開集合かつ任意の `x ∈ U`（`U` 開）に対し `∃ B ∈ ℬ, x ∈ B ∧ B ⊆ U`。`SPEC.md` §2.4 と一致。\n- `IsM1`：`T1Space X ∧ RegularSpace X ∧ ∃ ℬ, IsOpenBase ℬ ∧ IsSigmaClosurePreserving ℬ`。Mathlib の `RegularSpace` が T₁ を含まない点を `T1Space X` の明示的連言で補っており、`SPEC.md` §2.4 と一致。\n- `IsM3`：`T1Space X` と層化写像 `S : Set X → ℕ → Set X`（開集合上で各 `S U n` が開、`U = ⋃ n, S U n`、`U = ⋃ n, closure (S U n)`、開集合間の包含に対する単調性）の存在。`SPEC.md` §2.6 と一致。\n\n### 2. 補助定義（`L0033.lean`）\n- `Aux.L0033.IsCPOuterBase S 𝒪`：(i) 各元が開、(ii) `IsClosurePreserving 𝒪`、(iii) `∀ O ∈ 𝒪, S ⊆ O`、(iv) `∀ W, IsOpen W → S ⊆ W → ∃ O ∈ 𝒪, S ⊆ O ∧ O ⊆ W`。意図した CP 外開基の定義と一致。\n- `Aux.L0033.IsSigmaCPOuterBase S 𝒪`：`IsCPOuterBase` の (ii) を `IsSigmaClosurePreserving 𝒪` に置換したもの。`𝒪` の全元が開かつ `𝒪 = ⋃ m, ℬseq m`（各 `ℬseq m` は CP）であることと、`𝒪 = ⋃ m, 𝒪_m`（各 `𝒪_m` は CP 開族）であることは双方向に導けるため完全に同値。\n- `Aux.L0033.IsLocallyFiniteClosedFamily 𝒩`：`∀ D ∈ 𝒩, IsClosed D` かつ各 `z : X` が `{D ∈ 𝒩 | (Q ∩ D).Nonempty}.Finite` を満たす開近傍 `Q` を持つ。`Set (Set X)` 上の局所有限閉集合族として意図と一致（重複度を持たない点も、`L-0033.md` の証明で `𝒩_n` 自身を添字集合として扱う記述と整合）。\n\n### 3. 主張本体（`L0033.Stmt`）\n- **対象・量化子順序**：`∀ (X : Type) [TopologicalSpace X]`（G0 決定 `SPEC.md` §10 の A2 により `Type 0` に固定）の下で、(1) と (2) の連言。\n- **(1)**：`T1Space X ∧ RegularSpace X` を仮定し、任意の閉集合列 `F : ℕ → Set X` がネットワーク条件（`∀ x U, IsOpen U → x ∈ U → ∃ n, x ∈ F n ∧ F n ⊆ U`）を満たし、かつ各 `F n` が CP 外開基を持てば `IsM1 X`。意図した主張と一致。\n- **(2)**：`IsM3 X` を仮定し、任意の列 `𝒩seq : ℕ → Set (Set X)` の各 `𝒩seq n` が `IsLocallyFiniteClosedFamily` を満たし、`⋃ n, 𝒩seq n` がネットワーク条件（`∃ n, ∃ D ∈ 𝒩seq n, x ∈ D ∧ D ⊆ U` と同値）を満たし、かつ各 `D ∈ ⋃ n, 𝒩seq n` が σ-CP 外開基を持てば `IsM1 X`。意図した主張と一致。\n  - 意図した主張の「（とくに σ-離散）」は σ-局所有限の特殊ケースを示す補足であり、仮定や結論の差異を生まない。\n\n### 4. 端点・退化ケースの確認\n- `X = ∅`：両者とも `T1Space`、`RegularSpace`、`IsM3`、`IsM1` が成立し、真偽が一致（`L0033.lean` 冒頭でも許容を明記）。\n- 一点空間・有限 T₁ 空間：離散空間であり両者とも成立（`Unit` が `example` で証明済み）。\n- `S = ∅` の外開基：`W = ∅` の適用で `∅ ∈ 𝒪` が強制され、`𝒪 = {∅}` が両者で成立。\n- `S = X` の外開基：両者とも `𝒪 = {X}` が唯一の証人。\n- `𝒩_n = ∅` や `∅ ∈ 𝒩_n`：`Set.Finite` や `IsClosed ∅` により両者とも許容され、`Q ∩ ∅ = ∅` のため局所有限性の有限集合にも寄与しない。\n- `F : ℕ → Set X` の重複・有限族の表現：重複を許す `ℕ` 添字列により、非空な有限閉ネットワークも過不足なく表現される。\n\n### 5. 判定\nG0 決定（`X : Type`）の枠組みにおいて、対象、仮定、結論、量化子の順序、および端点での振る舞いがすべて一致している。よって判定は **一致**（確信度 0.95）とする。0.05 の減点は、意図した文面自体には明示的な `Type 0` 制限が書かれていない点（ただし `SPEC.md` §10 で確定済み）への配慮による。"
+}

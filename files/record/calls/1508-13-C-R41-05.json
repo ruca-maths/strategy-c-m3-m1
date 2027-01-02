@@ -1,0 +1,53 @@
+{
+  "mode": "lemma",
+  "target_match": true,
+  "target_match_note": "補題モードのため主張・仮定と証明の整合性を確認。主張 (1)〜(5) はすべて証明と一致している。",
+  "verdict": "合格",
+  "confidence": 0.94,
+  "issues": [
+    {
+      "location": "証明の段 1（(1)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$q^{-1}(S) = \\{x \\in X : [x] \\in S\\} = \\bigcup S$ の 2 つ目の等号の根拠、および $W$ と $F$ の互いに素性（$x \\in F \\cap W$ なら $[x] \\in P^{\\min} \\cap P^{\\max} = \\emptyset$）の根拠が明示されていない。",
+      "counterexample": null,
+      "suggested_fix": "「任意の $S \\subseteq P$ について $x \\in q^{-1}(S) \\iff [x] \\in S \\iff x \\in \\bigcup S$（$\\Rightarrow$ は $x \\in [x]$、$\\Leftarrow$ は $x \\in E \\in S$ なら同値類の一意性より $E = [x]$；$S = \\emptyset$ なら両辺 $\\emptyset$）であり、$P^{\\max} \\cap P^{\\min} = \\emptyset$ より $x \\in W \\cap F$ なら $[x] \\in P^{\\max} \\cap P^{\\min} = \\emptyset$ となるため $X = F \\sqcup W$」に差し替える。"
+    },
+    {
+      "location": "証明の段 2（(2)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "$b = q^{-1}(\\{b\\})$ および $W = \\bigcup_{b \\in P^{\\max}} b$ が段 1 の $q^{-1}(S) = \\bigcup S$ から従うこと、ならびに `[L-0450]`(5) 前半が $M_3$ や $\\sigma$-CP の追加仮定を要さず一般の単一閉 CP 族に適用できることの明記が省かれている。",
+      "counterexample": null,
+      "suggested_fix": "「一般の単一閉 CP 族に対する `[L-0450]`(5) 前半の Alexandrov 位相で $\\{b\\}$ は開、$q$ の連続性と段 1 より $b = \\bigcup \\{b\\} = q^{-1}(\\{b\\}) \\in \\tau$。また段 1 より $W = \\bigcup P^{\\max} = \\bigcup_{b \\in P^{\\max}} b$ は開集合の和（$P^{\\max} = \\emptyset$ なら空和 $\\emptyset \\in \\tau$）ゆえ $W \\in \\tau$。」に差し替える。"
+    },
+    {
+      "location": "証明の段 4（(3) 後半）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "主張の等式 $F \\setminus a = \\bigcup(P^{\\min} \\setminus \\{a\\})$ が $q^{-1}(P^{\\min} \\setminus \\{a\\}) = \\bigcup(P^{\\min} \\setminus \\{a\\})$（段 1）と $q^{-1}(P^{\\min} \\setminus \\{a\\}) = q^{-1}(P^{\\min}) \\setminus q^{-1}(\\{a\\}) = F \\setminus a$（あるいは異なる同値類が互いに素であること）から従う点が圧縮されている。",
+      "counterexample": null,
+      "suggested_fix": "「$S = P^{\\min}, \\{a\\}, P^{\\min} \\setminus \\{a\\}$ を代入し、段 1 と $q^{-1}(P^{\\min} \\setminus \\{a\\}) = q^{-1}(P^{\\min}) \\setminus q^{-1}(\\{a\\}) = F \\setminus a$（すなわち $F \\setminus a = \\bigcup(P^{\\min} \\setminus \\{a\\})$）より $F, a, F \\setminus a$ が閉集合であることを得る。」に差し替える。"
+    },
+    {
+      "location": "証明の段 6（(5)）",
+      "severity": "軽微",
+      "kind": "論理の飛躍",
+      "description": "(2)・(4) を引用する際に「高さ高々 1 ならば高さ高々 2（$a < b < c$ があれば $a < b$ となり矛盾）」が暗黙に使われているほか、$X \\setminus b = \\bigcup_{b' \\in P \\setminus \\{b\\}} b'$（$\\subseteq$ は $x \\in [x] \\neq b$、$\\supseteq$ は異なる同値類が互いに素であること）および $Q = \\bigcup_{x \\in Q} [x]$（$\\subseteq$ は $x \\in [x]$、$\\supseteq$ は (4)）の 1 行の根拠が省略されている。",
+      "counterexample": null,
+      "suggested_fix": "「高さ高々 1 なら $a < b$ となる元は存在しない（とくに高さ高々 2 なので (1)〜(4) が成り立つ）ため $P^{\\min} = \\emptyset$、$P = P^{\\max}$。各 $b \\in P$ について (2) より $b \\in \\tau$ かつ、同値類の分割性より $X \\setminus b = \\bigcup_{b' \\in P \\setminus \\{b\\}} b' \\in \\tau$（$P = \\{b\\}$ なら空和 $\\emptyset \\in \\tau$）ゆえ clopen。任意の $Q \\in \\mathcal{Q}$ は閉であり、$x \\in [x]$ と (4) より $Q = \\bigcup_{x \\in Q} [x]$（$Q = \\emptyset$ なら空和 $\\emptyset \\in \\tau$）は開集合の和ゆえ開、よって clopen である。」に差し替える。"
+    },
+    {
+      "location": "仮定",
+      "severity": "軽微",
+      "kind": "仮定の不足",
+      "description": "引用している `[L-0450]` の仮定に「ZFC の選択公理（`Classical.choice`）を使用する」が含まれており、`[L-0450]`(2) を用いる段 1 も暗黙にこれに依存するが、`C-R41-05` の仮定欄に明記されていない。",
+      "counterexample": null,
+      "suggested_fix": "仮定欄に「ZFC の選択公理（`Classical.choice`）を使用する（`[L-0450]`(2) のため）。」の 1 行を追加する。"
+    }
+  ],
+  "lemma_verdicts": [],
+  "unverified_premises": [],
+  "most_suspicious_step": "段 4 の $F \\setminus a = \\bigcup(P^{\\min} \\setminus \\{a\\})$ および `[L-0450]`(5) からの閉性（および段 6 の高さ高々 1 の端点 $P = \\{b\\}$ や $Q = \\emptyset$ の処理）。いずれも厳密に確認し、反例なく成り立つことを確かめた。",
+  "details": "verdict は規則 3 による\n\n## 主張・引用の照合\n- `[L-0450]` の状態は `非形式検証済み`（形式未着手）。主張の文に含まれる性質のみを照合した。\n  - 定義 `x ~_Q y ⇔ Q(x) = Q(y)` と `P := X / ~_Q`：`[L-0450]` の主張本文に明記あり（一致）。\n  - `[L-0450]`(2)「`P` は高々可算集合である」：段 1 で使用。主張本文に明記あり（一致）。\n  - `[L-0450]`(5) 前半「一般の単一閉 CP 族 `Q` において、`[x] ≤ [y] ⇔ Q(y) ⊆ Q(x)` は半順序」「上向き集合を開集合とする Alexandrov 位相で `q : X → P` は連続」「下向き集合 `D` の引き戻し族 `{q^{-1}(D)}` は `Q` を含む `X` の閉集合からなる単一 CP 族」：段 2 と段 4 で使用。主張本文に明記あり（一致）。\n- 仮定の「`[L-0397]` および `[L-0423]` には依存しない」について：`[L-0450]` のヘッダの直接依存先は `L-0107`, `L-0146`, `L-0314`, `L-0449` であり、`[L-0397]`・`[L-0423]` は直接には含まれない（さらに `[L-0450]` の証明の (1), (2), (5) 前半は外部補題を引用しない）。ただしこれら 4 補題の推移的依存までは本検証では未確認。\n\n## 各仮定を外すとどの段が壊れるか\n- 「$(X, \\tau)$ は可算ネットワークを持つ」を外す：段 1 の `[L-0450]`(2) が使えなくなり、(1) の可算性が壊れる（反例：$|X| = \\aleph_1$ の離散空間で $\\mathcal{Q} = \\{\\{x\\} : x \\in X\\}$ とすると高さ 1 だが $P^{\\max} = P$ が非可算）。\n- 「$(X, \\tau)$ は `Type 0` の位相空間」を外す：`Type 0` の部分は数学的段では未使用（`[L-0450]` の仮定に揃えた形式化上の制約）。「位相空間」を外すと開・閉・連続・$\\operatorname{int}_X$ を用いる段 1・2・4・5・6 が定義を失う。\n- 「$\\mathcal{Q}$ は $X$ の閉集合からなる」を外す：`[L-0450]`(1)(5) が使えず段 2・4・5 後半・6 が壊れる（反例：$X = \\{0, 1\\}$ に密着位相、$\\mathcal{Q} = \\{\\{0\\}\\}$ とすると閉でないが CP 族で高さ 2 となり、$\\{1\\} \\in P^{\\max}$ は非開、$\\{0\\} \\in P^{\\min}$ は非閉）。\n- 「$\\mathcal{Q}$ は単一 CP 族である」を外す：`[L-0450]`(2)(5) が使えず段 1・2・4 が壊れる（反例 1：$X = [0, 1]$ 通常位相、$\\mathcal{Q} = \\{\\{x\\} : x \\in [0, 1]\\}$ は高さ 1 だが $P$ が非可算で各原子も $Q$ も非開。反例 2：$X = \\{0\\} \\cup \\{1/n : n \\ge 1\\} \\subseteq \\mathbb{R}$、$\\mathcal{Q} = \\{\\{1/n\\} : n \\ge 1\\}$ は高さ 2 だが $\\{0\\} \\in P^{\\max}$ は非開で $F = \\{1/n : n \\ge 1\\} = q^{-1}(P^{\\min})$ は非閉）。\n- 「$(P, \\le)$ は高さ高々 2 である」を外す：段 3（極小性）と段 4（$S \\subseteq P^{\\min}$ の下向き性と閉性）が壊れる（反例：$X = [0, 1]$ 通常位相、$\\mathcal{Q} = \\{\\{0\\}, [0, 1/2]\\}$ は高さ 3 で $\\{0\\} < (0, 1/2] < (1/2, 1]$ となり、$(0, 1/2] \\in P^{\\min}$ は極小元でなく、$S = \\{(0, 1/2]\\}$ に対する $q^{-1}(S) = F \\setminus \\{0\\} = (0, 1/2]$ も非閉）。なお段 1・2・5 は高さ高々 2 を本質的には使わない。\n- 「(5) の追加仮定：高さ高々 1」を外す：段 6 が壊れる（反例：$X = [0, 1]$, $\\mathcal{Q} = \\{\\{0\\}\\}$ は高さ 2 で $P^{\\min} = \\{\\{0\\}\\} \\neq \\emptyset$、原子・$Q$ とも clopen でない）。\n- 「`[L-0397]` および `[L-0423]` には依存しない」を外す：未使用（依存性のメタ条件）。\n- （暗黙）「`Classical.choice`」を外す：段 1 が `[L-0450]`(2) の適用仮定を失う（また段 3 の $\\neg\\neg \\exists c \\implies \\exists c$ で古典論理を使用）。\n\n## 端の場合の確認\n- $X = \\emptyset$：$P = P^{\\max} = P^{\\min} = \\emptyset$、$W = F = \\emptyset$。高さ高々 1（かつ高々 2）が成り立つ。(1) 空集合は高々可算、分割は自明。(2) $b$ の主張は空虚に真、$W = \\emptyset \\in \\tau$。(3) $a$ の主張は空虚に真、$S = \\emptyset$ のみで $q^{-1}(\\emptyset) = \\emptyset$ は閉、$F = \\emptyset$ も閉。(4) $Q = \\emptyset$ のため空虚に真。(5) $P^{\\min} = \\emptyset, P = P^{\\max} = \\emptyset$、$\\emptyset \\in \\mathcal{Q}$ があれば clopen。全項目成立。\n- $\\mathcal{Q} = \\emptyset$（$X \\neq \\emptyset$）：全 $x \\in X$ で $\\mathcal{Q}(x) = \\emptyset$ より $P = \\{X\\}$（1 点集合）、高さ高々 1（かつ高々 2）。$P^{\\max} = \\{X\\}$, $P^{\\min} = \\emptyset$, $W = X$, $F = \\emptyset$。(1) 可算性・分割成立。(2) $X \\in \\tau$。(3) $S = \\emptyset$ のみで閉、極小性は空虚に真。(4) 空虚に真。(5) $X$ は clopen、$Q$ は空虚に真。全項目成立。\n- $\\mathcal{Q} = \\{\\emptyset\\}$ または $\\mathcal{Q} = \\{X\\}$（$X \\neq \\emptyset$）：同様に $P = \\{X\\}$ で高さ高々 1、$\\emptyset$ も $X$ も clopen。全項目成立。\n- $Q = \\emptyset \\in \\mathcal{Q}$：(4) は空虚に真。(5) では空和 $\\emptyset \\in \\tau$ で開かつ閉（clopen）。\n- 高さ高々 1（例：$X = \\{0, 1\\}$ 離散、$\\mathcal{Q} = \\{\\{0\\}, \\{1\\}\\}$）：$P^{\\min} = \\emptyset$, $P = P^{\\max}$。各 $b \\in P$ で $X \\setminus b = \\bigcup_{b' \\in P \\setminus \\{b\\}} b' \\in \\tau$（$P = \\{b\\}$ なら空和 $\\emptyset \\in \\tau$）となり clopen。$Q = \\bigcup_{x \\in Q} [x] \\in \\tau$ かつ閉で clopen。\n- 分離公理なし（例：$X = \\{a, b\\}$ に Sierpiński 位相 $\\tau = \\{\\emptyset, \\{a\\}, X\\}$、$\\mathcal{Q} = \\{\\{b\\}\\}$）：$[b] = \\{b\\} < \\{a\\} = [a]$（高さ 2）、$P^{\\max} = \\{\\{a\\}\\}$（開）、$P^{\\min} = \\{\\{b\\}\\}$（極小・閉）。成立。\n- $P^{\\min}$ の元の個数が 1 個のときの $F \\setminus a$：$P^{\\min} = \\{a\\}$ なら $P^{\\min} \\setminus \\{a\\} = \\emptyset$ で $F \\setminus a = a \\setminus a = \\emptyset = \\bigcup \\emptyset$ は閉。\n- $P^{\\max}$ に孤立元（上下に比較可能な元がない元）がある場合：$P^{\\max}$ に属するため (2) より開、(3) の $P^{\\min}$ には含まれないため (3) の主張（$P^{\\min} \\Rightarrow$ 極小）と矛盾しない。\n- 非自明な高さ 2 の具体例（$P^{\\max}$ 無限）：$X = \\{0\\} \\cup \\{1/n : n \\ge 1\\}$, $\\mathcal{Q} = \\{\\{0, 1/n\\} : n \\ge 1\\}$（CP 族）。$[0] = \\{0\\} < \\{1/n\\} = [1/n]$。$P^{\\max} = \\{\\{1/n\\}\\}$（各開、$W$ 開）、$P^{\\min} = \\{\\{0\\}\\}$（極小・閉）、$x = 1/n \\in W \\cap Q$ で $[x] = \\{1/n\\} \\subseteq \\operatorname{int}_X Q = \\{1/n\\}$。成立。\n- 非自明な高さ 2 の具体例（$P^{\\min}, P^{\\max}$ ともに無限）：$X = \\mathbb{R}$, $\\mathcal{Q} = \\{[n, n+1] : n \\in \\mathbb{Z}\\}$（局所有限閉被覆ゆえ CP 族）。$P^{\\min} = \\{\\{n\\} : n \\in \\mathbb{Z}\\}$、$P^{\\max} = \\{(n, n+1) : n \\in \\mathbb{Z}\\}$。任意の $S \\subseteq P^{\\min}$ の和は $\\mathbb{Z}$ の部分集合で閉。全項目成立。\n\n## ステップごとの確認結果\n- 段 1：成立（`q^{-1}(S) = \\bigcup S` と $W \\cap F = \\emptyset$ の 1 行根拠補足で軽微 issue）。\n- 段 2：成立（`\\{b\\}` の上向き性は正確、`b = q^{-1}(\\{b\\})` の段 1 参照と `[L-0450]`(5) 前半の適用範囲明記で軽微 issue）。\n- 段 3：成立（`a ∉ P^{max}` より `∃c, a < c`、さらに `x < a` があれば `x < a < c` で高さ高々 2 に矛盾）。\n- 段 4：成立（`S ⊆ P^{min}` の下向き性は正確、`[L-0450]`(5) より `q^{-1}(S)` は閉。`F \\setminus a = \\bigcup(P^{min} \\setminus \\{a\\})` の 1 行展開で軽微 issue）。\n- 段 5：成立（`y ∈ [x] ⇒ Q ∈ Q(x) = Q(y) ⇒ y ∈ Q`、`x ∈ W ∩ Q` なら `[x] ∈ τ` かつ `[x] ⊆ Q` より `[x] ⊆ int_X(Q)`）。\n- 段 6：成立（高さ高々 1 ⇒ 高さ高々 2、および `X \\setminus b` と `Q` の和集合等式の 1 行根拠で軽微 issue）。\n- 全ての issue が 1 行の補足で解消可能であり、反例はなく、主張の文はすべて文字通り正しいため、規則 3 により verdict は「合格」。"
+}
